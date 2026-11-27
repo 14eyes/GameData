@@ -1,0 +1,2232 @@
+[
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_ForceBreak",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": 0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_Disable",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": 0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_Using",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": 0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_ForceFreeze",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": 0
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "InitCameraPivotPosition"
+        }
+      ],
+      "modifiers": {
+        "DelayDisable": {
+          "$type": "ConfigAbilityModifier",
+          "onThinkInterval": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_Disable",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 1
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "thinkInterval": 0.5,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "DelayDisableWithFreeze": {
+          "$type": "ConfigAbilityModifier",
+          "onThinkInterval": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_ForceBreak",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 1
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_ForceFreeze",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_LockAutoAim",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_ForceFreeze",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 1
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_LockAutoAim",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 1
+            }
+          ],
+          "thinkInterval": 2,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "EnableController": {
+          "$type": "ConfigAbilityModifier",
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_Using",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                0.5,
+                1.5
+              ],
+              "globalValueKey": "GV_Using",
+              "modifierNameSteps": [
+                "ControllerCameraPart"
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "InitCameraPivotPosition": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "PartMoveMixin",
+              "targetPos": {
+                "$type": "DynamicFloatVector",
+                "y": [
+                  "SGV_CameraPivot_Y",
+                  2,
+                  "ADD"
+                ]
+              },
+              "duration": 0,
+              "KHBCHCJFCJP": "CameraPivot_Stable"
+            },
+            {
+              "$type": "PartMoveMixin",
+              "targetPos": {
+                "$type": "DynamicFloatVector",
+                "y": "SGV_CameraPivot_Y"
+              },
+              "duration": 0,
+              "GAIKNAJIKMD": {
+                "$type": "DynamicFloatVector",
+                "z": 0,
+                "y": -90,
+                "x": 0
+              },
+              "KHBCHCJFCJP": "CameraPivot"
+            }
+          ],
+          "elementDurability": 100,
+          "onReconnect": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_Using",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            }
+          ],
+          "IAKNCBDLFKJ": 0
+        },
+        "ControllerCameraPart": {
+          "$type": "ConfigAbilityModifier",
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "RotateWithCamera"
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_ControllerCameraPartTriggered",
+                  "maxValue": 0,
+                  "minValue": 0,
+                  "value": 1
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 0,
+                  "key": "GV_ControllerCameraPartTriggered"
+                }
+              ]
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_ControllerAvatarDistance",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 9999
+            },
+            {
+              "$type": "SetPosDistanceToGlobalValue",
+              "target": "CurLocalAvatar",
+              "MMFGMHIACPH": true,
+              "CJOFAMBKELH": {
+                "$type": "ConfigBornByTarget",
+                "useRotation": true
+              },
+              "globalValueKey": "_ControllerAvatarDistance",
+              "from": {
+                "$type": "ConfigBornBySelf",
+                "useRotation": true
+              },
+              "KDMFLOEIEOM": "Self"
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "target": "Self",
+                  "value": 5,
+                  "compareType": "MoreThan",
+                  "key": "_ControllerAvatarDistance"
+                }
+              ],
+              "key": "GV_Using",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "ServerLuaTriggerEvent",
+              "param2": 0,
+              "param3": 0,
+              "sourceName": "EndControl",
+              "luaCallType": "FromGroup",
+              "param1": 0
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_ControllerCameraPartTriggered",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            },
+            {
+              "$type": "AttachModifier",
+              "target": "Team",
+              "modifierName": "Team_PlayMode"
+            },
+            {
+              "$type": "ServerLuaTriggerEvent",
+              "param2": 0,
+              "param3": 0,
+              "sourceName": "StartControl",
+              "luaCallType": "FromGroup",
+              "param1": 0
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5,
+                2.5,
+                3.5
+              ],
+              "globalValueKey": "SGV_CameraRadiusEnum",
+              "modifierNameSteps": [
+                "CameraState_defaultRadius2",
+                "CameraState_defaultRadius12",
+                "CameraState_defaultRadius18",
+                "CameraState_defaultRadius1"
+              ]
+            }
+          ],
+          "thinkInterval": 0.5,
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Team_PlayMode": {
+          "$type": "ConfigAbilityModifier",
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValueV2",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "key": "GV_Using_SpotlightPlatform",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "key": "GV_Using_SpotlightPlatform",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 1
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "SwitchPlayModeMixin",
+              "DIPAHCDCKMA": "IceCreatureZipLine"
+            },
+            {
+              "$type": "CurLocalAvatarMixinV2",
+              "modifierName": "LockAvatarInCannon"
+            },
+            {
+              "$type": "StageReadyMixin",
+              "onStageReady": [
+                {
+                  "$type": "RemoveModifier",
+                  "target": "Team",
+                  "modifierName": "Team_PlayMode"
+                }
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "onReconnect": [
+            {
+              "$type": "RemoveModifier",
+              "target": "Team",
+              "modifierName": "Team_PlayMode"
+            }
+          ],
+          "IAKNCBDLFKJ": 0,
+          "AIGKGDJDDNN": true
+        },
+        "CameraState_defaultRadius1": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "SpawnCameraStateMixin",
+              "MCODIAPPGGN": {
+                "$type": "FODLDCIJDAN",
+                "duration": 0.5,
+                "JFPKADENEEM": true,
+                "JGDAEFOADLH": 2,
+                "blendType": 1
+              },
+              "FPOFFPADBMF": {
+                "$type": "AKGKDCFCPIG",
+                "OLHDAGOGPIB": -55.0,
+                "NBJMOCMLKCH": 150.0,
+                "AMPBENAOFID": "CameraPivot_Stable",
+                "EJALLCAIOEE": 2.0,
+                "INBHPCIOIDA": 25.0,
+                "PCBAAKBHOOK": "CameraPivot",
+                "MNNADJAMEMN": 1.0,
+                "GFMLDIIOFCE": -180.0,
+                "CECBDILJPLC": 180.0,
+                "EFFEAMECIDC": 4.411799907684326,
+                "JGLBMIJCHPK": true,
+                "fov": 50.0
+              }
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "CameraState_defaultRadius2": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "SpawnCameraStateMixin",
+              "MCODIAPPGGN": {
+                "$type": "FODLDCIJDAN",
+                "duration": 0.5,
+                "JFPKADENEEM": true,
+                "JGDAEFOADLH": 2,
+                "blendType": 1
+              },
+              "FPOFFPADBMF": {
+                "$type": "AKGKDCFCPIG",
+                "OLHDAGOGPIB": -65.0,
+                "NBJMOCMLKCH": 150.0,
+                "AMPBENAOFID": "CameraPivot_Stable",
+                "EJALLCAIOEE": 6.0,
+                "INBHPCIOIDA": 30.0,
+                "PCBAAKBHOOK": "CameraPivot",
+                "MNNADJAMEMN": 1.0,
+                "GFMLDIIOFCE": -180.0,
+                "CECBDILJPLC": 180.0,
+                "EFFEAMECIDC": 4.411799907684326,
+                "JGLBMIJCHPK": true,
+                "fov": 50.0
+              }
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "CameraState_defaultRadius12": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "SpawnCameraStateMixin",
+              "MCODIAPPGGN": {
+                "$type": "FODLDCIJDAN",
+                "duration": 0.5,
+                "JFPKADENEEM": true,
+                "JGDAEFOADLH": 2,
+                "blendType": 1
+              },
+              "FPOFFPADBMF": {
+                "$type": "AKGKDCFCPIG",
+                "OLHDAGOGPIB": -40.0,
+                "NBJMOCMLKCH": 150.0,
+                "AMPBENAOFID": "CameraPivot_Stable",
+                "EJALLCAIOEE": 16.0,
+                "INBHPCIOIDA": 25.0,
+                "PCBAAKBHOOK": "CameraPivot",
+                "MNNADJAMEMN": 1.0,
+                "GFMLDIIOFCE": -180.0,
+                "CECBDILJPLC": 180.0,
+                "EFFEAMECIDC": 4.411799907684326,
+                "JGLBMIJCHPK": true,
+                "fov": 50.0
+              }
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "CameraState_defaultRadius18": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "SpawnCameraStateMixin",
+              "MCODIAPPGGN": {
+                "$type": "FODLDCIJDAN",
+                "duration": 0.5,
+                "JFPKADENEEM": true,
+                "JGDAEFOADLH": 2,
+                "blendType": 1
+              },
+              "FPOFFPADBMF": {
+                "$type": "AKGKDCFCPIG",
+                "OLHDAGOGPIB": -45.0,
+                "NBJMOCMLKCH": 150.0,
+                "AMPBENAOFID": "CameraPivot_Stable",
+                "EJALLCAIOEE": 24.0,
+                "INBHPCIOIDA": 25.0,
+                "PCBAAKBHOOK": "CameraPivot",
+                "MNNADJAMEMN": 1.0,
+                "GFMLDIIOFCE": -180.0,
+                "CECBDILJPLC": 180.0,
+                "EFFEAMECIDC": 4.411799907684326,
+                "JGLBMIJCHPK": true,
+                "fov": 50.0
+              }
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "RotateWithCamera": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "RotationFollowCameraMixin",
+              "CLFDAMMEOND": "HorizontalRotateBone",
+              "OONKOEMKFFO": [
+                "Cannon"
+              ],
+              "PAEGIHBNFHG": "VerticalRotateBone",
+              "OIDGJNAGJBL": true
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "LockAvatarInCannon": {
+          "$type": "ConfigAbilityModifier",
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValueV2",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "key": "GV_Using_SpotlightPlatform",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            },
+            {
+              "$type": "EnableHitBoxByName",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "setEnable": true,
+              "hitBoxNames": [
+                "HitBox",
+                "TPS_Head",
+                "TPS_Chest",
+                "TPS_Belly",
+                "TPS_L_ForeArm",
+                "TPS_L_UpperArm",
+                "TPS_R_ForeArm",
+                "TPS_R_UpperArm",
+                "TPS_L_Thigh",
+                "TPS_L_Calf",
+                "TPS_R_Thigh",
+                "TPS_R_Calf",
+                "TPS_L_Foot",
+                "TPS_R_Foot"
+              ]
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "EnableHitBoxByName",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "hitBoxNames": [
+                "HitBox",
+                "TPS_Head",
+                "TPS_Chest",
+                "TPS_Belly",
+                "TPS_L_ForeArm",
+                "TPS_L_UpperArm",
+                "TPS_R_ForeArm",
+                "TPS_R_UpperArm",
+                "TPS_L_Thigh",
+                "TPS_L_Calf",
+                "TPS_R_Thigh",
+                "TPS_R_Calf",
+                "TPS_L_Foot",
+                "TPS_R_Foot"
+              ]
+            },
+            {
+              "$type": "SetTargetToTargetKey",
+              "target": "Caster",
+              "targetKey": "_IControlable_ControlingGadget"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "SwitchSkill_InCannon"
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "key": "GV_Using_SpotlightPlatform",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 1
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "EntityInVisibleMixin",
+              "HANDACPCGMF": true,
+              "reason": "Mixin"
+            },
+            {
+              "$type": "AvatarColliderDisableMixin"
+            },
+            {
+              "$type": "DisableMainPageMixin",
+              "BBMMPLEBNBO": "TargetLineControllerLimit"
+            },
+            {
+              "$type": "HideActionSlotMixin"
+            },
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "Slot1"
+            },
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "Slot2"
+            },
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "Slot3"
+            },
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "SlotLeft"
+            },
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "Slot5"
+            },
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "SlotQuickUse"
+            },
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "SlotCharge"
+            },
+            {
+              "$type": "BlockTpsUIMixin",
+              "JOAEJPIEKCE": true,
+              "MFPKIAGJIJI": true,
+              "EFENBNOEIPL": true
+            }
+          ],
+          "properties": {
+            "Animator_MoveSpeedRatio": -1,
+            "Animator_OverallSpeedRatioMultiplied": 0
+          },
+          "onKill": [
+            {
+              "$type": "ApplyModifier",
+              "target": "Caster",
+              "modifierName": "_Set_GV_Using"
+            }
+          ],
+          "state": "IsGhostToEnemy",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0,
+          "AIGKGDJDDNN": true
+        },
+        "_Set_GV_Using": {
+          "$type": "ConfigAbilityModifier",
+          "duration": 0.1,
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_Using",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "SwitchSkill_InCannon": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "SwitchSkillIDMixin",
+              "skillIndex": 3,
+              "priority": "Playmode",
+              "skillID": 20713
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "MuteWidgetMpSupport": {
+          "$type": "ConfigAbilityModifier",
+          "onThinkInterval": [
+            {
+              "$type": "EnableGadgetIntee"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "EnableGadgetIntee",
+              "enable": true
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "thinkInterval": 0.5,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "FreezeState": {
+          "$type": "ConfigAbilityModifier",
+          "onRemoved": [
+            {
+              "$type": "EnablePartControl",
+              "enable": true,
+              "partRootNames": [
+                "VerticalRotateBone"
+              ]
+            },
+            {
+              "$type": "EnablePartControl",
+              "enable": true,
+              "partRootNames": [
+                "HorizontalRotateBone"
+              ]
+            },
+            {
+              "$type": "EnableGadgetIntee",
+              "enable": true
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "EnablePartControl",
+              "partRootNames": [
+                "VerticalRotateBone"
+              ],
+              "doOnUnEabled": "Stay"
+            },
+            {
+              "$type": "EnablePartControl",
+              "partRootNames": [
+                "HorizontalRotateBone"
+              ],
+              "doOnUnEabled": "Stay"
+            },
+            {
+              "$type": "EnableGadgetIntee"
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                0.5,
+                1.5
+              ],
+              "globalValueKey": "GV_Using",
+              "modifierNameSteps": [
+                "FreezeCamera"
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "FreezeCamera": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5,
+                2.5,
+                3.5
+              ],
+              "globalValueKey": "SGV_CameraRadiusEnum",
+              "modifierNameSteps": [
+                "FreezeCameraState_R6",
+                "FreezeCameraState_R16",
+                "FreezeCameraState_R24",
+                "FreezeCameraState_R2"
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "FreezeCameraState_R2": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "SpawnCameraStateMixin",
+              "MCODIAPPGGN": {
+                "$type": "FODLDCIJDAN",
+                "duration": 0.10000000149011612,
+                "JFPKADENEEM": true,
+                "JGDAEFOADLH": 2,
+                "blendType": 1
+              },
+              "FPOFFPADBMF": {
+                "$type": "AKGKDCFCPIG",
+                "KKOAPPMLKMH": "CameraForward",
+                "AMPBENAOFID": "CameraPivot",
+                "EJALLCAIOEE": 2.0,
+                "fov": 50.0
+              }
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "FreezeCameraState_R6": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "SpawnCameraStateMixin",
+              "MCODIAPPGGN": {
+                "$type": "FODLDCIJDAN",
+                "duration": 0.10000000149011612,
+                "JFPKADENEEM": true,
+                "JGDAEFOADLH": 2,
+                "blendType": 1
+              },
+              "FPOFFPADBMF": {
+                "$type": "AKGKDCFCPIG",
+                "KKOAPPMLKMH": "CameraForward",
+                "AMPBENAOFID": "CameraPivot",
+                "EJALLCAIOEE": 6.0,
+                "fov": 50.0
+              }
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "FreezeCameraState_R16": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "SpawnCameraStateMixin",
+              "MCODIAPPGGN": {
+                "$type": "FODLDCIJDAN",
+                "duration": 0.10000000149011612,
+                "JFPKADENEEM": true,
+                "JGDAEFOADLH": 2,
+                "blendType": 1
+              },
+              "FPOFFPADBMF": {
+                "$type": "AKGKDCFCPIG",
+                "KKOAPPMLKMH": "CameraForward",
+                "AMPBENAOFID": "CameraPivot",
+                "EJALLCAIOEE": 16.0,
+                "fov": 50.0
+              }
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "FreezeCameraState_R24": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "SpawnCameraStateMixin",
+              "MCODIAPPGGN": {
+                "$type": "FODLDCIJDAN",
+                "duration": 0.10000000149011612,
+                "JFPKADENEEM": true,
+                "JGDAEFOADLH": 2,
+                "blendType": 1
+              },
+              "FPOFFPADBMF": {
+                "$type": "AKGKDCFCPIG",
+                "KKOAPPMLKMH": "CameraForward",
+                "AMPBENAOFID": "CameraPivot",
+                "EJALLCAIOEE": 24.0,
+                "fov": 50.0
+              }
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        }
+      },
+      "CELKHCPEMFI": [
+        "SGV_CameraRadiusEnum",
+        "SGV_CameraPivot_Y"
+      ],
+      "abilityName": "AbstractComponent_TargetLine_IControlable",
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "EECIIMBIDGB": true,
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ],
+          "globalValueKey": "GV_Disable",
+          "modifierNameSteps": [
+            "EnableController",
+            "MuteWidgetMpSupport"
+          ]
+        },
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "EECIIMBIDGB": true,
+          "valueSteps": [
+            0.5,
+            1.5
+          ],
+          "globalValueKey": "GV_ForceBreak",
+          "modifierNameSteps": [
+            "DelayDisable"
+          ]
+        },
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "EECIIMBIDGB": true,
+          "valueSteps": [
+            0.5,
+            1.5
+          ],
+          "globalValueKey": "SGV_ForceBreak",
+          "modifierNameSteps": [
+            "DelayDisable"
+          ]
+        },
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "EECIIMBIDGB": true,
+          "valueSteps": [
+            0.5,
+            1.5
+          ],
+          "globalValueKey": "SGV_ForceBreakWithFreeze",
+          "modifierNameSteps": [
+            "DelayDisableWithFreeze"
+          ]
+        },
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "EECIIMBIDGB": true,
+          "valueSteps": [
+            0.5,
+            1.5
+          ],
+          "globalValueKey": "GV_ForceFreeze",
+          "modifierNameSteps": [
+            "FreezeState"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "isDynamicAbility": true,
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "AddAvatarSkillInfo_20713"
+        }
+      ],
+      "modifiers": {
+        "AddAvatarSkillInfo_20713": {
+          "$type": "ConfigAbilityModifier",
+          "onRemoved": [
+            {
+              "$type": "RemoveAvatarSkillInfo",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "EJJJIABJNDI": true,
+              "skillID": 20713
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "AddAvatarSkillInfo",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "skillID": 20713
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "ButtonHoldChargeMixin",
+              "OnReleaseUncharged": [
+                {
+                  "$type": "SetGlobalValue",
+                  "minValue": 0,
+                  "key": "GV_AvatarAbility_HoldOnUI_Index03",
+                  "value": 0,
+                  "maxValue": 0
+                },
+                {
+                  "$type": "DebugLog",
+                  "content": "AddAvatarSkillInfo_20713 > OnReleaseUncharged"
+                }
+              ],
+              "secondChargeTime": 999999,
+              "OnBeginUncharged": [
+                {
+                  "$type": "SetGlobalValue",
+                  "minValue": 0,
+                  "key": "GV_AvatarAbility_HoldOnUI_Index03",
+                  "value": 0.5,
+                  "maxValue": 0
+                },
+                {
+                  "$type": "DebugLog",
+                  "content": "AddAvatarSkillInfo_20713 > OnBeginUncharged"
+                }
+              ],
+              "chargeTime": 0.5,
+              "OnReleaseCharged": [
+                {
+                  "$type": "SetGlobalValue",
+                  "minValue": 0,
+                  "key": "GV_AvatarAbility_HoldOnUI_Index03",
+                  "value": 0,
+                  "maxValue": 0
+                },
+                {
+                  "$type": "DebugLog",
+                  "content": "AddAvatarSkillInfo_20713 > OnReleaseCharged"
+                }
+              ],
+              "OnBeginCharged": [
+                {
+                  "$type": "SetGlobalValue",
+                  "minValue": 0,
+                  "key": "GV_AvatarAbility_HoldOnUI_Index03",
+                  "value": 0,
+                  "maxValue": 0
+                },
+                {
+                  "$type": "DebugLog",
+                  "content": "AddAvatarSkillInfo_20713 > OnBeginCharged"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "otherTargets": {
+                    "$type": "IJIALHOBAAE",
+                    "targetKey": "_IControlable_ControlingGadget"
+                  },
+                  "modifierName": "_Set_GV_Using"
+                }
+              ],
+              "skillID": 20713
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "_Set_GV_Using": {
+          "$type": "ConfigAbilityModifier",
+          "duration": 0.1,
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_Using",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        }
+      },
+      "abilityName": "DynamicAbility_SpotLight_AvatarAbility_Exit"
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_StartUnLock",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": 0
+        },
+        {
+          "$type": "AttachModifier",
+          "predicates": [
+            {
+              "$type": "ByNot",
+              "predicates": [
+                {
+                  "$type": "OLEJKJFOBPF",
+                  "target": "Self",
+                  "configIdArray": [
+                    73154066,
+                    73154102
+                  ]
+                }
+              ]
+            }
+          ],
+          "modifierName": "EmitController"
+        },
+        {
+          "$type": "AttachModifier",
+          "predicates": [
+            {
+              "$type": "OLEJKJFOBPF",
+              "target": "Self",
+              "configIdArray": [
+                73154066,
+                73154102
+              ]
+            }
+          ],
+          "modifierName": "EmitControllerPro"
+        }
+      ],
+      "modifiers": {
+        "EmitController": {
+          "$type": "ConfigAbilityModifier",
+          "onThinkInterval": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_StartUnLock",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 1
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGVListMixin",
+              "KNGKIHIGCAC": [
+                "GV_Emitting",
+                "GV_StartUnLock"
+              ],
+              "DHKOKKHJMHC": true,
+              "modifierNameSteps": [
+                {
+                  "$type": "PMKHIIANDFD",
+                  "JJOPIJBEFNL": "Emit",
+                  "GDEDANJMPPN": [
+                    [
+                      0.5,
+                      1.5
+                    ],
+                    [
+                      0.5,
+                      1.5
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 1,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Emit": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_SpotlightPlatform_01_Line001"
+            },
+            {
+              "$type": "SetEffectFollowPath",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 0,
+                  "compareType": "NoneOrEqual",
+                  "key": "SGV_DisableAutoAim"
+                }
+              ],
+              "effectPattern": "Eff_SceneObj_SpotlightPlatform_01_Line001",
+              "OCNMNHHOBPD": "LaserControl"
+            },
+            {
+              "$type": "SetEffectFollowPath",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 1,
+                  "compareType": "NoneOrEqual",
+                  "key": "SGV_DisableAutoAim"
+                }
+              ],
+              "effectPattern": "Eff_SceneObj_SpotlightPlatform_01_Line001",
+              "OCNMNHHOBPD": "LaserControl_Back"
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_SpotlightPlatform_01_Glow01"
+            },
+            {
+              "$type": "SetEffectFollowPath",
+              "effectPattern": "Eff_SceneObj_SpotlightPlatform_01_Glow01",
+              "OCNMNHHOBPD": "GlowEffectNode"
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "LaserMixin",
+              "effectPattern": "Eff_SceneObj_SpotlightPlatform_01_Line001",
+              "ICAANJPCDKD": [
+                {
+                  "$type": "Predicated",
+                  "target": "Target",
+                  "successActions": [
+                    {
+                      "$type": "AttachModifier",
+                      "target": "Target",
+                      "modifierName": "HitTarget_GV_FairyLight_HitByMirror"
+                    },
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "target": "Target",
+                      "key": "_LineRaycastTag",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": "SGV_LineRaycastTag"
+                    },
+                    {
+                      "$type": "Predicated",
+                      "target": "Target",
+                      "successActions": [
+                        {
+                          "$type": "AttachModifier",
+                          "target": "Target",
+                          "modifierName": "HitTarget_Left"
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "target": "Self",
+                          "value": 1,
+                          "key": "SGV_LineRaycastTag"
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "Predicated",
+                      "target": "Target",
+                      "successActions": [
+                        {
+                          "$type": "AttachModifier",
+                          "target": "Target",
+                          "modifierName": "HitTarget_Right"
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "target": "Self",
+                          "value": 2,
+                          "key": "SGV_LineRaycastTag"
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "Predicated",
+                      "target": "Target",
+                      "successActions": [
+                        {
+                          "$type": "AttachModifier",
+                          "target": "Target",
+                          "modifierName": "LockSourceSubStatemachine"
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "value": 1,
+                          "key": "SGV_LockSource"
+                        }
+                      ]
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetIsSelf"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "JNHJOEDBFDF": [
+                {
+                  "$type": "Predicated",
+                  "target": "Target",
+                  "successActions": [
+                    {
+                      "$type": "RemoveModifier",
+                      "target": "Target",
+                      "modifierName": "HitTarget_GV_FairyLight_HitByMirror",
+                      "DLDPCIMHNKJ": true
+                    },
+                    {
+                      "$type": "RemoveModifier",
+                      "target": "Target",
+                      "modifierName": "HitTarget_Left",
+                      "DLDPCIMHNKJ": true
+                    },
+                    {
+                      "$type": "RemoveModifier",
+                      "target": "Target",
+                      "modifierName": "HitTarget_Right",
+                      "DLDPCIMHNKJ": true
+                    },
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "target": "Target",
+                      "key": "_LineRaycastTag",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": 0
+                    },
+                    {
+                      "$type": "RemoveModifier",
+                      "target": "Target",
+                      "modifierName": "LockSourceSubStatemachine"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetIsSelf"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "HitTarget_GV_FairyLight_HitByMirror": {
+          "$type": "ConfigAbilityModifier",
+          "onRemoved": [
+            {
+              "$type": "AddGlobalValueV2",
+              "target": "Target",
+              "maxValue": 0,
+              "value": -1,
+              "key": "GV_FairyLight_HitByMirror",
+              "minValue": 0
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "AddGlobalValueV2",
+              "target": "Target",
+              "maxValue": 0,
+              "value": 1,
+              "key": "GV_FairyLight_HitByMirror",
+              "minValue": 0
+            }
+          ],
+          "stacking": "Multiple",
+          "elementDurability": 100,
+          "onReconnect": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "HitTarget_GV_FairyLight_HitByMirror"
+            }
+          ],
+          "IAKNCBDLFKJ": 0,
+          "AIGKGDJDDNN": true
+        },
+        "HitTarget_Left": {
+          "$type": "ConfigAbilityModifier",
+          "onRemoved": [
+            {
+              "$type": "AddGlobalValueV2",
+              "target": "Target",
+              "maxValue": 0,
+              "value": -1,
+              "key": "_HitCount_Left",
+              "minValue": 0
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "AddGlobalValueV2",
+              "target": "Target",
+              "maxValue": 0,
+              "value": 1,
+              "key": "_HitCount_Left",
+              "minValue": 0
+            }
+          ],
+          "stacking": "Multiple",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0,
+          "AIGKGDJDDNN": true
+        },
+        "HitTarget_Right": {
+          "$type": "ConfigAbilityModifier",
+          "onRemoved": [
+            {
+              "$type": "AddGlobalValueV2",
+              "target": "Target",
+              "maxValue": 0,
+              "value": -1,
+              "key": "_HitCount_Right",
+              "minValue": 0
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "AddGlobalValueV2",
+              "target": "Target",
+              "maxValue": 0,
+              "value": 1,
+              "key": "_HitCount_Right",
+              "minValue": 0
+            }
+          ],
+          "stacking": "Multiple",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0,
+          "AIGKGDJDDNN": true
+        },
+        "EmitControllerPro": {
+          "$type": "ConfigAbilityModifier",
+          "onThinkInterval": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_StartUnLock",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 1
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGVListMixin",
+              "KNGKIHIGCAC": [
+                "GV_Emitting",
+                "GV_StartUnLock"
+              ],
+              "DHKOKKHJMHC": true,
+              "modifierNameSteps": [
+                {
+                  "$type": "PMKHIIANDFD",
+                  "JJOPIJBEFNL": "EmitPro",
+                  "GDEDANJMPPN": [
+                    [
+                      0.5,
+                      1.5
+                    ],
+                    [
+                      0.5,
+                      1.5
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 1,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "EmitPro": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ],
+              "globalValueKey": "SGV_Detect_Hitbox",
+              "modifierNameSteps": [
+                "EmitPro_NoHitbox",
+                "EmitPro_Hitbox"
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "EmitPro_NoHitbox": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_SpotlightPlatform_01_Line002"
+            },
+            {
+              "$type": "SetEffectFollowPath",
+              "effectPattern": "Eff_SceneObj_SpotlightPlatform_01_Line002",
+              "OCNMNHHOBPD": "LaserControl"
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_SpotlightPlatform_01_Glow02"
+            },
+            {
+              "$type": "SetEffectFollowPath",
+              "effectPattern": "Eff_SceneObj_SpotlightPlatform_01_Glow02",
+              "OCNMNHHOBPD": "GlowEffectNode"
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "LaserMixin",
+              "effectPattern": "Eff_SceneObj_SpotlightPlatform_01_Line002",
+              "ICAANJPCDKD": [
+                {
+                  "$type": "Predicated",
+                  "target": "Target",
+                  "successActions": [
+                    {
+                      "$type": "AddGlobalValueV2",
+                      "target": "Target",
+                      "maxValue": 0,
+                      "value": 1,
+                      "key": "GV_FairyLight_HitByMirror",
+                      "minValue": 0
+                    },
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "target": "Target",
+                      "key": "_LineRaycastTag",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": "SGV_LineRaycastTag"
+                    },
+                    {
+                      "$type": "Predicated",
+                      "target": "Target",
+                      "successActions": [
+                        {
+                          "$type": "AttachModifier",
+                          "target": "Target",
+                          "modifierName": "HitTarget_Left"
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "target": "Self",
+                          "value": 1,
+                          "key": "SGV_LineRaycastTag"
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "Predicated",
+                      "target": "Target",
+                      "successActions": [
+                        {
+                          "$type": "AttachModifier",
+                          "target": "Target",
+                          "modifierName": "HitTarget_Right"
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "target": "Self",
+                          "value": 2,
+                          "key": "SGV_LineRaycastTag"
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "Predicated",
+                      "target": "Target",
+                      "successActions": [
+                        {
+                          "$type": "AttachModifier",
+                          "target": "Target",
+                          "modifierName": "LockSourceSubStatemachine"
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "value": 1,
+                          "key": "SGV_LockSource"
+                        }
+                      ]
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetIsSelf"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "JNHJOEDBFDF": [
+                {
+                  "$type": "Predicated",
+                  "target": "Target",
+                  "successActions": [
+                    {
+                      "$type": "AddGlobalValueV2",
+                      "target": "Target",
+                      "maxValue": 0,
+                      "value": -1,
+                      "key": "GV_FairyLight_HitByMirror",
+                      "minValue": 0
+                    },
+                    {
+                      "$type": "RemoveModifier",
+                      "target": "Target",
+                      "modifierName": "HitTarget_Left",
+                      "DLDPCIMHNKJ": true
+                    },
+                    {
+                      "$type": "RemoveModifier",
+                      "target": "Target",
+                      "modifierName": "HitTarget_Right",
+                      "DLDPCIMHNKJ": true
+                    },
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "target": "Target",
+                      "key": "_LineRaycastTag",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": 0
+                    },
+                    {
+                      "$type": "RemoveModifier",
+                      "target": "Target",
+                      "modifierName": "LockSourceSubStatemachine"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetIsSelf"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "EmitPro_Hitbox": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_SpotlightPlatform_01_Line002_ToHitbox"
+            },
+            {
+              "$type": "SetEffectFollowPath",
+              "effectPattern": "Eff_SceneObj_SpotlightPlatform_01_Line002_ToHitbox",
+              "OCNMNHHOBPD": "LaserControl"
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_SpotlightPlatform_01_Glow02"
+            },
+            {
+              "$type": "SetEffectFollowPath",
+              "effectPattern": "Eff_SceneObj_SpotlightPlatform_01_Glow02",
+              "OCNMNHHOBPD": "GlowEffectNode"
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "LaserMixin",
+              "effectPattern": "Eff_SceneObj_SpotlightPlatform_01_Line002_ToHitbox",
+              "ICAANJPCDKD": [
+                {
+                  "$type": "Predicated",
+                  "target": "Target",
+                  "successActions": [
+                    {
+                      "$type": "AddGlobalValueV2",
+                      "target": "Target",
+                      "maxValue": 0,
+                      "value": 1,
+                      "key": "GV_FairyLight_HitByMirror",
+                      "minValue": 0
+                    },
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "target": "Target",
+                      "key": "_LineRaycastTag",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": "SGV_LineRaycastTag"
+                    },
+                    {
+                      "$type": "Predicated",
+                      "target": "Target",
+                      "successActions": [
+                        {
+                          "$type": "AttachModifier",
+                          "target": "Target",
+                          "modifierName": "HitTarget_Left"
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "target": "Self",
+                          "value": 1,
+                          "key": "SGV_LineRaycastTag"
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "Predicated",
+                      "target": "Target",
+                      "successActions": [
+                        {
+                          "$type": "AttachModifier",
+                          "target": "Target",
+                          "modifierName": "HitTarget_Right"
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "target": "Self",
+                          "value": 2,
+                          "key": "SGV_LineRaycastTag"
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "Predicated",
+                      "target": "Target",
+                      "successActions": [
+                        {
+                          "$type": "AttachModifier",
+                          "target": "Target",
+                          "modifierName": "LockSourceSubStatemachine"
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "value": 1,
+                          "key": "SGV_LockSource"
+                        }
+                      ]
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetIsSelf"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "JNHJOEDBFDF": [
+                {
+                  "$type": "Predicated",
+                  "target": "Target",
+                  "successActions": [
+                    {
+                      "$type": "AddGlobalValueV2",
+                      "target": "Target",
+                      "maxValue": 0,
+                      "value": -1,
+                      "key": "GV_FairyLight_HitByMirror",
+                      "minValue": 0
+                    },
+                    {
+                      "$type": "RemoveModifier",
+                      "target": "Target",
+                      "modifierName": "HitTarget_Left",
+                      "DLDPCIMHNKJ": true
+                    },
+                    {
+                      "$type": "RemoveModifier",
+                      "target": "Target",
+                      "modifierName": "HitTarget_Right",
+                      "DLDPCIMHNKJ": true
+                    },
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "target": "Target",
+                      "key": "_LineRaycastTag",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": 0
+                    },
+                    {
+                      "$type": "RemoveModifier",
+                      "target": "Target",
+                      "modifierName": "LockSourceSubStatemachine"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetIsSelf"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "LockSourceSubStatemachine": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "AttachToGadgetStateMixin",
+              "modifierName": "Action_ApplyLockStateModifier",
+              "gadgetState": 201
+            },
+            {
+              "$type": "DoActionOnGlobalValueChangeMixin",
+              "globalValueKey": "GV_ChangeProgress",
+              "DHKOKKHJMHC": true,
+              "actions": [
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "ApplyModifier",
+                      "target": "Caster",
+                      "modifierName": "LockState"
+                    },
+                    {
+                      "$type": "RemoveModifier",
+                      "modifierName": "LockSourceSubStatemachine"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "value": 0,
+                      "compareType": "MoreThan",
+                      "key": "GV_ChangeProgress"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "stackingOption": {
+            "$type": "ConfigModifierStackingOption",
+            "maxModifierNumForMultipleType": 1
+          },
+          "stacking": "MultipleAllRefresh",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Action_ApplyLockStateModifier": {
+          "$type": "ConfigAbilityModifier",
+          "duration": 0.1,
+          "onAdded": [
+            {
+              "$type": "ApplyModifier",
+              "target": "Caster",
+              "modifierName": "LockState"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "LockState": {
+          "$type": "ConfigAbilityModifier",
+          "duration": 2,
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_ForceBreak",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 1
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_ForceFreeze",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 1
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_LockAutoAim",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 1
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        }
+      },
+      "CELKHCPEMFI": [
+        "SGV_LineRaycastTag"
+      ],
+      "abilityName": "AbstractComponent_TargetLine_IEmittable"
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_LockAutoAim",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": 0
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "AutoAimFetchLoop"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "AutoAimFetchLoop_ReconnectHandler"
+        }
+      ],
+      "modifiers": {
+        "AutoAimFetchLoop_ReconnectHandler": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "StageReadyMixin",
+              "onStageReady": [
+                {
+                  "$type": "SetGlobalValue",
+                  "minValue": 0,
+                  "key": "GV_LockAutoAim",
+                  "value": 0,
+                  "maxValue": 0
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "AutoAimFetchLoop"
+                }
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "onReconnect": [
+            {
+              "$type": "SetGlobalValue",
+              "minValue": 0,
+              "key": "GV_LockAutoAim",
+              "value": 0,
+              "maxValue": 0
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "AutoAimFetchLoop"
+            }
+          ],
+          "IAKNCBDLFKJ": 0
+        },
+        "KillRotateComponent": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "AutoAimFetchLoop"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "AutoAimFetchLoop": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ],
+              "globalValueKey": "GV_LockAutoAim",
+              "modifierNameSteps": [
+                "StartRotateComponent",
+                "PauseRotateComponent"
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "PauseRotateComponent": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "StartRotateComponent": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ],
+              "globalValueKey": "SGV_DisableAutoAim",
+              "modifierNameSteps": [
+                "RotateComponent",
+                "RotateComponent_OnlyLaser"
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "RotateComponent": {
+          "$type": "ConfigAbilityModifier",
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SetTargetToTargetKey",
+                  "otherTargets": {
+                    "$type": "MFHEBHIIHDH",
+                    "FFJOOAGOGFE": 0
+                  },
+                  "targetKey": "_LaserControlTarget"
+                },
+                {
+                  "$type": "SetPartControlTarget",
+                  "otherTargets": {
+                    "$type": "IJIALHOBAAE",
+                    "targetKey": "_LaserControlTarget"
+                  },
+                  "partRootNames": [
+                    "VerticalRotateBone"
+                  ]
+                },
+                {
+                  "$type": "EnablePartControl",
+                  "enable": true,
+                  "partRootNames": [
+                    "VerticalRotateBone"
+                  ]
+                },
+                {
+                  "$type": "SetPartControlTarget",
+                  "otherTargets": {
+                    "$type": "IJIALHOBAAE",
+                    "targetKey": "_LaserControlTarget"
+                  },
+                  "partRootNames": [
+                    "HorizontalRotateBone"
+                  ]
+                },
+                {
+                  "$type": "EnablePartControl",
+                  "enable": true,
+                  "partRootNames": [
+                    "HorizontalRotateBone"
+                  ]
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 0,
+                  "key": "GV_LockAutoAim"
+                }
+              ]
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "EnablePartControl",
+              "partRootNames": [
+                "VerticalRotateBone"
+              ],
+              "doOnUnEabled": "Stay"
+            },
+            {
+              "$type": "EnablePartControl",
+              "partRootNames": [
+                "HorizontalRotateBone"
+              ],
+              "doOnUnEabled": "Stay"
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "thinkInterval": 0.2,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "RotateComponent_OnlyLaser": {
+          "$type": "ConfigAbilityModifier",
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SetTargetToTargetKey",
+                  "otherTargets": {
+                    "$type": "MFHEBHIIHDH",
+                    "FFJOOAGOGFE": 0
+                  },
+                  "targetKey": "_LaserControlTarget"
+                },
+                {
+                  "$type": "SetPartControlTarget",
+                  "otherTargets": {
+                    "$type": "IJIALHOBAAE",
+                    "targetKey": "_LaserControlTarget"
+                  },
+                  "partRootNames": [
+                    "LaserControl"
+                  ]
+                },
+                {
+                  "$type": "EnablePartControl",
+                  "enable": true,
+                  "partRootNames": [
+                    "LaserControl"
+                  ]
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 0,
+                  "key": "GV_LockAutoAim"
+                }
+              ]
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "EnablePartControl",
+              "partRootNames": [
+                "LaserControl"
+              ],
+              "doOnUnEabled": "Stay"
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "thinkInterval": 0.2,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        }
+      },
+      "abilityName": "AbstractComponent_TargetLine_IAutoAim",
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "EECIIMBIDGB": true,
+          "valueSteps": [
+            0.5,
+            1.5
+          ],
+          "globalValueKey": "GV_Using",
+          "modifierNameSteps": [
+            "KillRotateComponent"
+          ]
+        }
+      ]
+    }
+  }
+]

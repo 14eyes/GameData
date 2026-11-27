@@ -5,18 +5,18 @@
       "modifiers": {
         "CreateBomb_Turn": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "SteerAttackMixin",
-              "angularSpeed": 360.0,
-              "endNormalizedTime": 0.5,
               "steerStateIDs": [
                 "CreateBomb"
-              ]
+              ],
+              "angularSpeed": 360.0,
+              "endNormalizedTime": 0.5
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Attach_CreateBomb_Effect": {
           "$type": "ConfigAbilityModifier",
@@ -33,12 +33,12 @@
               "successActions": [
                 {
                   "$type": "AttachEffect",
+                  "scale": 1,
                   "born": {
                     "$type": "ConfigBornBySelf"
                   },
-                  "scale": 1,
-                  "effectPattern": "Eff_Monster_Hili_Fire_CreateBomb_Water",
-                  "effectTempleteID": -1
+                  "effectTempleteID": -1,
+                  "effectPattern": "Eff_Monster_Hili_Fire_CreateBomb_Water"
                 }
               ],
               "targetPredicates": [
@@ -55,12 +55,12 @@
               "successActions": [
                 {
                   "$type": "AttachEffect",
+                  "scale": 1,
                   "born": {
                     "$type": "ConfigBornBySelf"
                   },
-                  "scale": 1,
-                  "effectPattern": "Eff_Monster_Hili_Ice_CreateBomb_Ice",
-                  "effectTempleteID": -1
+                  "effectTempleteID": -1,
+                  "effectPattern": "Eff_Monster_Hili_Ice_CreateBomb_Ice"
                 }
               ],
               "targetPredicates": [
@@ -74,17 +74,6 @@
             },
             {
               "$type": "Predicated",
-              "failActions": [
-                {
-                  "$type": "AttachEffect",
-                  "born": {
-                    "$type": "ConfigBornBySelf"
-                  },
-                  "scale": 1,
-                  "effectPattern": "Eff_Monster_Hili_Ice_CreateBomb_Ice",
-                  "effectTempleteID": -1
-                }
-              ],
               "targetPredicates": [
                 {
                   "$type": "BySceneSurfaceType",
@@ -93,20 +82,32 @@
                     "Water"
                   ]
                 }
+              ],
+              "failActions": [
+                {
+                  "$type": "AttachEffect",
+                  "scale": 1,
+                  "born": {
+                    "$type": "ConfigBornBySelf"
+                  },
+                  "effectTempleteID": -1,
+                  "effectPattern": "Eff_Monster_Hili_Ice_CreateBomb_Ice"
+                }
               ]
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
+      "abilityName": "Monster_Hili_Ice_CreateBomb_Effect",
       "abilityMixins": [
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "Attach_CreateBomb_Effect",
           "stateIDs": [
             "CreateBomb"
-          ],
-          "modifierName": "Attach_CreateBomb_Effect"
+          ]
         },
         {
           "$type": "AttachToPoseIDMixin",
@@ -115,21 +116,45 @@
           ],
           "modifierName": "CreateBomb_Turn"
         }
-      ],
-      "abilityName": "Monster_Hili_Ice_CreateBomb_Effect"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "key": "_MONSTER_Hili_Electric_EliteTag_",
+          "value": 0,
+          "maxValue": 0
+        }
+      ],
+      "abilitySpecials": {
+        "RandomHoldTime": {
+          "$type": "FDECPOBJIBC",
+          "value": 1.5
+        }
+      },
+      "onKill": [
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "UNIQUE_Monster_Hili_Ice_HoldBomb"
+        },
+        {
+          "$type": "ResetAnimatorTrigger",
+          "triggerID": "BombThrowTrigger"
+        }
+      ],
       "modifiers": {
         "Monster_Hili_Ice_CreateBombModifier": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "TriggerCreateGadgetToEquipPart",
-              "equipPart": "equip03",
-              "gadgetID": 42101019
+              "gadgetID": 42101019,
+              "equipPart": "equip03"
             },
             {
               "$type": "SetPoseInt",
@@ -138,12 +163,12 @@
             },
             {
               "$type": "AddGlobalValue",
-              "useLimitRange": true,
-              "key": "_HILI_ICE_BOMB_HOLDTIME",
-              "maxValue": 4,
               "randomInRange": true,
+              "value": 0,
+              "useLimitRange": true,
               "minValue": 2,
-              "value": 0
+              "maxValue": 4,
+              "key": "_HILI_ICE_BOMB_HOLDTIME"
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
@@ -173,10 +198,11 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "UNIQUE_Monster_Hili_Ice_HoldBomb": {
           "$type": "ConfigAbilityModifier",
+          "isUnique": true,
           "duration": "RandomHoldTime",
           "onRemoved": [
             {
@@ -185,31 +211,30 @@
             },
             {
               "$type": "AddGlobalValue",
+              "value": -5,
               "useLimitRange": true,
-              "key": "_HILI_ICE_BOMB_HOLDTIME",
-              "maxValue": 4,
               "minValue": 0,
-              "value": -5
+              "maxValue": 4,
+              "key": "_HILI_ICE_BOMB_HOLDTIME"
             }
           ],
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Monster_Hili_Ice_Bomb_IceFog",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Monster_Hili_Ice_Bomb_IceFog"
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_SLIMETHROWED_",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 1
+              "key": "_SLIMETHROWED_",
+              "value": 1,
+              "maxValue": 0
             }
           ],
           "elementDurability": 100,
-          "isUnique": true,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Hili_Ice_Elite_CrazyBomber": {
           "$type": "ConfigAbilityModifier",
@@ -227,83 +252,36 @@
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_MONSTER_Hili_Electric_EliteTag_",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 0
+              "key": "_MONSTER_Hili_Electric_EliteTag_",
+              "value": 0,
+              "maxValue": 0
             }
           ],
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "value": true,
-              "boolID": "EliteTrigger"
+              "boolID": "EliteTrigger",
+              "value": true
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_MONSTER_Hili_Electric_EliteTag_",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 1
+              "key": "_MONSTER_Hili_Electric_EliteTag_",
+              "value": 1,
+              "maxValue": 0
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
-      "onKill": [
-        {
-          "$type": "RemoveModifier",
-          "modifierName": "UNIQUE_Monster_Hili_Ice_HoldBomb"
-        },
-        {
-          "$type": "ResetAnimatorTrigger",
-          "triggerID": "BombThrowTrigger"
-        }
-      ],
+      "abilityName": "Monster_Hili_Ice_CreateBomb",
       "abilityMixins": [
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "modifierName": "Monster_Hili_Ice_CreateBombModifier",
-          "stateID": "CreateBomb_AS"
-        }
-      ],
-      "abilityName": "Monster_Hili_Ice_CreateBomb",
-      "onAdded": [
-        {
-          "$type": "SetGlobalValue",
-          "key": "_MONSTER_Hili_Electric_EliteTag_",
-          "minValue": 0,
-          "maxValue": 0,
-          "value": 0
-        }
-      ],
-      "abilitySpecials": {
-        "RandomHoldTime": {
-          "$type": "GNPGOLDCAGO",
-          "value": 1.5
-        }
-      }
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
-      "modifiers": {
-        "SlimeThrow_AddElement": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 9,
-          "elementDurability": 30,
-          "elementType": "Ice",
-          "MGNAPCNBGEB": false,
-          "AIHNJLDFEGJ": 0
-        }
-      },
-      "abilityName": "Monster_Hili_Ice_SlimeThrow_AddElement",
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "modifierName": "SlimeThrow_AddElement"
+          "stateID": "CreateBomb_AS",
+          "modifierName": "Monster_Hili_Ice_CreateBombModifier"
         }
       ]
     }
@@ -311,6 +289,38 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "SlimeThrow_AddElement"
+        }
+      ],
+      "modifiers": {
+        "SlimeThrow_AddElement": {
+          "$type": "ConfigAbilityModifier",
+          "duration": 9,
+          "PPKOPMBNPJH": false,
+          "elementType": "Ice",
+          "elementDurability": 30,
+          "IAKNCBDLFKJ": 0
+        }
+      },
+      "abilityName": "Monster_Hili_Ice_SlimeThrow_AddElement"
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "SlimeThrow_LifeOverAnimator"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "SlimeThrow_LifeOverExplode"
+        }
+      ],
       "modifiers": {
         "SlimeThrow_LifeOverAnimator": {
           "$type": "ConfigAbilityModifier",
@@ -322,7 +332,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "SlimeThrow_LifeOverExplode": {
           "$type": "ConfigAbilityModifier",
@@ -334,20 +344,10 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
-      "abilityName": "Monster_Hili_Ice_SlimeThrow_LifeOver",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "SlimeThrow_LifeOverAnimator"
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "SlimeThrow_LifeOverExplode"
-        }
-      ]
+      "abilityName": "Monster_Hili_Ice_SlimeThrow_LifeOver"
     }
   },
   {
@@ -385,23 +385,25 @@
                   "key": "_SLIMETHROWED_"
                 }
               ],
-              "inThreatListOnly": true,
-              "watcherId": 82066
+              "watcherId": 82066,
+              "inThreatListOnly": true
             },
             {
               "$type": "SetPoseBool",
               "canBeHandledOnRecover": true,
-              "value": true,
-              "boolID": "ThrowOver"
+              "boolID": "ThrowOver",
+              "value": true
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
+      "abilityName": "Monster_Hili_Ice_BombDrop",
       "abilityMixins": [
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "Monster_Hili_Ice_BombOnHand",
           "stateIDs": [
             "CreateBomb",
             "CreateBombState_AS",
@@ -409,11 +411,9 @@
             "NormalIdle",
             "NormalMove",
             "Turn"
-          ],
-          "modifierName": "Monster_Hili_Ice_BombOnHand"
+          ]
         }
-      ],
-      "abilityName": "Monster_Hili_Ice_BombDrop"
+      ]
     }
   },
   {
@@ -426,8 +426,8 @@
             {
               "$type": "SetPoseBool",
               "canBeHandledOnRecover": true,
-              "value": true,
-              "boolID": "ThrowOver"
+              "boolID": "ThrowOver",
+              "value": true
             }
           ],
           "onAdded": [
@@ -438,7 +438,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Monster_Hili_Ice_BeginBomb": {
           "$type": "ConfigAbilityModifier",
@@ -455,21 +455,21 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
       "onAbilityStart": [
         {
           "$type": "TriggerThrowEquipPart",
-          "equipPart": "equip03",
           "born": {
             "$type": "ConfigBornByTarget",
             "direction": {
               "$type": "ConfigDirectionByAttackTarget",
-              "maxAngle": 50.0,
-              "maxAngleType": "Horizontal"
+              "maxAngleType": "Horizontal",
+              "maxAngle": 50.0
             }
-          }
+          },
+          "equipPart": "equip03"
         },
         {
           "$type": "SetPoseInt",
@@ -486,57 +486,62 @@
         },
         {
           "$type": "SetGlobalValue",
-          "key": "_SLIMETHROWED_",
           "minValue": 0,
-          "maxValue": 0,
-          "value": 1
+          "key": "_SLIMETHROWED_",
+          "value": 1,
+          "maxValue": 0
         }
       ],
+      "abilityName": "Monster_Hili_Ice_BombThrow",
       "abilityMixins": [
         {
           "$type": "SteerAttackMixin",
+          "steerStateIDs": [
+            "ThrowBomb"
+          ],
           "angularSpeed": 150.0,
           "endNormalizedTime": 0.4000000059604645,
-          "attackDistance": 2.0,
-          "steerStateIDs": [
+          "attackDistance": 2.0
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "modifierName": "Monster_Hili_Ice_BombThrowDuring",
+          "stateIDs": [
             "ThrowBomb"
           ]
         },
         {
           "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "ThrowBomb"
-          ],
-          "modifierName": "Monster_Hili_Ice_BombThrowDuring"
-        },
-        {
-          "$type": "AttachToStateIDMixin",
+          "modifierName": "Monster_Hili_Ice_BeginBomb",
           "stateIDs": [
             "CreateBomb"
-          ],
-          "modifierName": "Monster_Hili_Ice_BeginBomb"
+          ]
         }
-      ],
-      "abilityName": "Monster_Hili_Ice_BombThrow"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "EnableBulletCollisionPluginTrigger"
+        }
+      ],
       "modifiers": {
         "UNIQUE_Monster_Hili_Ice_SlimeThrow_Trial": {
           "$type": "ConfigAbilityModifier",
+          "isUnique": true,
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Monster_Hili_Ice_Bomb_Trail",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Monster_Hili_Ice_Bomb_Trail"
             }
           ],
           "elementDurability": 100,
-          "isUnique": true,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
       "onAbilityStart": [
@@ -549,12 +554,7 @@
           "modifierName": "UNIQUE_Monster_Hili_Ice_SlimeThrow_Trial"
         }
       ],
-      "abilityName": "Monster_Hili_SlimeThrow_OpenTrigger",
-      "onAdded": [
-        {
-          "$type": "EnableBulletCollisionPluginTrigger"
-        }
-      ]
+      "abilityName": "Monster_Hili_SlimeThrow_OpenTrigger"
     }
   },
   {
@@ -567,59 +567,59 @@
         },
         {
           "$type": "FireEffect",
-          "effectPattern": "Eff_Monster_Hili_Ice_SlimeThrow_Explode",
+          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornBySelf",
             "onGround": true
           },
-          "effectTempleteID": -1
+          "effectPattern": "Eff_Monster_Hili_Ice_SlimeThrow_Explode"
         },
         {
           "$type": "TriggerAttackEvent",
-          "targetType": "Enemy",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "elementType": "Ice",
-                "attackType": "Range",
-                "damagePercentageRatio": 0,
-                "strikeType": "Blunt",
-                "enBreak": 101.0,
-                "damagePercentage": 1,
-                "elementDurability": 50,
-                "arkheGrade": 0
-              },
-              "cameraShake": {
-                "$type": "ConfigCameraShake",
-                "shakeTime": 0.15000000596046448,
-                "shakeRange": 2.0
-              },
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "onHitEffectName": "default",
-                "hitImpulseType": "LV5"
-              },
-              "attenuationGroup": "default",
-              "canBeModifiedBy": "OriginOwner"
-            },
             "attackPattern": {
               "$type": "ConfigAttackSphere",
               "born": {
                 "$type": "ConfigBornByTarget"
               },
               "radius": 1.5
+            },
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "cameraShake": {
+                "$type": "ConfigCameraShake",
+                "shakeRange": 2.0,
+                "shakeTime": 0.15000000596046448
+              },
+              "attenuationGroup": "default",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitImpulseType": "LV5",
+                "onHitEffectName": "default"
+              },
+              "canBeModifiedBy": "OriginOwner",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "damagePercentageRatio": 0,
+                "strikeType": "Blunt",
+                "elementType": "Ice",
+                "attackType": "Range",
+                "damagePercentage": 1,
+                "enBreak": 101.0,
+                "arkheGrade": 0,
+                "elementDurability": 50
+              }
             }
-          }
+          },
+          "targetType": "Enemy"
         },
         {
           "$type": "KillSelf",
+          "PAMDEOCFNAE": true,
           "duration": 0.30000001192092896,
-          "KBKCMPMOKGM": true,
-          "ELJJHIPAFKC": true
+          "KKIEMHEJMHG": true
         },
         {
           "$type": "TriggerSetVisible"
@@ -637,17 +637,17 @@
           "onAdded": [
             {
               "$type": "AttachEffect",
+              "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "attachPointName": "WeaponR"
               },
-              "scale": 1,
-              "effectPattern": "Eff_Monster_Hili_Ice_CrossBow_Aim_01",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Monster_Hili_Ice_CrossBow_Aim_01"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
       "onAbilityStart": [
@@ -665,15 +665,15 @@
             "$type": "ConfigBornByAttachPoint",
             "offset": {
               "$type": "DynamicFloatVector",
-              "x": 0.2,
               "z": 0.1,
-              "y": 0
+              "y": 0,
+              "x": 0.2
             },
             "direction": {
               "$type": "ConfigDirectionByAttackTarget",
-              "maxAngle": 60.0,
               "randomAngleHor": 0.30000001192092896,
-              "randomAngleVer": 0.5
+              "randomAngleVer": 0.5,
+              "maxAngle": 60.0
             },
             "attachPointName": "WeaponR"
           },
@@ -692,19 +692,19 @@
             "$type": "ConfigBornByAttachPoint",
             "offset": {
               "$type": "DynamicFloatVector",
-              "x": 0.2,
               "z": 0.1,
-              "y": 0
+              "y": 0,
+              "x": 0.2
             },
             "direction": {
               "$type": "ConfigDirectionByAttackTarget",
-              "maxAngle": 60.0,
               "angleOffset": {
                 "$type": "DynamicFloatVector",
-                "x": 0,
                 "z": 0,
-                "y": 0
+                "y": 0,
+                "x": 0
               },
+              "maxAngle": 60.0,
               "speedForPredictive": 30.0
             },
             "attachPointName": "WeaponR"
@@ -724,19 +724,19 @@
             "$type": "ConfigBornByAttachPoint",
             "offset": {
               "$type": "DynamicFloatVector",
-              "x": 0.2,
               "z": 0.1,
-              "y": 0
+              "y": 0,
+              "x": 0.2
             },
             "direction": {
               "$type": "ConfigDirectionByAttackTarget",
-              "maxAngle": 60.0,
               "angleOffset": {
                 "$type": "DynamicFloatVector",
-                "x": 0,
                 "z": 0,
-                "y": 5
+                "y": 5,
+                "x": 0
               },
+              "maxAngle": 60.0,
               "speedForPredictive": 30.0
             },
             "attachPointName": "WeaponR"
@@ -756,19 +756,19 @@
             "$type": "ConfigBornByAttachPoint",
             "offset": {
               "$type": "DynamicFloatVector",
-              "x": 0.2,
               "z": 0.1,
-              "y": 0
+              "y": 0,
+              "x": 0.2
             },
             "direction": {
               "$type": "ConfigDirectionByAttackTarget",
-              "maxAngle": 60.0,
               "angleOffset": {
                 "$type": "DynamicFloatVector",
-                "x": 0,
                 "z": 0,
-                "y": 10
+                "y": 10,
+                "x": 0
               },
+              "maxAngle": 60.0,
               "speedForPredictive": 30.0
             },
             "attachPointName": "WeaponR"
@@ -788,19 +788,19 @@
             "$type": "ConfigBornByAttachPoint",
             "offset": {
               "$type": "DynamicFloatVector",
-              "x": 0.2,
               "z": 0.1,
-              "y": 0
+              "y": 0,
+              "x": 0.2
             },
             "direction": {
               "$type": "ConfigDirectionByAttackTarget",
-              "maxAngle": 60.0,
               "angleOffset": {
                 "$type": "DynamicFloatVector",
-                "x": 0,
                 "z": 0,
-                "y": -5
+                "y": -5,
+                "x": 0
               },
+              "maxAngle": 60.0,
               "speedForPredictive": 30.0
             },
             "attachPointName": "WeaponR"
@@ -820,19 +820,19 @@
             "$type": "ConfigBornByAttachPoint",
             "offset": {
               "$type": "DynamicFloatVector",
-              "x": 0.2,
               "z": 0.1,
-              "y": 0
+              "y": 0,
+              "x": 0.2
             },
             "direction": {
               "$type": "ConfigDirectionByAttackTarget",
-              "maxAngle": 60.0,
               "angleOffset": {
                 "$type": "DynamicFloatVector",
-                "x": 0,
                 "z": 0,
-                "y": -10
+                "y": -10,
+                "x": 0
               },
+              "maxAngle": 60.0,
               "speedForPredictive": 30.0
             },
             "attachPointName": "WeaponR"
@@ -841,35 +841,41 @@
         },
         {
           "$type": "FireEffect",
-          "effectPattern": "Eff_Monster_Hili_Ice_CrossBow_Arrow_AS",
+          "effectTempleteID": -1,
           "scale": 1,
-          "effectTempleteID": -1
+          "effectPattern": "Eff_Monster_Hili_Ice_CrossBow_Arrow_AS"
         }
       ],
+      "abilityName": "Hili_Ice_ShootArrow_WithRandom",
       "abilityMixins": [
         {
           "$type": "SteerAttackMixin",
-          "angularSpeed": 120.0,
-          "attackDistance": 3.75,
           "steerStateIDs": [
             "Aim_BS",
             "Aim"
-          ]
+          ],
+          "angularSpeed": 120.0,
+          "attackDistance": 3.75
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "ShowAimingEffect",
           "stateIDs": [
             "Aim"
-          ],
-          "modifierName": "ShowAimingEffect"
+          ]
         }
-      ],
-      "abilityName": "Hili_Ice_ShootArrow_WithRandom"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "FireEffectModifier"
+        }
+      ],
       "modifiers": {
         "FireEffectModifier": {
           "$type": "ConfigAbilityModifier",
@@ -877,19 +883,19 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Monster_Hili_Ice_CrossBow_Arrow_Particle",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Monster_Hili_Ice_CrossBow_Arrow_Particle"
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Monster_Hili_Ice_CrossBow_Arrow_Trail",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Monster_Hili_Ice_CrossBow_Arrow_Trail"
             }
           ],
-          "elementDurability": 50,
           "elementType": "Ice",
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 50,
+          "IAKNCBDLFKJ": 0
         }
       },
       "onAbilityStart": [
@@ -908,45 +914,45 @@
               "key": "_ELITEAFFIX_ATTACK_ENHANCE"
             }
           ],
-          "targetType": "Enemy",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "elementType": "Ice",
-                "damagePercentageRatio": 0,
-                "strikeType": "Pierce",
-                "enBreak": 50.0,
-                "damagePercentage": 1,
-                "elementDurability": 50,
-                "arkheGrade": 0
-              },
-              "cameraShake": {
-                "$type": "ConfigCameraShake",
-                "shakeTime": 0.09000000357627869,
-                "shakeRange": 0.05999999865889549
-              },
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "onHitEffectName": "none",
-                "hitHaltTimeScale": 0.009999999776482582,
-                "hitImpulseType": "LV2"
-              },
-              "attenuationGroup": "default",
-              "canBeModifiedBy": "OriginOwner"
-            },
             "attackPattern": {
               "$type": "ConfigAttackSphere",
+              "checkHitLayerType": "Both",
               "triggerType": "TriggerNoRepeat",
               "born": {
                 "$type": "ConfigBornByCollisionPoint"
               },
-              "checkHitLayerType": "Both",
               "radius": 0.75
+            },
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "cameraShake": {
+                "$type": "ConfigCameraShake",
+                "shakeRange": 0.05999999865889549,
+                "shakeTime": 0.09000000357627869
+              },
+              "attenuationGroup": "default",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitImpulseType": "LV2",
+                "onHitEffectName": "none",
+                "hitHaltTimeScale": 0.009999999776482582
+              },
+              "canBeModifiedBy": "OriginOwner",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "damagePercentageRatio": 0,
+                "strikeType": "Pierce",
+                "elementType": "Ice",
+                "damagePercentage": 1,
+                "enBreak": 50.0,
+                "arkheGrade": 0,
+                "elementDurability": 50
+              }
             }
-          }
+          },
+          "targetType": "Enemy"
         },
         {
           "$type": "TriggerAttackEvent",
@@ -962,45 +968,45 @@
               "key": "_ELITEAFFIX_ATTACK_ENHANCE"
             }
           ],
-          "targetType": "Enemy",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "elementType": "Ice",
-                "damagePercentageRatio": 0,
-                "strikeType": "Pierce",
-                "enBreak": 50.0,
-                "damagePercentage": 0.7,
-                "elementDurability": 50,
-                "arkheGrade": 0
-              },
-              "cameraShake": {
-                "$type": "ConfigCameraShake",
-                "shakeTime": 0.09000000357627869,
-                "shakeRange": 0.05999999865889549
-              },
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "onHitEffectName": "none",
-                "hitHaltTimeScale": 0.009999999776482582,
-                "hitImpulseType": "LV2"
-              },
-              "attenuationGroup": "default",
-              "canBeModifiedBy": "OriginOwner"
-            },
             "attackPattern": {
               "$type": "ConfigAttackSphere",
+              "checkHitLayerType": "Both",
               "triggerType": "TriggerNoRepeat",
               "born": {
                 "$type": "ConfigBornByCollisionPoint"
               },
-              "checkHitLayerType": "Both",
               "radius": 0.75
+            },
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "cameraShake": {
+                "$type": "ConfigCameraShake",
+                "shakeRange": 0.05999999865889549,
+                "shakeTime": 0.09000000357627869
+              },
+              "attenuationGroup": "default",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitImpulseType": "LV2",
+                "onHitEffectName": "none",
+                "hitHaltTimeScale": 0.009999999776482582
+              },
+              "canBeModifiedBy": "OriginOwner",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "damagePercentageRatio": 0,
+                "strikeType": "Pierce",
+                "elementType": "Ice",
+                "damagePercentage": 0.7,
+                "enBreak": 50.0,
+                "arkheGrade": 0,
+                "elementDurability": 50
+              }
             }
-          }
+          },
+          "targetType": "Enemy"
         },
         {
           "$type": "TriggerAttackEvent",
@@ -1022,49 +1028,49 @@
               "key": "_ELITEAFFIX_ATTACK_ENHANCE"
             }
           ],
-          "targetType": "Enemy",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "damagePercentageRatio": 0,
-                "strikeType": "Pierce",
-                "damagePercentage": 1,
-                "elementDurability": 100,
-                "arkheGrade": 0
-              },
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.009999999776482582,
-                "hitImpulseType": "LV1"
-              },
-              "attenuationGroup": "default",
-              "canBeModifiedBy": "OriginOwner"
-            },
             "attackPattern": {
               "$type": "ConfigAttackBox",
+              "checkHitLayerType": "Both",
               "triggerType": "TriggerNoRepeat",
               "born": {
                 "$type": "ConfigBornByCollisionPoint",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "x": 0,
                   "z": -0.5,
-                  "y": 0
+                  "y": 0,
+                  "x": 0
                 }
               },
-              "checkHitLayerType": "Both",
               "size": {
                 "$type": "DynamicFloatVector",
-                "x": 0.1,
                 "z": 1,
-                "y": 0.1
+                "y": 0.1,
+                "x": 0.1
+              }
+            },
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationGroup": "default",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitImpulseType": "LV1",
+                "onHitEffectName": "default",
+                "hitHaltTimeScale": 0.009999999776482582
+              },
+              "canBeModifiedBy": "OriginOwner",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "damagePercentageRatio": 0,
+                "strikeType": "Pierce",
+                "damagePercentage": 1,
+                "arkheGrade": 0,
+                "elementDurability": 100
               }
             }
-          }
+          },
+          "targetType": "Enemy"
         },
         {
           "$type": "TriggerAttackEvent",
@@ -1085,49 +1091,49 @@
               "key": "_ELITEAFFIX_ATTACK_ENHANCE"
             }
           ],
-          "targetType": "Enemy",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "damagePercentageRatio": 0,
-                "strikeType": "Pierce",
-                "damagePercentage": 0.7,
-                "elementDurability": 100,
-                "arkheGrade": 0
-              },
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.009999999776482582,
-                "hitImpulseType": "LV1"
-              },
-              "attenuationGroup": "default",
-              "canBeModifiedBy": "OriginOwner"
-            },
             "attackPattern": {
               "$type": "ConfigAttackBox",
+              "checkHitLayerType": "Both",
               "triggerType": "TriggerNoRepeat",
               "born": {
                 "$type": "ConfigBornByCollisionPoint",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "x": 0,
                   "z": -0.5,
-                  "y": 0
+                  "y": 0,
+                  "x": 0
                 }
               },
-              "checkHitLayerType": "Both",
               "size": {
                 "$type": "DynamicFloatVector",
-                "x": 0.1,
                 "z": 1,
-                "y": 0.1
+                "y": 0.1,
+                "x": 0.1
+              }
+            },
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationGroup": "default",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitImpulseType": "LV1",
+                "onHitEffectName": "default",
+                "hitHaltTimeScale": 0.009999999776482582
+              },
+              "canBeModifiedBy": "OriginOwner",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "damagePercentageRatio": 0,
+                "strikeType": "Pierce",
+                "damagePercentage": 0.7,
+                "arkheGrade": 0,
+                "elementDurability": 100
               }
             }
-          }
+          },
+          "targetType": "Enemy"
         },
         {
           "$type": "FireEffect",
@@ -1137,18 +1143,18 @@
               "element": "Ice"
             }
           ],
-          "effectPattern": "Eff_Monster_Hili_Ice_CrossBow_ArrowHit",
+          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornByCollisionPoint",
             "offset": {
               "$type": "DynamicFloatVector",
-              "x": 0,
               "z": 0.35,
-              "y": 0
+              "y": 0,
+              "x": 0
             }
           },
-          "effectTempleteID": -1
+          "effectPattern": "Eff_Monster_Hili_Ice_CrossBow_ArrowHit"
         },
         {
           "$type": "FireHitEffect",
@@ -1179,59 +1185,26 @@
               ]
             }
           ],
-          "hitEntity": "Eff_Arrow_Hit_Monster",
           "hitScene": {
             "$type": "ConfigHitScene",
             "defaultEffect": "Eff_Arrow_Hit_Earth",
             "surfaceEffect": {
               "Water": "Eff_Arrow_Hit_Water"
             }
-          }
+          },
+          "hitEntity": "Eff_Arrow_Hit_Monster"
         },
         {
           "$type": "RemoveModifier",
           "modifierName": "FireEffectModifier"
         }
       ],
-      "abilityName": "Hili_Ice_Arrow_Damage",
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "modifierName": "FireEffectModifier"
-        }
-      ]
+      "abilityName": "Hili_Ice_Arrow_Damage"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "UNIQUE_MonsterEliteAffix_DefaultState": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "UseSkillEliteSet",
-              "skillEliteSetID": 1
-            }
-          ],
-          "elementDurability": 100,
-          "isUnique": true,
-          "AIHNJLDFEGJ": 0
-        },
-        "UNIQUE_MonsterEliteAffix_EliteState": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "UseSkillEliteSet",
-              "skillEliteSetID": 2
-            }
-          ],
-          "elementDurability": 100,
-          "isUnique": true,
-          "AIHNJLDFEGJ": 0
-        }
-      },
-      "abilityName": "Monster_Hili_Ice_EliteSet",
       "onAdded": [
         {
           "$type": "ApplyModifier",
@@ -1256,7 +1229,34 @@
           ],
           "modifierName": "UNIQUE_MonsterEliteAffix_EliteState"
         }
-      ]
+      ],
+      "modifiers": {
+        "UNIQUE_MonsterEliteAffix_DefaultState": {
+          "$type": "ConfigAbilityModifier",
+          "isUnique": true,
+          "onAdded": [
+            {
+              "$type": "UseSkillEliteSet",
+              "skillEliteSetID": 1
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "UNIQUE_MonsterEliteAffix_EliteState": {
+          "$type": "ConfigAbilityModifier",
+          "isUnique": true,
+          "onAdded": [
+            {
+              "$type": "UseSkillEliteSet",
+              "skillEliteSetID": 2
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        }
+      },
+      "abilityName": "Monster_Hili_Ice_EliteSet"
     }
   }
 ]

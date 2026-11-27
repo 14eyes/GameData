@@ -116,6 +116,20 @@ return {
                         }
                     }
                 }
+            },
+            {
+                validQuestIds = {70140},
+                priority = 300,
+                dialogDataList = {{dialogId = 701409901, duration = 5, intervalMin = 20, intervalMax = 30}},
+                conditions = {
+                    {
+                        {
+                            _type_ = LuaVirtualType.NpcActionSubQuestCondition,
+                            subQuestId = 7014037,
+                            questState = questState.UnFinished
+                        }
+                    }
+                }
             }
         }
     }

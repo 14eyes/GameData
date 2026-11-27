@@ -236,6 +236,39 @@ local tbl13 = {
     }
 }
 
+local tbl14 = {
+    validQuestIds = {7026},
+    priority = 300,
+    dialogDataList = {{dialogId = 70269930, duration = 0, intervalMin = 20, intervalMax = 30}}
+}
+
+local conditions = {}
+local tbl15 = {}
+local tbl16 = {_type_ = LuaVirtualType.NpcActionCommonCondition, condType = 1}
+local paramList = {}
+local n2 = 2
+paramList[1] = 702601
+paramList[2] = n2
+tbl16.paramList = paramList
+tbl15[1] = tbl16
+conditions[1] = tbl15
+tbl14.conditions = conditions
+
+local tbl17 = {
+    validQuestIds = {70140},
+    priority = 300,
+    dialogDataList = {{dialogId = 701409910, duration = 5, intervalMin = 20, intervalMax = 30}},
+    conditions = {
+        {
+            {
+                _type_ = LuaVirtualType.NpcActionSubQuestCondition,
+                subQuestId = 7014037,
+                questState = questState.UnFinished
+            }
+        }
+    }
+}
+
 nahidaNarratorData[1] = tbl
 nahidaNarratorData[2] = tbl2
 nahidaNarratorData[3] = tbl3
@@ -249,6 +282,8 @@ nahidaNarratorData[10] = tbl10
 nahidaNarratorData[11] = tbl11
 nahidaNarratorData[12] = tbl12
 nahidaNarratorData[13] = tbl13
+nahidaNarratorData[14] = tbl14
+nahidaNarratorData[15] = tbl17
 data.NahidaNarratorData = nahidaNarratorData
 Config1050.Data = data
 return Config1050

@@ -104,6 +104,10 @@ function Quest77664:NpcCreateWithNpcTriggerAndBlackscreenEX(arg1, arg2, arg3, ar
     this:CreateQuestNpcWithTriggerBlackEx("Q" .. arg4 .. "N" .. arg2 .. "Trigger", arg4, arg2, arg3, arg5, n, arg1, 0.5, 2)
 end
 
+function Quest77664:NpcDestroyImmediately(arg1, arg2)
+    this:DestroyQuestNpcActor(arg2, arg1)
+end
+
 function Quest77664:OnSubStart7766401(arg1)
     print("OnSubStart7766401")
     this:QuestNarratorTask(datas.NarratorWithId_7766401, function(arg1)
@@ -145,16 +149,17 @@ end
 
 function Quest77664:OnSubFinish7766402(arg1)
     print("OnSubFinish7766402")
-    this:ActionSafeCall(function(arg1_2)
-        this:CreateQuestOrphanNpc(arg1, npcs.Npc1339_1.id, 5, false, 0.5, datas.QuestOrphanNpcPlaceList)
-        this:CreateQuestOrphanNpc(arg1, npcs.Npc1341.id, 0, false, 0.5, datas.QuestOrphanNpcPlaceList)
-        this:CreateQuestOrphanNpc(arg1, npcs.Npc7808.id, 0, false, 0.5, datas.QuestOrphanNpcPlaceList)
-        this:CreateQuestOrphanNpc(arg1, npcs.Npc1338.id, 0, false, 0.5, datas.QuestOrphanNpcPlaceList)
-        this:ClearNarratorTask()
+    this:NpcDestroyImmediately(1162, npcs.Npc1339.alias)
+    this:CreateQuestOrphanNpc(arg1, npcs.Npc1339_1.id, 5, false, 0.5, datas.QuestOrphanNpcPlaceList, nil)
+    this:CreateQuestOrphanNpc(arg1, npcs.Npc1341.id, 0, false, 0.5, datas.QuestOrphanNpcPlaceList, nil)
+    this:CreateQuestOrphanNpc(arg1, npcs.Npc7808.id, 0, false, 0.5, datas.QuestOrphanNpcPlaceList, nil)
+    this:CreateQuestOrphanNpc(arg1, npcs.Npc1338.id, 0, false, 0.5, datas.QuestOrphanNpcPlaceList, nil)
+    this:ClearNarratorTask()
+    actorMgr:CreateActorWithPos("Q77664Trigger", "Actor/Gadget/Q77664Trigger", 70900002, 0, points._Q77664TriggerPoint_.pos, points._Q77664TriggerPoint_.rot, true, false, 1162, nil, 0, 77664)
+    this:GetQuestNpcActor(npcs.Npc1339_1.alias, 77664):DoFreeStyle(8010, true, nil, true, true, false, false)
+    this:GetQuestNpcActor(npcs.Npc7808.alias, 77664):DoFreeStyle(1201, true, nil, true, true, false, false)
+    this:ActionSafeCall(function(arg1)
         actorUtils.ShowContext("ReputationSnezhnayaPage", 0, "0;1;1;0;1")
-        actorMgr:CreateActorWithPos("Q77664Trigger", "Actor/Gadget/Q77664Trigger", 70900002, 0, points._Q77664TriggerPoint_.pos, points._Q77664TriggerPoint_.rot, true, false, 1162, nil, 0, 77664)
-        this:GetQuestNpcActor(npcs.Npc1339_1.alias, 77664):DoFreeStyle(8010, true, nil, true, true, false, false)
-        this:GetQuestNpcActor(npcs.Npc7808.alias, 77664):DoFreeStyle(1201, true, nil, true, true, false, false)
     end)
 end
 

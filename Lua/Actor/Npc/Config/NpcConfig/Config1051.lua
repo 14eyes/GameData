@@ -113,12 +113,28 @@ tbl6.conditions = {
     }
 }
 
+local tbl7 = {
+    validQuestIds = {70140},
+    priority = 300,
+    dialogDataList = {{dialogId = 701409905, duration = 5, intervalMin = 20, intervalMax = 30}},
+    conditions = {
+        {
+            {
+                _type_ = LuaVirtualType.NpcActionSubQuestCondition,
+                subQuestId = 7014037,
+                questState = questState.UnFinished
+            }
+        }
+    }
+}
+
 nahidaNarratorData[1] = tbl
 nahidaNarratorData[2] = tbl2
 nahidaNarratorData[3] = tbl3
 nahidaNarratorData[4] = tbl4
 nahidaNarratorData[5] = tbl5
 nahidaNarratorData[6] = tbl6
+nahidaNarratorData[7] = tbl7
 data.NahidaNarratorData = nahidaNarratorData
 Config1051.Data = data
 return Config1051

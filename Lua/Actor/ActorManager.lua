@@ -844,7 +844,7 @@ function ActorManager:CreateNPCActorData(questID, arg2, arg3, bornPos, bornEuler
     return tbl
 end
 
-function ActorManager:CreateQuestNpcActorInternal(arg1, id, arg3, arg4, arg5, arg6, arg7, arg8, arg9, isOrphan, arg11)
+function ActorManager:CreateQuestNpcActorInternal(arg1, id, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10)
     if arg3 == nil then
         print("try to create npc" .. id .. " on " .. arg1 .. "but data not exist")
         return
@@ -856,8 +856,10 @@ function ActorManager:CreateQuestNpcActorInternal(arg1, id, arg3, arg4, arg5, ar
         return
     end
 
-    if NG_HSOD_DEBUG and not isOrphan then
-        actorUtils.CheckActorCreateMainQuestId(arg1)
+    if NG_HSOD_DEBUG and arg10 ~= nil then
+        if not arg10.isOrphan then
+            actorUtils.CheckActorCreateMainQuestId(arg1)
+        end
     end
 
     local v
@@ -884,17 +886,32 @@ function ActorManager:CreateQuestNpcActorInternal(arg1, id, arg3, arg4, arg5, ar
     end
 
     if v ~= nil then
-        if isOrphan ~= nil then
-            v.isOrphan = isOrphan
+        local placeList
+        if arg10 ~= nil then
+            if arg10.isOrphan ~= nil then
+                v.isOrphan = arg10.isOrphan
+            end
+
+            placeList = arg10.placeList
         end
 
-        local npcActorData = self:CreateNPCActorData(arg1, v, arg4, arg6, arg7, arg8, arg9, arg11)
-        if v.isOrphan == true and npcActorData ~= nil then
-            if actorUtils.IsCodeSwitchEnable(5601) == false then
-                if actorUtils.IsOrphanConflictWithQuestAnyNpc(id, arg1, npcActorData.bornPos, npcActorData.sceneID) then
-                    print("refuse to create orphan npc" .. id .. " on " .. arg1 .. " for conflict with other QuestNpc")
-                    return
+        local npcActorData = self:CreateNPCActorData(arg1, v, arg4, arg6, arg7, arg8, arg9, placeList)
+        if arg10 ~= nil then
+            if v.isOrphan == true and npcActorData ~= nil then
+                if actorUtils.IsCodeSwitchEnable(5601) == false then
+                    if actorUtils.IsOrphanConflictWithQuestAnyNpc(id, arg1, npcActorData.bornPos, npcActorData.sceneID) then
+                        print("refuse to create orphan npc" .. id .. " on " .. arg1 .. " for conflict with other QuestNpc")
+                        return
+                    end
                 end
+            end
+        end
+
+        if arg10 ~= nil then
+            if v.isOrphan and npcActorData ~= nil then
+                arg10.sceneId = v.scene_id
+                arg10.pos = npcActorData.bornPos
+                arg4:PrepareOrphanNpcExtData(id, arg10)
             end
         end
 

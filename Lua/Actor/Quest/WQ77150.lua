@@ -146,11 +146,11 @@ end
 
 function Quest77150:OnSubStart7715007(arg1)
     print("OnSubStart7715007")
+    this:NpcDestroyImmediately(3, npcs.Npc22642.alias)
 end
 
 function Quest77150:OnSubFinish7715007(arg1)
     print("OnSubFinish7715007")
-    this:NpcDestroyImmediately(3, npcs.Npc22642.alias)
 end
 
 function Quest77150:OnSubFailed7715007(arg1)

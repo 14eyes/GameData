@@ -313,7 +313,6 @@ end
 
 function Quest7017:OnSubStart701702(arg1)
     print("OnSubStart701702")
-    this:DisableMainPageByQuest(true, "DisableLeyLineChallengeBattle")
     this:CreateQuestNpc(arg1, npcs.Npc17544.id, 0, false, 0)
     this:DeployStoryByQuest(110701704)
     globalActor:SpawnAttachInFixedAreaEx("7017020", "AlyoshaDisguise_DGlasses001", 10000148, nil, nil, nil, {3}, true)

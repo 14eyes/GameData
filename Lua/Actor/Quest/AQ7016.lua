@@ -70,7 +70,11 @@ function Quest7016:OnSubFinishHandlerBuild()
 end
 
 function Quest7016:OnSubFailedHandlerBuild()
-    self.subFailedHandlers = {["701616"] = self.OnSubFailed701616, ["701608"] = self.OnSubFailed701608}
+    self.subFailedHandlers = {
+        ["701616"] = self.OnSubFailed701616,
+        ["701608"] = self.OnSubFailed701608,
+        ["701609"] = self.OnSubFailed701609
+    }
 end
 
 function Quest7016:Start()
@@ -368,7 +372,7 @@ end
 
 function Quest7016:OnSubStart701606(arg1)
     print("OnSubStart701606")
-    this:NpcCreateWithNpcTriggerAndBlackscreenEX(0, npcs.Npc1341.id, 0, 701606, 80, true)
+    this:NpcCreateWithNpcTriggerAndBlackscreenEX(0, npcs.Npc1341.id, 0, 701606, 75, true)
     this:NotifyTo(npcs.Npc3570.alias, 1, true)
     this:DeployStoryByQuest(110701602)
 end
@@ -431,6 +435,11 @@ end
 
 function Quest7016:OnSubFinish701609(arg1)
     print("OnSubFinish701609")
+end
+
+function Quest7016:OnSubFailed701609(arg1)
+    print("OnSubFailed701609")
+    this:RecycleAllRes()
 end
 
 function Quest7016:OnSubStart701610(arg1)

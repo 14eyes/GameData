@@ -94,6 +94,10 @@ function Quest77669:NpcCreateWithNpcTriggerAndBlackscreenEX(arg1, arg2, arg3, ar
     this:CreateQuestNpcWithTriggerBlackEx("Q" .. arg4 .. "N" .. arg2 .. "Trigger", arg4, arg2, arg3, arg5, n, arg1, 0.5, 2)
 end
 
+function Quest77669:NpcDestroyImmediately(arg1, arg2)
+    this:DestroyQuestNpcActor(arg2, arg1)
+end
+
 function Quest77669:OnSubStart7766901(arg1)
     print("OnSubStart7766901")
     this:AfterInterCall(function(arg1)
@@ -118,14 +122,15 @@ end
 
 function Quest77669:OnSubFinish7766901(arg1)
     print("OnSubFinish7766901")
-    this:ActionSafeCall(function(arg1_2)
+    this:NpcDestroyImmediately(1162, npcs.Npc1339.alias)
+    this:CreateQuestOrphanNpc(arg1, npcs.Npc1339_1.id, 2, false, 0.5, datas.QuestOrphanNpcPlaceList, nil)
+    this:ClearNarratorTask()
+    actorMgr:CreateActorWithPos("Q77669Trigger", "Actor/Gadget/Q77669Trigger", 70900002, 0, points._Q77669TriggerPoint_.pos, points._Q77669TriggerPoint_.rot, true, false, 1162, nil, 0, 77669)
+    this:GetQuestNpcActor(npcs.Npc1339_1.alias, 77669):DoFreeStyle(1190, true, nil, true, true, false, false)
+    this:DeployStoryByQuest(147766900)
+    this:GetQuestNpcActor(npcs.Npc1339_1.alias, 77669):DisableInteeHeadCtrl(true)
+    this:ActionSafeCall(function(arg1)
         actorUtils.ShowContext("ReputationSnezhnayaPage", 0, "0;1;1;5;2")
-        this:CreateQuestOrphanNpc(arg1, npcs.Npc1339_1.id, 2, false, 0.5, datas.QuestOrphanNpcPlaceList)
-        this:ClearNarratorTask()
-        actorMgr:CreateActorWithPos("Q77669Trigger", "Actor/Gadget/Q77669Trigger", 70900002, 0, points._Q77669TriggerPoint_.pos, points._Q77669TriggerPoint_.rot, true, false, 1162, nil, 0, 77669)
-        this:GetQuestNpcActor(npcs.Npc1339_1.alias, 77669):DoFreeStyle(1190, true, nil, true, true, false, false)
-        this:DeployStoryByQuest(147766900)
-        this:GetQuestNpcActor(npcs.Npc1339_1.alias, 77669):DisableInteeHeadCtrl(true)
     end)
 end
 

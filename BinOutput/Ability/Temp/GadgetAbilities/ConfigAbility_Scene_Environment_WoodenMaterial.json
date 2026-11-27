@@ -2,35 +2,56 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "AddGlobalValue",
+          "value": 2,
+          "useLimitRange": true,
+          "minValue": 2,
+          "maxValue": 2,
+          "key": "_CUSTOM_ATTACK_SHAPE_TYPE"
+        },
+        {
+          "$type": "AddGlobalValue",
+          "value": 1,
+          "useLimitRange": true,
+          "minValue": 1,
+          "maxValue": 1,
+          "key": "_ABILITY_BURNING_IGNITE_ONLY"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Bramble_Burning"
+        }
+      ],
       "modifiers": {
         "Bramble_Burning": {
           "$type": "ConfigAbilityModifier",
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_WoodenObject_BurnOut",
+              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "attachPointName": "AttachPoint1"
               },
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_WoodenObject_BurnOut"
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_WoodenObject_BurnOut",
+              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "attachPointName": "AttachPoint2"
               },
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_WoodenObject_BurnOut"
             },
             {
               "$type": "KillSelf"
             }
           ],
-          "elementDurability": 30,
           "modifierMixins": [
             {
               "$type": "ShieldBarMixin"
@@ -41,28 +62,28 @@
             },
             {
               "$type": "DoActionByEventMixin",
-              "onAbilityStateAdded": [
-                {
-                  "$type": "ConfigAbilityStateToActions",
-                  "actions": [
-                    {
-                      "$type": "AttachModifier",
-                      "modifierName": "Burning_Effect"
-                    }
-                  ],
-                  "abilityState": "ElementBurning"
-                }
-              ],
               "onAbilityStateRemoved": [
                 {
                   "$type": "ConfigAbilityStateToActions",
+                  "abilityState": "ElementBurning",
                   "actions": [
                     {
                       "$type": "RemoveModifier",
                       "modifierName": "Burning_Effect"
                     }
-                  ],
-                  "abilityState": "ElementBurning"
+                  ]
+                }
+              ],
+              "onAbilityStateAdded": [
+                {
+                  "$type": "ConfigAbilityStateToActions",
+                  "abilityState": "ElementBurning",
+                  "actions": [
+                    {
+                      "$type": "AttachModifier",
+                      "modifierName": "Burning_Effect"
+                    }
+                  ]
                 }
               ],
               "type": "Current"
@@ -70,7 +91,8 @@
           ],
           "elementType": "Wood",
           "state": "Limbo",
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 30,
+          "IAKNCBDLFKJ": 0
         },
         "Burning_Effect": {
           "$type": "ConfigAbilityModifier",
@@ -78,37 +100,15 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Element_Burning",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Element_Burning"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
-      "abilityName": "SceneObj_Environment_WoodenMaterial_Bramble_Interact",
-      "onAdded": [
-        {
-          "$type": "AddGlobalValue",
-          "useLimitRange": true,
-          "key": "_CUSTOM_ATTACK_SHAPE_TYPE",
-          "maxValue": 2,
-          "minValue": 2,
-          "value": 2
-        },
-        {
-          "$type": "AddGlobalValue",
-          "useLimitRange": true,
-          "key": "_ABILITY_BURNING_IGNITE_ONLY",
-          "maxValue": 1,
-          "minValue": 1,
-          "value": 1
-        },
-        {
-          "$type": "AttachModifier",
-          "modifierName": "Bramble_Burning"
-        }
-      ]
+      "abilityName": "SceneObj_Environment_WoodenMaterial_Bramble_Interact"
     }
   },
   {
@@ -120,25 +120,25 @@
           "target": "Target",
           "attackInfo": {
             "$type": "ConfigAttackInfo",
-            "attackProperty": {
-              "$type": "ConfigAttackProperty",
-              "elementType": "Grass",
-              "damagePercentageRatio": 0,
-              "strikeType": "Default",
-              "enBreak": 100.0,
-              "damagePercentage": 1,
-              "elementDurability": 10,
-              "ignoreLevelDiff": true,
-              "arkheGrade": 0
-            },
+            "attenuationGroup": "default",
             "hitPattern": {
               "$type": "ConfigHitPattern",
+              "hitImpulseType": "LV4",
               "onHitEffectName": "default",
-              "hitHaltTimeScale": 0.009999999776482582,
-              "hitImpulseType": "LV4"
+              "hitHaltTimeScale": 0.009999999776482582
             },
-            "attenuationGroup": "default",
-            "attackTag": "_Bramble_Attack"
+            "attackTag": "_Bramble_Attack",
+            "attackProperty": {
+              "$type": "ConfigAttackProperty",
+              "damagePercentageRatio": 0,
+              "strikeType": "Default",
+              "elementType": "Grass",
+              "damagePercentage": 1,
+              "enBreak": 100.0,
+              "arkheGrade": 0,
+              "elementDurability": 10,
+              "ignoreLevelDiff": true
+            }
           }
         }
       ],
@@ -148,16 +148,37 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "WoodMaterial"
+        },
+        {
+          "$type": "AddGlobalValue",
+          "value": 0,
+          "minValue": 0,
+          "maxValue": 0,
+          "key": "_WoodenObject_DeathType"
+        },
+        {
+          "$type": "AddGlobalValue",
+          "value": 1,
+          "useLimitRange": true,
+          "minValue": 1,
+          "maxValue": 1,
+          "key": "_ABILITY_BURNING_IGNITE_ONLY"
+        }
+      ],
       "modifiers": {
         "WoodMaterial": {
           "$type": "ConfigAbilityModifier",
           "onRemoved": [
             {
               "$type": "AddGlobalValue",
-              "key": "_WoodenObject_DeathType",
-              "maxValue": 0,
+              "value": 1,
               "minValue": 0,
-              "value": 1
+              "maxValue": 0,
+              "key": "_WoodenObject_DeathType"
             }
           ],
           "onAdded": [
@@ -166,19 +187,15 @@
               "modifierName": "Die_Effect"
             }
           ],
-          "elementDurability": 30,
-          "elementType": "Wood",
-          "state": "Limbo",
-          "AIHNJLDFEGJ": 0,
           "onBeingHit": [
             {
               "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "FireEffect",
-                  "effectPattern": "Eff_SceneObj_WoodenObject_Broken",
+                  "effectTempleteID": -1,
                   "scale": 1,
-                  "effectTempleteID": -1
+                  "effectPattern": "Eff_SceneObj_WoodenObject_Broken"
                 },
                 {
                   "$type": "KillSelf"
@@ -215,9 +232,9 @@
               "successActions": [
                 {
                   "$type": "FireEffect",
-                  "effectPattern": "Eff_SceneObj_WoodenObject_Broken",
+                  "effectTempleteID": -1,
                   "scale": 1,
-                  "effectTempleteID": -1
+                  "effectPattern": "Eff_SceneObj_WoodenObject_Broken"
                 },
                 {
                   "$type": "KillSelf"
@@ -240,7 +257,11 @@
                 }
               ]
             }
-          ]
+          ],
+          "elementType": "Wood",
+          "state": "Limbo",
+          "elementDurability": 30,
+          "IAKNCBDLFKJ": 0
         },
         "Die_Effect": {
           "$type": "ConfigAbilityModifier",
@@ -255,19 +276,19 @@
                   "key": "_WoodenObject_DeathType"
                 }
               ],
-              "effectPattern": "Eff_SceneObj_WoodenObject_BurnOut",
+              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornBySelf",
-                "useRotation": true,
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "x": 0,
                   "z": 0,
-                  "y": 0.75
-                }
+                  "y": 0.75,
+                  "x": 0
+                },
+                "useRotation": true
               },
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_WoodenObject_BurnOut"
             },
             {
               "$type": "KillSelf",
@@ -282,60 +303,15 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
-      "abilityName": "SceneObj_Environment_WoodenMaterial_WoodenObject_Interact",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "WoodMaterial"
-        },
-        {
-          "$type": "AddGlobalValue",
-          "key": "_WoodenObject_DeathType",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 0
-        },
-        {
-          "$type": "AddGlobalValue",
-          "useLimitRange": true,
-          "key": "_ABILITY_BURNING_IGNITE_ONLY",
-          "maxValue": 1,
-          "minValue": 1,
-          "value": 1
-        }
-      ]
+      "abilityName": "SceneObj_Environment_WoodenMaterial_WoodenObject_Interact"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "NormalModifier": {
-          "$type": "ConfigAbilityModifier",
-          "onRemoved": [
-            {
-              "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_LeafBlanket_01_Burnout",
-              "scale": 1,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "attachPointName": "AttachPoint"
-              },
-              "effectTempleteID": -1
-            },
-            {
-              "$type": "KillSelf"
-            }
-          ],
-          "elementDurability": 50,
-          "elementType": "Wood",
-          "AIHNJLDFEGJ": 0
-        }
-      },
-      "abilityName": "SceneObj_Environment_WoodenMaterial_FirewoodStacks_Interact",
       "onAdded": [
         {
           "$type": "AttachModifier",
@@ -343,44 +319,87 @@
         },
         {
           "$type": "AddGlobalValue",
+          "value": 1,
           "useLimitRange": true,
-          "key": "_ABILITY_BURNING_IGNITE_ONLY",
-          "maxValue": 1,
           "minValue": 1,
-          "value": 1
+          "maxValue": 1,
+          "key": "_ABILITY_BURNING_IGNITE_ONLY"
         }
-      ]
+      ],
+      "modifiers": {
+        "NormalModifier": {
+          "$type": "ConfigAbilityModifier",
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "effectTempleteID": -1,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "AttachPoint"
+              },
+              "effectPattern": "Eff_SceneObj_LeafBlanket_01_Burnout"
+            },
+            {
+              "$type": "KillSelf"
+            }
+          ],
+          "elementType": "Wood",
+          "elementDurability": 50,
+          "IAKNCBDLFKJ": 0
+        }
+      },
+      "abilityName": "SceneObj_Environment_WoodenMaterial_FirewoodStacks_Interact"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Burning"
+        },
+        {
+          "$type": "AddGlobalValue",
+          "value": 1,
+          "useLimitRange": true,
+          "minValue": 1,
+          "maxValue": 1,
+          "key": "_ABILITY_BURNING_IGNITE_ONLY"
+        }
+      ],
       "modifiers": {
         "Burning": {
           "$type": "ConfigAbilityModifier",
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_WoodenObject_BurnOut",
+              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "attachPointName": "AttachPoint1"
               },
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_WoodenObject_BurnOut"
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_WoodenObject_BurnOut",
+              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "attachPointName": "AttachPoint2"
               },
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_WoodenObject_BurnOut"
             },
             {
               "$type": "KillSelf"
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "ShieldBarMixin"
             }
           ],
           "onAttackLanded": [
@@ -393,51 +412,22 @@
               "modifierName": "Double_Attack"
             }
           ],
-          "elementDurability": 30,
-          "modifierMixins": [
-            {
-              "$type": "ShieldBarMixin"
-            }
-          ],
           "elementType": "Wood",
           "state": "Limbo",
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 30,
+          "IAKNCBDLFKJ": 0
         },
         "Double_Attack": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 0.75,
-          "duration": 1,
-          "elementDurability": 100,
           "onThinkInterval": [
             {
               "$type": "TriggerAttackEvent",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "targetType": "Enemy",
               "attackEvent": {
                 "$type": "ConfigAttackEvent",
-                "attackInfo": {
-                  "$type": "ConfigAttackInfo",
-                  "attackProperty": {
-                    "$type": "ConfigAttackProperty",
-                    "elementType": "Grass",
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Pierce",
-                    "enBreak": 9999999.0,
-                    "damagePercentage": 1,
-                    "elementDurability": 10,
-                    "arkheGrade": 0
-                  },
-                  "hitPattern": {
-                    "$type": "ConfigHitPattern",
-                    "onHitEffectName": "default",
-                    "hitHaltTimeScale": 0.05000000074505806,
-                    "hitImpulseType": "LV4"
-                  },
-                  "attenuationGroup": "default"
-                },
                 "attackPattern": {
                   "$type": "ConfigAttackBox",
                   "triggerType": "TriggerNoRepeat",
@@ -445,39 +435,49 @@
                     "$type": "ConfigBornByTarget",
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "x": 0.15,
                       "z": -0.5,
-                      "y": 0.75
+                      "y": 0.75,
+                      "x": 0.15
                     }
                   },
                   "size": {
                     "$type": "DynamicFloatVector",
-                    "x": 4.4,
                     "z": 0.8,
-                    "y": 1.5
+                    "y": 1.5,
+                    "x": 4.4
+                  }
+                },
+                "attackInfo": {
+                  "$type": "ConfigAttackInfo",
+                  "attenuationGroup": "default",
+                  "hitPattern": {
+                    "$type": "ConfigHitPattern",
+                    "hitImpulseType": "LV4",
+                    "onHitEffectName": "default",
+                    "hitHaltTimeScale": 0.05000000074505806
+                  },
+                  "attackProperty": {
+                    "$type": "ConfigAttackProperty",
+                    "damagePercentageRatio": 0,
+                    "strikeType": "Pierce",
+                    "elementType": "Grass",
+                    "damagePercentage": 1,
+                    "enBreak": 9999999.0,
+                    "arkheGrade": 0,
+                    "elementDurability": 10
                   }
                 }
-              }
+              },
+              "targetType": "Enemy"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "duration": 1,
+          "thinkInterval": 0.75,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         }
       },
-      "abilityName": "SceneObj_Environment_WoodenMaterial_BrambleWorld_Interact",
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "modifierName": "Burning"
-        },
-        {
-          "$type": "AddGlobalValue",
-          "useLimitRange": true,
-          "key": "_ABILITY_BURNING_IGNITE_ONLY",
-          "maxValue": 1,
-          "minValue": 1,
-          "value": 1
-        }
-      ]
+      "abilityName": "SceneObj_Environment_WoodenMaterial_BrambleWorld_Interact"
     }
   },
   {
@@ -489,24 +489,24 @@
           "target": "Target",
           "attackInfo": {
             "$type": "ConfigAttackInfo",
-            "attackProperty": {
-              "$type": "ConfigAttackProperty",
-              "elementType": "Grass",
-              "damagePercentageRatio": 0,
-              "strikeType": "Default",
-              "enBreak": 100.0,
-              "damagePercentage": 1,
-              "elementDurability": 10,
-              "ignoreLevelDiff": true,
-              "arkheGrade": 0
-            },
+            "attenuationGroup": "default",
             "hitPattern": {
               "$type": "ConfigHitPattern",
+              "hitImpulseType": "LV4",
               "onHitEffectName": "default",
-              "hitHaltTimeScale": 0.009999999776482582,
-              "hitImpulseType": "LV4"
+              "hitHaltTimeScale": 0.009999999776482582
             },
-            "attenuationGroup": "default"
+            "attackProperty": {
+              "$type": "ConfigAttackProperty",
+              "damagePercentageRatio": 0,
+              "strikeType": "Default",
+              "elementType": "Grass",
+              "damagePercentage": 1,
+              "enBreak": 100.0,
+              "arkheGrade": 0,
+              "elementDurability": 10,
+              "ignoreLevelDiff": true
+            }
           }
         }
       ],
@@ -521,7 +521,7 @@
           "$type": "ConfigAbilityModifier",
           "duration": 3,
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
       "onAbilityStart": [
@@ -530,23 +530,23 @@
           "target": "Target",
           "attackInfo": {
             "$type": "ConfigAttackInfo",
-            "attackProperty": {
-              "$type": "ConfigAttackProperty",
-              "elementType": "Fire",
-              "damagePercentageRatio": 0,
-              "strikeType": "Default",
-              "enBreak": 100.0,
-              "damagePercentage": 1,
-              "elementDurability": 10,
-              "ignoreLevelDiff": true,
-              "arkheGrade": 0
-            },
+            "attenuationGroup": "default",
             "hitPattern": {
               "$type": "ConfigHitPattern",
-              "hitHaltTimeScale": 0.009999999776482582,
-              "hitImpulseType": "LV4"
+              "hitImpulseType": "LV4",
+              "hitHaltTimeScale": 0.009999999776482582
             },
-            "attenuationGroup": "default"
+            "attackProperty": {
+              "$type": "ConfigAttackProperty",
+              "damagePercentageRatio": 0,
+              "strikeType": "Default",
+              "elementType": "Fire",
+              "damagePercentage": 1,
+              "enBreak": 100.0,
+              "arkheGrade": 0,
+              "elementDurability": 10,
+              "ignoreLevelDiff": true
+            }
           }
         },
         {
@@ -560,12 +560,12 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "abilityName": "SceneObj_Environment_WoodenMaterial_GinSengTree",
       "onFieldEnter": [
         {
           "$type": "ExecuteGadgetLua"
         }
-      ]
+      ],
+      "abilityName": "SceneObj_Environment_WoodenMaterial_GinSengTree"
     }
   }
 ]

@@ -6,29 +6,30 @@
         "FairyBoat_Default": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "FairyBoat_Active": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onReconnect": [
             {
               "$type": "ServerLuaCall",
-              "param1": 0,
-              "param2": 0,
               "funcName": "SLC_Reset_Ship_Route",
-              "param3": 0,
-              "luaCallType": "FromGroup"
+              "param2": 0,
+              "luaCallType": "FromGroup",
+              "param1": 0,
+              "param3": 0
             }
           ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "FairyBoat_Locked": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
+      "abilityName": "SceneObj_Area_Hd_Property_Prop_FairyBoat_03",
       "abilityMixins": [
         {
           "$type": "AttachToGadgetStateMixin",
@@ -44,16 +45,160 @@
           "modifierName": "FairyBoat_Locked",
           "gadgetState": 202
         }
-      ],
-      "abilityName": "SceneObj_Area_Hd_Property_Prop_FairyBoat_03"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_HitCount",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": 0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_HitUnlocked",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": 1
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Hittable_Airwall"
+        }
+      ],
       "modifiers": {
         "Hittable_Airwall": {
           "$type": "ConfigAbilityModifier",
+          "onBeingHit": [
+            {
+              "$type": "AddGlobalValueV2",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "target": "Self",
+                  "value": 1,
+                  "key": "GV_HitUnlocked"
+                }
+              ],
+              "maxValue": 0,
+              "value": 1,
+              "key": "GV_HitCount",
+              "minValue": 0
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "PostStoryboardEvent",
+                  "eventKey": "Hit01",
+                  "storyId": 121600404
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_HitUnlocked",
+                  "maxValue": 0,
+                  "minValue": 0,
+                  "value": 0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "target": "Self",
+                  "value": 1,
+                  "key": "GV_HitCount"
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "PostStoryboardEvent",
+                  "eventKey": "Hit02",
+                  "storyId": 121600404
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_HitUnlocked",
+                  "maxValue": 0,
+                  "minValue": 0,
+                  "value": 0
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "Hit_Effect"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "target": "Self",
+                  "value": 2,
+                  "key": "GV_HitCount"
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SendEffectTrigger",
+                  "canBeHandledOnRecover": true,
+                  "effectPattern": "Eff_SceneObj_SPAirWall_Crack_Break",
+                  "value": 201,
+                  "type": "Int",
+                  "parameter": "Appear"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "target": "Self",
+                  "value": 4,
+                  "key": "GV_HitCount"
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SendEffectTrigger",
+                  "canBeHandledOnRecover": true,
+                  "effectPattern": "Eff_SceneObj_SPAirWall_Crack_Break",
+                  "value": 202,
+                  "type": "Int",
+                  "parameter": "Appear"
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_HitUnlocked",
+                  "maxValue": 0,
+                  "minValue": 0,
+                  "value": 0
+                },
+                {
+                  "$type": "ChangeGadgetState",
+                  "state": 302
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "target": "Self",
+                  "value": 6,
+                  "key": "GV_HitCount"
+                }
+              ]
+            }
+          ],
+          "elementDurability": 100,
           "onReconnect": [
             {
               "$type": "Predicated",
@@ -61,10 +206,10 @@
                 {
                   "$type": "SendEffectTrigger",
                   "canBeHandledOnRecover": true,
-                  "parameter": "Appear",
-                  "value": 201,
                   "effectPattern": "Eff_SceneObj_SPAirWall_Crack_Break",
-                  "type": "Int"
+                  "value": 201,
+                  "type": "Int",
+                  "parameter": "Appear"
                 }
               ],
               "targetPredicates": [
@@ -88,132 +233,7 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0,
-          "onBeingHit": [
-            {
-              "$type": "AddGlobalValueV2",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Self",
-                  "value": 1,
-                  "key": "GV_HitUnlocked"
-                }
-              ],
-              "minValue": 0,
-              "key": "GV_HitCount",
-              "value": 1,
-              "maxValue": 0
-            },
-            {
-              "$type": "Predicated",
-              "successActions": [
-                {
-                  "$type": "PostStoryboardEvent",
-                  "storyId": 121600404,
-                  "eventKey": "Hit01"
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "minValue": 0,
-                  "key": "GV_HitUnlocked",
-                  "maxValue": 0,
-                  "value": 0
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Self",
-                  "value": 1,
-                  "key": "GV_HitCount"
-                }
-              ]
-            },
-            {
-              "$type": "Predicated",
-              "successActions": [
-                {
-                  "$type": "PostStoryboardEvent",
-                  "storyId": 121600404,
-                  "eventKey": "Hit02"
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "minValue": 0,
-                  "key": "GV_HitUnlocked",
-                  "maxValue": 0,
-                  "value": 0
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "modifierName": "Hit_Effect"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Self",
-                  "value": 2,
-                  "key": "GV_HitCount"
-                }
-              ]
-            },
-            {
-              "$type": "Predicated",
-              "successActions": [
-                {
-                  "$type": "SendEffectTrigger",
-                  "canBeHandledOnRecover": true,
-                  "parameter": "Appear",
-                  "value": 201,
-                  "effectPattern": "Eff_SceneObj_SPAirWall_Crack_Break",
-                  "type": "Int"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Self",
-                  "value": 4,
-                  "key": "GV_HitCount"
-                }
-              ]
-            },
-            {
-              "$type": "Predicated",
-              "successActions": [
-                {
-                  "$type": "SendEffectTrigger",
-                  "canBeHandledOnRecover": true,
-                  "parameter": "Appear",
-                  "value": 202,
-                  "effectPattern": "Eff_SceneObj_SPAirWall_Crack_Break",
-                  "type": "Int"
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "minValue": 0,
-                  "key": "GV_HitUnlocked",
-                  "maxValue": 0,
-                  "value": 0
-                },
-                {
-                  "$type": "ChangeGadgetState",
-                  "state": 302
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Self",
-                  "value": 6,
-                  "key": "GV_HitCount"
-                }
-              ]
-            }
-          ]
+          "IAKNCBDLFKJ": 0
         },
         "Hit_Effect": {
           "$type": "ConfigAbilityModifier",
@@ -221,71 +241,78 @@
             {
               "$type": "AttachEffect",
               "canBeHandledOnRecover": true,
+              "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "EffectNode"
               },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_SPAirWall_Crack_Break",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_SPAirWall_Crack_Break"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Hit_State_1": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "GV_HitUnlocked",
               "maxValue": 0,
+              "minValue": 0,
               "value": 1
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Hit_State_2": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "GV_HitUnlocked",
               "maxValue": 0,
+              "minValue": 0,
               "value": 1
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Hit_State_3": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "GV_HitUnlocked",
               "maxValue": 0,
+              "minValue": 0,
               "value": 1
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Wall_Unlocked": {
           "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Delay_CollisionDisable"
+            }
+          ],
+          "elementDurability": 100,
           "onReconnect": [
             {
               "$type": "SendEffectTrigger",
               "canBeHandledOnRecover": true,
-              "parameter": "Appear",
-              "value": 202,
               "effectPattern": "Eff_SceneObj_SPAirWall_Crack_Break",
-              "type": "Int"
+              "value": 202,
+              "type": "Int",
+              "parameter": "Appear"
             },
             {
               "$type": "EnableSceneTransformByName",
@@ -296,14 +323,7 @@
               ]
             }
           ],
-          "onAdded": [
-            {
-              "$type": "ApplyModifier",
-              "modifierName": "Delay_CollisionDisable"
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Delay_CollisionDisable": {
           "$type": "ConfigAbilityModifier",
@@ -318,7 +338,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Wall_Unexpected_Unlock": {
           "$type": "ConfigAbilityModifier",
@@ -326,22 +346,22 @@
             {
               "$type": "AttachEffect",
               "canBeHandledOnRecover": true,
+              "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "EffectNode"
               },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_SPAirWall_Crack_Break",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_SPAirWall_Crack_Break"
             },
             {
               "$type": "SendEffectTrigger",
               "canBeHandledOnRecover": true,
-              "parameter": "Appear",
-              "value": 202,
               "effectPattern": "Eff_SceneObj_SPAirWall_Crack_Break",
-              "type": "Int"
+              "value": 202,
+              "type": "Int",
+              "parameter": "Appear"
             },
             {
               "$type": "EnableSceneTransformByName",
@@ -353,9 +373,10 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
+      "abilityName": "SceneObj_Level_Zd_Property_Prop_SPAirWall",
       "abilityMixins": [
         {
           "$type": "AttachToGadgetStateMixin",
@@ -382,27 +403,6 @@
           "modifierName": "Wall_Unexpected_Unlock",
           "gadgetState": 401
         }
-      ],
-      "abilityName": "SceneObj_Level_Zd_Property_Prop_SPAirWall",
-      "onAdded": [
-        {
-          "$type": "SetGlobalValueV2",
-          "minValue": 0,
-          "key": "GV_HitCount",
-          "maxValue": 0,
-          "value": 0
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "minValue": 0,
-          "key": "GV_HitUnlocked",
-          "maxValue": 0,
-          "value": 1
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Hittable_Airwall"
-        }
       ]
     }
   },
@@ -427,6 +427,12 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Init"
+        }
+      ],
       "modifiers": {
         "Init": {
           "$type": "ConfigAbilityModifier",
@@ -437,29 +443,27 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Find_Target": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 1,
-          "elementDurability": 100,
           "onThinkInterval": [
             {
               "$type": "SetSelfAttackTarget",
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
                 "topLimit": 1,
+                "sortType": "Random",
                 "entityTypePriority": [
                   "Monster"
                 ],
-                "sortType": "Random",
-                "sizeRatio": 1,
+                "shapeName": "CircleR2000",
                 "campTargetType": "Enemy",
-                "shapeName": "CircleR2000"
+                "sizeRatio": 1
               },
               "predicates": [
                 {
-                  "$type": "ILMHBGFOAJN",
+                  "$type": "OLEJKJFOBPF",
                   "configIdArray": [
                     28080101
                   ]
@@ -468,67 +472,69 @@
               "turnToTargetImmediately": true
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "thinkInterval": 1,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Default_State": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "GV_MagicItem_State",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             },
             {
               "$type": "AttachEffect",
+              "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "RotNode"
               },
-              "scale": 1,
-              "effectPattern": "Eff_Quest_MagicItem_04",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Quest_MagicItem_04"
             },
             {
               "$type": "SetEffectFollowPath",
-              "DPNPNCGKIMP": "RotNode",
-              "effectPattern": "Eff_Quest_MagicItem_04"
+              "effectPattern": "Eff_Quest_MagicItem_04",
+              "OCNMNHHOBPD": "RotNode"
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "EntityDitherMixinV2",
               "cutOutTime": 0.5,
-              "cutInTime": 0.5,
-              "DJHDHLKIJHO": 0.0,
+              "forceUpdateAtStart": true,
+              "HONEDIKICJM": 0.0,
               "ditherValue": 1.0,
-              "forceUpdateAtStart": true
+              "cutInTime": 0.5
             },
             {
               "$type": "PartMoveMixin",
               "duration": 0.1,
-              "LEEAMBMKLGJ": "ModelNode",
-              "BBHFNGKGJIG": {
+              "GAIKNAJIKMD": {
                 "$type": "DynamicFloatVector",
-                "x": 0,
                 "z": 30,
-                "y": 0
-              }
+                "y": 0,
+                "x": 0
+              },
+              "KHBCHCJFCJP": "ModelNode"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Active_State": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "GV_MagicItem_HitCount",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             },
             {
@@ -540,17 +546,17 @@
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
                 "topLimit": 1,
+                "sortType": "Random",
                 "entityTypePriority": [
                   "Monster"
                 ],
-                "sortType": "Random",
-                "sizeRatio": 1,
+                "shapeName": "CircleR2000",
                 "campTargetType": "Enemy",
-                "shapeName": "CircleR2000"
+                "sizeRatio": 1
               },
               "predicates": [
                 {
-                  "$type": "ILMHBGFOAJN",
+                  "$type": "OLEJKJFOBPF",
                   "configIdArray": [
                     28080101
                   ]
@@ -560,38 +566,38 @@
             },
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "GV_MagicItem_State",
               "maxValue": 0,
+              "minValue": 0,
               "value": 1
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "EntityDitherMixinV2",
               "cutOutTime": 0.5,
-              "cutInTime": 0.5,
-              "DJHDHLKIJHO": 0.0,
+              "forceUpdateAtStart": true,
+              "HONEDIKICJM": 0.0,
               "ditherValue": 1.0,
-              "forceUpdateAtStart": true
+              "cutInTime": 0.5
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Needs_Disperse_State": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "GV_MagicItem_State",
               "maxValue": 0,
+              "minValue": 0,
               "value": 3
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Charge_State": {
           "$type": "ConfigAbilityModifier",
@@ -602,26 +608,24 @@
             },
             {
               "$type": "SendEffectTrigger",
-              "parameter": "State",
               "effectPattern": "Eff_Quest_MagicItem_04_Circle",
-              "type": "Int"
+              "type": "Int",
+              "parameter": "State"
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "PartMoveMixin",
               "duration": 0.1,
-              "LEEAMBMKLGJ": "ModelNode",
-              "BBHFNGKGJIG": {
+              "GAIKNAJIKMD": {
                 "$type": "DynamicFloatVector",
-                "x": 0,
                 "z": 30,
-                "y": 0
-              }
+                "y": 0,
+                "x": 0
+              },
+              "KHBCHCJFCJP": "ModelNode"
             }
           ],
-          "AIHNJLDFEGJ": 0,
           "onBeingHit": [
             {
               "$type": "Predicated",
@@ -633,10 +637,10 @@
                 },
                 {
                   "$type": "AddGlobalValue",
-                  "key": "GV_MagicItem_HitCount",
-                  "maxValue": 0,
+                  "value": 1,
                   "minValue": 0,
-                  "value": 1
+                  "maxValue": 0,
+                  "key": "GV_MagicItem_HitCount"
                 },
                 {
                   "$type": "Predicated",
@@ -651,11 +655,18 @@
                         {
                           "$type": "ApplyModifier",
                           "target": "SelfAttackTarget",
-                          "born": {
-                            "$type": "PPLILBLAJHB",
+                          "doOffStage": {
+                            "$type": "ConfigStateCameraParam",
                             "value": true
                           },
                           "modifierName": "Hurt_ToyDragon_01"
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "value": 1,
+                          "key": "SGV_Spawn_Time"
                         }
                       ],
                       "failActions": [
@@ -666,35 +677,28 @@
                         {
                           "$type": "ApplyModifier",
                           "target": "SelfAttackTarget",
-                          "born": {
-                            "$type": "PPLILBLAJHB",
+                          "doOffStage": {
+                            "$type": "ConfigStateCameraParam",
                             "value": true
                           },
                           "modifierName": "Hurt_ToyDragon_02"
-                        }
-                      ],
-                      "targetPredicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "value": 1,
-                          "key": "SGV_Spawn_Time"
                         }
                       ]
                     },
                     {
                       "$type": "ServerLuaTriggerEvent",
-                      "param1": 0,
                       "param2": 0,
                       "param3": 0,
                       "sourceName": "PenChargeComplete",
-                      "luaCallType": "FromGroup"
+                      "luaCallType": "FromGroup",
+                      "param1": 0
                     },
                     {
                       "$type": "SendEffectTrigger",
-                      "parameter": "State",
-                      "value": 202,
                       "effectPattern": "Eff_Quest_MagicItem_04_Circle",
-                      "type": "Int"
+                      "value": 202,
+                      "type": "Int",
+                      "parameter": "State"
                     },
                     {
                       "$type": "ApplyModifier",
@@ -724,16 +728,18 @@
                 }
               ]
             }
-          ]
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Attack_State": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "GV_MagicItem_HitCount",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             },
             {
@@ -748,8 +754,8 @@
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
-                "attachPointName": "BulletNode",
-                "attachPointTargetType": "Self"
+                "attachPointTargetType": "Self",
+                "attachPointName": "BulletNode"
               },
               "bulletID": 73104010
             },
@@ -762,38 +768,38 @@
               "modifierName": "Deny_LockOn"
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "EntityInVisibleMixin",
-              "AAHPKGHIPPG": true,
-              "reason": "Mixin",
-              "ENMNDHGFGDM": true
+              "HANDACPCGMF": true,
+              "FCJDKAGLJJN": true,
+              "reason": "Mixin"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Become_Ghost": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "state": "IsGhostToEnemy",
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Deny_LockOn": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "state": "DenyLockOn",
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Disperse_State": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "parameter": "State",
-              "value": 203,
               "effectPattern": "Eff_Quest_MagicItem_04_Circle",
-              "type": "Int"
+              "value": 203,
+              "type": "Int",
+              "parameter": "State"
             },
             {
               "$type": "KillSelf",
@@ -803,14 +809,14 @@
               "duration": 1.5
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "EntityDitherMixinV2",
               "cutInTime": 1.0
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Rotate_To_Target_State": {
           "$type": "ConfigAbilityModifier",
@@ -818,66 +824,66 @@
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "GV_MagicItem_State",
               "maxValue": 0,
+              "minValue": 0,
               "value": 2
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "PartMoveMixin",
-              "MKOHICFPOEL": 1,
               "duration": 2,
-              "LEEAMBMKLGJ": "ModelNode",
-              "BBHFNGKGJIG": {
+              "GAIKNAJIKMD": {
                 "$type": "DynamicFloatVector",
-                "x": -90,
                 "z": -15,
-                "y": 0
+                "y": 0,
+                "x": -90
               },
+              "EKIELINGOIL": 1,
+              "KHBCHCJFCJP": "ModelNode",
               "useCurve": true
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Charge_Effect": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "AttachEffect",
+              "scale": 1.2,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "RotNode"
               },
-              "scale": 1.2,
-              "effectPattern": "Eff_Quest_MagicItem_04_Circle",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Quest_MagicItem_04_Circle"
             },
             {
               "$type": "SetEffectFollowPath",
-              "DPNPNCGKIMP": "RotNode",
-              "effectPattern": "Eff_Quest_MagicItem_04_Circle"
+              "effectPattern": "Eff_Quest_MagicItem_04_Circle",
+              "OCNMNHHOBPD": "RotNode"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Change_Scale": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "SetEntityScaleMixin",
-              "JHDJEICCLMG": 0,
-              "LCDHELKGFJC": 0,
-              "namedTransform": "ModelNode",
-              "scale": 1.8
+              "FMGIMBEGPNL": 0,
+              "scale": 1.8,
+              "OLIKDIHKCDA": 0,
+              "namedTransform": "ModelNode"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Hurt_ToyDragon_01": {
           "$type": "ConfigAbilityModifier",
@@ -890,11 +896,11 @@
             {
               "$type": "LoseHP",
               "amountByTargetMaxHPRatio": 0.5,
-              "OIIGPGHDHHG": false
+              "NAOHBNCKNPB": false
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Hurt_ToyDragon_02": {
           "$type": "ConfigAbilityModifier",
@@ -910,12 +916,13 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
-      "ANHJPOLNHIG": [
+      "CELKHCPEMFI": [
         "GV_MagicItem_State"
       ],
+      "abilityName": "SceneObj_Level_Property_Ani_Prop_MagicItem_04",
       "abilityMixins": [
         {
           "$type": "AttachModifierToSelfGlobalValueMixin",
@@ -924,15 +931,15 @@
             "Attack_State",
             "Disperse_State"
           ],
-          "DEFOFMOIAAI": true,
           "valueSteps": [
             0.5,
             1.5,
             2.5,
             3.5
           ],
-          "globalValueKey": "GV_MagicItem_State",
-          "defaultGlobalValueOnCreate": 0
+          "defaultGlobalValueOnCreate": 0,
+          "EECIIMBIDGB": true,
+          "globalValueKey": "GV_MagicItem_State"
         },
         {
           "$type": "AttachToGadgetStateMixin",
@@ -948,19 +955,30 @@
           "modifierName": "Needs_Disperse_State",
           "gadgetState": 202
         }
-      ],
-      "abilityName": "SceneObj_Level_Property_Ani_Prop_MagicItem_04",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Init"
-        }
       ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Show_Effect"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Change_Scale"
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "FireEffect",
+          "effectTempleteID": -1,
+          "scale": 1,
+          "effectPattern": "Eff_SceneObj_BombBarrel_01_Explode_Audio"
+        }
+      ],
       "modifiers": {
         "MagicItem_Hit": {
           "$type": "ConfigAbilityModifier",
@@ -977,67 +995,67 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Show_Effect": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "AttachEffect",
+              "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "BulletNode"
               },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_MagicItem_04_Trail",
-              "effectTempleteID": -1
-            },
-            {
-              "$type": "SetEffectFollowPath",
-              "DPNPNCGKIMP": "BulletNode",
+              "effectTempleteID": -1,
               "effectPattern": "Eff_SceneObj_MagicItem_04_Trail"
             },
             {
+              "$type": "SetEffectFollowPath",
+              "effectPattern": "Eff_SceneObj_MagicItem_04_Trail",
+              "OCNMNHHOBPD": "BulletNode"
+            },
+            {
               "$type": "AttachEffect",
+              "scale": 1.8,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "BulletNode"
               },
-              "scale": 1.8,
-              "effectPattern": "Eff_Quest_MagicItem_04_Circle",
-              "effectTempleteID": -1
-            },
-            {
-              "$type": "SetEffectFollowPath",
-              "DPNPNCGKIMP": "BulletNode",
+              "effectTempleteID": -1,
               "effectPattern": "Eff_Quest_MagicItem_04_Circle"
             },
             {
-              "$type": "SendEffectTrigger",
-              "parameter": "State",
-              "value": 202,
+              "$type": "SetEffectFollowPath",
               "effectPattern": "Eff_Quest_MagicItem_04_Circle",
-              "type": "Int"
+              "OCNMNHHOBPD": "BulletNode"
+            },
+            {
+              "$type": "SendEffectTrigger",
+              "effectPattern": "Eff_Quest_MagicItem_04_Circle",
+              "value": 202,
+              "type": "Int",
+              "parameter": "State"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Change_Scale": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "SetEntityScaleMixin",
-              "JHDJEICCLMG": 0,
-              "LCDHELKGFJC": 0,
-              "namedTransform": "RootNode",
-              "scale": 1.8
+              "FMGIMBEGPNL": 0,
+              "scale": 1.8,
+              "OLIKDIHKCDA": 0,
+              "namedTransform": "RootNode"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         }
       },
       "onAbilityStart": [
@@ -1062,7 +1080,7 @@
               ]
             },
             {
-              "$type": "ILMHBGFOAJN",
+              "$type": "OLEJKJFOBPF",
               "configIdArray": [
                 28080101
               ]
@@ -1070,30 +1088,18 @@
           ]
         }
       ],
-      "onKill": [
-        {
-          "$type": "FireEffect",
-          "effectPattern": "Eff_SceneObj_BombBarrel_01_Explode_Audio",
-          "scale": 1,
-          "effectTempleteID": -1
-        }
-      ],
-      "abilityName": "Bullet_Level_Property_Ani_Prop_MagicItem_04",
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "modifierName": "Show_Effect"
-        },
-        {
-          "$type": "AttachModifier",
-          "modifierName": "Change_Scale"
-        }
-      ]
+      "abilityName": "Bullet_Level_Property_Ani_Prop_MagicItem_04"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Show_Effect"
+        }
+      ],
       "modifiers": {
         "MagicItem_Hit": {
           "$type": "ConfigAbilityModifier",
@@ -1110,30 +1116,30 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Show_Effect": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "AttachEffect",
+              "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "BulletNode"
               },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_MagicItem_04_Trail",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_MagicItem_04_Trail"
             },
             {
               "$type": "SetEffectFollowPath",
-              "DPNPNCGKIMP": "BulletNode",
-              "effectPattern": "Eff_SceneObj_MagicItem_04_Trail"
+              "effectPattern": "Eff_SceneObj_MagicItem_04_Trail",
+              "OCNMNHHOBPD": "BulletNode"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
       "onAbilityStart": [
@@ -1160,18 +1166,18 @@
           ]
         }
       ],
-      "abilityName": "Bullet_Level_Property_Ani_Prop_MagicItem_04_InstaKill",
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "modifierName": "Show_Effect"
-        }
-      ]
+      "abilityName": "Bullet_Level_Property_Ani_Prop_MagicItem_04_InstaKill"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Init_Effect"
+        }
+      ],
       "modifiers": {
         "Init_Effect": {
           "$type": "ConfigAbilityModifier",
@@ -1179,27 +1185,34 @@
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_CoverSmoke_Mini_01_Audio",
+              "effectTempleteID": -1,
               "scale": 2,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_CoverSmoke_Mini_01_Audio"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
-      "abilityName": "SceneObj_Area_Fairybook_Property_Ani_Prop_CastleBlock_Effect",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Init_Effect"
-        }
-      ]
+      "abilityName": "SceneObj_Area_Fairybook_Property_Ani_Prop_CastleBlock_Effect"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_IsJumpBlockState",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": "SGV_IsJumpBlockState"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Interact_Fix"
+        }
+      ],
       "modifiers": {
         "Change_Block_State": {
           "$type": "ConfigAbilityModifier",
@@ -1214,11 +1227,11 @@
                   "key": "SGV_Has_Block"
                 }
               ],
-              "param1": 0,
-              "param2": 0,
               "funcName": "SLC_Observation_Scope_Change",
-              "param3": 0,
-              "luaCallType": "FromGroup"
+              "param2": 0,
+              "luaCallType": "FromGroup",
+              "param1": 0,
+              "param3": 0
             }
           ],
           "onAdded": [
@@ -1232,20 +1245,18 @@
                   "key": "SGV_Has_Block"
                 }
               ],
-              "param1": 0,
-              "param2": 0,
               "funcName": "SLC_Observation_Scope_Change",
-              "param3": 0,
-              "luaCallType": "FromGroup"
+              "param2": 0,
+              "luaCallType": "FromGroup",
+              "param1": 0,
+              "param3": 0
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Interact_Fix": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 0.45,
-          "elementDurability": 100,
           "onThinkInterval": [
             {
               "$type": "SetGlobalValueV2",
@@ -1257,63 +1268,52 @@
                   "key": "SGV_Has_Block"
                 }
               ],
-              "minValue": 0,
               "key": "GV_bScopeControl",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "thinkInterval": 0.45,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         }
       },
-      "ANHJPOLNHIG": [
+      "CELKHCPEMFI": [
         "GV_bScopeControl",
         "SGV_IsJumpBlockState"
       ],
+      "abilityName": "SceneObj_Level_Property_Ani_Prop_BlockObservationScope",
       "abilityMixins": [
         {
           "$type": "AttachModifierToSelfGlobalValueMixin",
           "modifierNameSteps": [
             "Change_Block_State"
           ],
-          "DEFOFMOIAAI": true,
           "valueSteps": [
             0.5,
             1.5
           ],
-          "globalValueKey": "GV_bScopeControl",
-          "defaultGlobalValueOnCreate": 0
+          "defaultGlobalValueOnCreate": 0,
+          "EECIIMBIDGB": true,
+          "globalValueKey": "GV_bScopeControl"
         },
         {
           "$type": "DoActionOnGlobalValueChangeMixin",
+          "globalValueKey": "SGV_IsJumpBlockState",
           "actions": [
             {
               "$type": "CopyGlobalValue",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
+              "dstKey": "GV_IsJumpBlockState",
               "srcKey": "SGV_IsJumpBlockState",
-              "dstTarget": "Self",
               "srcTarget": "Self",
-              "dstKey": "GV_IsJumpBlockState"
+              "dstTarget": "Self"
             }
-          ],
-          "globalValueKey": "SGV_IsJumpBlockState"
-        }
-      ],
-      "abilityName": "SceneObj_Level_Property_Ani_Prop_BlockObservationScope",
-      "onAdded": [
-        {
-          "$type": "SetGlobalValueV2",
-          "minValue": 0,
-          "key": "GV_IsJumpBlockState",
-          "maxValue": 0,
-          "value": "SGV_IsJumpBlockState"
-        },
-        {
-          "$type": "AttachModifier",
-          "modifierName": "Interact_Fix"
+          ]
         }
       ]
     }
@@ -1321,6 +1321,7 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityName": "ObservationScope_OpenUI",
       "abilityMixins": [
         {
           "$type": "WidgetMpSupportMixin",
@@ -1333,33 +1334,38 @@
                   "cfgPath": "UI/open_activity_DurinObservationScope"
                 }
               ],
-              "failActions": [
-                {
-                  "$type": "ShowReminder",
-                  "id": 1003610019
-                }
-              ],
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "value": 1,
                   "key": "SGV_Has_Block"
                 }
+              ],
+              "failActions": [
+                {
+                  "$type": "ShowReminder",
+                  "id": 1003610019
+                }
               ]
             }
           ]
         }
-      ],
-      "abilityName": "ObservationScope_OpenUI"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_Storybook_UIManager"
+        }
+      ],
       "modifiers": {
         "UNIQUE_Storybook_UIManager": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "AttachModifierToUIMixin",
@@ -1367,8 +1373,8 @@
               "uiContextName": "MagicStorybookPage"
             }
           ],
-          "isUnique": true,
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "TP_CloseBook": {
           "$type": "ConfigAbilityModifier",
@@ -1389,41 +1395,23 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Ground_Closed": {
           "$type": "ConfigAbilityModifier",
-          "onReconnect": [
-            {
-              "$type": "RemoveModifier",
-              "born": {
-                "$type": "PPLILBLAJHB",
-                "value": true
-              },
-              "modifierName": "Open_Loop_Effect"
-            },
-            {
-              "$type": "ApplyModifier",
-              "born": {
-                "$type": "PPLILBLAJHB",
-                "value": true
-              },
-              "modifierName": "Delay_CloseEffect"
-            }
-          ],
           "onAdded": [
             {
               "$type": "RemoveModifier",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "modifierName": "Open_Loop_Effect"
             },
             {
               "$type": "ApplyModifier",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "modifierName": "Delay_CloseEffect"
@@ -1435,41 +1423,41 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Float_Closed": {
-          "$type": "ConfigAbilityModifier",
           "onReconnect": [
             {
               "$type": "RemoveModifier",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "modifierName": "Open_Loop_Effect"
             },
             {
               "$type": "ApplyModifier",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "modifierName": "Delay_CloseEffect"
             }
           ],
+          "IAKNCBDLFKJ": 0
+        },
+        "Float_Closed": {
+          "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "RemoveModifier",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "modifierName": "Open_Loop_Effect"
             },
             {
               "$type": "ApplyModifier",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "modifierName": "Delay_CloseEffect"
@@ -1481,37 +1469,55 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "onReconnect": [
+            {
+              "$type": "RemoveModifier",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "modifierName": "Open_Loop_Effect"
+            },
+            {
+              "$type": "ApplyModifier",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "modifierName": "Delay_CloseEffect"
+            }
+          ],
+          "IAKNCBDLFKJ": 0
         },
         "Ground_Opened": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_MagicStorybook_Open",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_MagicStorybook_Open"
             },
             {
               "$type": "RemoveModifier",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "modifierName": "Close_Loop_Effect"
             },
             {
               "$type": "RemoveModifier",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "modifierName": "Delay_CloseEffect"
             },
             {
               "$type": "ApplyModifier",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "modifierName": "Open_Loop_Effect"
@@ -1523,37 +1529,37 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Float_Opened": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_MagicStorybook_Open",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_MagicStorybook_Open"
             },
             {
               "$type": "RemoveModifier",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "modifierName": "Close_Loop_Effect"
             },
             {
               "$type": "RemoveModifier",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "modifierName": "Delay_CloseEffect"
             },
             {
               "$type": "ApplyModifier",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "modifierName": "Open_Loop_Effect"
@@ -1565,7 +1571,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Open_Loop_Effect": {
           "$type": "ConfigAbilityModifier",
@@ -1573,25 +1579,25 @@
             {
               "$type": "AttachEffect",
               "canBeHandledOnRecover": true,
+              "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "RootNode"
               },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_MagicStorybook_Loop",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_MagicStorybook_Loop"
             },
             {
               "$type": "SetEffectFollowPath",
               "canBeHandledOnRecover": true,
-              "DPNPNCGKIMP": "RootNode",
+              "effectPattern": "Eff_SceneObj_MagicStorybook_Loop",
               "attachPoint": "RootNode",
-              "effectPattern": "Eff_SceneObj_MagicStorybook_Loop"
+              "OCNMNHHOBPD": "RootNode"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Delay_CloseEffect": {
           "$type": "ConfigAbilityModifier",
@@ -1603,7 +1609,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Close_Loop_Effect": {
           "$type": "ConfigAbilityModifier",
@@ -1611,25 +1617,25 @@
             {
               "$type": "AttachEffect",
               "canBeHandledOnRecover": true,
+              "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "RootNode"
               },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_FairyBook_01_CloseIdle_Durin",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_FairyBook_01_CloseIdle_Durin"
             },
             {
               "$type": "SetEffectFollowPath",
               "canBeHandledOnRecover": true,
-              "DPNPNCGKIMP": "RootNode",
+              "effectPattern": "Eff_SceneObj_FairyBook_01_CloseIdle_Durin",
               "attachPoint": "RootNode",
-              "effectPattern": "Eff_SceneObj_FairyBook_01_CloseIdle_Durin"
+              "OCNMNHHOBPD": "RootNode"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "UI_Listener": {
           "$type": "ConfigAbilityModifier",
@@ -1657,7 +1663,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Close_Book": {
           "$type": "ConfigAbilityModifier",
@@ -1665,25 +1671,25 @@
           "onAdded": [
             {
               "$type": "RemoveModifier",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "modifierName": "Open_Loop_Effect"
             },
             {
               "$type": "ApplyModifier",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "modifierName": "Delay_CloseEffect"
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_MagicStorybook_Close",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_MagicStorybook_Close"
             },
             {
               "$type": "Predicated",
@@ -1723,9 +1729,10 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
+      "abilityName": "SceneObj_Level_Property_Ani_Prop_MagicStoryBook",
       "abilityMixins": [
         {
           "$type": "AttachToGadgetStateMixin",
@@ -1751,9 +1758,9 @@
           "succActions": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_MagicStorybook_Open",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_MagicStorybook_Open"
             },
             {
               "$type": "RemoveModifier",
@@ -1808,6 +1815,12 @@
                   "cfgPath": "UI/open_quest_dungeon_DurinStoryBook_03"
                 }
               ],
+              "targetPredicates": [
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "Float_Closed"
+                }
+              ],
               "failActions": [
                 {
                   "$type": "SetAnimatorInt",
@@ -1838,22 +1851,9 @@
                   ],
                   "cfgPath": "UI/open_quest_dungeon_DurinStoryBook_03"
                 }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByHasModifier",
-                  "modifierName": "Float_Closed"
-                }
               ]
             }
           ]
-        }
-      ],
-      "abilityName": "SceneObj_Level_Property_Ani_Prop_MagicStoryBook",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "UNIQUE_Storybook_UIManager"
         }
       ]
     }
@@ -1861,11 +1861,18 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "_CanBeHit",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": 1
+        }
+      ],
       "modifiers": {
         "Hit_Detect_Manager": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0,
           "onBeingHit": [
             {
               "$type": "Predicated",
@@ -1885,8 +1892,8 @@
                     },
                     {
                       "$type": "PostStoryboardEvent",
-                      "storyId": 121600000,
-                      "eventKey": "White"
+                      "eventKey": "White",
+                      "storyId": 121600000
                     }
                   ],
                   "targetPredicates": [
@@ -1908,8 +1915,8 @@
                     },
                     {
                       "$type": "PostStoryboardEvent",
-                      "storyId": 121600000,
-                      "eventKey": "Black"
+                      "eventKey": "Black",
+                      "storyId": 121600000
                     }
                   ],
                   "targetPredicates": [
@@ -1924,7 +1931,7 @@
               ],
               "targetPredicates": [
                 {
-                  "$type": "ILMHBGFOAJN",
+                  "$type": "OLEJKJFOBPF",
                   "configIdArray": [
                     10000123
                   ]
@@ -1935,7 +1942,9 @@
               "$type": "ApplyModifier",
               "modifierName": "Hit_Animation"
             }
-          ]
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Hittable_State": {
           "$type": "ConfigAbilityModifier",
@@ -1943,27 +1952,27 @@
             {
               "$type": "AttachEffect",
               "scale": 3,
-              "effectPattern": "Eff_Quest_DEgg_01",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Quest_DEgg_01"
             },
             {
               "$type": "AttachEffect",
+              "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "ModelNode"
               },
-              "scale": 1,
-              "effectPattern": "Eff_Quest_DragonEgg_Unlock",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Quest_DragonEgg_Unlock"
             },
             {
               "$type": "EnableSceneTransformByName",
               "canBeHandledOnRecover": true,
-              "setEnable": true,
               "transformNames": [
                 "CompleteEgg"
-              ]
+              ],
+              "setEnable": true
             },
             {
               "$type": "EnableSceneTransformByName",
@@ -1974,16 +1983,16 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Unlocked_State": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "_CanBeHit",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             },
             {
@@ -1992,7 +2001,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Unlock_Animation": {
           "$type": "ConfigAbilityModifier",
@@ -2006,13 +2015,13 @@
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Quest_DEgg_02",
+              "effectTempleteID": -1,
               "scale": 3,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Quest_DEgg_02"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Unlock_Look": {
           "$type": "ConfigAbilityModifier",
@@ -2027,14 +2036,14 @@
             {
               "$type": "EnableSceneTransformByName",
               "canBeHandledOnRecover": true,
-              "setEnable": true,
               "transformNames": [
                 "BrokenEgg"
-              ]
+              ],
+              "setEnable": true
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Hit_Animation": {
           "$type": "ConfigAbilityModifier",
@@ -2042,9 +2051,9 @@
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "_CanBeHit",
               "maxValue": 0,
+              "minValue": 0,
               "value": 1
             },
             {
@@ -2056,9 +2065,9 @@
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "_CanBeHit",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             },
             {
@@ -2068,9 +2077,10 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
+      "abilityName": "SceneObj_Area_MFS_Property_Ani_Prop_DEgg",
       "abilityMixins": [
         {
           "$type": "AttachToGadgetStateMixin",
@@ -2083,25 +2093,15 @@
         },
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "modifierNameSteps": [
-            "Hit_Detect_Manager"
-          ],
-          "globalValueKey": "_CanBeHit",
+          "EECIIMBIDGB": true,
           "valueSteps": [
             0.5,
             1.5
           ],
-          "DEFOFMOIAAI": true
-        }
-      ],
-      "abilityName": "SceneObj_Area_MFS_Property_Ani_Prop_DEgg",
-      "onAdded": [
-        {
-          "$type": "SetGlobalValueV2",
-          "minValue": 0,
-          "key": "_CanBeHit",
-          "maxValue": 0,
-          "value": 1
+          "globalValueKey": "_CanBeHit",
+          "modifierNameSteps": [
+            "Hit_Detect_Manager"
+          ]
         }
       ]
     }
@@ -2109,35 +2109,41 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Sit_Watcher"
+        }
+      ],
       "modifiers": {
         "Sit_Watcher": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "ChairPointWatcherMixin",
-              "IHNJOGIOBEM": [
-                {
-                  "$type": "AttachModifier",
-                  "modifierName": "Has_Sit_State"
-                }
+              "NPDNLPKDAJP": [
+                73104014
               ],
-              "NKKNEEOHNHK": [
+              "COCHNJEBMIL": [
                 {
                   "$type": "RemoveModifier",
-                  "born": {
-                    "$type": "PPLILBLAJHB",
+                  "doOffStage": {
+                    "$type": "ConfigStateCameraParam",
                     "value": false
                   },
                   "modifierName": "Has_Sit_State"
                 }
               ],
-              "EFIPOCBIFIE": [
-                73104014
+              "FKCJPDFGNGP": [
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "Has_Sit_State"
+                }
               ]
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Has_Sit_State": {
           "$type": "ConfigAbilityModifier",
@@ -2152,8 +2158,8 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_Dulindiaoxiang_Loop",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Dulindiaoxiang_Loop"
             },
             {
               "$type": "SetAnimatorInt",
@@ -2161,73 +2167,71 @@
               "value": 201
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "ModifyCameraMaxDistanceMixin",
-              "ResetToMaxOnStart": true,
               "LerpInDuration": 0.8500000238418579,
-              "MaxDistance": 15.0,
-              "lerpOutDuration": 0.8500000238418579
+              "ResetToMaxOnStart": true,
+              "LerpOutDuration": 0.8500000238418579,
+              "MaxDistance": 15.0
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         }
       },
-      "abilityName": "SceneObj_Homeworld_Ani_Interior_Common_Chair_Prop_Dulindiaoxiang_01",
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "modifierName": "Sit_Watcher"
-        }
-      ]
+      "abilityName": "SceneObj_Homeworld_Ani_Interior_Common_Chair_Prop_Dulindiaoxiang_01"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "ToyRing_Effect"
+        }
+      ],
       "modifiers": {
         "ToyRing_Effect": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_ToyRing_01_Create",
+              "effectTempleteID": -1,
               "scale": 5,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "RingPoint"
               },
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_ToyRing_01_Create"
             },
             {
               "$type": "SetEffectFollowPath",
-              "DPNPNCGKIMP": "RingPoint",
-              "effectPattern": "Eff_SceneObj_ToyRing_01_Create"
+              "effectPattern": "Eff_SceneObj_ToyRing_01_Create",
+              "OCNMNHHOBPD": "RingPoint"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
-      "abilityName": "SceneObj_Area_Fairybook_Property_Ani_Prop_CastleBlock_JumpBlockEffect",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "ToyRing_Effect"
-        }
-      ]
+      "abilityName": "SceneObj_Area_Fairybook_Property_Ani_Prop_CastleBlock_JumpBlockEffect"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Match_Hit_Listener"
+        }
+      ],
       "modifiers": {
         "Match_Hit_Listener": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0,
           "onBeingHit": [
             {
               "$type": "Predicated",
@@ -2252,7 +2256,9 @@
                 }
               ]
             }
-          ]
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Match_Lit": {
           "$type": "ConfigAbilityModifier",
@@ -2263,32 +2269,26 @@
               "transformNames": [
                 "HitBoxes"
               ],
-              "AJAANLOJBFK": true
+              "OCIBDNMMMGG": true
             },
             {
               "$type": "AttachEffect",
               "canBeHandledOnRecover": true,
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_Brickmatch_01_Fire",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Brickmatch_01_Fire"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
+      "abilityName": "SceneObj_Area_MFS_Property_Ani_Prop_SimpleBlockMatch",
       "abilityMixins": [
         {
           "$type": "AttachToGadgetStateMixin",
           "modifierName": "Match_Lit",
           "gadgetState": 201
-        }
-      ],
-      "abilityName": "SceneObj_Area_MFS_Property_Ani_Prop_SimpleBlockMatch",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Match_Hit_Listener"
         }
       ]
     }
@@ -2296,27 +2296,69 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "ChangeTag",
+          "tag": "Is_Building_Block",
+          "isAdd": true
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "Follow_Anim_Control",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": 1
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "Follow_State_GV",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": 0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "Is_ToyBrick_Ready",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": 1
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "ToyRing_Visable_Handler"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "ToyBrick_Init"
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "OnKill_ColorBlend"
+        }
+      ],
       "modifiers": {
         "OnKill_ColorBlend": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "ShaderStateMachineSwitchMixin",
-              "MGFPCLPKIMI": 3.0
+              "GPKIBLPALDJ": 3.0
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "ToyBrick_Init": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "SetMaterialParamFloatByTransform",
-              "lerpCurveIndex": 1,
-              "value": 1,
               "patternName": "_DitherAlpha",
-              "matName": "_ModelMat"
+              "matName": "_ModelMat",
+              "lerpCurveIndex": 1,
+              "value": 1
             },
             {
               "$type": "FireEffect",
@@ -2327,9 +2369,9 @@
                   "key": "SGV_IS_TNT_Block"
                 }
               ],
-              "effectPattern": "Eff_SceneObj_BrickBomb_Creat",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_BrickBomb_Creat"
             },
             {
               "$type": "EnableSceneTransformByName",
@@ -2339,28 +2381,28 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ToyRing_Visable_Handler": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "modifierNameSteps": [
-                "ToyRing_Invisable",
-                "ToyRing_Visable"
-              ],
-              "DEFOFMOIAAI": true,
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5
               ],
+              "modifierNameSteps": [
+                "ToyRing_Invisable",
+                "ToyRing_Visable"
+              ],
+              "EECIIMBIDGB": true,
               "globalValueKey": "ToyRing_Visable_Control"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "ToyRing_Invisable": {
           "$type": "ConfigAbilityModifier",
@@ -2374,24 +2416,24 @@
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_ToyRing_01_Create",
+              "effectTempleteID": -1,
               "scale": "SGV_ToyRing_Scale",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
-                "attachPointName": "EffPoint",
-                "attachPointTargetType": "Caster"
+                "attachPointTargetType": "Caster",
+                "attachPointName": "EffPoint"
               },
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_ToyRing_01_Create"
             },
             {
               "$type": "SetEffectFollowPath",
-              "DPNPNCGKIMP": "EffPoint",
-              "effectPattern": "Eff_SceneObj_ToyRing_01_Create"
+              "effectPattern": "Eff_SceneObj_ToyRing_01_Create",
+              "OCNMNHHOBPD": "EffPoint"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ToyRing_Visable": {
           "$type": "ConfigAbilityModifier",
@@ -2399,52 +2441,52 @@
             {
               "$type": "EnableSceneTransformByName",
               "canBeHandledOnRecover": true,
-              "setEnable": true,
               "transformNames": [
                 "ToyRingModel"
-              ]
+              ],
+              "setEnable": true
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_ToyRing_01_Create",
+              "effectTempleteID": -1,
               "scale": "SGV_ToyRing_Scale",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
-                "attachPointName": "EffPoint",
-                "attachPointTargetType": "Caster"
+                "attachPointTargetType": "Caster",
+                "attachPointName": "EffPoint"
               },
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_ToyRing_01_Create"
             },
             {
               "$type": "SetEffectFollowPath",
-              "DPNPNCGKIMP": "EffPoint",
-              "effectPattern": "Eff_SceneObj_ToyRing_01_Create"
+              "effectPattern": "Eff_SceneObj_ToyRing_01_Create",
+              "OCNMNHHOBPD": "EffPoint"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "State_0": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "ToyRing_Visable_Control",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             },
             {
               "$type": "EnableSceneTransformByName",
-              "setEnable": true,
               "transformNames": [
                 "Collider"
-              ]
+              ],
+              "setEnable": true
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "State_201": {
           "$type": "ConfigAbilityModifier",
@@ -2456,67 +2498,67 @@
             },
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "ToyRing_Visable_Control",
               "maxValue": 0,
+              "minValue": 0,
               "value": 1
             },
             {
               "$type": "EnableSceneTransformByName",
-              "setEnable": true,
               "transformNames": [
                 "Collider"
-              ]
+              ],
+              "setEnable": true
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "modifierNameSteps": [
-                "Empty",
-                "Active_Gadget"
-              ],
-              "DEFOFMOIAAI": true,
               "valueSteps": [
                 -0.5,
                 0.5,
                 100000000
               ],
+              "modifierNameSteps": [
+                "Empty",
+                "Active_Gadget"
+              ],
+              "EECIIMBIDGB": true,
               "globalValueKey": "SGV_ToyBrick_Region"
             },
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "modifierNameSteps": [
-                "FollowMove_Param_SP_Override"
-              ],
-              "DEFOFMOIAAI": true,
               "valueSteps": [
                 0.5,
                 1.5
               ],
+              "modifierNameSteps": [
+                "FollowMove_Param_SP_Override"
+              ],
+              "EECIIMBIDGB": true,
               "globalValueKey": "Is_Auto_Joint"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "FollowMove_Param_SP_Override": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "FollowMoveParamOverrideMixin",
-              "CIFADBDOAFI": 999,
-              "JLBCKKLJKEF": 999,
-              "PLGIPDCMDLG": [
+              "NCCMGACIJOH": 999,
+              "BIMJKCPHEND": 999,
+              "DOICEGCAHMJ": 0,
+              "DNJILHJCMKM": [
                 "speed",
                 "accSpeed",
                 "maxSpeed"
-              ],
-              "NFHNGOHFHHB": 0
+              ]
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Active_Gadget": {
           "$type": "ConfigAbilityModifier",
@@ -2533,29 +2575,29 @@
               "isAdd": true
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "SubTagScanEntityMixin",
               "tag": "Activity4_8_MainTag",
-              "MBDANNCNLFN": "Building_Blocks_Base"
+              "HFLGBIALBIO": "Building_Blocks_Base"
             },
             {
               "$type": "SubTagScanEntityMixin",
               "tag": "Activity4_8_ToyBrick_Target",
-              "MBDANNCNLFN": "Building_Blocks_Change"
+              "HFLGBIALBIO": "Building_Blocks_Change"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "State_202": {
           "$type": "ConfigAbilityModifier",
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "AimGadget_Alive",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             }
           ],
@@ -2568,9 +2610,9 @@
             {
               "$type": "SetGlobalValueV2",
               "target": "Team",
-              "minValue": 0,
               "key": "AVATAR_Building_Block_Shoot_Energy",
               "maxValue": 0,
+              "minValue": 0,
               "value": 100
             },
             {
@@ -2579,9 +2621,9 @@
             },
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "ToyRing_Visable_Control",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             },
             {
@@ -2591,17 +2633,9 @@
               ]
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "modifierNameSteps": [
-                "Empty",
-                "Start_Follow_Avatar",
-                "Start_Follow_AimGadget",
-                "Start_Temp_Follow_Target"
-              ],
-              "DEFOFMOIAAI": true,
               "valueSteps": [
                 -0.5,
                 0.5,
@@ -2609,15 +2643,23 @@
                 2.5,
                 3.5
               ],
+              "modifierNameSteps": [
+                "Empty",
+                "Start_Follow_Avatar",
+                "Start_Follow_AimGadget",
+                "Start_Temp_Follow_Target"
+              ],
+              "EECIIMBIDGB": true,
               "globalValueKey": "Follow_State_GV"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Empty": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "animParam_1": {
           "$type": "ConfigAbilityModifier",
@@ -2625,8 +2667,8 @@
             {
               "$type": "SetAnimatorInt",
               "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "intID": "Follow_State",
@@ -2634,7 +2676,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "animParam_2": {
           "$type": "ConfigAbilityModifier",
@@ -2642,8 +2684,8 @@
             {
               "$type": "SetAnimatorInt",
               "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "intID": "Follow_State",
@@ -2651,16 +2693,16 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Start_Follow_Avatar": {
           "$type": "ConfigAbilityModifier",
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "Follow_Anim_Control",
               "maxValue": 0,
+              "minValue": 0,
               "value": 1
             }
           ],
@@ -2669,8 +2711,8 @@
               "$type": "SetTargetToTargetKey",
               "target": "Target",
               "otherTargets": {
-                "$type": "GENFIIMMOOJ",
-                "NHIIICIJKPD": "Team",
+                "$type": "IJIALHOBAAE",
+                "INACGKDCGHP": "Team",
                 "targetKey": "BB_FollowAvatar_Gadget_Runtime_Id"
               },
               "targetKey": "FollowRuntimeID"
@@ -2679,8 +2721,8 @@
               "$type": "TriggerAbility",
               "target": "Target",
               "otherTargets": {
-                "$type": "GENFIIMMOOJ",
-                "NHIIICIJKPD": "Team",
+                "$type": "IJIALHOBAAE",
+                "INACGKDCGHP": "Team",
                 "targetKey": "BB_FollowAvatar_Gadget_Runtime_Id"
               },
               "abilityName": "V4_8_FairyBook_ToyBrick_FollowMove_Logic_Gadget_PartControl_01"
@@ -2691,46 +2733,46 @@
             },
             {
               "$type": "AttachEffect",
+              "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "ModelScale"
               },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_BasicBrick_01_Frame",
-              "effectTempleteID": -1
-            },
-            {
-              "$type": "SetEffectFollowPath",
-              "DPNPNCGKIMP": "ModelScale",
+              "effectTempleteID": -1,
               "effectPattern": "Eff_SceneObj_BasicBrick_01_Frame"
             },
             {
+              "$type": "SetEffectFollowPath",
+              "effectPattern": "Eff_SceneObj_BasicBrick_01_Frame",
+              "OCNMNHHOBPD": "ModelScale"
+            },
+            {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "Temp_Joint_SPView_GV",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "modifierNameSteps": [
-                "animParam_1",
-                "animParam_2"
-              ],
-              "DEFOFMOIAAI": true,
               "valueSteps": [
                 0.5,
                 1.5,
                 2.5
               ],
+              "modifierNameSteps": [
+                "animParam_1",
+                "animParam_2"
+              ],
+              "EECIIMBIDGB": true,
               "globalValueKey": "Follow_Anim_Control"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Start_Follow_AimGadget": {
           "$type": "ConfigAbilityModifier",
@@ -2744,38 +2786,38 @@
               "$type": "SetTargetToTargetKey",
               "target": "Target",
               "otherTargets": {
-                "$type": "GENFIIMMOOJ",
-                "NHIIICIJKPD": "Team",
+                "$type": "IJIALHOBAAE",
+                "INACGKDCGHP": "Team",
                 "targetKey": "BB_FollowAvatarAim_Gadget_Runtime_Id"
               },
               "targetKey": "FollowRuntimeID"
             },
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "Temp_Joint_SPView_GV",
               "maxValue": 0,
+              "minValue": 0,
               "value": 1
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "FollowMoveParamOverrideMixin",
-              "attachPoint": "AttachPoint",
-              "PLGIPDCMDLG": [
-                "offset",
-                "attachPoint"
-              ],
               "offset": {
                 "$type": "DynamicFloatVector",
-                "x": 0,
                 "z": 0,
-                "y": 0
-              }
+                "y": 0,
+                "x": 0
+              },
+              "attachPoint": "AttachPoint",
+              "DNJILHJCMKM": [
+                "offset",
+                "attachPoint"
+              ]
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Start_Temp_Follow_Target": {
           "$type": "ConfigAbilityModifier",
@@ -2791,24 +2833,23 @@
             },
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "Temp_Joint_SPView_GV",
               "maxValue": 0,
+              "minValue": 0,
               "value": 1
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "FollowMoveParamOverrideMixin",
               "attachPoint": "AttachPoint",
-              "PLGIPDCMDLG": [
+              "DNJILHJCMKM": [
                 "attachPoint"
               ]
             },
             {
               "$type": "SwitchTargetFollowMoveMixin",
-              "LDHJGPHAJCN": [
+              "OHCKFBDJLIJ": [
                 {
                   "$type": "ApplyModifier",
                   "target": "Team",
@@ -2817,7 +2858,8 @@
               ]
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Trigger_Joint_Audio": {
           "$type": "ConfigAbilityModifier",
@@ -2834,45 +2876,45 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Temp_Joint_SPView_Controller": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "modifierNameSteps": [
-                "SPView_Off",
-                "SPView_On"
-              ],
-              "DEFOFMOIAAI": true,
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5
               ],
+              "modifierNameSteps": [
+                "SPView_Off",
+                "SPView_On"
+              ],
+              "EECIIMBIDGB": true,
               "globalValueKey": "Temp_Joint_SPView_GV"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "SPView_Off": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "SPView_On": {
           "$type": "ConfigAbilityModifier",
           "onRemoved": [
             {
               "$type": "SetMaterialParamFloatByTransform",
-              "lerpCurveIndex": 1,
-              "useCurve": true,
-              "value": 1,
               "patternName": "_DitherAlpha",
               "lerpTime": 0.20000000298023224,
-              "matName": "_ModelMat"
+              "matName": "_ModelMat",
+              "lerpCurveIndex": 1,
+              "useCurve": true,
+              "value": 1
             },
             {
               "$type": "EnableSceneTransformByName",
@@ -2885,28 +2927,28 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_Brick_01_GuidePoint",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Brick_01_GuidePoint"
             },
             {
               "$type": "SetMaterialParamFloatByTransform",
-              "lerpCurveIndex": 1,
-              "useCurve": true,
-              "value": 0.75,
               "patternName": "_DitherAlpha",
               "lerpTime": 0.20000000298023224,
-              "matName": "_ModelMat"
+              "matName": "_ModelMat",
+              "lerpCurveIndex": 1,
+              "useCurve": true,
+              "value": 0.75
             },
             {
               "$type": "EnableSceneTransformByName",
-              "setEnable": true,
               "transformNames": [
                 "OutLine"
-              ]
+              ],
+              "setEnable": true
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "State_203": {
           "$type": "ConfigAbilityModifier",
@@ -2941,7 +2983,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "State_203_Manual_Joint": {
           "$type": "ConfigAbilityModifier",
@@ -2951,17 +2993,17 @@
               "modifierName": "UNIQUE_Check_Distance_to_FollowTarget_New"
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "FollowMoveParamOverrideMixin",
               "attachPoint": "AttachPoint",
-              "PLGIPDCMDLG": [
+              "DNJILHJCMKM": [
                 "attachPoint"
               ]
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "State_203_Auto_Joint": {
           "$type": "ConfigAbilityModifier",
@@ -2971,134 +3013,47 @@
               "modifierName": "UNIQUE_Check_Distance_to_FollowTarget_New"
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "FollowMoveParamOverrideMixin",
-              "CIFADBDOAFI": 999,
+              "NCCMGACIJOH": 999,
               "attachPoint": "AttachPoint",
-              "JLBCKKLJKEF": 999,
-              "PLGIPDCMDLG": [
+              "BIMJKCPHEND": 999,
+              "DOICEGCAHMJ": 0,
+              "DNJILHJCMKM": [
                 "attachPoint",
                 "speed",
                 "accSpeed",
                 "maxSpeed"
-              ],
-              "NFHNGOHFHHB": 0
+              ]
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "State_204": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "ToyRing_Visable_Control",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             },
             {
               "$type": "EnableSceneTransformByName",
-              "setEnable": true,
               "transformNames": [
                 "Collider"
-              ]
+              ],
+              "setEnable": true
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Check_Distance_to_FollowAvatar": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 0.1,
-          "onAdded": [
-            {
-              "$type": "Predicated",
-              "target": "Target",
-              "otherTargets": {
-                "$type": "GENFIIMMOOJ",
-                "targetKey": "FollowRuntimeID"
-              },
-              "successActions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "minValue": 0,
-                  "key": "Follow_Anim_Control",
-                  "maxValue": 0,
-                  "value": 2
-                },
-                {
-                  "$type": "AttachModifier",
-                  "modifierName": "Follow_Avatar_Override_Param_NearBy"
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "Predicated",
-                  "target": "Target",
-                  "otherTargets": {
-                    "$type": "GENFIIMMOOJ",
-                    "targetKey": "FollowRuntimeID"
-                  },
-                  "successActions": [
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "minValue": 0,
-                      "key": "Follow_Anim_Control",
-                      "maxValue": 0,
-                      "value": 1
-                    },
-                    {
-                      "$type": "SetAnimatorFloat",
-                      "floatID": "FS_Speed",
-                      "value": 0.6
-                    },
-                    {
-                      "$type": "AttachModifier",
-                      "modifierName": "Follow_Avatar_Override_Param_MidWay"
-                    }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "minValue": 0,
-                      "key": "Follow_Anim_Control",
-                      "maxValue": 0,
-                      "value": 1
-                    },
-                    {
-                      "$type": "SetAnimatorFloat",
-                      "floatID": "FS_Speed",
-                      "value": 1
-                    },
-                    {
-                      "$type": "AttachModifier",
-                      "modifierName": "Follow_Avatar_Override_Param_FarAway"
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetPositionToSelfPosition",
-                      "logic": "LesserOrEqual",
-                      "compareType": "XYZ",
-                      "value": 7
-                    }
-                  ]
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "logic": "LesserOrEqual",
-                  "compareType": "XYZ",
-                  "value": 2
-                }
-              ]
-            }
-          ],
-          "elementDurability": 100,
           "onThinkInterval": [
             {
               "$type": "Predicated",
@@ -3119,15 +3074,15 @@
                   "$type": "Predicated",
                   "target": "Target",
                   "otherTargets": {
-                    "$type": "GENFIIMMOOJ",
+                    "$type": "IJIALHOBAAE",
                     "targetKey": "FollowRuntimeID"
                   },
                   "successActions": [
                     {
                       "$type": "SetGlobalValueV2",
-                      "minValue": 0,
                       "key": "Follow_Anim_Control",
                       "maxValue": 0,
+                      "minValue": 0,
                       "value": 2
                     }
                   ],
@@ -3143,121 +3098,206 @@
               ]
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "onAdded": [
+            {
+              "$type": "Predicated",
+              "target": "Target",
+              "otherTargets": {
+                "$type": "IJIALHOBAAE",
+                "targetKey": "FollowRuntimeID"
+              },
+              "successActions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "Follow_Anim_Control",
+                  "maxValue": 0,
+                  "minValue": 0,
+                  "value": 2
+                },
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "Follow_Avatar_Override_Param_NearBy"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "logic": "LesserOrEqual",
+                  "compareType": "XYZ",
+                  "value": 2
+                }
+              ],
+              "failActions": [
+                {
+                  "$type": "Predicated",
+                  "target": "Target",
+                  "otherTargets": {
+                    "$type": "IJIALHOBAAE",
+                    "targetKey": "FollowRuntimeID"
+                  },
+                  "successActions": [
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "key": "Follow_Anim_Control",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": 1
+                    },
+                    {
+                      "$type": "SetAnimatorFloat",
+                      "value": 0.6,
+                      "floatID": "FS_Speed"
+                    },
+                    {
+                      "$type": "AttachModifier",
+                      "modifierName": "Follow_Avatar_Override_Param_MidWay"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetPositionToSelfPosition",
+                      "logic": "LesserOrEqual",
+                      "compareType": "XYZ",
+                      "value": 7
+                    }
+                  ],
+                  "failActions": [
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "key": "Follow_Anim_Control",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": 1
+                    },
+                    {
+                      "$type": "SetAnimatorFloat",
+                      "value": 1,
+                      "floatID": "FS_Speed"
+                    },
+                    {
+                      "$type": "AttachModifier",
+                      "modifierName": "Follow_Avatar_Override_Param_FarAway"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 0.1,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Follow_Avatar_Override_Param_NearBy": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "SetEntityScaleMixin",
-              "JHDJEICCLMG": 0.15,
-              "LCDHELKGFJC": 0.15,
-              "namedTransform": "ModelScale",
-              "scale": "SGV_Follow_Scale"
+              "FMGIMBEGPNL": 0.15,
+              "scale": "SGV_Follow_Scale",
+              "OLIKDIHKCDA": 0.15,
+              "namedTransform": "ModelScale"
             },
             {
               "$type": "FollowMoveParamOverrideMixin",
-              "CIFADBDOAFI": 5,
+              "offset": {
+                "$type": "DynamicFloatVector",
+                "z": 0,
+                "y": 0,
+                "x": 0
+              },
+              "NCCMGACIJOH": 5,
               "attachPoint": "AttachPoint",
-              "JLBCKKLJKEF": 7,
-              "PLGIPDCMDLG": [
+              "BIMJKCPHEND": 7,
+              "DOICEGCAHMJ": 1,
+              "DNJILHJCMKM": [
                 "attachPoint",
                 "offset",
                 "speed",
                 "accSpeed",
                 "maxSpeed"
-              ],
-              "NFHNGOHFHHB": 1,
-              "offset": {
-                "$type": "DynamicFloatVector",
-                "x": 0,
-                "z": 0,
-                "y": 0
-              }
+              ]
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Follow_Avatar_Override_Param_MidWay": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "SetEntityScaleMixin",
-              "JHDJEICCLMG": 0.15,
-              "LCDHELKGFJC": 0.3,
-              "namedTransform": "ModelScale",
-              "scale": "SGV_Follow_Scale"
+              "FMGIMBEGPNL": 0.15,
+              "scale": "SGV_Follow_Scale",
+              "OLIKDIHKCDA": 0.3,
+              "namedTransform": "ModelScale"
             },
             {
               "$type": "FollowMoveParamOverrideMixin",
-              "CIFADBDOAFI": 12,
+              "offset": {
+                "$type": "DynamicFloatVector",
+                "z": 0,
+                "y": 0,
+                "x": 0
+              },
+              "NCCMGACIJOH": 12,
               "attachPoint": "AttachPoint",
-              "JLBCKKLJKEF": 18,
-              "PLGIPDCMDLG": [
+              "BIMJKCPHEND": 18,
+              "DOICEGCAHMJ": 2,
+              "DNJILHJCMKM": [
                 "attachPoint",
                 "offset",
                 "speed",
                 "accSpeed",
                 "maxSpeed"
-              ],
-              "NFHNGOHFHHB": 2,
-              "offset": {
-                "$type": "DynamicFloatVector",
-                "x": 0,
-                "z": 0,
-                "y": 0
-              }
+              ]
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Follow_Avatar_Override_Param_FarAway": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "SetEntityScaleMixin",
-              "JHDJEICCLMG": 0.15,
-              "LCDHELKGFJC": 0.45,
-              "namedTransform": "ModelScale",
-              "scale": "SGV_Follow_Scale"
+              "FMGIMBEGPNL": 0.15,
+              "scale": "SGV_Follow_Scale",
+              "OLIKDIHKCDA": 0.45,
+              "namedTransform": "ModelScale"
             },
             {
               "$type": "FollowMoveParamOverrideMixin",
-              "CIFADBDOAFI": 16,
+              "offset": {
+                "$type": "DynamicFloatVector",
+                "z": 0,
+                "y": 0,
+                "x": 0
+              },
+              "NCCMGACIJOH": 16,
               "attachPoint": "AttachPoint",
-              "JLBCKKLJKEF": 22,
-              "PLGIPDCMDLG": [
+              "BIMJKCPHEND": 22,
+              "DOICEGCAHMJ": 2,
+              "DNJILHJCMKM": [
                 "attachPoint",
                 "offset",
                 "speed",
                 "accSpeed",
                 "maxSpeed"
-              ],
-              "NFHNGOHFHHB": 2,
-              "offset": {
-                "$type": "DynamicFloatVector",
-                "x": 0,
-                "z": 0,
-                "y": 0
-              }
+              ]
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "UNIQUE_Check_Distance_to_FollowTarget_New": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 0.2,
-          "elementDurability": 100,
           "isUnique": true,
           "onThinkInterval": [
             {
               "$type": "Predicated",
               "target": "Target",
               "otherTargets": {
-                "$type": "GENFIIMMOOJ",
+                "$type": "IJIALHOBAAE",
                 "targetKey": "FollowRuntimeID"
               },
               "successActions": [
@@ -3265,7 +3305,7 @@
                   "$type": "ServerLuaCall",
                   "target": "Target",
                   "otherTargets": {
-                    "$type": "GENFIIMMOOJ",
+                    "$type": "IJIALHOBAAE",
                     "targetKey": "FollowRuntimeID"
                   },
                   "predicates": [
@@ -3276,17 +3316,17 @@
                       "key": "SGV_IS_TNT_Block"
                     }
                   ],
-                  "param1": 0,
-                  "param2": 0,
                   "funcName": "SLC_Block_Joint",
-                  "param3": 0,
-                  "luaCallType": "FromGroup"
+                  "param2": 0,
+                  "luaCallType": "FromGroup",
+                  "param1": 0,
+                  "param3": 0
                 },
                 {
                   "$type": "ServerLuaCall",
                   "target": "Target",
                   "otherTargets": {
-                    "$type": "GENFIIMMOOJ",
+                    "$type": "IJIALHOBAAE",
                     "targetKey": "FollowRuntimeID"
                   },
                   "predicates": [
@@ -3303,17 +3343,17 @@
                       "key": "SGV_IS_TNT_Block_DragonDungeon"
                     }
                   ],
-                  "param1": 0,
-                  "param2": 0,
                   "funcName": "SLC_Block_Joint",
-                  "param3": 0,
-                  "luaCallType": "FromGroup"
+                  "param2": 0,
+                  "luaCallType": "FromGroup",
+                  "param1": 0,
+                  "param3": 0
                 },
                 {
                   "$type": "ApplyModifier",
                   "otherTargets": {
-                    "$type": "FODOKCBNJJH",
-                    "FJBNBOOHNBG": 0
+                    "$type": "MFHEBHIIHDH",
+                    "FFJOOAGOGFE": 0
                   },
                   "predicates": [
                     {
@@ -3367,7 +3407,9 @@
               ]
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "thinkInterval": 0.2,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "TNT_Settled_FromBrickPoint": {
           "$type": "ConfigAbilityModifier",
@@ -3375,28 +3417,23 @@
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "_Ability_DragonHead_TNTsettled",
               "maxValue": 0,
+              "minValue": 0,
               "value": 1
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
-      "ANHJPOLNHIG": [
+      "CELKHCPEMFI": [
         "SGV_Follow_OffsetY",
         "SGV_Follow_Scale",
         "SGV_TarDistance_Check_Value",
         "SGV_ToyRing_Scale"
       ],
-      "onKill": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "OnKill_ColorBlend"
-        }
-      ],
+      "abilityName": "V4_8_FairyBook_BasicBrick_Common_01_New",
       "abilityMixins": [
         {
           "$type": "AttachToGadgetStateMixin",
@@ -3422,715 +3459,12 @@
           "modifierName": "State_204",
           "gadgetState": 204
         }
-      ],
-      "abilityName": "V4_8_FairyBook_BasicBrick_Common_01_New",
-      "onAdded": [
-        {
-          "$type": "ChangeTag",
-          "tag": "Is_Building_Block",
-          "isAdd": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "minValue": 0,
-          "key": "Follow_Anim_Control",
-          "maxValue": 0,
-          "value": 1
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "minValue": 0,
-          "key": "Follow_State_GV",
-          "maxValue": 0,
-          "value": 0
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "minValue": 0,
-          "key": "Is_ToyBrick_Ready",
-          "maxValue": 0,
-          "value": 1
-        },
-        {
-          "$type": "AttachModifier",
-          "modifierName": "ToyRing_Visable_Handler"
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "ToyBrick_Init"
-        }
       ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "Manager": {
-          "$type": "ConfigAbilityModifier",
-          "thinkInterval": 0.05,
-          "onAdded": [
-            {
-              "$type": "TriggerThinkInterval"
-            }
-          ],
-          "elementDurability": 100,
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect01"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                0.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect02"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                1.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect03"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                2.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect04"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                3.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect05"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                4.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect06"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                5.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect07"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                6.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect08"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                7.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect09"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                8.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect10"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                9.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect11"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                10.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect12"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                11.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect13"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                12.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect14"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                13.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect15"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                14.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect16"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                15.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect17"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                16.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect18"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                17.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect19"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                18.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Effect20"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                19.5,
-                99999.5
-              ],
-              "globalValueKey": "GV_Floor",
-              "defaultGlobalValueOnCreate": 0
-            }
-          ],
-          "onThinkInterval": [
-            {
-              "$type": "AddGlobalValueV2",
-              "minValue": 0,
-              "key": "GV_Floor",
-              "value": 1,
-              "useLimitRange": true,
-              "maxValue": 30
-            }
-          ],
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect01": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point01"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect02": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point02"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect03": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point03"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect04": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point04"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect05": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point05"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect06": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point06"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect07": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point07"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect08": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point08"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect09": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point09"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect10": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point10"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect11": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point11"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect12": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point12"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect13": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point13"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect14": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point14"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect15": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point15"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect16": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point16"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect17": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point17"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect18": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point18"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect19": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point19"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Effect20": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Point20"
-              },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        }
-      },
-      "abilityName": "SceneObj_Area_MFS_Property_Ani_Prop_ES_Step_01",
       "onAdded": [
         {
           "$type": "ApplyModifier",
@@ -4140,7 +3474,673 @@
           "$type": "TriggerAudioV2",
           "pattern": "v6_2_Dulin_VoidSpace_StairsAppear"
         }
-      ]
+      ],
+      "modifiers": {
+        "Manager": {
+          "$type": "ConfigAbilityModifier",
+          "onThinkInterval": [
+            {
+              "$type": "AddGlobalValueV2",
+              "useLimitRange": true,
+              "maxValue": 30,
+              "value": 1,
+              "key": "GV_Floor",
+              "minValue": 0
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect01"
+              ],
+              "valueSteps": [
+                0.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect02"
+              ],
+              "valueSteps": [
+                1.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect03"
+              ],
+              "valueSteps": [
+                2.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect04"
+              ],
+              "valueSteps": [
+                3.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect05"
+              ],
+              "valueSteps": [
+                4.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect06"
+              ],
+              "valueSteps": [
+                5.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect07"
+              ],
+              "valueSteps": [
+                6.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect08"
+              ],
+              "valueSteps": [
+                7.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect09"
+              ],
+              "valueSteps": [
+                8.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect10"
+              ],
+              "valueSteps": [
+                9.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect11"
+              ],
+              "valueSteps": [
+                10.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect12"
+              ],
+              "valueSteps": [
+                11.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect13"
+              ],
+              "valueSteps": [
+                12.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect14"
+              ],
+              "valueSteps": [
+                13.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect15"
+              ],
+              "valueSteps": [
+                14.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect16"
+              ],
+              "valueSteps": [
+                15.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect17"
+              ],
+              "valueSteps": [
+                16.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect18"
+              ],
+              "valueSteps": [
+                17.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect19"
+              ],
+              "valueSteps": [
+                18.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Effect20"
+              ],
+              "valueSteps": [
+                19.5,
+                99999.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_Floor"
+            }
+          ],
+          "thinkInterval": 0.05,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect01": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point01"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect02": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point02"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect03": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point03"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect04": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point04"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect05": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point05"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect06": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point06"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect07": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point07"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect08": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point08"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect09": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point09"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect10": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point10"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect11": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point11"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect12": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point12"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect13": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point13"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect14": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point14"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect15": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point15"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect16": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point16"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect17": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point17"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect18": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point18"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect19": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point19"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_01"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Effect20": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "canBeHandledOnRecover": true,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Point20"
+              },
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Stages_MFS_ES_Step_02"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        }
+      },
+      "abilityName": "SceneObj_Area_MFS_Property_Ani_Prop_ES_Step_01"
     }
   },
   {
@@ -4152,24 +4152,24 @@
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_FloatingBlocks_Creat_Audio",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_FloatingBlocks_Creat_Audio"
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "SetTrampolineAbilityMixin",
               "abilityName": "Avatar_Trampoline_Jump_Controller_FloatingBlock",
-              "BFHJCBIKEGH": false
+              "HOLEFAMIOEP": false
             },
             {
               "$type": "ChangeColliderTagMixin",
               "transName": "Collider"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "HideAndKillself": {
           "$type": "ConfigAbilityModifier",
@@ -4185,27 +4185,28 @@
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_FloatingBlocks_Creat_Audio",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_FloatingBlocks_Creat_Audio"
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "ShaderStateMachineSwitchMixin",
-              "MGLMGICCHHK": "Default",
-              "IKJPMDJLPLP": 1
+              "BGOJEEJGDLD": 1,
+              "BCBNIPCDGCC": "Default"
             },
             {
               "$type": "ChangeColliderTagMixin",
-              "transName": "Collider",
-              "tag": "Airwall"
+              "tag": "Airwall",
+              "transName": "Collider"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         }
       },
+      "abilityName": "FairyBook_FloatingBlocks_JumpPlatform_PlatformMove_New",
       "abilityMixins": [
         {
           "$type": "AttachToGadgetStateMixin",
@@ -4216,8 +4217,7 @@
           "modifierName": "HideAndKillself",
           "gadgetState": 202
         }
-      ],
-      "abilityName": "FairyBook_FloatingBlocks_JumpPlatform_PlatformMove_New"
+      ]
     }
   }
 ]

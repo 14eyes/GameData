@@ -160,11 +160,13 @@ end
 function Quest7005:OnSubStart700502(arg1)
     print("OnSubStart700502")
     this:NpcCreateWithNpcTrigger(npcs.Npc16646.id, 0, 20, 700502)
+    this:DeployRangeStoryByQuest(110700520, 20353, {x = 9393, y = 372, z = 6550}, 220, 250)
 end
 
 function Quest7005:OnSubFinish700502(arg1)
     print("OnSubFinish700502")
     this:NpcDestroyImmediately(20353, npcs.Npc16646.alias)
+    this:CancelRangeStoryByQuest(110700520)
 end
 
 function Quest7005:OnSubFailed700502(arg1)

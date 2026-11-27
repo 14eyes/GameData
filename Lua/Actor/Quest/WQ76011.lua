@@ -23,7 +23,6 @@ end
 
 function Quest76011:OnSubStartHandlerBuild()
     self.subStartHandlers = {
-        ["7601112"] = self.OnSubStart7601112,
         ["7601101"] = self.OnSubStart7601101,
         ["7601102"] = self.OnSubStart7601102,
         ["7601103"] = self.OnSubStart7601103,
@@ -42,13 +41,13 @@ function Quest76011:OnSubStartHandlerBuild()
         ["7601116"] = self.OnSubStart7601116,
         ["7601111"] = self.OnSubStart7601111,
         ["7601119"] = self.OnSubStart7601119,
-        ["7601120"] = self.OnSubStart7601120
+        ["7601120"] = self.OnSubStart7601120,
+        ["7601112"] = self.OnSubStart7601112
     }
 end
 
 function Quest76011:OnSubFinishHandlerBuild()
     self.subFinishHandlers = {
-        ["7601112"] = self.OnSubFinish7601112,
         ["7601101"] = self.OnSubFinish7601101,
         ["7601102"] = self.OnSubFinish7601102,
         ["7601103"] = self.OnSubFinish7601103,
@@ -67,12 +66,18 @@ function Quest76011:OnSubFinishHandlerBuild()
         ["7601116"] = self.OnSubFinish7601116,
         ["7601111"] = self.OnSubFinish7601111,
         ["7601119"] = self.OnSubFinish7601119,
-        ["7601120"] = self.OnSubFinish7601120
+        ["7601120"] = self.OnSubFinish7601120,
+        ["7601112"] = self.OnSubFinish7601112
     }
 end
 
 function Quest76011:OnSubFailedHandlerBuild()
-    self.subFailedHandlers = {}
+    self.subFailedHandlers = {
+        ["7601105"] = self.OnSubFailed7601105,
+        ["7601106"] = self.OnSubFailed7601106,
+        ["7601118"] = self.OnSubFailed7601118,
+        ["7601107"] = self.OnSubFailed7601107
+    }
 end
 
 function Quest76011:Start()
@@ -98,16 +103,25 @@ end
 function Quest76011:OnMainPaused(arg1)
     print("OnMainPaused")
     this:ClearNarratorTask()
-    this:ActorDestroy("Q7601109Trigger")
-    this:ActorDestroy("Q7601111Trigger")
-    this:ActorDestroy("Q7601115Trigger")
+    this:ActorDestroy("Q7601109Trigger", 0)
+    this:ActorDestroy("Q7601111Trigger", 0)
+    this:ActorDestroy("Q7601115Trigger", 0)
 end
 
-function Quest76011:ActorDestroy(arg1)
-    local actor = actorMgr:GetActor(arg1)
-    if actor ~= nil then
-        actor:DestroySelf()
-        return
+function Quest76011:ActorDestroy(arg1, arg2)
+    if arg2 == nil or arg2 == 0 then
+        local actor = actorMgr:GetActor(arg1)
+        if actor ~= nil then
+            actor:DestroySelf()
+            return
+        end
+    else
+        local str = arg1 .. tostring(arg2)
+        local actor = actorMgr:GetActor(str)
+        if actor ~= nil then
+            actor:DestroySelf()
+            return
+        end
     end
 end
 
@@ -148,14 +162,6 @@ function Quest76011:NpcDestroyWithBlackscreen(arg1, arg2)
     globalActor:ShowBlackScreen(0.5, 1, 0.5, function(arg1_2)
         this:DestroyQuestNpcActor(arg2, arg1)
     end, nil, nil, "", false, true)
-end
-
-function Quest76011:OnSubStart7601112(arg1)
-    print("OnSubStart7601112")
-end
-
-function Quest76011:OnSubFinish7601112(arg1)
-    print("OnSubFinish7601112")
 end
 
 function Quest76011:OnSubStart7601101(arg1)
@@ -224,6 +230,11 @@ function Quest76011:OnSubFinish7601105(arg1)
     this:LightNotifyTo(npcs.Npc7108.alias, 0, true)
 end
 
+function Quest76011:OnSubFailed7601105(arg1)
+    print("OnSubFailed7601105")
+    this:RecycleAllRes()
+end
+
 function Quest76011:OnSubStart7601106(arg1)
     print("OnSubStart7601106")
     this:DailyNpcSafeHideSelf(npcs.Npc7109.alias, true, 1)
@@ -231,6 +242,11 @@ end
 
 function Quest76011:OnSubFinish7601106(arg1)
     print("OnSubFinish7601106")
+end
+
+function Quest76011:OnSubFailed7601106(arg1)
+    print("OnSubFailed7601106")
+    this:RecycleAllRes()
 end
 
 function Quest76011:OnSubStart7601118(arg1)
@@ -244,6 +260,11 @@ function Quest76011:OnSubFinish7601118(arg1)
     this:SafeDestroyQuestNpc(npcs.Npc21842.alias, 3)
 end
 
+function Quest76011:OnSubFailed7601118(arg1)
+    print("OnSubFailed7601118")
+    this:RecycleAllRes()
+end
+
 function Quest76011:OnSubStart7601107(arg1)
     print("OnSubStart7601107")
     this:DailyNpcSafeHideSelf(npcs.Npc7109.alias, true, 1)
@@ -251,6 +272,11 @@ end
 
 function Quest76011:OnSubFinish7601107(arg1)
     print("OnSubFinish7601107")
+end
+
+function Quest76011:OnSubFailed7601107(arg1)
+    print("OnSubFailed7601107")
+    this:RecycleAllRes()
 end
 
 function Quest76011:OnSubStart7601108(arg1)
@@ -290,7 +316,7 @@ function Quest76011:OnSubStart7601109(arg1)
     print("OnSubStart7601109")
     this:NpcCreateWithNpcTriggerAndBlackscreenEX(1, npcs.Npc21842.id, 0, 7601109, 30, true)
     this:DailyNpcSafeHideSelf(npcs.Npc7109.alias, true, 1)
-    actorMgr:CreateActorWithPos("Q7601109Trigger", "Actor/Gadget/Q7601109Trigger", 70900002, 0, points._Q7601109TriggerPoint_.pos, points._Q7601109TriggerPoint_.rot, true, false, 3)
+    actorMgr:CreateActorWithPos("Q7601109Trigger", "Actor/Gadget/Q7601109Trigger", 70900002, 0, points._Q7601109TriggerPoint_.pos, points._Q7601109TriggerPoint_.rot, true, false, 3, nil, 0, 0)
 end
 
 function Quest76011:OnSubFinish7601109(arg1)
@@ -321,7 +347,7 @@ end
 function Quest76011:OnSubStart7601115(arg1)
     print("OnSubStart7601115")
     this:DailyNpcSafeHideSelf(npcs.Npc7109.alias, true, 1)
-    actorMgr:CreateActorWithPos("Q7601115Trigger", "Actor/Gadget/Q7601115Trigger", 70900002, 0, points._Q7601115TriggerPoint_.pos, points._Q7601115TriggerPoint_.rot, true, false, 3)
+    actorMgr:CreateActorWithPos("Q7601115Trigger", "Actor/Gadget/Q7601115Trigger", 70900002, 0, points._Q7601115TriggerPoint_.pos, points._Q7601115TriggerPoint_.rot, true, false, 3, nil, 0, 0)
 end
 
 function Quest76011:OnSubFinish7601115(arg1)
@@ -343,7 +369,7 @@ function Quest76011:OnSubStart7601111(arg1)
     print("OnSubStart7601111")
     this:NpcCreateWithNpcTriggerAndBlackscreen(7601111, 0, 10, 1, npcs.Npc21842.id)
     this:DailyNpcSafeHideSelf(npcs.Npc7109.alias, true, 1)
-    actorMgr:CreateActorWithPos("Q7601111Trigger", "Actor/Gadget/Q7601111Trigger", 70900002, 0, points._Q7601111TriggerPoint_.pos, points._Q7601111TriggerPoint_.rot, true, false, 3)
+    actorMgr:CreateActorWithPos("Q7601111Trigger", "Actor/Gadget/Q7601111Trigger", 70900002, 0, points._Q7601111TriggerPoint_.pos, points._Q7601111TriggerPoint_.rot, true, false, 3, nil, 0, 0)
 end
 
 function Quest76011:OnSubFinish7601111(arg1)
@@ -371,6 +397,14 @@ function Quest76011:OnSubFinish7601120(arg1)
     this:NpcDestroyWithBlackscreen(3, npcs.Npc21842.alias)
     this:LightNotifyTo(npcs.Npc7109.alias, 0, true)
     this:LightNotifyTo(npcs.Npc7109.alias, 0, true)
+end
+
+function Quest76011:OnSubStart7601112(arg1)
+    print("OnSubStart7601112")
+end
+
+function Quest76011:OnSubFinish7601112(arg1)
+    print("OnSubFinish7601112")
 end
 
 return Quest76011

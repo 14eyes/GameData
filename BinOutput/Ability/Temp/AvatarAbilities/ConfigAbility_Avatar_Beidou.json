@@ -2,6 +2,16 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilitySpecials": {
+        "ExtraAttack_Claymore_Stamina_Cost": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "Max_Dura": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        }
+      },
       "modifiers": {
         "SetTrigger": {
           "$type": "ConfigAbilityModifier",
@@ -13,63 +23,70 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Camera": {
           "$type": "ConfigAbilityModifier",
-          "onRemoved": [
-            {
-              "$type": "AvatarExitCameraShot",
-              "born": {
-                "$type": "PPLILBLAJHB",
-                "value": true
-              }
-            }
-          ],
           "onAvatarOut": [
             {
               "$type": "AvatarExitCameraShot",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              }
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "AvatarExitCameraShot",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               }
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Cost": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "CostStaminaMixin",
-              "costStaminaDelta": "ExtraAttack_Claymore_Stamina_Cost",
               "onStaminaEmpty": [
                 {
                   "$type": "SetAnimatorTrigger",
                   "triggerID": "EndHoldTrigger"
                 }
-              ]
+              ],
+              "costStaminaDelta": "ExtraAttack_Claymore_Stamina_Cost"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         }
       },
+      "abilityName": "Avatar_Beidou_ExtraAttack",
       "abilityMixins": [
         {
           "$type": "ButtonHoldChargeMixin",
-          "skillID": 10241,
-          "OnReleaseCharged": [
+          "OnBeginSecondCharged": [
             {
               "$type": "SetAnimatorTrigger",
               "triggerID": "EndHoldTrigger"
-            },
-            {
-              "$type": "ApplyModifier",
-              "modifierName": "SetTrigger"
             }
           ],
+          "chargeStateIDs": [
+            "Attack01_BS",
+            "Attack01",
+            "Attack02",
+            "Attack03",
+            "Attack04",
+            "ExtraAttack_BS",
+            "ExtraAttack",
+            "ExtraAttack1"
+          ],
+          "secondChargeTime": "Max_Dura",
           "OnBeginUncharged": [
             {
               "$type": "SetAnimatorTrigger",
@@ -89,8 +106,17 @@
               "modifierName": "SetTrigger"
             }
           ],
-          "secondChargeTime": "Max_Dura",
           "chargeTime": 0.25,
+          "OnReleaseCharged": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "triggerID": "EndHoldTrigger"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "SetTrigger"
+            }
+          ],
           "OnBeginCharged": [
             {
               "$type": "SetAnimatorTrigger",
@@ -102,22 +128,7 @@
               "value": 6
             }
           ],
-          "OnBeginSecondCharged": [
-            {
-              "$type": "SetAnimatorTrigger",
-              "triggerID": "EndHoldTrigger"
-            }
-          ],
-          "chargeStateIDs": [
-            "Attack01_BS",
-            "Attack01",
-            "Attack02",
-            "Attack03",
-            "Attack04",
-            "ExtraAttack_BS",
-            "ExtraAttack",
-            "ExtraAttack1"
-          ]
+          "skillID": 10241
         },
         {
           "$type": "AvatarSteerByCameraMixin",
@@ -127,67 +138,92 @@
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "Camera",
           "stateIDs": [
             "ExtraAttack",
             "ExtraAttack1",
             "ExtraAttack2",
             "ExtraAttack3"
-          ],
-          "modifierName": "Camera"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "Cost",
           "stateIDs": [
             "ExtraAttack1"
-          ],
-          "modifierName": "Cost"
+          ]
         }
-      ],
-      "abilityName": "Avatar_Beidou_ExtraAttack",
-      "abilitySpecials": {
-        "ExtraAttack_Claymore_Stamina_Cost": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "Max_Dura": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        }
-      }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "AddGlobalValue",
+          "value": 1,
+          "useLimitRange": true,
+          "minValue": 1,
+          "maxValue": 1,
+          "key": "_ABILITY_ThunderCounter_CounterStage"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "GenerateElemBall_ThunderCounter_Strike"
+        }
+      ],
+      "abilitySpecials": {
+        "BlockHP": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "BlockConst": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "CounterStage": {
+          "$type": "FDECPOBJIBC",
+          "value": 1.0
+        },
+        "GetElementRatio": {
+          "$type": "FDECPOBJIBC",
+          "value": 1.0
+        },
+        "TalentRate": {
+          "$type": "FDECPOBJIBC",
+          "value": 1.0
+        }
+      },
       "modifiers": {
         "Skill_Shield": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "EliteShieldMixin",
+              "shieldHPRatio": [
+                "BlockHP",
+                "TalentRate",
+                "MUL"
+              ],
               "showDamageText": "INFO_ELITE_DEFENCE",
+              "shieldHP": [
+                "BlockConst",
+                "TalentRate",
+                "MUL"
+              ],
               "onShieldBroken": [
                 {
                   "$type": "SetAnimatorTrigger",
                   "triggerID": "EndHoldTrigger"
                 }
               ],
-              "shieldType": "Avatar_Electric",
-              "shieldHPRatio": [
-                "BlockHP",
-                "TalentRate",
-                "MUL"
-              ],
-              "shieldHP": [
-                "BlockConst",
-                "TalentRate",
-                "MUL"
-              ],
-              "shieldAngle": 360
+              "shieldAngle": 360,
+              "shieldType": "Avatar_Electric"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Skill_HitCount": {
           "$type": "ConfigAbilityModifier",
@@ -203,11 +239,11 @@
             },
             {
               "$type": "AddGlobalValue",
+              "value": 0,
               "useLimitRange": true,
-              "key": "_ABILITY_ThunderCounter_CounterStage",
-              "maxValue": 1,
               "minValue": 1,
-              "value": 0
+              "maxValue": 1,
+              "key": "_ABILITY_ThunderCounter_CounterStage"
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
@@ -226,8 +262,8 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Shield",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Shield"
             },
             {
               "$type": "ApplyModifier",
@@ -247,8 +283,6 @@
           "properties": {
             "Actor_EndureDelta": 0
           },
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0,
           "onBeingHit": [
             {
               "$type": "ApplyModifier",
@@ -289,9 +323,9 @@
                   "baseCycle": 0.07999999821186066,
                   "cycleDamping": -0.03999999910593033
                 },
-                "shakeTime": 0.11999999731779099,
+                "shakeRange": 0.30000001192092896,
                 "shakeDistance": 30.0,
-                "shakeRange": 0.30000001192092896
+                "shakeTime": 0.11999999731779099
               }
             },
             {
@@ -308,7 +342,15 @@
                       "$type": "ConfigDirectionByLookAtEntity"
                     }
                   },
-                  "LINAHBPILJD": false
+                  "KCPIGJLELMH": false
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
                 }
               ],
               "failActions": [
@@ -322,21 +364,13 @@
                       "$type": "ConfigDirectionByLookAtEntity"
                     }
                   },
-                  "LINAHBPILJD": false
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Monster"
-                  ]
+                  "KCPIGJLELMH": false
                 }
               ]
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Shield_Hited",
+              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByTarget",
@@ -345,9 +379,11 @@
                   "directionKey": "_ABILITY_ThunderCounter_Shield_Hit"
                 }
               },
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Shield_Hited"
             }
-          ]
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "AddGlobal": {
           "$type": "ConfigAbilityModifier",
@@ -355,11 +391,11 @@
           "onAdded": [
             {
               "$type": "AddGlobalValue",
+              "value": 1,
               "useLimitRange": true,
-              "key": "_ABILITY_ThunderCounter_CounterStage",
-              "maxValue": 3,
               "minValue": 1,
-              "value": 1
+              "maxValue": 3,
+              "key": "_ABILITY_ThunderCounter_CounterStage"
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
@@ -372,13 +408,13 @@
               "value": "CounterStage"
             }
           ],
-          "stacking": "Multiple",
           "stackingOption": {
             "$type": "ConfigModifierStackingOption",
             "maxModifierNumForMultipleType": 2
           },
+          "stacking": "Multiple",
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ChargeLoop": {
           "$type": "ConfigAbilityModifier",
@@ -391,25 +427,25 @@
           "onAdded": [
             {
               "$type": "AvatarEnterFocus",
-              "dragButtonName": "Skill1",
-              "GAPFBFOGGFI": false,
-              "MOPEHIEHKED": false,
+              "NKOCAHOGONN": false,
               "cameraFollowLower": {
-                "$type": "NFFDDFHHDHG",
+                "$type": "MFDCPCDMCNP",
                 "z": -3.5
-              }
+              },
+              "dragButtonName": "Skill1",
+              "FMLFJEPAHGC": false
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Beidou_ElementalArt_CD_Handler": {
           "$type": "ConfigAbilityModifier",
           "onRemoved": [
             {
               "$type": "AvatarSkillStart",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "predicates": [
@@ -418,77 +454,77 @@
                   "skillID": 10242
                 }
               ],
-              "skillID": 10242,
-              "cdRatio": 1,
               "costStaminaRatio": 1,
-              "GIBAINFKPBO": 1
+              "cdRatio": 1,
+              "skillID": 10242,
+              "NKOFINBNOOK": 1
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ThunderCounter_WeaponEmission_01": {
           "$type": "ConfigAbilityModifier",
           "onRemoved": [
             {
               "$type": "SetEmissionScaler",
+              "duration": 0.10000000149011612,
               "materialType": "Weapon",
-              "value": -1.0,
-              "duration": 0.10000000149011612
+              "value": -1.0
             }
           ],
           "onAdded": [
             {
               "$type": "SetEmissionScaler",
+              "duration": 0.10000000149011612,
               "materialType": "Weapon",
-              "value": 3.0,
-              "duration": 0.10000000149011612
+              "value": 3.0
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ThunderCounter_WeaponEmission_02": {
           "$type": "ConfigAbilityModifier",
           "onRemoved": [
             {
               "$type": "SetEmissionScaler",
+              "duration": 0.10000000149011612,
               "materialType": "Weapon",
-              "value": -1.0,
-              "duration": 0.10000000149011612
+              "value": -1.0
             }
           ],
           "onAdded": [
             {
               "$type": "SetEmissionScaler",
+              "duration": 0.10000000149011612,
               "materialType": "Weapon",
-              "value": 6.0,
-              "duration": 0.10000000149011612
+              "value": 6.0
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ThunderCounter_WeaponEmission_03": {
           "$type": "ConfigAbilityModifier",
           "onRemoved": [
             {
               "$type": "SetEmissionScaler",
+              "duration": 0.10000000149011612,
               "materialType": "Weapon",
-              "value": -1.0,
-              "duration": 0.10000000149011612
+              "value": -1.0
             }
           ],
           "onAdded": [
             {
               "$type": "SetEmissionScaler",
+              "duration": 0.10000000149011612,
               "materialType": "Weapon",
-              "value": 8.0,
-              "duration": 0.10000000149011612
+              "value": 8.0
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ChargeLoop1": {
           "$type": "ConfigAbilityModifier",
@@ -496,8 +532,8 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Loop",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Loop"
             },
             {
               "$type": "AttachModifier",
@@ -515,7 +551,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ChargeLoop2": {
           "$type": "ConfigAbilityModifier",
@@ -523,8 +559,8 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Loop1",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Loop1"
             },
             {
               "$type": "AttachModifier",
@@ -545,9 +581,9 @@
                   "baseCycle": 0.07999999821186066,
                   "cycleDamping": -0.03999999910593033
                 },
-                "shakeTime": 0.11999999731779099,
+                "shakeRange": 0.30000001192092896,
                 "shakeDistance": 30.0,
-                "shakeRange": 0.30000001192092896
+                "shakeTime": 0.11999999731779099
               }
             },
             {
@@ -556,7 +592,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ChargeLoop3": {
           "$type": "ConfigAbilityModifier",
@@ -570,9 +606,9 @@
                   "baseCycle": 0.07999999821186066,
                   "cycleDamping": -0.03999999910593033
                 },
-                "shakeTime": 0.1599999964237213,
+                "shakeRange": 0.3199999928474426,
                 "shakeDistance": 30.0,
-                "shakeRange": 0.3199999928474426
+                "shakeTime": 0.1599999964237213
               }
             },
             {
@@ -580,15 +616,15 @@
               "cameraRadialBlur": {
                 "$type": "ConfigCameraRadialBlur",
                 "blurTime": 0.30000001192092896,
-                "fadeTime": 0.15000000596046448,
-                "power": 1.0
+                "power": 1.0,
+                "fadeTime": 0.15000000596046448
               }
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Loop2",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Loop2"
             },
             {
               "$type": "AttachModifier",
@@ -606,7 +642,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ChargeBlade1": {
           "$type": "ConfigAbilityModifier",
@@ -615,12 +651,12 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Weapon",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Weapon"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ChargeBlade2": {
           "$type": "ConfigAbilityModifier",
@@ -629,12 +665,12 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Weapon1",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Weapon1"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ChargeBlade3": {
           "$type": "ConfigAbilityModifier",
@@ -643,18 +679,16 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Weapon2",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Weapon2"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ExactCounter": {
           "$type": "ConfigAbilityModifier",
           "duration": 0.3,
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0,
           "onBeingHit": [
             {
               "$type": "ApplyModifier",
@@ -666,7 +700,9 @@
               ],
               "modifierName": "ExactCounter_Handler"
             }
-          ]
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "ExactCounter_Handler": {
           "$type": "ConfigAbilityModifier",
@@ -674,9 +710,9 @@
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_ExactCounter",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_ExactCounter"
             },
             {
               "$type": "ActCameraShake",
@@ -687,18 +723,18 @@
                   "baseCycle": 0.07999999821186066,
                   "cycleDamping": -0.03999999910593033
                 },
-                "shakeTime": 0.1599999964237213,
+                "shakeRange": 0.3199999928474426,
                 "shakeDistance": 30.0,
-                "shakeRange": 0.3199999928474426
+                "shakeTime": 0.1599999964237213
               }
             },
             {
               "$type": "AddGlobalValue",
+              "value": 1,
               "useLimitRange": true,
-              "key": "_ABILITY_ThunderCounter_CounterStage",
-              "maxValue": 3,
               "minValue": 1,
-              "value": 1
+              "maxValue": 3,
+              "key": "_ABILITY_ThunderCounter_CounterStage"
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
@@ -712,7 +748,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "GenerateElemBall_ThunderCounter_Strike": {
           "$type": "ConfigAbilityModifier",
@@ -749,7 +785,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Ball": {
           "$type": "ConfigAbilityModifier",
@@ -757,24 +793,24 @@
           "onAdded": [
             {
               "$type": "Randomed",
-              "chance": 1,
               "successActions": [
                 {
                   "$type": "GenerateElemBall",
                   "ratio": "GetElementRatio",
+                  "baseEnergy": 6.0,
+                  "configID": 2020,
                   "born": {
                     "$type": "ConfigBornByTarget",
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "x": 0,
                       "z": 1,
-                      "y": 0
+                      "y": 0,
+                      "x": 0
                     }
-                  },
-                  "configID": 2020,
-                  "baseEnergy": 6.0
+                  }
                 }
-              ]
+              ],
+              "chance": 1
             },
             {
               "$type": "Randomed",
@@ -786,24 +822,24 @@
                   "key": "_ABILITY_ThunderCounter_CounterStage"
                 }
               ],
-              "chance": 1,
               "successActions": [
                 {
                   "$type": "GenerateElemBall",
                   "ratio": "GetElementRatio",
+                  "baseEnergy": 3.0,
+                  "configID": 2020,
                   "born": {
                     "$type": "ConfigBornByTarget",
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "x": 0,
                       "z": 1,
-                      "y": 0
+                      "y": 0,
+                      "x": 0
                     }
-                  },
-                  "configID": 2020,
-                  "baseEnergy": 3.0
+                  }
                 }
-              ]
+              ],
+              "chance": 1
             },
             {
               "$type": "Randomed",
@@ -815,61 +851,63 @@
                   "key": "_ABILITY_ThunderCounter_CounterStage"
                 }
               ],
-              "chance": 1,
               "successActions": [
                 {
                   "$type": "GenerateElemBall",
                   "ratio": "GetElementRatio",
+                  "baseEnergy": 3.0,
+                  "configID": 2020,
                   "born": {
                     "$type": "ConfigBornByTarget",
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "x": 0,
                       "z": 1,
-                      "y": 0
+                      "y": 0,
+                      "x": 0
                     }
-                  },
-                  "configID": 2020,
-                  "baseEnergy": 3.0
+                  }
                 }
-              ]
+              ],
+              "chance": 1
             }
           ],
           "stacking": "Unique",
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Skill_Shield_ElectricBuff": {
           "$type": "ConfigAbilityModifier",
           "duration": 2,
-          "elementDurability": 25,
           "elementType": "Electric",
           "state": "ElementElectric",
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 25,
+          "IAKNCBDLFKJ": 0
         }
       },
+      "abilityName": "Avatar_Beidou_ThunderCounter_Handler",
       "abilityMixins": [
         {
           "$type": "SkillButtonHoldChargeMixin",
-          "beforeStateIDs": [
-            "Beidou_ThunderCounter_BS"
-          ],
-          "endHoldTrigger": "EndHoldTrigger",
           "chargeLoopStateIDs": [
             "Beidou_ThunderCounter_Loop1",
             "Beidou_ThunderCounter_Loop2",
             "Beidou_ThunderCounter_Loop3"
           ],
+          "endHoldTrigger": "EndHoldTrigger",
+          "skillID": 10242,
           "chargeLoopDurations": [
             2.799999952316284,
             2.799999952316284,
             2.799999952316284
           ],
-          "skillID": 10242,
+          "beforeStateIDs": [
+            "Beidou_ThunderCounter_BS"
+          ],
           "nextLoopTriggerID": "NextLoopTrigger"
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "Skill_Shield",
           "stateIDs": [
             "Beidou_ThunderCounter_BS",
             "Beidou_ThunderCounter_Loop1",
@@ -878,11 +916,11 @@
             "Beidou_ThunderCounter_Cast1",
             "Beidou_ThunderCounter_Cast2",
             "Beidou_ThunderCounter_Cast3"
-          ],
-          "modifierName": "Skill_Shield"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "Skill_HitCount",
           "stateIDs": [
             "Beidou_ThunderCounter_BS",
             "Beidou_ThunderCounter_Loop1",
@@ -891,92 +929,64 @@
             "Beidou_ThunderCounter_Cast1",
             "Beidou_ThunderCounter_Cast2",
             "Beidou_ThunderCounter_Cast3"
-          ],
-          "modifierName": "Skill_HitCount"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "ChargeLoop1",
           "stateIDs": [
             "Beidou_ThunderCounter_Loop1"
-          ],
-          "modifierName": "ChargeLoop1"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "ChargeLoop2",
           "stateIDs": [
             "Beidou_ThunderCounter_Loop2"
-          ],
-          "modifierName": "ChargeLoop2"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "ChargeLoop3",
           "stateIDs": [
             "Beidou_ThunderCounter_Loop3"
-          ],
-          "modifierName": "ChargeLoop3"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "ChargeLoop",
           "stateIDs": [
             "Beidou_ThunderCounter_Loop1",
             "Beidou_ThunderCounter_Loop2",
             "Beidou_ThunderCounter_Loop3"
-          ],
-          "modifierName": "ChargeLoop"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "Beidou_ElementalArt_CD_Handler",
           "stateIDs": [
             "Beidou_ThunderCounter_BS",
             "Beidou_ThunderCounter_Loop1",
             "Beidou_ThunderCounter_Loop2",
             "Beidou_ThunderCounter_Loop3"
-          ],
-          "modifierName": "Beidou_ElementalArt_CD_Handler"
+          ]
         }
-      ],
-      "abilityName": "Avatar_Beidou_ThunderCounter_Handler",
-      "onAdded": [
-        {
-          "$type": "AddGlobalValue",
-          "useLimitRange": true,
-          "key": "_ABILITY_ThunderCounter_CounterStage",
-          "maxValue": 1,
-          "minValue": 1,
-          "value": 1
-        },
-        {
-          "$type": "AttachModifier",
-          "modifierName": "GenerateElemBall_ThunderCounter_Strike"
-        }
-      ],
-      "abilitySpecials": {
-        "BlockHP": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "BlockConst": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "CounterStage": {
-          "$type": "GNPGOLDCAGO",
-          "value": 1.0
-        },
-        "GetElementRatio": {
-          "$type": "GNPGOLDCAGO",
-          "value": 1.0
-        },
-        "TalentRate": {
-          "$type": "GNPGOLDCAGO",
-          "value": 1.0
-        }
-      }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilitySpecials": {
+        "Damage_Stage1": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "Damage_PerStage": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        }
+      },
       "modifiers": {
         "StrikeEffect": {
           "$type": "ConfigAbilityModifier",
@@ -1001,9 +1011,9 @@
                   "key": "_ABILITY_ThunderCounter_CounterStage"
                 }
               ],
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter2",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter2"
             },
             {
               "$type": "FireEffect",
@@ -1014,9 +1024,9 @@
                   "key": "_ABILITY_ThunderCounter_CounterStage"
                 }
               ],
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter1",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter1"
             },
             {
               "$type": "FireEffect",
@@ -1028,13 +1038,13 @@
                   "key": "_ABILITY_ThunderCounter_CounterStage"
                 }
               ],
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "StrikeEffect1": {
           "$type": "ConfigAbilityModifier",
@@ -1059,9 +1069,9 @@
                   "key": "_ABILITY_ThunderCounter_CounterStage"
                 }
               ],
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter2",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter2"
             },
             {
               "$type": "FireEffect",
@@ -1072,9 +1082,9 @@
                   "key": "_ABILITY_ThunderCounter_CounterStage"
                 }
               ],
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter1",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter1"
             },
             {
               "$type": "FireEffect",
@@ -1086,13 +1096,13 @@
                   "key": "_ABILITY_ThunderCounter_CounterStage"
                 }
               ],
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "StrikeEffect2": {
           "$type": "ConfigAbilityModifier",
@@ -1117,9 +1127,9 @@
                   "key": "_ABILITY_ThunderCounter_CounterStage"
                 }
               ],
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter2",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter2"
             },
             {
               "$type": "FireEffect",
@@ -1130,9 +1140,9 @@
                   "key": "_ABILITY_ThunderCounter_CounterStage"
                 }
               ],
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter1",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter1"
             },
             {
               "$type": "FireEffect",
@@ -1144,35 +1154,35 @@
                   "key": "_ABILITY_ThunderCounter_CounterStage"
                 }
               ],
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Weather": {
           "$type": "ConfigAbilityModifier",
           "duration": 1.5,
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "TriggerWeatherMixin",
-              "duration": 1.0,
-              "transDuration": 0.30000001192092896,
               "type": "Skill",
-              "weatherPattern": "Weather_Beidou_ThunderCounter"
+              "transDuration": 0.30000001192092896,
+              "weatherPattern": "Weather_Beidou_ThunderCounter",
+              "duration": 1.0
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         }
       },
       "onAbilityStart": [
         {
           "$type": "AvatarSkillStart",
-          "born": {
-            "$type": "PPLILBLAJHB",
+          "doOffStage": {
+            "$type": "ConfigStateCameraParam",
             "value": true
           },
           "predicates": [
@@ -1181,10 +1191,10 @@
               "skillID": 10242
             }
           ],
-          "skillID": 10242,
-          "cdRatio": 1,
           "costStaminaRatio": 1,
-          "GIBAINFKPBO": 1
+          "cdRatio": 1,
+          "skillID": 10242,
+          "NKOFINBNOOK": 1
         },
         {
           "$type": "TriggerAttackEvent",
@@ -1196,45 +1206,8 @@
               "key": "_ABILITY_ThunderCounter_CounterStage"
             }
           ],
-          "targetType": "Enemy",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "elementType": "Electric",
-                "attackType": "Melee",
-                "damagePercentageRatio": 0,
-                "strikeType": "Blunt",
-                "enBreak": 100.0,
-                "damagePercentage": "Damage_Stage1",
-                "elementDurability": 50,
-                "arkheGrade": 0
-              },
-              "cameraShake": {
-                "$type": "ConfigCameraShake",
-                "shakeDir": {
-                  "$type": "NFFDDFHHDHG",
-                  "y": -0.20000000298023224,
-                  "x": 1.0
-                },
-                "shakeTime": 0.20999999344348907,
-                "shakeType": "CustomVector",
-                "shakeDistance": 30.0,
-                "shakeRange": 0.23999999463558197
-              },
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.009999999776482582,
-                "hitHaltTime": 0.09000000357627869,
-                "canBeDefenceHalt": true,
-                "hitImpulseType": "LV4"
-              },
-              "attenuationGroup": "default",
-              "attackTag": "Elemental_Art"
-            },
             "attackPattern": {
               "$type": "ConfigAttackCircle",
               "triggerType": "TriggerNoRepeat",
@@ -1242,16 +1215,53 @@
                 "$type": "ConfigBornBySelf",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "x": 0,
                   "z": 0,
-                  "y": 0
+                  "y": 0,
+                  "x": 0
                 }
               },
-              "radius": 6,
               "height": 1.5,
+              "radius": 6,
               "detectDirection": "Clockwise"
+            },
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "cameraShake": {
+                "$type": "ConfigCameraShake",
+                "shakeRange": 0.23999999463558197,
+                "shakeDistance": 30.0,
+                "shakeDir": {
+                  "$type": "MFDCPCDMCNP",
+                  "y": -0.20000000298023224,
+                  "x": 1.0
+                },
+                "shakeType": "CustomVector",
+                "shakeTime": 0.20999999344348907
+              },
+              "attenuationGroup": "default",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "canBeDefenceHalt": true,
+                "hitHaltTime": 0.09000000357627869,
+                "hitImpulseType": "LV4",
+                "onHitEffectName": "default",
+                "hitHaltTimeScale": 0.009999999776482582
+              },
+              "attackTag": "Elemental_Art",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "damagePercentageRatio": 0,
+                "strikeType": "Blunt",
+                "elementType": "Electric",
+                "attackType": "Melee",
+                "damagePercentage": "Damage_Stage1",
+                "enBreak": 100.0,
+                "arkheGrade": 0,
+                "elementDurability": 50
+              }
             }
-          }
+          },
+          "targetType": "Enemy"
         },
         {
           "$type": "TriggerAttackEvent",
@@ -1262,49 +1272,8 @@
               "key": "_ABILITY_ThunderCounter_CounterStage"
             }
           ],
-          "targetType": "Enemy",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "elementType": "Electric",
-                "attackType": "Melee",
-                "damagePercentageRatio": 0,
-                "strikeType": "Blunt",
-                "enBreak": 200.0,
-                "damagePercentage": [
-                  "Damage_Stage1",
-                  "Damage_PerStage",
-                  "ADD"
-                ],
-                "elementDurability": 50,
-                "arkheGrade": 0
-              },
-              "cameraShake": {
-                "$type": "ConfigCameraShake",
-                "shakeDir": {
-                  "$type": "NFFDDFHHDHG",
-                  "y": -0.20000000298023224,
-                  "x": 1.0
-                },
-                "shakeTime": 0.23999999463558197,
-                "shakeType": "CustomVector",
-                "shakeDistance": 30.0,
-                "shakeRange": 0.30000001192092896
-              },
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.009999999776482582,
-                "hitHaltTime": 0.09000000357627869,
-                "canBeDefenceHalt": true,
-                "hitImpulseType": "LV4"
-              },
-              "attenuationGroup": "default",
-              "attackTag": "Elemental_Art"
-            },
             "attackPattern": {
               "$type": "ConfigAttackCircle",
               "triggerType": "TriggerNoRepeat",
@@ -1312,16 +1281,57 @@
                 "$type": "ConfigBornBySelf",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "x": 0,
                   "z": 0,
-                  "y": 0
+                  "y": 0,
+                  "x": 0
                 }
               },
-              "radius": 7,
               "height": 1.5,
+              "radius": 7,
               "detectDirection": "Clockwise"
+            },
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "cameraShake": {
+                "$type": "ConfigCameraShake",
+                "shakeRange": 0.30000001192092896,
+                "shakeDistance": 30.0,
+                "shakeDir": {
+                  "$type": "MFDCPCDMCNP",
+                  "y": -0.20000000298023224,
+                  "x": 1.0
+                },
+                "shakeType": "CustomVector",
+                "shakeTime": 0.23999999463558197
+              },
+              "attenuationGroup": "default",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "canBeDefenceHalt": true,
+                "hitHaltTime": 0.09000000357627869,
+                "hitImpulseType": "LV4",
+                "onHitEffectName": "default",
+                "hitHaltTimeScale": 0.009999999776482582
+              },
+              "attackTag": "Elemental_Art",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "damagePercentageRatio": 0,
+                "strikeType": "Blunt",
+                "elementType": "Electric",
+                "attackType": "Melee",
+                "damagePercentage": [
+                  "Damage_Stage1",
+                  "Damage_PerStage",
+                  "ADD"
+                ],
+                "enBreak": 200.0,
+                "arkheGrade": 0,
+                "elementDurability": 50
+              }
             }
-          }
+          },
+          "targetType": "Enemy"
         },
         {
           "$type": "TriggerAttackEvent",
@@ -1332,51 +1342,8 @@
               "key": "_ABILITY_ThunderCounter_CounterStage"
             }
           ],
-          "targetType": "Enemy",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "elementType": "Electric",
-                "attackType": "Melee",
-                "damagePercentageRatio": 0,
-                "strikeType": "Blunt",
-                "enBreak": 300.0,
-                "damagePercentage": [
-                  "Damage_PerStage",
-                  2,
-                  "MUL",
-                  "Damage_Stage1",
-                  "ADD"
-                ],
-                "elementDurability": 50,
-                "arkheGrade": 0
-              },
-              "cameraShake": {
-                "$type": "ConfigCameraShake",
-                "shakeDir": {
-                  "$type": "NFFDDFHHDHG",
-                  "y": -0.20000000298023224,
-                  "x": 1.0
-                },
-                "shakeTime": 0.30000001192092896,
-                "shakeType": "CustomVector",
-                "shakeDistance": 30.0,
-                "shakeRange": 0.36000001430511475
-              },
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.009999999776482582,
-                "hitHaltTime": 0.15000000596046448,
-                "canBeDefenceHalt": true,
-                "hitImpulseType": "LV6"
-              },
-              "attenuationGroup": "default",
-              "attackTag": "Elemental_Art"
-            },
             "attackPattern": {
               "$type": "ConfigAttackCircle",
               "triggerType": "TriggerNoRepeat",
@@ -1384,49 +1351,82 @@
                 "$type": "ConfigBornBySelf",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "x": 0,
                   "z": 0,
-                  "y": 0
+                  "y": 0,
+                  "x": 0
                 }
               },
-              "radius": 8,
               "height": 1.5,
+              "radius": 8,
               "detectDirection": "Clockwise"
+            },
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "cameraShake": {
+                "$type": "ConfigCameraShake",
+                "shakeRange": 0.36000001430511475,
+                "shakeDistance": 30.0,
+                "shakeDir": {
+                  "$type": "MFDCPCDMCNP",
+                  "y": -0.20000000298023224,
+                  "x": 1.0
+                },
+                "shakeType": "CustomVector",
+                "shakeTime": 0.30000001192092896
+              },
+              "attenuationGroup": "default",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "canBeDefenceHalt": true,
+                "hitHaltTime": 0.15000000596046448,
+                "hitImpulseType": "LV6",
+                "onHitEffectName": "default",
+                "hitHaltTimeScale": 0.009999999776482582
+              },
+              "attackTag": "Elemental_Art",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "damagePercentageRatio": 0,
+                "strikeType": "Blunt",
+                "elementType": "Electric",
+                "attackType": "Melee",
+                "damagePercentage": [
+                  "Damage_PerStage",
+                  2,
+                  "MUL",
+                  "Damage_Stage1",
+                  "ADD"
+                ],
+                "enBreak": 300.0,
+                "arkheGrade": 0,
+                "elementDurability": 50
+              }
             }
-          }
-        }
-      ],
-      "abilityMixins": [
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "modifierName": "StrikeEffect",
-          "stateID": "ThunderCounter_Cast_Stage1",
-          "normalizeStart": 0.27000001072883606
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "modifierName": "StrikeEffect1",
-          "stateID": "ThunderCounter_Cast_Stage2",
-          "normalizeStart": 0.27000001072883606
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "modifierName": "StrikeEffect2",
-          "stateID": "ThunderCounter_Cast_Stage3",
-          "normalizeStart": 0.27000001072883606
+          },
+          "targetType": "Enemy"
         }
       ],
       "abilityName": "Avatar_Beidou_ThunderCounter_Strike",
-      "abilitySpecials": {
-        "Damage_Stage1": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
+      "abilityMixins": [
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "stateID": "ThunderCounter_Cast_Stage1",
+          "modifierName": "StrikeEffect",
+          "normalizeStart": 0.27000001072883606
         },
-        "Damage_PerStage": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "stateID": "ThunderCounter_Cast_Stage2",
+          "modifierName": "StrikeEffect1",
+          "normalizeStart": 0.27000001072883606
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "stateID": "ThunderCounter_Cast_Stage3",
+          "modifierName": "StrikeEffect2",
+          "normalizeStart": 0.27000001072883606
         }
-      }
+      ]
     }
   },
   {
@@ -1438,9 +1438,9 @@
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_BS",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_BS"
             },
             {
               "$type": "TriggerBullet",
@@ -1448,21 +1448,21 @@
                 "$type": "ConfigBornByAttachPoint",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "x": 0,
                   "z": 0,
-                  "y": 0
+                  "y": 0,
+                  "x": 0
                 },
                 "direction": {
                   "$type": "ConfigDirectionByEntity"
                 },
                 "attachPointName": "RootNode"
               },
-              "lifeByOwnerIsAlive": true,
-              "bulletID": 41024001
+              "bulletID": 41024001,
+              "lifeByOwnerIsAlive": true
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ThunderShield_Protection_Ghost": {
           "$type": "ConfigAbilityModifier",
@@ -1470,10 +1470,10 @@
             {
               "$type": "AvatarCameraParam",
               "cameraParam": {
-                "$type": "ConfigStateCameraParam",
+                "$type": "MDLIFNPKDPH",
+                "forceRadius": 4.0,
                 "shouldKeepForceRadius": true,
-                "forceRadiusDuration": 0.6000000238418579,
-                "forceRadius": 4.0
+                "forceRadiusDuration": 0.6000000238418579
               }
             }
           ],
@@ -1491,13 +1491,13 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ThunderShield_Protection_Invincible": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "state": "Invincible",
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "ThunderShield_WeaponEmission": {
           "$type": "ConfigAbilityModifier",
@@ -1510,13 +1510,13 @@
           "onAdded": [
             {
               "$type": "SetEmissionScaler",
+              "duration": 0.30000001192092896,
               "materialType": "Weapon",
-              "value": 12.0,
-              "duration": 0.30000001192092896
+              "value": 12.0
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ThunderShield_WeatherHandler": {
           "$type": "ConfigAbilityModifier",
@@ -1527,22 +1527,22 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ThunderShield_Weather": {
           "$type": "ConfigAbilityModifier",
           "duration": 2,
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "TriggerWeatherMixin",
-              "duration": 1.0,
-              "transDuration": 0.4000000059604645,
               "type": "Skill",
-              "weatherPattern": "Weather_Beidou_ThunderShield"
+              "transDuration": 0.4000000059604645,
+              "weatherPattern": "Weather_Beidou_ThunderShield",
+              "duration": 1.0
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "ThunderShield_WeaponEndEmission": {
           "$type": "ConfigAbilityModifier",
@@ -1550,25 +1550,55 @@
           "onRemoved": [
             {
               "$type": "SetEmissionScaler",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
+              "duration": 0.30000001192092896,
               "materialType": "Weapon",
-              "value": -1.0,
-              "duration": 0.30000001192092896
+              "value": -1.0
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ThunderShield_CameraHandler": {
           "$type": "ConfigAbilityModifier",
+          "onAvatarOut": [
+            {
+              "$type": "AvatarExitCameraShot",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              }
+            },
+            {
+              "$type": "EnableHeadControl",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "enable": true
+            },
+            {
+              "$type": "AvatarCameraParam",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "cameraParam": {
+                "$type": "MDLIFNPKDPH",
+                "forceRadius": 4.0,
+                "shouldKeepForceRadius": true,
+                "forceRadiusDuration": 0.30000001192092896
+              }
+            }
+          ],
           "onRemoved": [
             {
               "$type": "AvatarExitCameraShot",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               }
             },
@@ -1579,10 +1609,10 @@
             {
               "$type": "AvatarCameraParam",
               "cameraParam": {
-                "$type": "ConfigStateCameraParam",
+                "$type": "MDLIFNPKDPH",
+                "forceRadius": 4.0,
                 "shouldKeepForceRadius": true,
-                "forceRadiusDuration": 0.30000001192092896,
-                "forceRadius": 4.0
+                "forceRadiusDuration": 0.30000001192092896
               }
             }
           ],
@@ -1591,98 +1621,166 @@
               "$type": "EnableHeadControl"
             }
           ],
-          "onAvatarOut": [
-            {
-              "$type": "AvatarExitCameraShot",
-              "born": {
-                "$type": "PPLILBLAJHB",
-                "value": true
-              }
-            },
-            {
-              "$type": "EnableHeadControl",
-              "born": {
-                "$type": "PPLILBLAJHB",
-                "value": true
-              },
-              "enable": true
-            },
-            {
-              "$type": "AvatarCameraParam",
-              "born": {
-                "$type": "PPLILBLAJHB",
-                "value": true
-              },
-              "cameraParam": {
-                "$type": "ConfigStateCameraParam",
-                "shouldKeepForceRadius": true,
-                "forceRadiusDuration": 0.30000001192092896,
-                "forceRadius": 4.0
-              }
-            }
-          ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
       "onAbilityStart": [
         {
           "$type": "AvatarSkillStart",
-          "skillID": 10245,
-          "cdRatio": 1,
           "costStaminaRatio": 1,
-          "GIBAINFKPBO": 1
+          "cdRatio": 1,
+          "skillID": 10245,
+          "NKOFINBNOOK": 1
         }
       ],
+      "abilityName": "Avatar_Beidou_ThunderShield_CameraHandler",
       "abilityMixins": [
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "ThunderShield_CameraHandler",
           "stateIDs": [
             "Beidou_ThunderShield",
             "Beidou_ThunderShield_AS"
-          ],
-          "modifierName": "ThunderShield_CameraHandler"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "ThunderShield_Protection_Ghost",
           "stateIDs": [
             "Beidou_ThunderShield"
-          ],
-          "modifierName": "ThunderShield_Protection_Ghost"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "ThunderShield_Protection_Invincible",
           "stateIDs": [
             "Beidou_ThunderShield"
-          ],
-          "modifierName": "ThunderShield_Protection_Invincible"
+          ]
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "modifierName": "ThunderShield_WeaponEmission",
-          "normalizeEnd": 0.6340000033378601,
-          "stateID": "ThunderShield"
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "modifierName": "ThunderShield_WeatherHandler",
           "stateID": "ThunderShield",
+          "modifierName": "ThunderShield_WeaponEmission",
+          "normalizeEnd": 0.6340000033378601
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "stateID": "ThunderShield",
+          "modifierName": "ThunderShield_WeatherHandler",
           "normalizeStart": 0.10000000149011612
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "modifierName": "ThunderShield_TriggerBullet",
-          "normalizeEnd": 0.20000000298023224,
           "stateID": "ThunderShield",
-          "normalizeStart": 0.07999999821186066
+          "modifierName": "ThunderShield_TriggerBullet",
+          "normalizeStart": 0.07999999821186066,
+          "normalizeEnd": 0.20000000298023224
         }
-      ],
-      "abilityName": "Avatar_Beidou_ThunderShield_CameraHandler"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "FireEffect",
+          "effectTempleteID": -1,
+          "scale": 1,
+          "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Gadget_Mixin"
+        },
+        {
+          "$type": "AddGlobalValue",
+          "value": 1,
+          "useLimitRange": true,
+          "minValue": 1,
+          "maxValue": 1,
+          "key": "_ABILITY_ThunderChain_COUNT"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Beidou_ThunderShield_EffectControl"
+        },
+        {
+          "$type": "Predicated",
+          "target": "Caster",
+          "successActions": [
+            {
+              "$type": "AttachModifier",
+              "target": "Team",
+              "modifierName": "UNIQUE_Beidou_TalentShield_TeamHandler"
+            }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByUnlockTalentParam",
+              "talentParam": "AddShield"
+            }
+          ]
+        }
+      ],
+      "abilitySpecials": {
+        "ElectricDown": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "ShieldHP": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "ChainDamage": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "Duration": {
+          "$type": "FDECPOBJIBC",
+          "value": -1.600000023841858
+        },
+        "DamageReduce": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "IceDown": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "MasteryUp": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        }
+      },
+      "onKill": [
+        {
+          "$type": "RemoveUniqueModifier",
+          "target": "Team",
+          "doOffStage": {
+            "$type": "ConfigStateCameraParam",
+            "value": true
+          },
+          "modifierName": "UNIQUE_Beidou_TalentShield_TeamHandler"
+        },
+        {
+          "$type": "RemoveModifier",
+          "doOffStage": {
+            "$type": "ConfigStateCameraParam",
+            "value": true
+          },
+          "modifierName": "Gadget_Mixin"
+        },
+        {
+          "$type": "RemoveModifier",
+          "doOffStage": {
+            "$type": "ConfigStateCameraParam",
+            "value": true
+          },
+          "modifierName": "Beidou_ThunderShield_EffectControl"
+        }
+      ],
       "modifiers": {
         "Gadget_Mixin": {
           "$type": "ConfigAbilityModifier",
@@ -1691,17 +1789,18 @@
             2,
             "ADD"
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixin",
               "modifierName": "UNIQUE_Beidou_ThunderShield"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "UNIQUE_Beidou_ThunderShield": {
           "$type": "ConfigAbilityModifier",
+          "isUnique": true,
           "onAdded": [
             {
               "$type": "ClearEndura"
@@ -1753,11 +1852,11 @@
                 {
                   "$type": "AddGlobalValue",
                   "target": "Caster",
+                  "value": -1,
                   "useLimitRange": true,
-                  "key": "_ABILITY_ThunderChain_COUNT",
-                  "maxValue": 1,
                   "minValue": 0,
-                  "value": -1
+                  "maxValue": 1,
+                  "key": "_ABILITY_ThunderChain_COUNT"
                 }
               ],
               "targetPredicates": [
@@ -1783,9 +1882,9 @@
                   "$type": "ByTargetGlobalValue",
                   "target": "Caster",
                   "value": 0.5,
+                  "forceByCaster": true,
                   "compareType": "MoreThan",
-                  "key": "_ABILITY_ThunderChain_COUNT",
-                  "forceByCaster": true
+                  "key": "_ABILITY_ThunderChain_COUNT"
                 },
                 {
                   "$type": "ByAttackTags",
@@ -1803,12 +1902,23 @@
             }
           ],
           "elementDurability": 100,
-          "isUnique": true,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Beidou_ThunderShield_EffectControl": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": "Duration",
+          "onThinkInterval": [
+            {
+              "$type": "SendEffectTrigger",
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield",
+              "parameter": "Disappear"
+            },
+            {
+              "$type": "FireEffect",
+              "effectTempleteID": -1,
+              "scale": 1,
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Dissipate"
+            }
+          ],
           "duration": [
             "Duration",
             2,
@@ -1817,8 +1927,8 @@
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "parameter": "Trigger",
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield"
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield",
+              "parameter": "Trigger"
             },
             {
               "$type": "AttachModifier",
@@ -1848,46 +1958,57 @@
               "modifierName": "Beidou_Talent_ElectricDown_Gadget"
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "modifierNameSteps": [
-                "Beidou_Talent_6_Buff_New"
-              ],
               "globalValueTarget": "CasterOriginOwner",
-              "globalValueKey": "_ABILITY_Beidou_C6_StarExtraActive",
+              "EECIIMBIDGB": true,
               "valueSteps": [
                 0.5,
                 1.5
               ],
-              "DEFOFMOIAAI": true
+              "globalValueKey": "_ABILITY_Beidou_C6_StarExtraActive",
+              "modifierNameSteps": [
+                "Beidou_Talent_6_Buff_New"
+              ]
             }
           ],
-          "onThinkInterval": [
-            {
-              "$type": "SendEffectTrigger",
-              "parameter": "Disappear",
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield"
-            },
-            {
-              "$type": "FireEffect",
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Dissipate",
-              "scale": 1,
-              "effectTempleteID": -1
-            }
-          ],
-          "AIHNJLDFEGJ": 0
+          "thinkInterval": "Duration",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Beidou_Talent_6_Buff_New": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 0.5,
+          "onThinkInterval": [
+            {
+              "$type": "AttachModifier",
+              "target": "Team",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "target": "CasterOriginOwner",
+                  "value": 1,
+                  "key": "_IS_IN_STARMODE"
+                },
+                {
+                  "$type": "ByUnlockTalentParam",
+                  "target": "Caster",
+                  "talentParam": "Beidou_ElectricDown"
+                }
+              ],
+              "modifierName": "Beidou_Talent_6_Buff_New_OnTeam"
+            }
+          ],
           "onAdded": [
             {
               "$type": "AttachModifier",
               "target": "Team",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "predicates": [
@@ -1906,62 +2027,46 @@
               "modifierName": "Beidou_Talent_6_Buff_New_OnTeam"
             }
           ],
+          "thinkInterval": 0.5,
           "elementDurability": 100,
-          "onThinkInterval": [
-            {
-              "$type": "AttachModifier",
-              "target": "Team",
-              "born": {
-                "$type": "PPLILBLAJHB",
-                "value": true
-              },
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "CasterOriginOwner",
-                  "value": 1,
-                  "key": "_IS_IN_STARMODE"
-                },
-                {
-                  "$type": "ByUnlockTalentParam",
-                  "target": "Caster",
-                  "talentParam": "Beidou_ElectricDown"
-                }
-              ],
-              "modifierName": "Beidou_Talent_6_Buff_New_OnTeam"
-            }
-          ],
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Beidou_Talent_6_Buff_New_OnTeam": {
           "$type": "ConfigAbilityModifier",
           "duration": 0.7,
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixinV2",
               "modifierName": "UNIQUE_Beidou_Talent_6_Buff_MasteryUp"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "UNIQUE_Beidou_Talent_6_Buff_MasteryUp": {
           "$type": "ConfigAbilityModifier",
+          "isUnique": true,
           "isLimitedProperties": true,
           "properties": {
             "Actor_ElemMasteryDelta": "MasteryUp"
           },
           "stacking": "Unique",
           "elementDurability": 100,
-          "isUnique": true,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "UNIQUE_Beidou_TalentShield_TeamHandler": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": [
-            "Duration",
-            1.45,
-            "ADD"
+          "isUnique": true,
+          "onThinkInterval": [
+            {
+              "$type": "FireEffect",
+              "effectTempleteID": -1,
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByTarget"
+              },
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Talent_AS"
+            }
           ],
           "duration": [
             "Duration",
@@ -1971,66 +2076,57 @@
           "onAdded": [
             {
               "$type": "AttachEffect",
+              "scale": 1,
               "born": {
                 "$type": "ConfigBornByTarget"
               },
-              "scale": 1,
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Talent",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Talent"
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "GlobalMainShieldMixin",
-              "childShieldModifierName": "UNIQUE_Beidou_TalentShield_Child",
-              "shieldHPRatio": "ShieldHP",
               "onShieldBroken": [
                 {
                   "$type": "FireEffect",
                   "target": "Target",
-                  "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Talent_Destroy",
+                  "effectTempleteID": -1,
                   "scale": 1,
-                  "effectTempleteID": -1
+                  "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Talent_Destroy"
                 },
                 {
                   "$type": "RemoveUniqueModifier",
                   "modifierName": "UNIQUE_Beidou_TalentShield_TeamHandler"
                 }
               ],
-              "shieldType": "Avatar_Electric",
+              "showDamageText": "INFO_ELITE_DEFENCE",
+              "shieldHPRatio": "ShieldHP",
               "shieldAngle": 360,
-              "showDamageText": "INFO_ELITE_DEFENCE"
+              "shieldType": "Avatar_Electric",
+              "childShieldModifierName": "UNIQUE_Beidou_TalentShield_Child"
             }
           ],
-          "isUnique": true,
-          "onThinkInterval": [
-            {
-              "$type": "FireEffect",
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Talent_AS",
-              "scale": 1,
-              "born": {
-                "$type": "ConfigBornByTarget"
-              },
-              "effectTempleteID": -1
-            }
+          "thinkInterval": [
+            "Duration",
+            1.45,
+            "ADD"
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "UNIQUE_Beidou_TalentShield_Child": {
           "$type": "ConfigAbilityModifier",
-          "properties": {
-            "Actor_EndureDelta": 0
-          },
-          "elementDurability": 100,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "GlobalSubShieldMixin",
               "mainShieldModifierName": "UNIQUE_Beidou_TalentShield_TeamHandler"
             }
           ],
-          "isUnique": true,
-          "AIHNJLDFEGJ": 0,
+          "properties": {
+            "Actor_EndureDelta": 0
+          },
           "onBeingHit": [
             {
               "$type": "Predicated",
@@ -2046,7 +2142,15 @@
                       "$type": "ConfigDirectionByLookAtEntity"
                     }
                   },
-                  "LINAHBPILJD": false
+                  "KCPIGJLELMH": false
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
                 }
               ],
               "failActions": [
@@ -2060,21 +2164,13 @@
                       "$type": "ConfigDirectionByLookAtEntity"
                     }
                   },
-                  "LINAHBPILJD": false
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Monster"
-                  ]
+                  "KCPIGJLELMH": false
                 }
               ]
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Shield_Hited",
+              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByTarget",
@@ -2083,9 +2179,11 @@
                   "directionKey": "_ABILITY_ThunderShield_Talent_Hit"
                 }
               },
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Shield_Hited"
             }
-          ]
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Beidou_LightiningCD": {
           "$type": "ConfigAbilityModifier",
@@ -2093,16 +2191,16 @@
           "onRemoved": [
             {
               "$type": "AddGlobalValue",
+              "value": 1,
               "useLimitRange": true,
-              "key": "_ABILITY_ThunderChain_COUNT",
-              "maxValue": 1,
               "minValue": 1,
-              "value": 1
+              "maxValue": 1,
+              "key": "_ABILITY_ThunderChain_COUNT"
             }
           ],
           "stacking": "Unique",
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Beidou_Lightining0": {
           "$type": "ConfigAbilityModifier",
@@ -2115,9 +2213,9 @@
                 "topLimit": 1,
                 "sortType": "Random",
                 "campBasedOn": "Caster",
-                "sizeRatio": 1,
+                "shapeName": "CircleR8",
                 "campTargetType": "Enemy",
-                "shapeName": "CircleR8"
+                "sizeRatio": 1
               },
               "predicates": [
                 {
@@ -2143,64 +2241,64 @@
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning",
+              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "x": 0,
                   "z": 0,
-                  "y": 0
+                  "y": 0,
+                  "x": 0
                 },
-                "attachPointName": "RootNode",
-                "attachPointTargetType": "Applier"
+                "attachPointTargetType": "Applier",
+                "attachPointName": "RootNode"
               },
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning"
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning_Hit",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning_Hit"
             },
             {
               "$type": "DamageByAttackValue",
-              "attackInfo": {
-                "$type": "ConfigAttackInfo",
-                "attackProperty": {
-                  "$type": "ConfigAttackProperty",
-                  "elementType": "Electric",
-                  "damagePercentageRatio": 0,
-                  "enBreak": 50.0,
-                  "damagePercentage": "ChainDamage",
-                  "elementDurability": 25,
-                  "arkheGrade": 0
-                },
-                "hitPattern": {
-                  "$type": "ConfigHitPattern",
-                  "retreatType": "ByHitDirection",
-                  "hitHaltTimeScale": 0.05000000074505806,
-                  "hitImpulseType": "LV1"
-                },
-                "attenuationGroup": "default",
-                "attenuationTag": "Elemental_Burst",
-                "attackTag": "Elemental_Burst",
-                "canBeModifiedBy": "OriginOwner"
-              },
               "born": {
                 "$type": "ConfigBornByTarget",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "x": 0,
                   "z": 0,
-                  "y": 1
+                  "y": 1,
+                  "x": 0
+                }
+              },
+              "attackInfo": {
+                "$type": "ConfigAttackInfo",
+                "attenuationTag": "Elemental_Burst",
+                "attenuationGroup": "default",
+                "hitPattern": {
+                  "$type": "ConfigHitPattern",
+                  "hitImpulseType": "LV1",
+                  "retreatType": "ByHitDirection",
+                  "hitHaltTimeScale": 0.05000000074505806
+                },
+                "canBeModifiedBy": "OriginOwner",
+                "attackTag": "Elemental_Burst",
+                "attackProperty": {
+                  "$type": "ConfigAttackProperty",
+                  "damagePercentageRatio": 0,
+                  "elementType": "Electric",
+                  "damagePercentage": "ChainDamage",
+                  "enBreak": 50.0,
+                  "arkheGrade": 0,
+                  "elementDurability": 25
                 }
               }
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Beidou_Lightining1": {
           "$type": "ConfigAbilityModifier",
@@ -2213,9 +2311,9 @@
                 "topLimit": 1,
                 "sortType": "Random",
                 "campBasedOn": "Caster",
-                "sizeRatio": 1,
+                "shapeName": "CircleR8",
                 "campTargetType": "Enemy",
-                "shapeName": "CircleR8"
+                "sizeRatio": 1
               },
               "predicates": [
                 {
@@ -2241,64 +2339,64 @@
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning",
+              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "x": 0,
                   "z": 0,
-                  "y": 0
+                  "y": 0,
+                  "x": 0
                 },
-                "attachPointName": "RootNode",
-                "attachPointTargetType": "Applier"
+                "attachPointTargetType": "Applier",
+                "attachPointName": "RootNode"
               },
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning"
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning_Hit",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning_Hit"
             },
             {
               "$type": "DamageByAttackValue",
-              "attackInfo": {
-                "$type": "ConfigAttackInfo",
-                "attackProperty": {
-                  "$type": "ConfigAttackProperty",
-                  "elementType": "Electric",
-                  "damagePercentageRatio": 0,
-                  "enBreak": 50.0,
-                  "damagePercentage": "ChainDamage",
-                  "elementDurability": 25,
-                  "arkheGrade": 0
-                },
-                "hitPattern": {
-                  "$type": "ConfigHitPattern",
-                  "retreatType": "ByHitDirection",
-                  "hitHaltTimeScale": 0.05000000074505806,
-                  "hitImpulseType": "LV1"
-                },
-                "attenuationGroup": "default",
-                "attenuationTag": "Elemental_Burst",
-                "attackTag": "Elemental_Burst",
-                "canBeModifiedBy": "OriginOwner"
-              },
               "born": {
                 "$type": "ConfigBornByTarget",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "x": 0,
                   "z": 0,
-                  "y": 1
+                  "y": 1,
+                  "x": 0
+                }
+              },
+              "attackInfo": {
+                "$type": "ConfigAttackInfo",
+                "attenuationTag": "Elemental_Burst",
+                "attenuationGroup": "default",
+                "hitPattern": {
+                  "$type": "ConfigHitPattern",
+                  "hitImpulseType": "LV1",
+                  "retreatType": "ByHitDirection",
+                  "hitHaltTimeScale": 0.05000000074505806
+                },
+                "canBeModifiedBy": "OriginOwner",
+                "attackTag": "Elemental_Burst",
+                "attackProperty": {
+                  "$type": "ConfigAttackProperty",
+                  "damagePercentageRatio": 0,
+                  "elementType": "Electric",
+                  "damagePercentage": "ChainDamage",
+                  "enBreak": 50.0,
+                  "arkheGrade": 0,
+                  "elementDurability": 25
                 }
               }
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Beidou_Lightining2": {
           "$type": "ConfigAbilityModifier",
@@ -2311,9 +2409,9 @@
                 "topLimit": 1,
                 "sortType": "Random",
                 "campBasedOn": "Caster",
-                "sizeRatio": 1,
+                "shapeName": "CircleR8",
                 "campTargetType": "Enemy",
-                "shapeName": "CircleR8"
+                "sizeRatio": 1
               },
               "predicates": [
                 {
@@ -2339,64 +2437,64 @@
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning",
+              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "x": 0,
                   "z": 0,
-                  "y": 0
+                  "y": 0,
+                  "x": 0
                 },
-                "attachPointName": "RootNode",
-                "attachPointTargetType": "Applier"
+                "attachPointTargetType": "Applier",
+                "attachPointName": "RootNode"
               },
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning"
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning_Hit",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning_Hit"
             },
             {
               "$type": "DamageByAttackValue",
-              "attackInfo": {
-                "$type": "ConfigAttackInfo",
-                "attackProperty": {
-                  "$type": "ConfigAttackProperty",
-                  "elementType": "Electric",
-                  "damagePercentageRatio": 0,
-                  "enBreak": 50.0,
-                  "damagePercentage": "ChainDamage",
-                  "elementDurability": 25,
-                  "arkheGrade": 0
-                },
-                "hitPattern": {
-                  "$type": "ConfigHitPattern",
-                  "retreatType": "ByHitDirection",
-                  "hitHaltTimeScale": 0.05000000074505806,
-                  "hitImpulseType": "LV1"
-                },
-                "attenuationGroup": "default",
-                "attenuationTag": "Elemental_Burst",
-                "attackTag": "Elemental_Burst",
-                "canBeModifiedBy": "OriginOwner"
-              },
               "born": {
                 "$type": "ConfigBornByTarget",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "x": 0,
                   "z": 0,
-                  "y": 1
+                  "y": 1,
+                  "x": 0
+                }
+              },
+              "attackInfo": {
+                "$type": "ConfigAttackInfo",
+                "attenuationTag": "Elemental_Burst",
+                "attenuationGroup": "default",
+                "hitPattern": {
+                  "$type": "ConfigHitPattern",
+                  "hitImpulseType": "LV1",
+                  "retreatType": "ByHitDirection",
+                  "hitHaltTimeScale": 0.05000000074505806
+                },
+                "canBeModifiedBy": "OriginOwner",
+                "attackTag": "Elemental_Burst",
+                "attackProperty": {
+                  "$type": "ConfigAttackProperty",
+                  "damagePercentageRatio": 0,
+                  "elementType": "Electric",
+                  "damagePercentage": "ChainDamage",
+                  "enBreak": 50.0,
+                  "arkheGrade": 0,
+                  "elementDurability": 25
                 }
               }
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Beidou_Lightining3": {
           "$type": "ConfigAbilityModifier",
@@ -2409,9 +2507,9 @@
                 "topLimit": 1,
                 "sortType": "Random",
                 "campBasedOn": "Caster",
-                "sizeRatio": 1,
+                "shapeName": "CircleR8",
                 "campTargetType": "Enemy",
-                "shapeName": "CircleR8"
+                "sizeRatio": 1
               },
               "predicates": [
                 {
@@ -2437,64 +2535,64 @@
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning",
+              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "x": 0,
                   "z": 0,
-                  "y": 0
+                  "y": 0,
+                  "x": 0
                 },
-                "attachPointName": "RootNode",
-                "attachPointTargetType": "Applier"
+                "attachPointTargetType": "Applier",
+                "attachPointName": "RootNode"
               },
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning"
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning_Hit",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning_Hit"
             },
             {
               "$type": "DamageByAttackValue",
-              "attackInfo": {
-                "$type": "ConfigAttackInfo",
-                "attackProperty": {
-                  "$type": "ConfigAttackProperty",
-                  "elementType": "Electric",
-                  "damagePercentageRatio": 0,
-                  "enBreak": 50.0,
-                  "damagePercentage": "ChainDamage",
-                  "elementDurability": 25,
-                  "arkheGrade": 0
-                },
-                "hitPattern": {
-                  "$type": "ConfigHitPattern",
-                  "retreatType": "ByHitDirection",
-                  "hitHaltTimeScale": 0.05000000074505806,
-                  "hitImpulseType": "LV1"
-                },
-                "attenuationGroup": "default",
-                "attenuationTag": "Elemental_Burst",
-                "attackTag": "Elemental_Burst",
-                "canBeModifiedBy": "OriginOwner"
-              },
               "born": {
                 "$type": "ConfigBornByTarget",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "x": 0,
                   "z": 0,
-                  "y": 1
+                  "y": 1,
+                  "x": 0
+                }
+              },
+              "attackInfo": {
+                "$type": "ConfigAttackInfo",
+                "attenuationTag": "Elemental_Burst",
+                "attenuationGroup": "default",
+                "hitPattern": {
+                  "$type": "ConfigHitPattern",
+                  "hitImpulseType": "LV1",
+                  "retreatType": "ByHitDirection",
+                  "hitHaltTimeScale": 0.05000000074505806
+                },
+                "canBeModifiedBy": "OriginOwner",
+                "attackTag": "Elemental_Burst",
+                "attackProperty": {
+                  "$type": "ConfigAttackProperty",
+                  "damagePercentageRatio": 0,
+                  "elementType": "Electric",
+                  "damagePercentage": "ChainDamage",
+                  "enBreak": 50.0,
+                  "arkheGrade": 0,
+                  "elementDurability": 25
                 }
               }
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Beidou_Lightining4": {
           "$type": "ConfigAbilityModifier",
@@ -2502,77 +2600,75 @@
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning",
+              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "x": 0,
                   "z": 0,
-                  "y": 0
+                  "y": 0,
+                  "x": 0
                 },
-                "attachPointName": "RootNode",
-                "attachPointTargetType": "Applier"
+                "attachPointTargetType": "Applier",
+                "attachPointName": "RootNode"
               },
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning"
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning_Hit",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield_Lightning_Hit"
             },
             {
               "$type": "DamageByAttackValue",
-              "attackInfo": {
-                "$type": "ConfigAttackInfo",
-                "attackProperty": {
-                  "$type": "ConfigAttackProperty",
-                  "elementType": "Electric",
-                  "damagePercentageRatio": 0,
-                  "enBreak": 50.0,
-                  "damagePercentage": "ChainDamage",
-                  "elementDurability": 25,
-                  "arkheGrade": 0
-                },
-                "hitPattern": {
-                  "$type": "ConfigHitPattern",
-                  "retreatType": "ByHitDirection",
-                  "hitHaltTimeScale": 0.05000000074505806,
-                  "hitImpulseType": "LV1"
-                },
-                "attenuationGroup": "default",
-                "attenuationTag": "Elemental_Burst",
-                "attackTag": "Elemental_Burst",
-                "canBeModifiedBy": "OriginOwner"
-              },
               "born": {
                 "$type": "ConfigBornByTarget",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "x": 0,
                   "z": 0,
-                  "y": 1
+                  "y": 1,
+                  "x": 0
+                }
+              },
+              "attackInfo": {
+                "$type": "ConfigAttackInfo",
+                "attenuationTag": "Elemental_Burst",
+                "attenuationGroup": "default",
+                "hitPattern": {
+                  "$type": "ConfigHitPattern",
+                  "hitImpulseType": "LV1",
+                  "retreatType": "ByHitDirection",
+                  "hitHaltTimeScale": 0.05000000074505806
+                },
+                "canBeModifiedBy": "OriginOwner",
+                "attackTag": "Elemental_Burst",
+                "attackProperty": {
+                  "$type": "ConfigAttackProperty",
+                  "damagePercentageRatio": 0,
+                  "elementType": "Electric",
+                  "damagePercentage": "ChainDamage",
+                  "enBreak": 50.0,
+                  "arkheGrade": 0,
+                  "elementDurability": 25
                 }
               }
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Beidou_Talent_ElectricDown_Gadget": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
           "onThinkInterval": [
             {
               "$type": "ApplyModifier",
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "sizeRatio": 1,
+                "shapeName": "CircleR5",
                 "campTargetType": "Enemy",
-                "shapeName": "CircleR5"
+                "sizeRatio": 1
               },
               "predicates": [
                 {
@@ -2588,9 +2684,9 @@
               "$type": "ApplyModifier",
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "sizeRatio": 1,
+                "shapeName": "CircleR5",
                 "campTargetType": "Enemy",
-                "shapeName": "CircleR5"
+                "sizeRatio": 1
               },
               "predicates": [
                 {
@@ -2615,191 +2711,60 @@
               "modifierName": "UNIQUE_Beidou_Talent_ElectricDown_Monster_New"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "thinkInterval": 0.5,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "UNIQUE_Beidou_Talent_ElectricDown_Monster": {
           "$type": "ConfigAbilityModifier",
+          "isUnique": true,
           "duration": 1.5,
           "isLimitedProperties": true,
           "properties": {
             "Actor_ElecSubHurtDelta": "ElectricDown"
           },
-          "elementDurability": 100,
           "state": "DefenseDown",
-          "isUnique": true,
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "UNIQUE_Beidou_Talent_ElectricDown_Monster_New": {
           "$type": "ConfigAbilityModifier",
+          "isUnique": true,
           "duration": 1.5,
           "isLimitedProperties": true,
           "properties": {
             "Actor_IceSubHurtDelta": "IceDown"
           },
           "elementDurability": 100,
-          "isUnique": true,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
-      "onKill": [
-        {
-          "$type": "RemoveUniqueModifier",
-          "target": "Team",
-          "born": {
-            "$type": "PPLILBLAJHB",
-            "value": true
-          },
-          "modifierName": "UNIQUE_Beidou_TalentShield_TeamHandler"
-        },
-        {
-          "$type": "RemoveModifier",
-          "born": {
-            "$type": "PPLILBLAJHB",
-            "value": true
-          },
-          "modifierName": "Gadget_Mixin"
-        },
-        {
-          "$type": "RemoveModifier",
-          "born": {
-            "$type": "PPLILBLAJHB",
-            "value": true
-          },
-          "modifierName": "Beidou_ThunderShield_EffectControl"
-        }
-      ],
-      "abilityName": "Avatar_Beidou_ThunderShield_Gadget",
-      "onAdded": [
-        {
-          "$type": "FireEffect",
-          "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderShield",
-          "scale": 1,
-          "effectTempleteID": -1
-        },
-        {
-          "$type": "AttachModifier",
-          "modifierName": "Gadget_Mixin"
-        },
-        {
-          "$type": "AddGlobalValue",
-          "useLimitRange": true,
-          "key": "_ABILITY_ThunderChain_COUNT",
-          "maxValue": 1,
-          "minValue": 1,
-          "value": 1
-        },
-        {
-          "$type": "AttachModifier",
-          "modifierName": "Beidou_ThunderShield_EffectControl"
-        },
-        {
-          "$type": "Predicated",
-          "target": "Caster",
-          "successActions": [
-            {
-              "$type": "AttachModifier",
-              "target": "Team",
-              "modifierName": "UNIQUE_Beidou_TalentShield_TeamHandler"
-            }
-          ],
-          "targetPredicates": [
-            {
-              "$type": "ByUnlockTalentParam",
-              "talentParam": "AddShield"
-            }
-          ]
-        }
-      ],
-      "abilitySpecials": {
-        "ElectricDown": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "ShieldHP": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "ChainDamage": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "Duration": {
-          "$type": "GNPGOLDCAGO",
-          "value": -1.600000023841858
-        },
-        "DamageReduce": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "IceDown": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "MasteryUp": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        }
-      }
+      "abilityName": "Avatar_Beidou_ThunderShield_Gadget"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilitySpecials": {
+        "BurstDamage": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        }
+      },
       "onAbilityStart": [
         {
           "$type": "ActCameraRadialBlur",
           "cameraRadialBlur": {
             "$type": "ConfigCameraRadialBlur",
             "blurTime": 0.30000001192092896,
-            "fadeTime": 0.20000000298023224,
-            "power": 1.5
+            "power": 1.5,
+            "fadeTime": 0.20000000298023224
           }
         },
         {
           "$type": "TriggerAttackEvent",
-          "targetType": "Enemy",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "elementType": "Electric",
-                "damagePercentageRatio": 0,
-                "strikeType": "Default",
-                "enBreak": 400.0,
-                "damagePercentage": "BurstDamage",
-                "elementDurability": 100,
-                "arkheGrade": 0
-              },
-              "cameraShake": {
-                "$type": "ConfigCameraShake",
-                "extension": {
-                  "$type": "ConfigCameraShakeExt",
-                  "baseCycle": 0.07999999821186066,
-                  "cycleDamping": -0.03999999910593033
-                },
-                "shakeDir": {
-                  "$type": "NFFDDFHHDHG",
-                  "y": 1.0
-                },
-                "shakeTime": 0.25,
-                "shakeType": "CustomVector",
-                "shakeDistance": 30.0,
-                "shakeRange": 0.30000001192092896
-              },
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "retreatType": "ByHitDirection",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.009999999776482582,
-                "hitHaltTime": 0.10000000149011612,
-                "hitImpulseType": "LV4"
-              },
-              "forceCameraShake": true,
-              "attenuationGroup": "default",
-              "attackTag": "Elemental_Burst"
-            },
             "attackPattern": {
               "$type": "ConfigAttackCircle",
               "triggerType": "TriggerNoRepeat",
@@ -2807,69 +2772,135 @@
                 "$type": "ConfigBornBySelf",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "x": 0,
                   "z": 0,
-                  "y": -0.2
+                  "y": -0.2,
+                  "x": 0
                 }
               },
-              "radius": 4,
-              "height": 2.0
+              "height": 2.0,
+              "radius": 4
+            },
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "cameraShake": {
+                "$type": "ConfigCameraShake",
+                "extension": {
+                  "$type": "ConfigCameraShakeExt",
+                  "baseCycle": 0.07999999821186066,
+                  "cycleDamping": -0.03999999910593033
+                },
+                "shakeRange": 0.30000001192092896,
+                "shakeDistance": 30.0,
+                "shakeDir": {
+                  "$type": "MFDCPCDMCNP",
+                  "y": 1.0
+                },
+                "shakeType": "CustomVector",
+                "shakeTime": 0.25
+              },
+              "attenuationGroup": "default",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitHaltTime": 0.10000000149011612,
+                "hitImpulseType": "LV4",
+                "onHitEffectName": "default",
+                "retreatType": "ByHitDirection",
+                "hitHaltTimeScale": 0.009999999776482582
+              },
+              "forceCameraShake": true,
+              "attackTag": "Elemental_Burst",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "damagePercentageRatio": 0,
+                "strikeType": "Default",
+                "elementType": "Electric",
+                "damagePercentage": "BurstDamage",
+                "enBreak": 400.0,
+                "arkheGrade": 0,
+                "elementDurability": 100
+              }
             }
-          }
+          },
+          "targetType": "Enemy"
         }
       ],
-      "abilityName": "Avatar_Beidou_ThunderShield",
-      "abilitySpecials": {
-        "BurstDamage": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        }
-      }
+      "abilityName": "Avatar_Beidou_ThunderShield"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilitySpecials": {
+        "Attack01": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "Attack02": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "Attack03": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "Attack04": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "Attack05": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "ExtraAttack1": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "ExtraAttack2": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        }
+      },
+      "abilityName": "Avatar_Beidou_NormalAttackDamage",
       "abilityMixins": [
         {
           "$type": "ModifyDamageMixin",
           "damagePercentageRatio": 0,
-          "damagePercentage": "Attack01",
           "attackTags": [
             "NormalAttack_01"
-          ]
+          ],
+          "damagePercentage": "Attack01"
         },
         {
           "$type": "ModifyDamageMixin",
           "damagePercentageRatio": 0,
-          "damagePercentage": "Attack02",
           "attackTags": [
             "NormalAttack_02"
-          ]
+          ],
+          "damagePercentage": "Attack02"
         },
         {
           "$type": "ModifyDamageMixin",
           "damagePercentageRatio": 0,
-          "damagePercentage": "Attack03",
           "attackTags": [
             "NormalAttack_03"
-          ]
+          ],
+          "damagePercentage": "Attack03"
         },
         {
           "$type": "ModifyDamageMixin",
           "damagePercentageRatio": 0,
-          "damagePercentage": "Attack04",
           "attackTags": [
             "NormalAttack_04"
-          ]
+          ],
+          "damagePercentage": "Attack04"
         },
         {
           "$type": "ModifyDamageMixin",
           "damagePercentageRatio": 0,
-          "damagePercentage": "Attack05",
           "attackTags": [
             "NormalAttack_05"
-          ]
+          ],
+          "damagePercentage": "Attack05"
         },
         {
           "$type": "ModifyDamageMixin",
@@ -2887,48 +2918,30 @@
             "ExtraAttack2"
           ]
         }
-      ],
-      "abilityName": "Avatar_Beidou_NormalAttackDamage",
-      "abilitySpecials": {
-        "Attack01": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "Attack02": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "Attack03": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "Attack04": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "Attack05": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "ExtraAttack1": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "ExtraAttack2": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        }
-      }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "isDynamicAbility": true,
+      "abilitySpecials": {
+        "Rate": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "Time": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "CDTime": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        }
+      },
       "modifiers": {
         "Beidou_Talent_ElectricAdd_Check": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0,
           "onBeingHit": [
             {
               "$type": "ApplyModifier",
@@ -2936,13 +2949,15 @@
             },
             {
               "$type": "AddGlobalValue",
+              "value": -1,
               "useLimitRange": true,
-              "key": "_ABILITY_Beidou_Talent_ElectricAdd",
-              "maxValue": -1,
               "minValue": -1,
-              "value": -1
+              "maxValue": -1,
+              "key": "_ABILITY_Beidou_Talent_ElectricAdd"
             }
-          ]
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Beidou_Talent_ElectricAdd_CheckCD": {
           "$type": "ConfigAbilityModifier",
@@ -2950,23 +2965,36 @@
           "onRemoved": [
             {
               "$type": "AddGlobalValue",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
+              "value": 1,
               "useLimitRange": true,
-              "key": "_ABILITY_Beidou_Talent_ElectricAdd",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 1
+              "maxValue": 0,
+              "key": "_ABILITY_Beidou_Talent_ElectricAdd"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Beidou_Talent_ElectricAdd": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 1,
+          "onThinkInterval": [
+            {
+              "$type": "AttachModifier",
+              "otherTargets": {
+                "$type": "SelectTargetsByEquipParts",
+                "equipPartNames": [
+                  "equip01",
+                  "equip02",
+                  "sheathPoint"
+                ]
+              },
+              "modifierName": "Beidou_Talent_ElectricAdd_WeaponEffect"
+            }
+          ],
           "duration": "Time",
           "onAdded": [
             {
@@ -2990,33 +3018,33 @@
                 {
                   "$type": "DamageByAttackValue",
                   "target": "Target",
-                  "attackInfo": {
-                    "$type": "ConfigAttackInfo",
-                    "attackProperty": {
-                      "$type": "ConfigAttackProperty",
-                      "elementType": "Electric",
-                      "damagePercentageRatio": 0,
-                      "strikeType": "Default",
-                      "damagePercentage": "Rate",
-                      "elementDurability": 25,
-                      "arkheGrade": 0
-                    },
-                    "hitPattern": {
-                      "$type": "ConfigHitPattern",
-                      "onHitEffectName": "default",
-                      "hitHaltTimeScale": 0.009999999776482582,
-                      "hitImpulseType": "LV0"
-                    },
-                    "attenuationGroup": "default",
-                    "attenuationTag": "Elemental_Burst"
-                  },
                   "born": {
                     "$type": "ConfigBornByHitPoint",
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "x": 0,
                       "z": 0,
-                      "y": 0.7
+                      "y": 0.7,
+                      "x": 0
+                    }
+                  },
+                  "attackInfo": {
+                    "$type": "ConfigAttackInfo",
+                    "attenuationTag": "Elemental_Burst",
+                    "attenuationGroup": "default",
+                    "hitPattern": {
+                      "$type": "ConfigHitPattern",
+                      "hitImpulseType": "LV0",
+                      "onHitEffectName": "default",
+                      "hitHaltTimeScale": 0.009999999776482582
+                    },
+                    "attackProperty": {
+                      "$type": "ConfigAttackProperty",
+                      "damagePercentageRatio": 0,
+                      "strikeType": "Default",
+                      "elementType": "Electric",
+                      "damagePercentage": "Rate",
+                      "arkheGrade": 0,
+                      "elementDurability": 25
                     }
                   }
                 }
@@ -3043,22 +3071,9 @@
               ]
             }
           ],
+          "thinkInterval": 1,
           "elementDurability": 100,
-          "onThinkInterval": [
-            {
-              "$type": "AttachModifier",
-              "otherTargets": {
-                "$type": "SelectTargetsByEquipParts",
-                "equipPartNames": [
-                  "equip01",
-                  "equip02",
-                  "sheathPoint"
-                ]
-              },
-              "modifierName": "Beidou_Talent_ElectricAdd_WeaponEffect"
-            }
-          ],
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Beidou_Talent_ElectricAdd_WeaponEffect": {
           "$type": "ConfigAbilityModifier",
@@ -3067,12 +3082,12 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Weapon",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Beidou_ThunderCounter_Weapon"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
       "onAbilityStart": [
@@ -3081,6 +3096,7 @@
           "modifierName": "Beidou_Talent_ElectricAdd_Check"
         }
       ],
+      "abilityName": "Avatar_Beidou_Talent_ElectricAdd",
       "abilityMixins": [
         {
           "$type": "AttachModifierToSelfGlobalValueMixin",
@@ -3088,37 +3104,79 @@
             "Beidou_Talent_ElectricAdd_CheckCD",
             "Beidou_Talent_ElectricAdd_Check"
           ],
-          "DEFOFMOIAAI": true,
           "valueSteps": [
             -1.5,
             -0.5,
             0.5
           ],
-          "globalValueKey": "_ABILITY_Beidou_Talent_ElectricAdd",
-          "defaultGlobalValueOnCreate": 0
+          "defaultGlobalValueOnCreate": 0,
+          "EECIIMBIDGB": true,
+          "globalValueKey": "_ABILITY_Beidou_Talent_ElectricAdd"
         }
-      ],
-      "abilityName": "Avatar_Beidou_Talent_ElectricAdd",
-      "isDynamicAbility": true,
-      "abilitySpecials": {
-        "Rate": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "Time": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "CDTime": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        }
-      }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilitySpecials": {
+        "FallingAnthem_Normal_Loop_Damage": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "FallingAnthem_Normal_Rank_1_Damage": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "FallingAnthem_Normal_Rank_2_Damage": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "FallingAnthem_Altitude_Lv0": {
+          "$type": "FDECPOBJIBC",
+          "value": 20.0
+        },
+        "FallingAnthem_Altitude_Lv1": {
+          "$type": "FDECPOBJIBC",
+          "value": 40.0
+        },
+        "FallingAnthem_Altitude_Lv2": {
+          "$type": "FDECPOBJIBC",
+          "value": 60.0
+        },
+        "FallingAnthem_Altitude_Lv3": {
+          "$type": "FDECPOBJIBC",
+          "value": 100.0
+        },
+        "FallingAnthem_Altitude_Lv4": {
+          "$type": "FDECPOBJIBC",
+          "value": 200.0
+        },
+        "FallingAnthem_FallingDamageRatio_Lv0": {
+          "$type": "FDECPOBJIBC",
+          "value": -1.0
+        },
+        "FallingAnthem_FallingDamageRatio_Lv1": {
+          "$type": "FDECPOBJIBC",
+          "value": -1.0
+        },
+        "FallingAnthem_FallingDamageRatio_Lv2": {
+          "$type": "FDECPOBJIBC",
+          "value": -0.8999999761581421
+        },
+        "FallingAnthem_FallingDamageRatio_Lv3": {
+          "$type": "FDECPOBJIBC",
+          "value": -0.800000011920929
+        },
+        "FallingAnthem_FallingDamageRatio_Lv4": {
+          "$type": "FDECPOBJIBC",
+          "value": -0.6000000238418579
+        },
+        "FallingAnthem_FallingDamageRatio": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        }
+      },
       "modifiers": {
         "FallingAnthem_AttachSelfEffect": {
           "$type": "ConfigAbilityModifier",
@@ -3126,31 +3184,31 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Avatar_Claymore_FallAnthem_Self_02",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Avatar_Claymore_FallAnthem_Self_02"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "FallingAnthem_BS_Material": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Avatar_Claymore_FallAnthem_Self",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Claymore_FallAnthem_Self"
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Avatar_Claymore_FallAnthem_BS",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Claymore_FallAnthem_BS"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "FallingAnthem_BS_VelocityForce_Initialize": {
           "$type": "ConfigAbilityModifier",
@@ -3166,40 +3224,15 @@
             "Actor_AddGravityScale": -2
           },
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "FallingAnthem_LoopDamage": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 0.3,
-          "elementDurability": 100,
           "onThinkInterval": [
             {
               "$type": "TriggerAttackEvent",
-              "targetType": "Enemy",
               "attackEvent": {
                 "$type": "ConfigAttackEvent",
-                "attackInfo": {
-                  "$type": "ConfigAttackInfo",
-                  "attackProperty": {
-                    "$type": "ConfigAttackProperty",
-                    "attackType": "Melee",
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Slash",
-                    "enBreak": 35.0,
-                    "damagePercentage": "FallingAnthem_Normal_Loop_Damage",
-                    "elementDurability": 0,
-                    "overrideByWeapon": true,
-                    "arkheGrade": 0
-                  },
-                  "hitPattern": {
-                    "$type": "ConfigHitPattern",
-                    "onHitEffectName": "default",
-                    "hitHaltTimeScale": 0.019999999552965164,
-                    "hitImpulseType": "LV2"
-                  },
-                  "attenuationGroup": "default",
-                  "attackTag": "FallingAttack"
-                },
                 "attackPattern": {
                   "$type": "ConfigAttackSphere",
                   "triggerType": "TriggerNoRepeat",
@@ -3207,17 +3240,42 @@
                     "$type": "ConfigBornBySelf",
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "x": 0,
                       "z": 1,
-                      "y": 0
+                      "y": 0,
+                      "x": 0
                     }
                   },
                   "radius": 1
+                },
+                "attackInfo": {
+                  "$type": "ConfigAttackInfo",
+                  "attenuationGroup": "default",
+                  "hitPattern": {
+                    "$type": "ConfigHitPattern",
+                    "hitImpulseType": "LV2",
+                    "onHitEffectName": "default",
+                    "hitHaltTimeScale": 0.019999999552965164
+                  },
+                  "attackTag": "FallingAttack",
+                  "attackProperty": {
+                    "$type": "ConfigAttackProperty",
+                    "damagePercentageRatio": 0,
+                    "strikeType": "Slash",
+                    "attackType": "Melee",
+                    "damagePercentage": "FallingAnthem_Normal_Loop_Damage",
+                    "overrideByWeapon": true,
+                    "enBreak": 35.0,
+                    "arkheGrade": 0,
+                    "elementDurability": 0
+                  }
                 }
-              }
+              },
+              "targetType": "Enemy"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "thinkInterval": 0.3,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "FallingAnthem_FallingDamageImmune_01": {
           "$type": "ConfigAbilityModifier",
@@ -3235,11 +3293,11 @@
                   "value": "FallingAnthem_Altitude_Lv0"
                 }
               ],
+              "value": "FallingAnthem_FallingDamageRatio_Lv0",
               "useLimitRange": true,
-              "key": "_ABILITY_FallingAttack_Altitude",
-              "maxValue": "FallingAnthem_FallingDamageRatio_Lv0",
               "minValue": "FallingAnthem_FallingDamageRatio_Lv0",
-              "value": "FallingAnthem_FallingDamageRatio_Lv0"
+              "maxValue": "FallingAnthem_FallingDamageRatio_Lv0",
+              "key": "_ABILITY_FallingAttack_Altitude"
             },
             {
               "$type": "AddGlobalValue",
@@ -3254,11 +3312,11 @@
                   "value": "FallingAnthem_Altitude_Lv0"
                 }
               ],
+              "value": "FallingAnthem_FallingDamageRatio_Lv1",
               "useLimitRange": true,
-              "key": "_ABILITY_FallingAttack_Altitude",
-              "maxValue": "FallingAnthem_FallingDamageRatio_Lv1",
               "minValue": "FallingAnthem_FallingDamageRatio_Lv1",
-              "value": "FallingAnthem_FallingDamageRatio_Lv1"
+              "maxValue": "FallingAnthem_FallingDamageRatio_Lv1",
+              "key": "_ABILITY_FallingAttack_Altitude"
             },
             {
               "$type": "AddGlobalValue",
@@ -3273,11 +3331,11 @@
                   "value": "FallingAnthem_Altitude_Lv1"
                 }
               ],
+              "value": "FallingAnthem_FallingDamageRatio_Lv2",
               "useLimitRange": true,
-              "key": "_ABILITY_FallingAttack_Altitude",
-              "maxValue": "FallingAnthem_FallingDamageRatio_Lv2",
               "minValue": "FallingAnthem_FallingDamageRatio_Lv2",
-              "value": "FallingAnthem_FallingDamageRatio_Lv2"
+              "maxValue": "FallingAnthem_FallingDamageRatio_Lv2",
+              "key": "_ABILITY_FallingAttack_Altitude"
             },
             {
               "$type": "AddGlobalValue",
@@ -3292,11 +3350,11 @@
                   "value": "FallingAnthem_Altitude_Lv2"
                 }
               ],
+              "value": "FallingAnthem_FallingDamageRatio_Lv3",
               "useLimitRange": true,
-              "key": "_ABILITY_FallingAttack_Altitude",
-              "maxValue": "FallingAnthem_FallingDamageRatio_Lv3",
               "minValue": "FallingAnthem_FallingDamageRatio_Lv3",
-              "value": "FallingAnthem_FallingDamageRatio_Lv3"
+              "maxValue": "FallingAnthem_FallingDamageRatio_Lv3",
+              "key": "_ABILITY_FallingAttack_Altitude"
             },
             {
               "$type": "AddGlobalValue",
@@ -3306,11 +3364,11 @@
                   "value": "FallingAnthem_Altitude_Lv3"
                 }
               ],
+              "value": "FallingAnthem_FallingDamageRatio_Lv4",
               "useLimitRange": true,
-              "key": "_ABILITY_FallingAttack_Altitude",
-              "maxValue": "FallingAnthem_FallingDamageRatio_Lv4",
               "minValue": "FallingAnthem_FallingDamageRatio_Lv4",
-              "value": "FallingAnthem_FallingDamageRatio_Lv4"
+              "maxValue": "FallingAnthem_FallingDamageRatio_Lv4",
+              "key": "_ABILITY_FallingAttack_Altitude"
             },
             {
               "$type": "AttachModifier",
@@ -3318,7 +3376,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "FallingAnthem_FallingDamageImmune_02": {
           "$type": "ConfigAbilityModifier",
@@ -3334,7 +3392,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "FallingAnthem_FallingDamageImmune_03": {
           "$type": "ConfigAbilityModifier",
@@ -3342,11 +3400,10 @@
             "Actor_FallingDamageRatio": "FallingAnthem_FallingDamageRatio"
           },
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "FallingAnthem_Loop_Normal": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
@@ -3354,30 +3411,31 @@
                 "FallingAnthem_Loop_Normal_Rank_1",
                 "FallingAnthem_Loop_Normal_Rank_2"
               ],
-              "DEFOFMOIAAI": true,
               "valueSteps": [
                 -1,
                 0.5,
                 1.5
               ],
-              "globalValueKey": "_ABILITY_FallingAnthem_UseCamera",
-              "defaultGlobalValueOnCreate": 0
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "_ABILITY_FallingAnthem_UseCamera"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "FallingAnthem_Loop_Normal_Rank_1": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Avatar_Claymore_FallAnthem_Loop_01",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Avatar_Claymore_FallAnthem_Loop_01"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "FallingAnthem_Loop_Normal_Rank_2": {
           "$type": "ConfigAbilityModifier",
@@ -3385,40 +3443,40 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Avatar_Claymore_FallAnthem_Loop_02",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Avatar_Claymore_FallAnthem_Loop_02"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Inertia": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "ApplyInertiaVelocityMixin",
-              "JOHELJNOOBE": false,
-              "useY": false
+              "useY": false,
+              "CAAKAMCGEHO": false
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "FallingAnthem_Height_Detect": {
           "$type": "ConfigAbilityModifier",
           "onRemoved": [
             {
               "$type": "SetAnimatorFloat",
-              "floatID": "FallingAnthem_UseCamera",
-              "value": 0
+              "value": 0,
+              "floatID": "FallingAnthem_UseCamera"
             },
             {
               "$type": "AddGlobalValue",
+              "value": 0,
               "useLimitRange": true,
-              "key": "_ABILITY_FallingAnthem_UseCamera",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "maxValue": 0,
+              "key": "_ABILITY_FallingAnthem_UseCamera"
             }
           ],
           "onAdded": [
@@ -3431,11 +3489,11 @@
                   "value": 2.4
                 }
               ],
+              "value": 0,
               "useLimitRange": true,
-              "key": "_ABILITY_FallingAnthem_UseCamera",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "maxValue": 0,
+              "key": "_ABILITY_FallingAnthem_UseCamera"
             },
             {
               "$type": "AddGlobalValue",
@@ -3445,11 +3503,11 @@
                   "value": 2.4
                 }
               ],
+              "value": 5,
               "useLimitRange": true,
-              "key": "_ABILITY_FallingAnthem_UseCamera",
-              "maxValue": 1,
               "minValue": 0,
-              "value": 5
+              "maxValue": 1,
+              "key": "_ABILITY_FallingAnthem_UseCamera"
             },
             {
               "$type": "SetAnimatorFloat",
@@ -3460,8 +3518,8 @@
                   "value": 2.4
                 }
               ],
-              "floatID": "FallingAnthem_UseCamera",
-              "value": 0
+              "value": 0,
+              "floatID": "FallingAnthem_UseCamera"
             },
             {
               "$type": "SetAnimatorFloat",
@@ -3471,12 +3529,12 @@
                   "value": 2.4
                 }
               ],
-              "floatID": "FallingAnthem_UseCamera",
-              "value": 1
+              "value": 1,
+              "floatID": "FallingAnthem_UseCamera"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "FallingAnthem_OverHead_Camera": {
           "$type": "ConfigAbilityModifier",
@@ -3487,34 +3545,34 @@
                 {
                   "$type": "ByAnimatorFloat",
                   "logic": "Equal",
-                  "parameter": "FallingAnthem_UseCamera",
-                  "value": 1
+                  "value": 1,
+                  "parameter": "FallingAnthem_UseCamera"
                 }
               ],
               "cameraParam": {
-                "$type": "ConfigStateCameraParam",
+                "$type": "MDLIFNPKDPH",
+                "forceRadius": 4.5,
                 "shouldKeepForceRadius": true,
-                "forceRadiusDuration": 0.20000000298023224,
-                "forceRadius": 4.5
+                "forceRadiusDuration": 0.20000000298023224
               }
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "FallingAnthem_OverHead_Camera_Remover": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "AvatarExitCameraShot",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               }
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "FallingAnthem_Landed_Camera": {
           "$type": "ConfigAbilityModifier",
@@ -3525,20 +3583,20 @@
                 {
                   "$type": "ByAnimatorFloat",
                   "logic": "Equal",
-                  "parameter": "FallingAnthem_UseCamera",
-                  "value": 1
+                  "value": 1,
+                  "parameter": "FallingAnthem_UseCamera"
                 }
               ],
               "cameraParam": {
-                "$type": "ConfigStateCameraParam",
+                "$type": "MDLIFNPKDPH",
+                "forceRadius": 6.0,
                 "shouldKeepForceRadius": true,
-                "forceRadiusDuration": 0.10000000149011612,
-                "forceRadius": 6.0
+                "forceRadiusDuration": 0.10000000149011612
               }
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "FallingAnthem_ClearVelocityForce": {
           "$type": "ConfigAbilityModifier",
@@ -3552,7 +3610,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
       "onAbilityStart": [
@@ -3562,27 +3620,30 @@
             {
               "$type": "ByTargetGlobalValue",
               "value": 0,
+              "forceByCaster": true,
               "compareType": "NoneOrEqual",
-              "key": "_ABILITY_FallingAnthem_UseCamera",
-              "forceByCaster": true
+              "key": "_ABILITY_FallingAnthem_UseCamera"
             }
           ],
-          "targetType": "Enemy",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
+            "attackPattern": {
+              "$type": "ConfigAttackCircle",
+              "triggerType": "TriggerNoRepeat",
+              "born": {
+                "$type": "ConfigBornByTarget",
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "z": 1,
+                  "y": -0.5,
+                  "x": 0
+                }
+              },
+              "height": 2.0,
+              "radius": 3
+            },
             "attackInfo": {
               "$type": "ConfigAttackInfo",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "attackType": "Melee",
-                "damagePercentageRatio": 0,
-                "strikeType": "Blunt",
-                "enBreak": 150.0,
-                "damagePercentage": "FallingAnthem_Normal_Rank_1_Damage",
-                "elementDurability": 25,
-                "overrideByWeapon": true,
-                "arkheGrade": 0
-              },
               "cameraShake": {
                 "$type": "ConfigCameraShake",
                 "extension": {
@@ -3591,41 +3652,38 @@
                   "baseCycle": 0.23999999463558197,
                   "cycleDamping": 0.0
                 },
+                "shakeRange": 0.23999999463558197,
+                "shakeDistance": 30.0,
                 "shakeDir": {
-                  "$type": "NFFDDFHHDHG",
+                  "$type": "MFDCPCDMCNP",
                   "y": 1.0
                 },
-                "shakeTime": 0.11999999731779099,
                 "shakeType": "CustomVector",
-                "shakeDistance": 30.0,
-                "shakeRange": 0.23999999463558197
+                "shakeTime": 0.11999999731779099
               },
+              "attenuationGroup": "default",
               "hitPattern": {
                 "$type": "ConfigHitPattern",
+                "hitImpulseType": "LV4",
                 "onHitEffectName": "none",
-                "hitHaltTimeScale": 0.10000000149011612,
-                "hitImpulseType": "LV4"
+                "hitHaltTimeScale": 0.10000000149011612
               },
               "forceCameraShake": true,
-              "attenuationGroup": "default",
-              "attackTag": "FallingAttack"
-            },
-            "attackPattern": {
-              "$type": "ConfigAttackCircle",
-              "triggerType": "TriggerNoRepeat",
-              "born": {
-                "$type": "ConfigBornByTarget",
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "x": 0,
-                  "z": 1,
-                  "y": -0.5
-                }
-              },
-              "radius": 3,
-              "height": 2.0
+              "attackTag": "FallingAttack",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "damagePercentageRatio": 0,
+                "strikeType": "Blunt",
+                "attackType": "Melee",
+                "damagePercentage": "FallingAnthem_Normal_Rank_1_Damage",
+                "overrideByWeapon": true,
+                "enBreak": 150.0,
+                "arkheGrade": 0,
+                "elementDurability": 25
+              }
             }
-          }
+          },
+          "targetType": "Enemy"
         },
         {
           "$type": "TriggerAttackEvent",
@@ -3633,26 +3691,29 @@
             {
               "$type": "ByTargetGlobalValue",
               "value": 1,
-              "key": "_ABILITY_FallingAnthem_UseCamera",
-              "forceByCaster": true
+              "forceByCaster": true,
+              "key": "_ABILITY_FallingAnthem_UseCamera"
             }
           ],
-          "targetType": "Enemy",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
+            "attackPattern": {
+              "$type": "ConfigAttackCircle",
+              "triggerType": "TriggerNoRepeat",
+              "born": {
+                "$type": "ConfigBornByTarget",
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "z": 1,
+                  "y": -0.5,
+                  "x": 0
+                }
+              },
+              "height": 2.0,
+              "radius": 5
+            },
             "attackInfo": {
               "$type": "ConfigAttackInfo",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "attackType": "Melee",
-                "damagePercentageRatio": 0,
-                "strikeType": "Blunt",
-                "enBreak": 200.0,
-                "damagePercentage": "FallingAnthem_Normal_Rank_2_Damage",
-                "elementDurability": 25,
-                "overrideByWeapon": true,
-                "arkheGrade": 0
-              },
               "cameraShake": {
                 "$type": "ConfigCameraShake",
                 "extension": {
@@ -3661,42 +3722,39 @@
                   "baseCycle": 0.4000000059604645,
                   "cycleDamping": 0.0
                 },
-                "shakeDir": {
-                  "$type": "NFFDDFHHDHG",
-                  "y": 1.0,
-                  "z": 1.0
-                },
-                "shakeTime": 0.20000000298023224,
-                "shakeType": "CustomVector",
+                "shakeRange": 0.5,
                 "shakeDistance": 30.0,
-                "shakeRange": 0.5
+                "shakeDir": {
+                  "$type": "MFDCPCDMCNP",
+                  "z": 1.0,
+                  "y": 1.0
+                },
+                "shakeType": "CustomVector",
+                "shakeTime": 0.20000000298023224
               },
+              "attenuationGroup": "default",
               "hitPattern": {
                 "$type": "ConfigHitPattern",
+                "hitImpulseType": "LV7",
                 "onHitEffectName": "none",
-                "hitHaltTimeScale": 0.10000000149011612,
-                "hitImpulseType": "LV7"
+                "hitHaltTimeScale": 0.10000000149011612
               },
               "forceCameraShake": true,
-              "attenuationGroup": "default",
-              "attackTag": "FallingAttack"
-            },
-            "attackPattern": {
-              "$type": "ConfigAttackCircle",
-              "triggerType": "TriggerNoRepeat",
-              "born": {
-                "$type": "ConfigBornByTarget",
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "x": 0,
-                  "z": 1,
-                  "y": -0.5
-                }
-              },
-              "radius": 5,
-              "height": 2.0
+              "attackTag": "FallingAttack",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "damagePercentageRatio": 0,
+                "strikeType": "Blunt",
+                "attackType": "Melee",
+                "damagePercentage": "FallingAnthem_Normal_Rank_2_Damage",
+                "overrideByWeapon": true,
+                "enBreak": 200.0,
+                "arkheGrade": 0,
+                "elementDurability": 25
+              }
             }
-          }
+          },
+          "targetType": "Enemy"
         },
         {
           "$type": "FireEffect",
@@ -3704,14 +3762,14 @@
             {
               "$type": "ByTargetGlobalValue",
               "value": 0,
+              "forceByCaster": true,
               "compareType": "NoneOrEqual",
-              "key": "_ABILITY_FallingAnthem_UseCamera",
-              "forceByCaster": true
+              "key": "_ABILITY_FallingAnthem_UseCamera"
             }
           ],
-          "effectPattern": "Eff_Avatar_Claymore_FallAnthem_Strike_01",
+          "effectTempleteID": -1,
           "scale": 1,
-          "effectTempleteID": -1
+          "effectPattern": "Eff_Avatar_Claymore_FallAnthem_Strike_01"
         },
         {
           "$type": "FireEffect",
@@ -3719,169 +3777,130 @@
             {
               "$type": "ByTargetGlobalValue",
               "value": 1,
-              "key": "_ABILITY_FallingAnthem_UseCamera",
-              "forceByCaster": true
+              "forceByCaster": true,
+              "key": "_ABILITY_FallingAnthem_UseCamera"
             }
           ],
-          "effectPattern": "Eff_Avatar_Claymore_FallAnthem_Strike_02",
+          "effectTempleteID": -1,
           "scale": 1,
-          "effectTempleteID": -1
+          "effectPattern": "Eff_Avatar_Claymore_FallAnthem_Strike_02"
         }
       ],
+      "abilityName": "Avatar_Beidou_FallingAnthem",
       "abilityMixins": [
         {
           "$type": "AvatarChangeSkillMixin",
-          "OLDBNEGFONF": 5024010,
-          "IJBAHBAGBCN": 5024010
+          "DNONAJNPHLB": 5024010,
+          "ICKLCNJHNNE": 5024010
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "FallingAnthem_BS_Material",
           "stateIDs": [
             "FallingAnthem_BS"
-          ],
-          "modifierName": "FallingAnthem_BS_Material"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "FallingAnthem_Loop_Normal",
           "stateIDs": [
             "FallingAnthem_Loop"
-          ],
-          "modifierName": "FallingAnthem_Loop_Normal"
+          ]
         },
         {
           "$type": "AttachToAnimatorStateIDMixin",
+          "modifierName": "FallingAnthem_LoopDamage",
           "stateIDs": [
             "FallingAnthem_BS_2",
             "FallingAnthem_Loop",
             "FallingAnthem_Loop_Low"
-          ],
-          "modifierName": "FallingAnthem_LoopDamage"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "FallingAnthem_BS_VelocityForce_Initialize",
           "stateIDs": [
             "FallingAnthem_BS"
-          ],
-          "modifierName": "FallingAnthem_BS_VelocityForce_Initialize"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "FallingAnthem_Height_Detect",
           "stateIDs": [
             "FallingAnthem_BS",
             "FallingAnthem_Loop",
             "FallingAnthem_AS_1",
             "FallingAnthem_AS_2"
-          ],
-          "modifierName": "FallingAnthem_Height_Detect"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "FallingAnthem_FallingDamageImmune_01",
           "stateIDs": [
             "FallingAnthem_BS",
             "FallingAnthem_Loop",
             "FallingAnthem_AS_1",
             "FallingAnthem_AS_2"
-          ],
-          "modifierName": "FallingAnthem_FallingDamageImmune_01"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "Inertia",
           "stateIDs": [
             "FallingAnthem_BS",
             "FallingAnthem_Loop"
-          ],
-          "modifierName": "Inertia"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "FallingAnthem_OverHead_Camera",
           "stateIDs": [
             "FallingAnthem_BS",
             "FallingAnthem_Loop",
             "FallingAnthem_AS_1",
             "FallingAnthem_AS_2"
-          ],
-          "modifierName": "FallingAnthem_OverHead_Camera"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "FallingAnthem_ClearVelocityForce",
           "stateIDs": [
             "FallingAnthem_BS"
-          ],
-          "modifierName": "FallingAnthem_ClearVelocityForce"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "FallingAnthem_AttachSelfEffect",
           "stateIDs": [
             "FallingAnthem_BS",
             "FallingAnthem_Loop"
-          ],
-          "modifierName": "FallingAnthem_AttachSelfEffect"
+          ]
         }
-      ],
-      "abilityName": "Avatar_Beidou_FallingAnthem",
-      "abilitySpecials": {
-        "FallingAnthem_Normal_Loop_Damage": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "FallingAnthem_Normal_Rank_1_Damage": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "FallingAnthem_Normal_Rank_2_Damage": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "FallingAnthem_Altitude_Lv0": {
-          "$type": "GNPGOLDCAGO",
-          "value": 20.0
-        },
-        "FallingAnthem_Altitude_Lv1": {
-          "$type": "GNPGOLDCAGO",
-          "value": 40.0
-        },
-        "FallingAnthem_Altitude_Lv2": {
-          "$type": "GNPGOLDCAGO",
-          "value": 60.0
-        },
-        "FallingAnthem_Altitude_Lv3": {
-          "$type": "GNPGOLDCAGO",
-          "value": 100.0
-        },
-        "FallingAnthem_Altitude_Lv4": {
-          "$type": "GNPGOLDCAGO",
-          "value": 200.0
-        },
-        "FallingAnthem_FallingDamageRatio_Lv0": {
-          "$type": "GNPGOLDCAGO",
-          "value": -1.0
-        },
-        "FallingAnthem_FallingDamageRatio_Lv1": {
-          "$type": "GNPGOLDCAGO",
-          "value": -1.0
-        },
-        "FallingAnthem_FallingDamageRatio_Lv2": {
-          "$type": "GNPGOLDCAGO",
-          "value": -0.8999999761581421
-        },
-        "FallingAnthem_FallingDamageRatio_Lv3": {
-          "$type": "GNPGOLDCAGO",
-          "value": -0.800000011920929
-        },
-        "FallingAnthem_FallingDamageRatio_Lv4": {
-          "$type": "GNPGOLDCAGO",
-          "value": -0.6000000238418579
-        },
-        "FallingAnthem_FallingDamageRatio": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        }
-      }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "isDynamicAbility": true,
+      "abilitySpecials": {
+        "ProudSkill_FlashSlash_Duration": {
+          "$type": "FDECPOBJIBC",
+          "value": 10.0
+        },
+        "ProudSkill_FlashSlash_AttackUpRatio": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "ProudSkill_FlashSlash_AttackSpeedRatio": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "ProudSkill_FlashSlash_ChargeSpeedRatio": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.5
+        }
+      },
       "modifiers": {
         "ProudSkill_FlashSlash": {
           "$type": "ConfigAbilityModifier",
@@ -3892,32 +3911,28 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ProudSkill_FlashSlash_Handler": {
           "$type": "ConfigAbilityModifier",
           "duration": "ProudSkill_FlashSlash_Duration",
           "isLimitedProperties": true,
-          "properties": {
-            "Animator_AttackSpeedRatio": "ProudSkill_FlashSlash_AttackSpeedRatio"
-          },
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "AttachToStateIDMixin",
+              "modifierName": "ProudSkill_FlashSlash_Enhancement",
               "stateIDs": [
                 "ExtraAttack1",
                 "ExtraAttack2",
                 "ExtraAttack3"
-              ],
-              "modifierName": "ProudSkill_FlashSlash_Enhancement"
+              ]
             },
             {
               "$type": "AttachToStateIDMixin",
+              "modifierName": "ProudSkill_FlashSlash_Pre_Accelerator",
               "stateIDs": [
                 "ExtraAttack"
-              ],
-              "modifierName": "ProudSkill_FlashSlash_Pre_Accelerator"
+              ]
             },
             {
               "$type": "ModifyDamageMixin",
@@ -3933,8 +3948,12 @@
               ]
             }
           ],
+          "properties": {
+            "Animator_AttackSpeedRatio": "ProudSkill_FlashSlash_AttackSpeedRatio"
+          },
           "state": "AttackUp",
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "ProudSkill_FlashSlash_Enhancement": {
           "$type": "ConfigAbilityModifier",
@@ -3943,7 +3962,7 @@
             "Animator_OverallSpeedRatio": "ProudSkill_FlashSlash_AttackSpeedRatio"
           },
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ProudSkill_FlashSlash_Pre_Accelerator": {
           "$type": "ConfigAbilityModifier",
@@ -3952,71 +3971,71 @@
             "Animator_OverallSpeedRatio": "ProudSkill_FlashSlash_ChargeSpeedRatio"
           },
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
+      "abilityName": "Avatar_Beidou_ProudSkill_FlashSlash",
       "abilityMixins": [
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "ProudSkill_FlashSlash",
           "stateIDs": [
             "Beidou_ThunderCounter_Cast3"
-          ],
-          "modifierName": "ProudSkill_FlashSlash"
+          ]
         }
-      ],
-      "abilityName": "Avatar_Beidou_ProudSkill_FlashSlash",
-      "isDynamicAbility": true,
-      "abilitySpecials": {
-        "ProudSkill_FlashSlash_Duration": {
-          "$type": "GNPGOLDCAGO",
-          "value": 10.0
-        },
-        "ProudSkill_FlashSlash_AttackUpRatio": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "ProudSkill_FlashSlash_AttackSpeedRatio": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "ProudSkill_FlashSlash_ChargeSpeedRatio": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.5
-        }
-      }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "isDynamicAbility": true,
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": {
+            "$type": "ConfigStateCameraParam",
+            "value": true
+          },
+          "minValue": 0,
+          "key": "_ABILITY_Beidou_C6_StarExtraActive",
+          "value": 1,
+          "maxValue": 0
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Avatar_Beidou_ReviveEnergy_Handler"
+        }
+      ],
+      "abilitySpecials": {
+        "CounterStage": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "CD_Timer": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "ReduceTime": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        },
+        "Energy": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.0
+        }
+      },
       "modifiers": {
         "Charge_Timer": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 0.8,
-          "elementDurability": 100,
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Charge_Full"
-              ],
-              "DEFOFMOIAAI": true,
-              "valueSteps": [
-                2.5,
-                3.5
-              ],
-              "globalValueKey": "_ABILITY_ThunderCounter_CounterStage",
-              "defaultGlobalValueOnCreate": 0
-            }
-          ],
           "onThinkInterval": [
             {
               "$type": "AddGlobalValue",
+              "value": 1,
               "useLimitRange": true,
-              "key": "_ABILITY_ThunderCounter_CounterStage",
-              "maxValue": 3,
               "minValue": 1,
-              "value": 1
+              "maxValue": 3,
+              "key": "_ABILITY_ThunderCounter_CounterStage"
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
@@ -4029,21 +4048,38 @@
               "value": "CounterStage"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "Charge_Full"
+              ],
+              "valueSteps": [
+                2.5,
+                3.5
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "_ABILITY_ThunderCounter_CounterStage"
+            }
+          ],
+          "thinkInterval": 0.8,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Charge_Full": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "TriggerWeatherMixin",
-              "duration": 3.0,
-              "transDuration": 0.10000000149011612,
               "type": "Skill",
-              "weatherPattern": "Weather_Beidou_ThunderCounter"
+              "transDuration": 0.10000000149011612,
+              "weatherPattern": "Weather_Beidou_ThunderCounter",
+              "duration": 3.0
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Avatar_Beidou_ReviveEnergy_Handler": {
           "$type": "ConfigAbilityModifier",
@@ -4105,7 +4141,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Avatar_Beidou_ReviveEnergy_Level_1": {
           "$type": "ConfigAbilityModifier",
@@ -4113,37 +4149,37 @@
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "key": "_ABILITY_Beidou_NewPermanentSkill_IsInCD",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 0
+              "key": "_ABILITY_Beidou_NewPermanentSkill_IsInCD",
+              "value": 0,
+              "maxValue": 0
             }
           ],
           "onAdded": [
             {
               "$type": "SetGlobalValue",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "key": "_ABILITY_Beidou_NewPermanentSkill_IsInCD",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 1
+              "key": "_ABILITY_Beidou_NewPermanentSkill_IsInCD",
+              "value": 1,
+              "maxValue": 0
             },
             {
               "$type": "ModifyAvatarSkillCD",
-              "skillSlot": [
-                2
-              ],
               "cdDelta": [
                 0,
                 "ReduceTime",
                 "SUB"
+              ],
+              "skillSlot": [
+                2
               ]
             },
             {
@@ -4152,7 +4188,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Avatar_Beidou_ReviveEnergy_Level_2": {
           "$type": "ConfigAbilityModifier",
@@ -4160,39 +4196,39 @@
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "key": "_ABILITY_Beidou_NewPermanentSkill_IsInCD",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 0
+              "key": "_ABILITY_Beidou_NewPermanentSkill_IsInCD",
+              "value": 0,
+              "maxValue": 0
             }
           ],
           "onAdded": [
             {
               "$type": "SetGlobalValue",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "key": "_ABILITY_Beidou_NewPermanentSkill_IsInCD",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 1
+              "key": "_ABILITY_Beidou_NewPermanentSkill_IsInCD",
+              "value": 1,
+              "maxValue": 0
             },
             {
               "$type": "ModifyAvatarSkillCD",
-              "skillSlot": [
-                2
-              ],
               "cdDelta": [
                 0,
                 2,
                 "ReduceTime",
                 "MUL",
                 "SUB"
+              ],
+              "skillSlot": [
+                2
               ]
             },
             {
@@ -4205,95 +4241,79 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
+      "abilityName": "Avatar_Beidou_PermanentSkill_New",
       "abilityMixins": [
         {
           "$type": "AttachToStateIDMixin",
+          "modifierName": "Charge_Timer",
           "stateIDs": [
             "Beidou_ThunderCounter_BS",
             "Beidou_ThunderCounter_Loop1",
             "Beidou_ThunderCounter_Loop2",
             "Beidou_ThunderCounter_Loop3"
-          ],
-          "modifierName": "Charge_Timer"
+          ]
         }
-      ],
-      "abilityName": "Avatar_Beidou_PermanentSkill_New",
-      "isDynamicAbility": true,
-      "onAdded": [
-        {
-          "$type": "SetGlobalValue",
-          "born": {
-            "$type": "PPLILBLAJHB",
-            "value": true
-          },
-          "key": "_ABILITY_Beidou_C6_StarExtraActive",
-          "minValue": 0,
-          "maxValue": 0,
-          "value": 1
-        },
-        {
-          "$type": "AttachModifier",
-          "modifierName": "Avatar_Beidou_ReviveEnergy_Handler"
-        }
-      ],
-      "abilitySpecials": {
-        "CounterStage": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "CD_Timer": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "ReduceTime": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        },
-        "Energy": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.0
-        }
-      }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "isDynamicAbility": true,
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "target": "CurTeamAvatars",
+          "doOffStage": {
+            "$type": "ConfigStateCameraParam",
+            "value": true
+          },
+          "modifierName": "UNIQUE_SwimStaminaReduction"
+        },
+        {
+          "$type": "AttachModifier",
+          "doOffStage": {
+            "$type": "ConfigStateCameraParam",
+            "value": true
+          },
+          "modifierName": "Beidou_SwimStaminaReduction_Handler"
+        }
+      ],
       "modifiers": {
         "Beidou_SwimStaminaReduction_Handler": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 5,
-          "elementDurability": 100,
           "onThinkInterval": [
             {
               "$type": "AttachModifier",
               "target": "CurTeamAvatars",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "modifierName": "UNIQUE_SwimStaminaReduction"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "thinkInterval": 5,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "UNIQUE_SwimStaminaReduction": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "AttachToStateIDMixin",
+              "modifierName": "SwimStamina_Reduction",
               "stateIDs": [
                 "Swim"
-              ],
-              "modifierName": "SwimStamina_Reduction"
+              ]
             }
           ],
-          "isUnique": true,
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "SwimStamina_Reduction": {
           "$type": "ConfigAbilityModifier",
@@ -4301,30 +4321,10 @@
             "Actor_CostStaminaRatio": -0.2
           },
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
-      "abilityName": "Avatar_Beidou_SwimStamina_Reduction",
-      "isDynamicAbility": true,
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "target": "CurTeamAvatars",
-          "born": {
-            "$type": "PPLILBLAJHB",
-            "value": true
-          },
-          "modifierName": "UNIQUE_SwimStaminaReduction"
-        },
-        {
-          "$type": "AttachModifier",
-          "born": {
-            "$type": "PPLILBLAJHB",
-            "value": true
-          },
-          "modifierName": "Beidou_SwimStaminaReduction_Handler"
-        }
-      ]
+      "abilityName": "Avatar_Beidou_SwimStamina_Reduction"
     }
   }
 ]

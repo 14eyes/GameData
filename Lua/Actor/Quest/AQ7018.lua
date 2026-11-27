@@ -198,7 +198,7 @@ function Quest7018:OnSubStart701805(arg1)
     print("OnSubStart701805")
     this:DeployRangeStoryByQuest(110701802, 20367, {x = 465.55, y = 171.024, z = 449.277}, 50, 60)
     actorMgr:CreateActorWithPos("Q7018TransmitToDownTrigger", "Actor/Gadget/Q7018TransmitToDownTrigger", 70900002, 0, points._Q7018TransmitToDownTriggerPoint_.pos, points._Q7018TransmitToDownTriggerPoint_.rot, true, false, 20367, nil, 0, 7018)
-    this:DeployRangeStoryByQuest(110701803, 20367, {x = 465.55, y = 171.024, z = 449.277}, 50, 60)
+    this:DeployRangeStoryByQuest(110701803, 20367, {x = 465.55, y = 171.024, z = 449.277}, 200, 300)
 end
 
 function Quest7018:OnSubFinish701805(arg1)
@@ -232,7 +232,7 @@ function Quest7018:OnSubStart701807(arg1)
     print("OnSubStart701807")
     this:DeployRangeStoryByQuest(110701802, 20367, {x = 465.55, y = 171.024, z = 449.277}, 50, 60)
     actorMgr:CreateActorWithPos("Q7018TransmitToDownTrigger", "Actor/Gadget/Q7018TransmitToDownTrigger", 70900002, 0, points._Q7018TransmitToDownTriggerPoint_.pos, points._Q7018TransmitToDownTriggerPoint_.rot, true, false, 20367, nil, 0, 7018)
-    this:DeployRangeStoryByQuest(110701803, 20367, {x = 465.55, y = 171.024, z = 449.277}, 50, 60)
+    this:DeployRangeStoryByQuest(110701803, 20367, {x = 465.55, y = 171.024, z = 449.277}, 200, 300)
 end
 
 function Quest7018:OnSubFinish701807(arg1)
@@ -266,7 +266,7 @@ function Quest7018:OnSubStart701809(arg1)
     print("OnSubStart701809")
     this:DeployRangeStoryByQuest(110701802, 20367, {x = 465.55, y = 171.024, z = 449.277}, 50, 60)
     actorMgr:CreateActorWithPos("Q7018TransmitToDownTrigger", "Actor/Gadget/Q7018TransmitToDownTrigger", 70900002, 0, points._Q7018TransmitToDownTriggerPoint_.pos, points._Q7018TransmitToDownTriggerPoint_.rot, true, false, 20367, nil, 0, 7018)
-    this:DeployRangeStoryByQuest(110701803, 20367, {x = 465.55, y = 171.024, z = 449.277}, 50, 60)
+    this:DeployRangeStoryByQuest(110701803, 20367, {x = 465.55, y = 171.024, z = 449.277}, 200, 300)
 end
 
 function Quest7018:OnSubFinish701809(arg1)

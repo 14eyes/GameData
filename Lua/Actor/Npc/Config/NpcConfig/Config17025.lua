@@ -29,6 +29,20 @@ local data = {
                     action = generalPattern.Stand
                 }
             }
+        },
+        {
+            bornConfigId = 721702500,
+            condition = {sceneId = 0, priority = 0},
+            actionPoints = {
+                {
+                    dummypoint = {pos = {x = 8448.493, y = 217.4646, z = 7813.168}, rot = {x = 0, y = 43.557, z = 0}},
+                    freestyle = 100,
+                    lookAtType = focusToPlayerType.Default,
+                    reactOnCollide = reactEnableType.Default,
+                    reactOnBodyLang = reactEnableType.Default,
+                    action = generalPattern.Stand
+                }
+            }
         }
     }
 }

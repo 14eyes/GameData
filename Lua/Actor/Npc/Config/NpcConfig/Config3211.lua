@@ -11,45 +11,58 @@ local reactEnableType = NpcConfigCommon.ReactEnableType
 local reactEventType = NpcConfigCommon.ReactEventType
 local actorMoveType = NpcConfigCommon.ActorMoveType
 local Config3211 = {}
+local data = {NpcId = "3211", Alias = "Npc3211"}
+local dailyScheduleData = {refreshDailyActionImmediately = true}
 
-local data = {
-    NpcId = "3211",
-    Alias = "Npc3211",
-    DailyScheduleData = {
-        refreshDailyActionImmediately = true,
+local tbl = {
+    bornConfigId = 543211000,
+    condition = {sceneId = 1202, priority = 0},
+    conditionGrp = {{{_type_ = LuaVirtualType.NpcActionDayNightCondition, daily = dailyCondition.AllDay}}},
+    actionPoints = {
         {
-            bornConfigId = 543211000,
-            condition = {sceneId = 1202, priority = 0},
-            conditionGrp = {{{_type_ = LuaVirtualType.NpcActionDayNightCondition, daily = dailyCondition.AllDay}}},
-            actionPoints = {
-                {
-                    dummypoint = {pos = {x = 8.237623, y = 2.081804, z = 6.135809}, rot = {x = 0, y = 251.1461, z = 0}},
-                    freestyle = 1122,
-                    lookAtType = focusToPlayerType.Default,
-                    reactOnCollide = reactEnableType.Default,
-                    reactOnBodyLang = reactEnableType.Default,
-                    action = generalPattern.Stand
-                }
-            }
+            dummypoint = {pos = {x = 8.237623, y = 2.081804, z = 6.135809}, rot = {x = 0, y = 251.1461, z = 0}},
+            freestyle = 1122,
+            lookAtType = focusToPlayerType.Default,
+            reactOnCollide = reactEnableType.Default,
+            reactOnBodyLang = reactEnableType.Default,
+            action = generalPattern.Stand
         }
     }
 }
 
+local v = {bornConfigId = 543211000, condition = {sceneId = 0, priority = 1}}
+local conditionGrp = {}
+local tbl2 = {}
+local tbl3 = {_type_ = LuaVirtualType.NpcActionCommonCondition, condType = 43}
+local paramList = {}
+local n = 5352001
+local n2 = 1
+paramList[1] = 5352
+paramList[2] = n
+paramList[3] = n2
+tbl3.paramList = paramList
+tbl2[1] = tbl3
+conditionGrp[1] = tbl2
+v.conditionGrp = conditionGrp
+v.actionPoints = {{action = generalPattern.Hide}}
+dailyScheduleData[1] = tbl
+dailyScheduleData[2] = v
+data.DailyScheduleData = dailyScheduleData
 local explicitNameData = {}
 local nameDatas = {}
-local tbl = {nameStr = "NPC_EXPNAME_3211", priority = 0, hideInBillboard = true}
+local tbl4 = {nameStr = "NPC_EXPNAME_3211", priority = 0, hideInBillboard = true}
 local conditions = {}
-local v = {}
-local tbl2 = {_type_ = LuaVirtualType.NpcActionCommonCondition, condType = 1}
-local paramList = {}
-local n = 2
-paramList[1] = 7154601
-paramList[2] = n
-tbl2.paramList = paramList
-v[1] = tbl2
-conditions[1] = v
-tbl.conditions = conditions
-nameDatas[1] = tbl
+local tbl5 = {}
+local tbl6 = {_type_ = LuaVirtualType.NpcActionCommonCondition, condType = 1}
+local paramList2 = {}
+local n3 = 2
+paramList2[1] = 7154601
+paramList2[2] = n3
+tbl6.paramList = paramList2
+tbl5[1] = tbl6
+conditions[1] = tbl5
+tbl4.conditions = conditions
+nameDatas[1] = tbl4
 explicitNameData.nameDatas = nameDatas
 data.ExplicitNameData = explicitNameData
 Config3211.Data = data

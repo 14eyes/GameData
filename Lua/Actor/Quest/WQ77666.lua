@@ -154,6 +154,7 @@ end
 
 function Quest77666:OnSubFinish7766601(arg1)
     print("OnSubFinish7766601")
+    this:NpcDestroyImmediately(1162, npcs.Npc1339.alias)
     this:PlayerEnterDungeonByData({entrySceneId = 1162, pointId = 3, dungeonId = 1350, questId = 7766601, questPointCfgId = 1}, datas.__EmbedClientConfig_6, nil, nil)
     this:SetNavigationByMainId(77666, true)
     this:ClearNarratorTask()
@@ -258,11 +259,11 @@ end
 function Quest77666:OnSubFinish7766604(arg1)
     print("OnSubFinish7766604")
     this:NpcDestroyImmediately(1162, npcs.Npc1339.alias)
-    this:ActionSafeCall(function(arg1_2)
+    this:CreateQuestOrphanNpc(arg1, npcs.Npc1341.id, 0, false, 0.5, datas.QuestOrphanNpcPlaceList, nil)
+    this:CreateQuestOrphanNpc(arg1, npcs.Npc1338.id, 0, false, 0.5, datas.QuestOrphanNpcPlaceList, nil)
+    actorMgr:CreateActorWithPos("Q77666Trigger", "Actor/Gadget/Q77666Trigger", 70900002, 0, points._Q77666TriggerPoint_.pos, points._Q77666TriggerPoint_.rot, true, false, 1162, nil, 0, 77666)
+    this:ActionSafeCall(function(arg1)
         actorUtils.ShowContext("ReputationSnezhnayaPage", 0, "0;1;0;2;1")
-        this:CreateQuestOrphanNpc(arg1, npcs.Npc1341.id, 0, false, 0.5, datas.QuestOrphanNpcPlaceList)
-        this:CreateQuestOrphanNpc(arg1, npcs.Npc1338.id, 0, false, 0.5, datas.QuestOrphanNpcPlaceList)
-        actorMgr:CreateActorWithPos("Q77666Trigger", "Actor/Gadget/Q77666Trigger", 70900002, 0, points._Q77666TriggerPoint_.pos, points._Q77666TriggerPoint_.rot, true, false, 1162, nil, 0, 77666)
     end)
 end
 

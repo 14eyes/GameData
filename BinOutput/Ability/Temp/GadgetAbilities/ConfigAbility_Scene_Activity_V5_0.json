@@ -2,44 +2,6 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "goldEff": {
-          "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        }
-      },
-      "abilityMixins": [
-        {
-          "$type": "DoActionOnGlobalValueChangeMixin",
-          "actions": [
-            {
-              "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_GlideChampCoin_Hit_Weakened",
-              "scale": 1,
-              "effectTempleteID": -1
-            },
-            {
-              "$type": "ServerLuaCall",
-              "param1": 0,
-              "param2": 0,
-              "funcName": "SLC_NatlanTourParkour_CoinCollected",
-              "param3": 0,
-              "luaCallType": "FromGroup"
-            },
-            {
-              "$type": "KillSelf",
-              "configIdArray": [
-                70291281,
-                70291272,
-                70291268
-              ]
-            }
-          ],
-          "globalValueKey": "gv_NatlanTourParkour_getCoin"
-        }
-      ],
-      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_GoldCoin_01",
       "onFieldEnter": [
         {
           "$type": "Predicated",
@@ -48,17 +10,17 @@
             {
               "$type": "AddGlobalValue",
               "target": "TargetTeam",
-              "key": "gv_NatlanTourParkour_CoinGet_Team",
-              "maxValue": 0,
+              "value": 1,
               "minValue": 0,
-              "value": 1
+              "maxValue": 0,
+              "key": "gv_NatlanTourParkour_CoinGet_Team"
             },
             {
               "$type": "SetGlobalValue",
-              "key": "gv_NatlanTourParkour_getCoin",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 1
+              "key": "gv_NatlanTourParkour_getCoin",
+              "value": 1,
+              "maxValue": 0
             }
           ],
           "targetPredicates": [
@@ -85,12 +47,50 @@
         },
         {
           "$type": "FireSubEmitterEffect",
+          "effectPattern": "Eff_SceneObj_Parkour_Coin_Appear",
           "born": {
             "$type": "ConfigBornByAttachPoint",
             "useRotation": true,
             "attachPointName": "RootNode"
-          },
-          "effectPattern": "Eff_SceneObj_Parkour_Coin_Appear"
+          }
+        }
+      ],
+      "modifiers": {
+        "goldEff": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        }
+      },
+      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_GoldCoin_01",
+      "abilityMixins": [
+        {
+          "$type": "DoActionOnGlobalValueChangeMixin",
+          "globalValueKey": "gv_NatlanTourParkour_getCoin",
+          "actions": [
+            {
+              "$type": "FireEffect",
+              "effectTempleteID": -1,
+              "scale": 1,
+              "effectPattern": "Eff_SceneObj_GlideChampCoin_Hit_Weakened"
+            },
+            {
+              "$type": "ServerLuaCall",
+              "funcName": "SLC_NatlanTourParkour_CoinCollected",
+              "param2": 0,
+              "luaCallType": "FromGroup",
+              "param1": 0,
+              "param3": 0
+            },
+            {
+              "$type": "KillSelf",
+              "configIdArray": [
+                70291281,
+                70291272,
+                70291268
+              ]
+            }
+          ]
         }
       ]
     }
@@ -98,6 +98,70 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onFieldEnter": [
+        {
+          "$type": "Predicated",
+          "target": "Target",
+          "successActions": [
+            {
+              "$type": "Predicated",
+              "target": "Target",
+              "successActions": [
+                {
+                  "$type": "Predicated",
+                  "target": "Target",
+                  "successActions": [
+                    {
+                      "$type": "AddGlobalValue",
+                      "target": "TargetTeam",
+                      "value": 1,
+                      "minValue": 0,
+                      "maxValue": 0,
+                      "key": "gv_NatlanTourParkour_CoinGet_Team"
+                    },
+                    {
+                      "$type": "SetGlobalValue",
+                      "minValue": 0,
+                      "key": "gv_NatlanTourParkour_getCoin",
+                      "value": 1,
+                      "maxValue": 0
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "value": 0,
+                      "compareType": "NoneOrEqual",
+                      "key": "gv_NatlanTourParkour_getCoin"
+                    }
+                  ]
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGadgetState",
+                  "target": "Self"
+                }
+              ],
+              "failActions": [
+                {
+                  "$type": "SetTargetToTargetKey",
+                  "target": "TargetTeam",
+                  "targetKey": "_ABILITY_NatlanTourParkour_GoldCoin_EnteredTeam"
+                }
+              ]
+            }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByEntityTypes",
+              "entityTypes": [
+                "Avatar"
+              ]
+            }
+          ]
+        }
+      ],
       "modifiers": {
         "flyingState": {
           "$type": "ConfigAbilityModifier",
@@ -109,12 +173,12 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_Parkour_Coin_Trailing",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Parkour_Coin_Trailing"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "goldState": {
           "$type": "ConfigAbilityModifier",
@@ -126,18 +190,18 @@
             },
             {
               "$type": "FireSubEmitterEffect",
+              "effectPattern": "Eff_SceneObj_Parkour_Coin_Appear",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "RootNode"
-              },
-              "effectPattern": "Eff_SceneObj_Parkour_Coin_Appear"
+              }
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_AdventurerCoin_NoShadows_03",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_AdventurerCoin_NoShadows_03"
             },
             {
               "$type": "Predicated",
@@ -145,21 +209,21 @@
                 {
                   "$type": "AddGlobalValue",
                   "target": "TempTarget",
-                  "DJOOHHCGMDG": {
-                    "$type": "GDCEGOKEBID",
-                    "GCGFDNHKCIH": "_ABILITY_NatlanTourParkour_GoldCoin_EnteredTeam"
+                  "OJKHOHJPKAM": {
+                    "$type": "ONKCEJNDIDN",
+                    "NCANFKGNAMG": "_ABILITY_NatlanTourParkour_GoldCoin_EnteredTeam"
                   },
-                  "key": "gv_NatlanTourParkour_CoinGet_Team",
-                  "maxValue": 0,
+                  "value": 1,
                   "minValue": 0,
-                  "value": 1
+                  "maxValue": 0,
+                  "key": "gv_NatlanTourParkour_CoinGet_Team"
                 },
                 {
                   "$type": "SetGlobalValue",
-                  "key": "gv_NatlanTourParkour_getCoin",
                   "minValue": 0,
-                  "maxValue": 0,
-                  "value": 1
+                  "key": "gv_NatlanTourParkour_getCoin",
+                  "value": 1,
+                  "maxValue": 0
                 }
               ],
               "targetPredicates": [
@@ -178,29 +242,31 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
-      "ANHJPOLNHIG": [
+      "CELKHCPEMFI": [
         "SGV_NatlanTourParkour_GoldCoin_FieldRadius"
       ],
+      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_GoldCoin_03",
       "abilityMixins": [
         {
           "$type": "DoActionOnGlobalValueChangeMixin",
+          "globalValueKey": "gv_NatlanTourParkour_getCoin",
           "actions": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_GlideChampCoin_Hit_Weakened",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_GlideChampCoin_Hit_Weakened"
             },
             {
               "$type": "ServerLuaCall",
-              "param1": 0,
-              "param2": 0,
               "funcName": "SLC_NatlanTourParkour_CoinCollected",
-              "param3": 0,
-              "luaCallType": "FromGroup"
+              "param2": 0,
+              "luaCallType": "FromGroup",
+              "param1": 0,
+              "param3": 0
             },
             {
               "$type": "KillSelf",
@@ -208,8 +274,7 @@
                 70291271
               ]
             }
-          ],
-          "globalValueKey": "gv_NatlanTourParkour_getCoin"
+          ]
         },
         {
           "$type": "AttachToGadgetStateMixin",
@@ -220,8 +285,12 @@
           "modifierName": "flyingState",
           "gadgetState": 201
         }
-      ],
-      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_GoldCoin_03",
+      ]
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
       "onFieldEnter": [
         {
           "$type": "Predicated",
@@ -238,17 +307,17 @@
                     {
                       "$type": "AddGlobalValue",
                       "target": "TargetTeam",
-                      "key": "gv_NatlanTourParkour_CoinGet_Team",
-                      "maxValue": 0,
+                      "value": 1,
                       "minValue": 0,
-                      "value": 1
+                      "maxValue": 0,
+                      "key": "gv_NatlanTourParkour_CoinGet_Team"
                     },
                     {
                       "$type": "SetGlobalValue",
-                      "key": "gv_NatlanTourParkour_getCoin",
                       "minValue": 0,
-                      "maxValue": 0,
-                      "value": 1
+                      "key": "gv_NatlanTourParkour_getCoin",
+                      "value": 1,
+                      "maxValue": 0
                     }
                   ],
                   "targetPredicates": [
@@ -261,17 +330,18 @@
                   ]
                 }
               ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGadgetState",
+                  "target": "Self",
+                  "gadgetState": 201
+                }
+              ],
               "failActions": [
                 {
                   "$type": "SetTargetToTargetKey",
                   "target": "TargetTeam",
                   "targetKey": "_ABILITY_NatlanTourParkour_GoldCoin_EnteredTeam"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGadgetState",
-                  "target": "Self"
                 }
               ]
             }
@@ -285,12 +355,7 @@
             }
           ]
         }
-      ]
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
+      ],
       "modifiers": {
         "waitState": {
           "$type": "ConfigAbilityModifier",
@@ -321,7 +386,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "flyingState": {
           "$type": "ConfigAbilityModifier",
@@ -329,12 +394,12 @@
           "onRemoved": [
             {
               "$type": "FireSubEmitterEffect",
+              "effectPattern": "Eff_SceneObj_Parkour_Coin_Appear",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "RootNode"
-              },
-              "effectPattern": "Eff_SceneObj_Parkour_Coin_Appear"
+              }
             },
             {
               "$type": "ChangeGadgetState",
@@ -360,12 +425,12 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_Parkour_Coin_Trailing",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Parkour_Coin_Trailing"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "flyingState_require": {
           "$type": "ConfigAbilityModifier",
@@ -373,12 +438,12 @@
           "onRemoved": [
             {
               "$type": "FireSubEmitterEffect",
+              "effectPattern": "Eff_SceneObj_Parkour_Coin_Appear",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "RootNode"
-              },
-              "effectPattern": "Eff_SceneObj_Parkour_Coin_Appear"
+              }
             },
             {
               "$type": "ChangeGadgetState",
@@ -412,13 +477,13 @@
             },
             {
               "$type": "SetAnimatorFloat",
-              "floatID": "Add",
-              "value": "SGV_NatlanTourParkour_GoldCoin_AnimDistanceRatio"
+              "value": "SGV_NatlanTourParkour_GoldCoin_AnimDistanceRatio",
+              "floatID": "Add"
             },
             {
               "$type": "SetAnimatorFloat",
-              "floatID": "Spray",
-              "value": "SGV_NatlanTourParkour_GoldCoin_AnimHeightRatio"
+              "value": "SGV_NatlanTourParkour_GoldCoin_AnimHeightRatio",
+              "floatID": "Spray"
             },
             {
               "$type": "EnableSceneTransformByName",
@@ -433,12 +498,12 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_Parkour_Coin_Trailing",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Parkour_Coin_Trailing"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "goldState": {
           "$type": "ConfigAbilityModifier",
@@ -451,8 +516,8 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_AdventurerCoin_NoShadows_01",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_AdventurerCoin_NoShadows_01"
             },
             {
               "$type": "Predicated",
@@ -460,21 +525,21 @@
                 {
                   "$type": "AddGlobalValue",
                   "target": "TempTarget",
-                  "DJOOHHCGMDG": {
-                    "$type": "GDCEGOKEBID",
-                    "GCGFDNHKCIH": "_ABILITY_NatlanTourParkour_GoldCoin_EnteredTeam"
+                  "OJKHOHJPKAM": {
+                    "$type": "ONKCEJNDIDN",
+                    "NCANFKGNAMG": "_ABILITY_NatlanTourParkour_GoldCoin_EnteredTeam"
                   },
-                  "key": "gv_NatlanTourParkour_CoinGet_Team",
-                  "maxValue": 0,
+                  "value": 1,
                   "minValue": 0,
-                  "value": 1
+                  "maxValue": 0,
+                  "key": "gv_NatlanTourParkour_CoinGet_Team"
                 },
                 {
                   "$type": "SetGlobalValue",
-                  "key": "gv_NatlanTourParkour_getCoin",
                   "minValue": 0,
-                  "maxValue": 0,
-                  "value": 1
+                  "key": "gv_NatlanTourParkour_getCoin",
+                  "value": 1,
+                  "maxValue": 0
                 }
               ],
               "targetPredicates": [
@@ -493,44 +558,46 @@
             },
             {
               "$type": "EnableSceneTransformByName",
-              "setEnable": true,
               "transformNames": [
                 "colRoot"
-              ]
+              ],
+              "setEnable": true
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
-      "ANHJPOLNHIG": [
+      "CELKHCPEMFI": [
         "SGV_NatlanTourParkour_GoldCoin_AnimDistanceRatio",
         "SGV_NatlanTourParkour_GoldCoin_AnimHeightRatio",
         "SGV_NatlanTourParkour_GoldCoin_FieldRadius",
         "SGV_NatlanTourParkour_GoldCoin_StarBornDelay"
       ],
+      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_GoldCoin_04",
       "abilityMixins": [
         {
           "$type": "DoActionOnGlobalValueChangeMixin",
+          "globalValueKey": "gv_NatlanTourParkour_getCoin",
           "actions": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_GlideChampCoin_Hit_Weakened",
+              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "RootNode"
               },
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_GlideChampCoin_Hit_Weakened"
             },
             {
               "$type": "ServerLuaCall",
-              "param1": 0,
-              "param2": 0,
               "funcName": "SLC_NatlanTourParkour_CoinCollected",
-              "param3": 0,
-              "luaCallType": "FromGroup"
+              "param2": 0,
+              "luaCallType": "FromGroup",
+              "param1": 0,
+              "param3": 0
             },
             {
               "$type": "KillSelf",
@@ -538,8 +605,7 @@
                 70291269
               ]
             }
-          ],
-          "globalValueKey": "gv_NatlanTourParkour_getCoin"
+          ]
         },
         {
           "$type": "AttachToGadgetStateMixin",
@@ -560,79 +626,12 @@
           "modifierName": "flyingState",
           "gadgetState": 902
         }
-      ],
-      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_GoldCoin_04",
-      "onFieldEnter": [
-        {
-          "$type": "Predicated",
-          "target": "Target",
-          "successActions": [
-            {
-              "$type": "Predicated",
-              "target": "Target",
-              "successActions": [
-                {
-                  "$type": "Predicated",
-                  "target": "Target",
-                  "successActions": [
-                    {
-                      "$type": "AddGlobalValue",
-                      "target": "TargetTeam",
-                      "key": "gv_NatlanTourParkour_CoinGet_Team",
-                      "maxValue": 0,
-                      "minValue": 0,
-                      "value": 1
-                    },
-                    {
-                      "$type": "SetGlobalValue",
-                      "key": "gv_NatlanTourParkour_getCoin",
-                      "minValue": 0,
-                      "maxValue": 0,
-                      "value": 1
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 0,
-                      "compareType": "NoneOrEqual",
-                      "key": "gv_NatlanTourParkour_getCoin"
-                    }
-                  ]
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "SetTargetToTargetKey",
-                  "target": "TargetTeam",
-                  "targetKey": "_ABILITY_NatlanTourParkour_GoldCoin_EnteredTeam"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGadgetState",
-                  "target": "Self",
-                  "gadgetState": 201
-                }
-              ]
-            }
-          ],
-          "targetPredicates": [
-            {
-              "$type": "ByEntityTypes",
-              "entityTypes": [
-                "Avatar"
-              ]
-            }
-          ]
-        }
       ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_CoinFollowObject_hideIndicator",
       "onAdded": [
         {
           "$type": "EnableSceneTransformByName",
@@ -647,54 +646,157 @@
             "indicator8"
           ]
         }
-      ]
+      ],
+      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_CoinFollowObject_hideIndicator"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onFieldEnter": [
+        {
+          "$type": "Predicated",
+          "target": "Target",
+          "successActions": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "Predicated",
+                      "target": "Target",
+                      "successActions": [
+                        {
+                          "$type": "AddGlobalValue",
+                          "target": "TargetTeam",
+                          "value": 1,
+                          "minValue": 0,
+                          "maxValue": 0,
+                          "key": "gv_NatlanTourParkour_CoinGet_Team"
+                        },
+                        {
+                          "$type": "SetGlobalValue",
+                          "minValue": 0,
+                          "key": "gv_NatlanTourParkour_getCoin",
+                          "value": 1,
+                          "maxValue": 0
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "value": 0,
+                          "compareType": "NoneOrEqual",
+                          "key": "gv_NatlanTourParkour_getCoin"
+                        }
+                      ]
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "value": 1,
+                      "key": "gv_NatlanTourParkour_DeductPointsCoin_AutoState"
+                    }
+                  ],
+                  "failActions": [
+                    {
+                      "$type": "TriggerAbility",
+                      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_DeductPointsCoin_01"
+                    }
+                  ]
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGadgetState",
+                  "target": "Self"
+                }
+              ],
+              "failActions": [
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "Predicated",
+                      "target": "Target",
+                      "successActions": [
+                        {
+                          "$type": "AddGlobalValue",
+                          "target": "TargetTeam",
+                          "value": 1,
+                          "minValue": 0,
+                          "maxValue": 0,
+                          "key": "gv_NatlanTourParkour_CoinGet_Team"
+                        },
+                        {
+                          "$type": "SetGlobalValue",
+                          "minValue": 0,
+                          "key": "gv_NatlanTourParkour_getCoin",
+                          "value": 1,
+                          "maxValue": 0
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "value": 0,
+                          "compareType": "NoneOrEqual",
+                          "key": "gv_NatlanTourParkour_getCoin"
+                        }
+                      ]
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGadgetState",
+                      "target": "Self",
+                      "gadgetState": 201
+                    }
+                  ],
+                  "failActions": [
+                    {
+                      "$type": "TriggerAbility",
+                      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_DeductPointsCoin_01"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByEntityTypes",
+              "entityTypes": [
+                "Avatar"
+              ]
+            }
+          ]
+        }
+      ],
+      "onAdded": [
+        {
+          "$type": "FireEffect",
+          "effectTempleteID": -1,
+          "scale": 1,
+          "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_Appear_Purple"
+        }
+      ],
       "modifiers": {
         "AutoState": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 6,
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "gv_NatlanTourParkour_DeductPointsCoin_AutoState",
-              "minValue": 0,
-              "maxValue": 0,
-              "value": 0
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "gv_NatlanTourParkour_DeductPointsCoin_AutoState",
-              "minValue": 0,
-              "maxValue": 0,
-              "value": 2
-            }
-          ],
-          "elementDurability": 100,
           "onThinkInterval": [
             {
               "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "SetGlobalValue",
-                  "key": "gv_NatlanTourParkour_DeductPointsCoin_AutoState",
                   "minValue": 0,
-                  "maxValue": 0,
-                  "value": 2
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "SetGlobalValue",
                   "key": "gv_NatlanTourParkour_DeductPointsCoin_AutoState",
-                  "minValue": 0,
-                  "maxValue": 0,
-                  "value": 1
+                  "value": 2,
+                  "maxValue": 0
                 }
               ],
               "targetPredicates": [
@@ -704,32 +806,61 @@
                   "compareType": "NoneOrEqual",
                   "key": "gv_NatlanTourParkour_DeductPointsCoin_AutoState"
                 }
+              ],
+              "failActions": [
+                {
+                  "$type": "SetGlobalValue",
+                  "minValue": 0,
+                  "key": "gv_NatlanTourParkour_DeductPointsCoin_AutoState",
+                  "value": 1,
+                  "maxValue": 0
+                }
               ]
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "minValue": 0,
+              "key": "gv_NatlanTourParkour_DeductPointsCoin_AutoState",
+              "value": 0,
+              "maxValue": 0
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "minValue": 0,
+              "key": "gv_NatlanTourParkour_DeductPointsCoin_AutoState",
+              "value": 2,
+              "maxValue": 0
+            }
+          ],
+          "thinkInterval": 6,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "noAutoState": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Auto-active": {
           "$type": "ConfigAbilityModifier",
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_Occlusion",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_Occlusion"
             }
           ],
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_Loop_Orange",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_Loop_Orange"
             },
             {
               "$type": "ChangeTag",
@@ -744,31 +875,31 @@
             },
             {
               "$type": "EnableSceneTransformByName",
-              "setEnable": true,
               "transformNames": [
                 "happyRoot"
-              ]
+              ],
+              "setEnable": true
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Auto-inactive": {
           "$type": "ConfigAbilityModifier",
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_ReducePoints_AddPoints",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_ReducePoints_AddPoints"
             }
           ],
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_Loop_Purple",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_Loop_Purple"
             },
             {
               "$type": "ChangeTag",
@@ -776,10 +907,10 @@
             },
             {
               "$type": "EnableSceneTransformByName",
-              "setEnable": true,
               "transformNames": [
                 "unhappyRoot"
-              ]
+              ],
+              "setEnable": true
             },
             {
               "$type": "EnableSceneTransformByName",
@@ -789,24 +920,24 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "LevelControlled_Active": {
           "$type": "ConfigAbilityModifier",
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_Occlusion",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_Occlusion"
             }
           ],
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_Loop_Orange",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_Loop_Orange"
             },
             {
               "$type": "ChangeTag",
@@ -821,31 +952,31 @@
             },
             {
               "$type": "EnableSceneTransformByName",
-              "setEnable": true,
               "transformNames": [
                 "happyRoot"
-              ]
+              ],
+              "setEnable": true
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "LevelControlled_Inactive": {
           "$type": "ConfigAbilityModifier",
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_ReducePoints_AddPoints",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_ReducePoints_AddPoints"
             }
           ],
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_Loop_Purple",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_Loop_Purple"
             },
             {
               "$type": "ChangeTag",
@@ -853,10 +984,10 @@
             },
             {
               "$type": "EnableSceneTransformByName",
-              "setEnable": true,
               "transformNames": [
                 "unhappyRoot"
-              ]
+              ],
+              "setEnable": true
             },
             {
               "$type": "EnableSceneTransformByName",
@@ -866,23 +997,23 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
       "onAbilityStart": [
         {
           "$type": "FireEffect",
-          "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_Die_Purple",
+          "effectTempleteID": -1,
           "scale": 1,
-          "effectTempleteID": -1
+          "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_Die_Purple"
         },
         {
           "$type": "ServerLuaCall",
-          "param1": 0,
-          "param2": 0,
           "funcName": "SLC_NatlanTourParkour_DeductPointsCoinCollected",
-          "param3": 0,
-          "luaCallType": "FromGroup"
+          "param2": 0,
+          "luaCallType": "FromGroup",
+          "param1": 0,
+          "param3": 0
         },
         {
           "$type": "KillSelf",
@@ -892,6 +1023,7 @@
           ]
         }
       ],
+      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_DeductPointsCoin_01",
       "abilityMixins": [
         {
           "$type": "AttachToGadgetStateMixin",
@@ -909,36 +1041,37 @@
         },
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "modifierNameSteps": [
-            "noAutoState",
-            "Auto-active",
-            "Auto-inactive"
-          ],
-          "globalValueKey": "gv_NatlanTourParkour_DeductPointsCoin_AutoState",
+          "EECIIMBIDGB": true,
           "valueSteps": [
             -0.5,
             0.5,
             1.5,
             2.5
           ],
-          "DEFOFMOIAAI": true
+          "globalValueKey": "gv_NatlanTourParkour_DeductPointsCoin_AutoState",
+          "modifierNameSteps": [
+            "noAutoState",
+            "Auto-active",
+            "Auto-inactive"
+          ]
         },
         {
           "$type": "DoActionOnGlobalValueChangeMixin",
+          "globalValueKey": "gv_NatlanTourParkour_getCoin",
           "actions": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_Die_Orange",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_Die_Orange"
             },
             {
               "$type": "ServerLuaCall",
-              "param1": 0,
-              "param2": 0,
               "funcName": "SLC_NatlanTourParkour_DeductPointsCoin_PostiveGet",
-              "param3": 0,
-              "luaCallType": "FromGroup"
+              "param2": 0,
+              "luaCallType": "FromGroup",
+              "param1": 0,
+              "param3": 0
             },
             {
               "$type": "KillSelf",
@@ -947,140 +1080,7 @@
                 70291244
               ]
             }
-          ],
-          "globalValueKey": "gv_NatlanTourParkour_getCoin"
-        }
-      ],
-      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_DeductPointsCoin_01",
-      "onFieldEnter": [
-        {
-          "$type": "Predicated",
-          "target": "Target",
-          "successActions": [
-            {
-              "$type": "Predicated",
-              "successActions": [
-                {
-                  "$type": "Predicated",
-                  "successActions": [
-                    {
-                      "$type": "Predicated",
-                      "target": "Target",
-                      "successActions": [
-                        {
-                          "$type": "AddGlobalValue",
-                          "target": "TargetTeam",
-                          "key": "gv_NatlanTourParkour_CoinGet_Team",
-                          "maxValue": 0,
-                          "minValue": 0,
-                          "value": 1
-                        },
-                        {
-                          "$type": "SetGlobalValue",
-                          "key": "gv_NatlanTourParkour_getCoin",
-                          "minValue": 0,
-                          "maxValue": 0,
-                          "value": 1
-                        }
-                      ],
-                      "targetPredicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "value": 0,
-                          "compareType": "NoneOrEqual",
-                          "key": "gv_NatlanTourParkour_getCoin"
-                        }
-                      ]
-                    }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "TriggerAbility",
-                      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_DeductPointsCoin_01"
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "gv_NatlanTourParkour_DeductPointsCoin_AutoState"
-                    }
-                  ]
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "Predicated",
-                  "successActions": [
-                    {
-                      "$type": "Predicated",
-                      "target": "Target",
-                      "successActions": [
-                        {
-                          "$type": "AddGlobalValue",
-                          "target": "TargetTeam",
-                          "key": "gv_NatlanTourParkour_CoinGet_Team",
-                          "maxValue": 0,
-                          "minValue": 0,
-                          "value": 1
-                        },
-                        {
-                          "$type": "SetGlobalValue",
-                          "key": "gv_NatlanTourParkour_getCoin",
-                          "minValue": 0,
-                          "maxValue": 0,
-                          "value": 1
-                        }
-                      ],
-                      "targetPredicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "value": 0,
-                          "compareType": "NoneOrEqual",
-                          "key": "gv_NatlanTourParkour_getCoin"
-                        }
-                      ]
-                    }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "TriggerAbility",
-                      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_DeductPointsCoin_01"
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGadgetState",
-                      "target": "Self",
-                      "gadgetState": 201
-                    }
-                  ]
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGadgetState",
-                  "target": "Self"
-                }
-              ]
-            }
-          ],
-          "targetPredicates": [
-            {
-              "$type": "ByEntityTypes",
-              "entityTypes": [
-                "Avatar"
-              ]
-            }
           ]
-        }
-      ],
-      "onAdded": [
-        {
-          "$type": "FireEffect",
-          "effectPattern": "Eff_SceneObj_DeductPointsCoin_01_Appear_Purple",
-          "scale": 1,
-          "effectTempleteID": -1
         }
       ]
     }
@@ -1088,44 +1088,6 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "GadgetEffect": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_Absorb_Coin_Appear",
-              "scale": 1,
-              "effectTempleteID": -1
-            },
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Absorb_Coin_Loop",
-              "effectTempleteID": -1
-            }
-          ],
-          "onKill": [
-            {
-              "$type": "SendEffectTrigger",
-              "canBeHandledOnRecover": true,
-              "parameter": "State",
-              "value": 201,
-              "effectPattern": "Eff_SceneObj_Absorb_Coin_Loop",
-              "type": "Int"
-            },
-            {
-              "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_Absorb_Coin_Die",
-              "scale": 1,
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        }
-      },
-      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_AbsorbCoin_01",
       "onFieldEnter": [
         {
           "$type": "Predicated",
@@ -1133,25 +1095,25 @@
           "successActions": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_Absorb_Coin_Die",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_Absorb_Coin_Die"
             },
             {
               "$type": "AddGlobalValue",
               "target": "TargetTeam",
-              "key": "gv_NatlanTourParkour_SpecialSkill_01",
-              "maxValue": 0,
+              "value": 1,
               "minValue": 0,
-              "value": 1
+              "maxValue": 0,
+              "key": "gv_NatlanTourParkour_SpecialSkill_01"
             },
             {
               "$type": "ServerLuaCall",
-              "param1": 0,
-              "param2": 0,
               "funcName": "SLC_NatlanTourParkour_AbsorbCoinCollected",
-              "param3": 0,
-              "luaCallType": "FromGroup"
+              "param2": 0,
+              "luaCallType": "FromGroup",
+              "param1": 0,
+              "param3": 0
             },
             {
               "$type": "KillSelf",
@@ -1175,89 +1137,137 @@
           "$type": "AttachModifier",
           "modifierName": "GadgetEffect"
         }
-      ]
+      ],
+      "modifiers": {
+        "GadgetEffect": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "effectTempleteID": -1,
+              "scale": 1,
+              "effectPattern": "Eff_SceneObj_Absorb_Coin_Appear"
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Absorb_Coin_Loop"
+            }
+          ],
+          "onKill": [
+            {
+              "$type": "SendEffectTrigger",
+              "canBeHandledOnRecover": true,
+              "effectPattern": "Eff_SceneObj_Absorb_Coin_Loop",
+              "value": 201,
+              "type": "Int",
+              "parameter": "State"
+            },
+            {
+              "$type": "FireEffect",
+              "effectTempleteID": -1,
+              "scale": 1,
+              "effectPattern": "Eff_SceneObj_Absorb_Coin_Die"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        }
+      },
+      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_AbsorbCoin_01"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "AddEffect"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "showUI"
+        }
+      ],
       "modifiers": {
         "defaultState": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "parameter": "State",
               "effectPattern": "Eff_SceneObj_Challengestarter_02",
-              "type": "Int"
+              "type": "Int",
+              "parameter": "State"
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "BillboardV2Mixin",
-              "LPGEPABJEHG": true,
-              "FMEEEHPMHDB": {
-                "$type": "CBPGECPPMLE",
-                "INJHBCKFHJP": {
-                  "$type": "ILCDFJKHKGA",
+              "OPDKMMMNGLO": {
+                "$type": "IADCAKKLHAD",
+                "GIDEOEGBLDL": {
+                  "$type": "JGPHMMOJIDG",
                   "attachPointName": "BillboardAttach",
-                  "showDistance": 50.0,
                   "worldOffset": {
-                    "$type": "NFFDDFHHDHG",
+                    "$type": "MFDCPCDMCNP",
                     "y": 2.200000047683716
-                  }
+                  },
+                  "showDistance": 50.0
                 },
-                "JEJAGCKKJAA": {
-                  "$type": "EFDPKLNJDJK",
-                  "iconPath": "ART/UI/Atlas/InteeIcon/UI_NPCTopIcon_NatlanTourParkour",
-                  "CPLHKIEMGAD": 42.0
+                "DBDLAOMCDOA": {
+                  "$type": "HJLOCCMDEGD",
+                  "FCHKLAJFANA": 42.0,
+                  "iconPath": "ART/UI/Atlas/InteeIcon/UI_NPCTopIcon_NatlanTourParkour"
                 }
-              }
-            }
-          ],
-          "AIHNJLDFEGJ": 0
-        },
-        "activeState": {
-          "$type": "ConfigAbilityModifier",
-          "onReconnect": [
-            {
-              "$type": "SendEffectTrigger",
-              "parameter": "State",
-              "value": 201,
-              "effectPattern": "Eff_SceneObj_Challengestarter_02",
-              "type": "Int"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "SendEffectTrigger",
-              "parameter": "State",
-              "value": 201,
-              "effectPattern": "Eff_SceneObj_Challengestarter_02",
-              "type": "Int"
+              },
+              "ILGDENCLIIC": true
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
+        },
+        "activeState": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "SendEffectTrigger",
+              "effectPattern": "Eff_SceneObj_Challengestarter_02",
+              "value": 201,
+              "type": "Int",
+              "parameter": "State"
+            }
+          ],
+          "elementDurability": 100,
+          "onReconnect": [
+            {
+              "$type": "SendEffectTrigger",
+              "effectPattern": "Eff_SceneObj_Challengestarter_02",
+              "value": 201,
+              "type": "Int",
+              "parameter": "State"
+            }
+          ],
+          "IAKNCBDLFKJ": 0
         },
         "AddEffect": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "AttachEffect",
+              "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "EffectPoint"
               },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Challengestarter_02",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Challengestarter_02"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ReMove": {
           "$type": "ConfigAbilityModifier",
@@ -1269,7 +1279,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "showUI": {
           "$type": "ConfigAbilityModifier",
@@ -1279,17 +1289,18 @@
             },
             {
               "$type": "EnableGadgetExtraButton",
-              "enable": true,
-              "extraId": 1
+              "extraId": 1,
+              "enable": true
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
-      "ANHJPOLNHIG": [
+      "CELKHCPEMFI": [
         "SGV_NatlanTourParkour_Challengestarter_conditionType"
       ],
+      "abilityName": "SceneObj_Area_Nt_NatlanTourParkour_Challengestarter_01",
       "abilityMixins": [
         {
           "$type": "AttachToGadgetStateMixin",
@@ -1385,6 +1396,13 @@
                   "cfgPath": "UI/open_NatlanParkourChallenge_page06"
                 }
               ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": "SGV_NatlanTourParkour_Challengestarter_conditionType",
+                  "key": "Natsaurus_Curent_Vehicle_Type"
+                }
+              ],
               "failActions": [
                 {
                   "$type": "ShowReminder",
@@ -1425,27 +1443,9 @@
                   ],
                   "id": 404479
                 }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": "SGV_NatlanTourParkour_Challengestarter_conditionType",
-                  "key": "Natsaurus_Curent_Vehicle_Type"
-                }
               ]
             }
           ]
-        }
-      ],
-      "abilityName": "SceneObj_Area_Nt_NatlanTourParkour_Challengestarter_01",
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "modifierName": "AddEffect"
-        },
-        {
-          "$type": "AttachModifier",
-          "modifierName": "showUI"
         }
       ]
     }
@@ -1453,156 +1453,6 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "noReminder": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "ServerLuaCall",
-              "param1": "SGV_NatlanTourParkour_Challengestarter_conditionType",
-              "param2": 0,
-              "paramNum": 1,
-              "funcName": "SLC_NatlanTourParkour_RemoveTemplateReminder_byStarter",
-              "param3": 0,
-              "luaCallType": "FromGroup"
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "showReminder": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "ServerLuaCall",
-              "param1": "SGV_NatlanTourParkour_Challengestarter_conditionType",
-              "param2": 0,
-              "paramNum": 1,
-              "funcName": "SLC_NatlanTourParkour_ShowTemplateReminder_byStarter",
-              "param3": 0,
-              "luaCallType": "FromGroup"
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "noCheck": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "gv_NatlanTourParkour_Challengestarter_01_showReminder",
-              "minValue": 0,
-              "maxValue": 0,
-              "value": 0
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "checking": {
-          "$type": "ConfigAbilityModifier",
-          "thinkInterval": 0.25,
-          "elementDurability": 100,
-          "onThinkInterval": [
-            {
-              "$type": "Predicated",
-              "target": "TempTarget",
-              "DJOOHHCGMDG": {
-                "$type": "GDCEGOKEBID",
-                "GCGFDNHKCIH": "_ABILITY_NatlanTourParkour_Challengestarter_ReminderTeam"
-              },
-              "successActions": [
-                {
-                  "$type": "Predicated",
-                  "target": "TempTarget",
-                  "DJOOHHCGMDG": {
-                    "$type": "GDCEGOKEBID",
-                    "GCGFDNHKCIH": "_ABILITY_NatlanTourParkour_Challengestarter_ReminderTeam"
-                  },
-                  "successActions": [
-                    {
-                      "$type": "SetGlobalValue",
-                      "key": "gv_NatlanTourParkour_Challengestarter_01_showReminder",
-                      "minValue": 0,
-                      "maxValue": 0,
-                      "value": 0
-                    }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "SetGlobalValue",
-                      "key": "gv_NatlanTourParkour_Challengestarter_01_showReminder",
-                      "minValue": 0,
-                      "maxValue": 0,
-                      "value": 1
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": "SGV_NatlanTourParkour_Challengestarter_conditionType",
-                      "key": "Natsaurus_Curent_Vehicle_Type"
-                    }
-                  ]
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "SetGlobalValue",
-                  "key": "gv_NatlanTourParkour_Challengestarter_01_checkActive",
-                  "minValue": 0,
-                  "maxValue": 0,
-                  "value": 0
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "logic": "LesserOrEqual",
-                  "compareType": "XYZ",
-                  "value": 8.5
-                }
-              ]
-            }
-          ],
-          "AIHNJLDFEGJ": 0
-        }
-      },
-      "ANHJPOLNHIG": [
-        "SGV_NatlanTourParkour_Challengestarter_conditionType"
-      ],
-      "abilityMixins": [
-        {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "modifierNameSteps": [
-            "noReminder",
-            "showReminder"
-          ],
-          "globalValueKey": "gv_NatlanTourParkour_Challengestarter_01_showReminder",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "DEFOFMOIAAI": true
-        },
-        {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "modifierNameSteps": [
-            "noCheck",
-            "checking"
-          ],
-          "globalValueKey": "gv_NatlanTourParkour_Challengestarter_01_checkActive",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "DEFOFMOIAAI": true
-        }
-      ],
-      "abilityName": "SceneObj_Area_Nt_NatlanTourParkour_Challengestarter_01_showReminder",
       "onFieldEnter": [
         {
           "$type": "Predicated",
@@ -1615,17 +1465,17 @@
             },
             {
               "$type": "SetGlobalValue",
-              "key": "gv_NatlanTourParkour_Challengestarter_01_conditionPass",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 0
+              "key": "gv_NatlanTourParkour_Challengestarter_01_conditionPass",
+              "value": 0,
+              "maxValue": 0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "gv_NatlanTourParkour_Challengestarter_01_checkActive",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 1
+              "key": "gv_NatlanTourParkour_Challengestarter_01_checkActive",
+              "value": 1,
+              "maxValue": 0
             }
           ],
           "targetPredicates": [
@@ -1640,12 +1490,181 @@
             }
           ]
         }
+      ],
+      "modifiers": {
+        "noReminder": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "paramNum": 1,
+              "funcName": "SLC_NatlanTourParkour_RemoveTemplateReminder_byStarter",
+              "param2": 0,
+              "luaCallType": "FromGroup",
+              "param1": "SGV_NatlanTourParkour_Challengestarter_conditionType",
+              "param3": 0
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "showReminder": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "paramNum": 1,
+              "funcName": "SLC_NatlanTourParkour_ShowTemplateReminder_byStarter",
+              "param2": 0,
+              "luaCallType": "FromGroup",
+              "param1": "SGV_NatlanTourParkour_Challengestarter_conditionType",
+              "param3": 0
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "noCheck": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "minValue": 0,
+              "key": "gv_NatlanTourParkour_Challengestarter_01_showReminder",
+              "value": 0,
+              "maxValue": 0
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "checking": {
+          "$type": "ConfigAbilityModifier",
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "target": "TempTarget",
+              "OJKHOHJPKAM": {
+                "$type": "ONKCEJNDIDN",
+                "NCANFKGNAMG": "_ABILITY_NatlanTourParkour_Challengestarter_ReminderTeam"
+              },
+              "successActions": [
+                {
+                  "$type": "Predicated",
+                  "target": "TempTarget",
+                  "OJKHOHJPKAM": {
+                    "$type": "ONKCEJNDIDN",
+                    "NCANFKGNAMG": "_ABILITY_NatlanTourParkour_Challengestarter_ReminderTeam"
+                  },
+                  "successActions": [
+                    {
+                      "$type": "SetGlobalValue",
+                      "minValue": 0,
+                      "key": "gv_NatlanTourParkour_Challengestarter_01_showReminder",
+                      "value": 0,
+                      "maxValue": 0
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "value": "SGV_NatlanTourParkour_Challengestarter_conditionType",
+                      "key": "Natsaurus_Curent_Vehicle_Type"
+                    }
+                  ],
+                  "failActions": [
+                    {
+                      "$type": "SetGlobalValue",
+                      "minValue": 0,
+                      "key": "gv_NatlanTourParkour_Challengestarter_01_showReminder",
+                      "value": 1,
+                      "maxValue": 0
+                    }
+                  ]
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "logic": "LesserOrEqual",
+                  "compareType": "XYZ",
+                  "value": 8.5
+                }
+              ],
+              "failActions": [
+                {
+                  "$type": "SetGlobalValue",
+                  "minValue": 0,
+                  "key": "gv_NatlanTourParkour_Challengestarter_01_checkActive",
+                  "value": 0,
+                  "maxValue": 0
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 0.25,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        }
+      },
+      "CELKHCPEMFI": [
+        "SGV_NatlanTourParkour_Challengestarter_conditionType"
+      ],
+      "abilityName": "SceneObj_Area_Nt_NatlanTourParkour_Challengestarter_01_showReminder",
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "EECIIMBIDGB": true,
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ],
+          "globalValueKey": "gv_NatlanTourParkour_Challengestarter_01_showReminder",
+          "modifierNameSteps": [
+            "noReminder",
+            "showReminder"
+          ]
+        },
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "EECIIMBIDGB": true,
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ],
+          "globalValueKey": "gv_NatlanTourParkour_Challengestarter_01_checkActive",
+          "modifierNameSteps": [
+            "noCheck",
+            "checking"
+          ]
+        }
       ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "isDynamicAbility": true,
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "target": "Target",
+          "minValue": 0,
+          "key": "gv_NatlanTourParkour_SpecialSkill_01",
+          "value": 0,
+          "maxValue": 0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "target": "Target",
+          "minValue": 0,
+          "key": "gv_NatlanTourParkour_CoinGet_Team",
+          "value": 0,
+          "maxValue": 0
+        }
+      ],
       "modifiers": {
         "EffCooldown": {
           "$type": "ConfigAbilityModifier",
@@ -1663,9 +1682,9 @@
                   "key": "Is_In_Vehicle"
                 }
               ],
-              "effectPattern": "Eff_SceneObj_GlideChampCoin_Hit_01",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_GlideChampCoin_Hit_01"
             },
             {
               "$type": "FireEffect",
@@ -1678,26 +1697,26 @@
                   "key": "Is_In_Vehicle"
                 }
               ],
-              "effectPattern": "Eff_SceneObj_GlideChampCoin_Hit_01",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_GlideChampCoin_Hit_01"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "UNIQUE_NatlanTourParkour_SpecialSkill_01_CoinDetect": {
           "$type": "ConfigAbilityModifier",
+          "isUnique": true,
           "duration": 10,
           "onAdded": [
             {
               "$type": "AttachUIEffect",
               "effectSlot": "MainPagePlugin",
-              "CNOPJJKEJIE": true,
+              "BBFEMNIFHNM": true,
               "effectPattern": "NatlanParkour_Screen"
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
@@ -1710,21 +1729,21 @@
                 0.5,
                 1.5
               ],
-              "globalValueKey": "Is_In_Vehicle",
-              "defaultGlobalValueOnCreate": 0
+              "defaultGlobalValueOnCreate": 0,
+              "globalValueKey": "Is_In_Vehicle"
             },
             {
               "$type": "LocalTeamTriggerMixin",
-              "OFDNNHAMJIP": "RootNode",
-              "IHIMIAKHJFH": {
-                "$type": "KHONDIIGEDF",
-                "campTargetType": "AllExceptSelf",
-                "GGIHLEMLIGN": "Character",
-                "shapeName": "SphereR8",
+              "IAHBEFAOKEM": {
+                "$type": "FPOKLCNJHBN",
                 "triggerType": "TriggerAlways",
-                "triggerCD": 0.10000000149011612
+                "BEMILDPEOOH": "Character",
+                "triggerCD": 0.10000000149011612,
+                "shapeName": "SphereR8",
+                "campTargetType": "AllExceptSelf"
               },
-              "CNOKKMALIAP": [
+              "PGAGEMLADPA": "RootNode",
+              "JKMJMNAEAEI": [
                 {
                   "$type": "Predicated",
                   "target": "Target",
@@ -1736,18 +1755,18 @@
                     },
                     {
                       "$type": "AddGlobalValue",
-                      "key": "gv_NatlanTourParkour_CoinGet_Team",
-                      "maxValue": 0,
+                      "value": 1,
                       "minValue": 0,
-                      "value": 1
+                      "maxValue": 0,
+                      "key": "gv_NatlanTourParkour_CoinGet_Team"
                     },
                     {
                       "$type": "SetGlobalValue",
                       "target": "Target",
-                      "key": "gv_NatlanTourParkour_getCoin",
                       "minValue": 0,
-                      "maxValue": 0,
-                      "value": 1
+                      "key": "gv_NatlanTourParkour_getCoin",
+                      "value": 1,
+                      "maxValue": 0
                     }
                   ],
                   "targetPredicates": [
@@ -1767,54 +1786,54 @@
               "triggerName": "NatlanTourParkour_SpecialSkill_01_CoinDetect"
             }
           ],
-          "isUnique": true,
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "NatlanTourParkour_SpecialSkill_01_AvatarEffect_AvatarCtrl": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixinV2",
               "modifierName": "NatlanTourParkour_SpecialSkill_01_AvatarEffect_AvatarEff"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "NatlanTourParkour_SpecialSkill_01_AvatarEffect_AvatarEff": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "AttachEffect",
+              "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "x": 0,
                   "z": 0,
-                  "y": 1
+                  "y": 1,
+                  "x": 0
                 },
+                "useRotation": true,
                 "attachPointName": "InteeTrigger"
               },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Absorb_Coin_Modifier",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Absorb_Coin_Modifier"
             },
             {
               "$type": "AttachEffect",
+              "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "RootNode"
               },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_ExpandAccessCoin_02",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_ExpandAccessCoin_02"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "NatlanTourParkour_SpecialSkill_01_AvatarEffect_Vehicle": {
           "$type": "ConfigAbilityModifier",
@@ -1822,30 +1841,30 @@
             {
               "$type": "AttachEffect",
               "target": "CurLocalAvatar",
+              "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "InteeTrigger"
               },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Absorb_Coin_Modifier",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Absorb_Coin_Modifier"
             },
             {
               "$type": "AttachEffect",
               "target": "Vehicle",
+              "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "RootNode"
               },
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_ExpandAccessCoin_02",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_ExpandAccessCoin_02"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "GoldDieExtraEffect": {
           "$type": "ConfigAbilityModifier",
@@ -1853,25 +1872,26 @@
             {
               "$type": "FireEffect",
               "target": "Applier",
-              "effectPattern": "Eff_SceneObj_Parkour_Coin_Trail",
+              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
                 "direction": {
                   "$type": "ConfigDirectionByLookAtEntity",
                   "namedTransform": "RootNode"
                 },
-                "attachPointName": "RootNode",
-                "attachPointTargetType": "Self"
+                "useRotation": true,
+                "attachPointTargetType": "Self",
+                "attachPointName": "RootNode"
               },
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_Parkour_Coin_Trail"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
+      "abilityName": "Activity_NatlanTourParkour_SpecialSkill_TeamAbility",
       "onRemoved": [
         {
           "$type": "RemoveModifier",
@@ -1881,17 +1901,18 @@
       "abilityMixins": [
         {
           "$type": "WidgetDisableMixin",
-          "GMPGCOJICLI": true,
-          "ICHIPOOLHCA": true
+          "HJGHNBCIBIP": true,
+          "MFCHONIKBEH": true
         },
         {
           "$type": "ServerUpdateGlobalValueMixin",
+          "minValue": 0,
           "maxValue": 0,
-          "key": "gv_NatlanTourParkour_SpecialSkill_01",
-          "minValue": 0
+          "key": "gv_NatlanTourParkour_SpecialSkill_01"
         },
         {
           "$type": "DoActionOnGlobalValueChangeMixin",
+          "globalValueKey": "gv_NatlanTourParkour_SpecialSkill_01",
           "actions": [
             {
               "$type": "ApplyModifier",
@@ -1906,11 +1927,11 @@
               ],
               "modifierName": "UNIQUE_NatlanTourParkour_SpecialSkill_01_CoinDetect"
             }
-          ],
-          "globalValueKey": "gv_NatlanTourParkour_SpecialSkill_01"
+          ]
         },
         {
           "$type": "DoActionOnGlobalValueChangeMixin",
+          "globalValueKey": "gv_NatlanTourParkour_CoinGet_Team",
           "actions": [
             {
               "$type": "Predicated",
@@ -1939,28 +1960,7 @@
                 }
               ]
             }
-          ],
-          "globalValueKey": "gv_NatlanTourParkour_CoinGet_Team"
-        }
-      ],
-      "abilityName": "Activity_NatlanTourParkour_SpecialSkill_TeamAbility",
-      "isDynamicAbility": true,
-      "onAdded": [
-        {
-          "$type": "SetGlobalValue",
-          "target": "Target",
-          "key": "gv_NatlanTourParkour_SpecialSkill_01",
-          "minValue": 0,
-          "maxValue": 0,
-          "value": 0
-        },
-        {
-          "$type": "SetGlobalValue",
-          "target": "Target",
-          "key": "gv_NatlanTourParkour_CoinGet_Team",
-          "minValue": 0,
-          "maxValue": 0,
-          "value": 0
+          ]
         }
       ]
     }
@@ -1968,9 +1968,11 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "isDynamicAbility": true,
       "modifiers": {
         "UNIQUE_NatlanTourParkour_PerfectScreenEffect": {
           "$type": "ConfigAbilityModifier",
+          "isUnique": true,
           "duration": 5,
           "onAdded": [
             {
@@ -1980,13 +1982,14 @@
             }
           ],
           "elementDurability": 100,
-          "isUnique": true,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
+      "abilityName": "Activity_NatlanTourParkour_PerfectScreenEffect_TeamAbility",
       "abilityMixins": [
         {
           "$type": "DoActionOnGlobalValueChangeMixin",
+          "globalValueKey": "SGV_NatlanTourParkour_TriggerPerfect",
           "actions": [
             {
               "$type": "ApplyModifier",
@@ -2001,12 +2004,9 @@
               ],
               "modifierName": "UNIQUE_NatlanTourParkour_PerfectScreenEffect"
             }
-          ],
-          "globalValueKey": "SGV_NatlanTourParkour_TriggerPerfect"
+          ]
         }
-      ],
-      "abilityName": "Activity_NatlanTourParkour_PerfectScreenEffect_TeamAbility",
-      "isDynamicAbility": true
+      ]
     }
   },
   {
@@ -2016,36 +2016,37 @@
         "Inactive": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Active": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_GoldMound_02",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_GoldMound_02"
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_GoldMound_01",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_GoldMound_01"
             },
             {
               "$type": "ServerLuaCall",
-              "param1": 0,
-              "param2": 0,
               "funcName": "SLC_NatlanTourParkour_CreateAnimFlyCoinAxis",
-              "param3": 0,
-              "luaCallType": "FromGroup"
+              "param2": 0,
+              "luaCallType": "FromGroup",
+              "param1": 0,
+              "param3": 0
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
+      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_GoldMound_01",
       "abilityMixins": [
         {
           "$type": "AttachToGadgetStateMixin",
@@ -2056,18 +2057,21 @@
           "modifierName": "Active",
           "gadgetState": 201
         }
-      ],
-      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_GoldMound_01"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "DestructiveMaterial_ExtraBeingHit"
+        }
+      ],
       "modifiers": {
         "DestructiveMaterial_ExtraBeingHit": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0,
           "onBeingHit": [
             {
               "$type": "KillSelf",
@@ -2078,21 +2082,23 @@
                 70291637
               ]
             }
-          ]
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         }
       },
-      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_DestructiveMaterial_01",
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "modifierName": "DestructiveMaterial_ExtraBeingHit"
-        }
-      ]
+      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_NatlanTourParkour_DestructiveMaterial_01"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Mosasaurus_CircusCore"
+        }
+      ],
       "modifiers": {
         "FollowEff": {
           "$type": "ConfigAbilityModifier",
@@ -2100,14 +2106,14 @@
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_SceneObj_ArcTarget_Disappear",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_SceneObj_ArcTarget_Disappear"
             }
           ],
           "stacking": "Multiple",
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Mosasaurus_CircusCore": {
           "$type": "ConfigAbilityModifier",
@@ -2115,18 +2121,16 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_Destructible_ArcTarget_01",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Destructible_ArcTarget_01"
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_ArcTarget_Appear",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_ArcTarget_Appear"
             }
           ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0,
           "onBeingHit": [
             {
               "$type": "Predicated",
@@ -2138,13 +2142,6 @@
                   "modifierName": "FollowEff"
                 }
               ],
-              "failActions": [
-                {
-                  "$type": "ApplyModifier",
-                  "target": "TargetOriginOwner",
-                  "modifierName": "FollowEff"
-                }
-              ],
               "targetPredicates": [
                 {
                   "$type": "ByEntityTypes",
@@ -2152,6 +2149,13 @@
                     "Vehicle",
                     "Avatar"
                   ]
+                }
+              ],
+              "failActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "target": "TargetOriginOwner",
+                  "modifierName": "FollowEff"
                 }
               ]
             },
@@ -2161,43 +2165,39 @@
                 70291277
               ]
             }
-          ]
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         }
       },
-      "abilityName": "SceneObj_Level_Nt_Property_Ani_Prop_Mosasaurus_ArcTarget_Activity_01",
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "modifierName": "Mosasaurus_CircusCore"
-        }
-      ]
+      "abilityName": "SceneObj_Level_Nt_Property_Ani_Prop_Mosasaurus_ArcTarget_Activity_01"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "ArcTarget_ActivityEffect_01": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_Destructible_BreakableBox_01",
-              "effectTempleteID": -1
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        }
-      },
-      "abilityName": "SceneObj_Level_Nt_Property_Ani_Prop_Mosasaurus_BreakableObject_ActivityEffect_02",
       "onAdded": [
         {
           "$type": "AttachModifier",
           "modifierName": "ArcTarget_ActivityEffect_01"
         }
-      ]
+      ],
+      "modifiers": {
+        "ArcTarget_ActivityEffect_01": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Destructible_BreakableBox_01"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        }
+      },
+      "abilityName": "SceneObj_Level_Nt_Property_Ani_Prop_Mosasaurus_BreakableObject_ActivityEffect_02"
     }
   },
   {
@@ -2210,21 +2210,18 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_Destructible_PhlogistonSpike_01",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_SceneObj_Destructible_PhlogistonSpike_01"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
+      "abilityName": "SceneObj_Level_Nt_Property_Ani_Prop_Mosasaurus_BreakableObject_ActivityEffect_03",
       "abilityMixins": [
         {
           "$type": "AttachToGadgetStateMutexMixin",
-          "gadgetStates": [
-            201,
-            203
-          ],
           "modifierNames": [
             [
               "ArcTarget_ActivityEffect_01"
@@ -2232,10 +2229,13 @@
             [
               "ArcTarget_ActivityEffect_01"
             ]
+          ],
+          "gadgetStates": [
+            201,
+            203
           ]
         }
-      ],
-      "abilityName": "SceneObj_Level_Nt_Property_Ani_Prop_Mosasaurus_BreakableObject_ActivityEffect_03"
+      ]
     }
   }
 ]

@@ -2,6 +2,123 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "isDynamicAbility": true,
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "MONSTER_BLOCKING_CAN_EXECUTE",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": 1
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "WeaknessBar_Handler"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "PerfectCounter"
+        },
+        {
+          "$type": "Predicated",
+          "successActions": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_EXECUTE_WEAKNESS_MAX_DAMAGE",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": "Execute_WeaknessMaxDamage_Ninken"
+            }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "value": 1,
+              "key": "_IS_NINKEN"
+            }
+          ],
+          "failActions": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_EXECUTE_WEAKNESS_MAX_DAMAGE",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": "Execute_WeaknessMaxDamage"
+            }
+          ]
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "_EXECUTE_THRESHOLD_HP",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": [
+            "FIGHT_PROP_MAX_HP",
+            0.25,
+            "MUL"
+          ]
+        }
+      ],
+      "abilitySpecials": {
+        "ExecuteZone": {
+          "$type": "FDECPOBJIBC",
+          "value": 5.0
+        },
+        "Monster_OriginWeaknessMax": {
+          "$type": "FDECPOBJIBC",
+          "value": 7500.0
+        },
+        "Monster_OriginWeaknessMax_Ninken": {
+          "$type": "FDECPOBJIBC",
+          "value": 6000.0
+        },
+        "Monster_OriginWeaknessMax_Min": {
+          "$type": "FDECPOBJIBC",
+          "value": 0.4000000059604645
+        },
+        "Weak_Duration": {
+          "$type": "FDECPOBJIBC",
+          "value": 10.0
+        },
+        "NormalAtk_WeaknessDamage": {
+          "$type": "FDECPOBJIBC",
+          "value": 36.0
+        },
+        "ImperfectBlocking_WeaknessDamage": {
+          "$type": "FDECPOBJIBC",
+          "value": 420.0
+        },
+        "PerfectBlocking_WeaknessDamage": {
+          "$type": "FDECPOBJIBC",
+          "value": 600.0
+        },
+        "PerfectCounter_WeaknessDamage": {
+          "$type": "FDECPOBJIBC",
+          "value": 2400.0
+        },
+        "ElementBurst_WeaknessDamage": {
+          "$type": "FDECPOBJIBC",
+          "value": 1200.0
+        },
+        "ExtraAtk_WeaknessDamage": {
+          "$type": "FDECPOBJIBC",
+          "value": 45.0
+        },
+        "Execute_WeaknessMaxDamage": {
+          "$type": "FDECPOBJIBC",
+          "value": 1500.0
+        },
+        "Execute_WeaknessMaxDamage_Ninken": {
+          "$type": "FDECPOBJIBC",
+          "value": 1200.0
+        }
+      },
+      "onKill": [
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "WeaknessBar_Handler"
+        }
+      ],
       "modifiers": {
         "WeaknessBar_Handler": {
           "$type": "ConfigAbilityModifier",
@@ -14,23 +131,21 @@
                   "modifierName": "WeaknessBar_UI_Ninken"
                 }
               ],
-              "failActions": [
-                {
-                  "$type": "AttachModifier",
-                  "modifierName": "WeaknessBar_UI_Normal"
-                }
-              ],
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "value": 1,
                   "key": "_IS_NINKEN"
                 }
+              ],
+              "failActions": [
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "WeaknessBar_UI_Normal"
+                }
               ]
             }
           ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0,
           "onBeingHit": [
             {
               "$type": "Predicated",
@@ -44,226 +159,27 @@
               "successActions": [
                 {
                   "$type": "AddGlobalValueV2",
-                  "minValue": 0,
-                  "key": "MONSTER_WEAKNESS_VALUE",
+                  "useLimitRange": true,
+                  "maxValue": "MONSTER_WEAKNESS_MAX",
                   "value": [
                     0,
                     "NormalAtk_WeaknessDamage",
                     "SUB"
                   ],
-                  "useLimitRange": true,
-                  "maxValue": "MONSTER_WEAKNESS_MAX"
+                  "key": "MONSTER_WEAKNESS_VALUE",
+                  "minValue": 0
                 },
                 {
                   "$type": "AddGlobalValueV2",
-                  "minValue": 0,
-                  "key": "MONSTER_WEAKNESS_RECOVER",
+                  "useLimitRange": true,
+                  "maxValue": "MONSTER_WEAKNESS_RECOVER",
                   "value": [
                     0,
                     "NormalAtk_WeaknessDamage",
                     "SUB"
                   ],
-                  "useLimitRange": true,
-                  "maxValue": "MONSTER_WEAKNESS_RECOVER"
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "Predicated",
-                  "successActions": [
-                    {
-                      "$type": "AddGlobalValueV2",
-                      "minValue": 0,
-                      "key": "MONSTER_WEAKNESS_VALUE",
-                      "value": [
-                        0,
-                        "PerfectBlocking_WeaknessDamage",
-                        "SUB"
-                      ],
-                      "useLimitRange": true,
-                      "maxValue": "MONSTER_WEAKNESS_MAX"
-                    },
-                    {
-                      "$type": "AddGlobalValueV2",
-                      "minValue": 0,
-                      "key": "MONSTER_WEAKNESS_RECOVER",
-                      "value": [
-                        0,
-                        "PerfectBlocking_WeaknessDamage",
-                        "SUB"
-                      ],
-                      "useLimitRange": true,
-                      "maxValue": "MONSTER_WEAKNESS_RECOVER"
-                    }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "Predicated",
-                      "successActions": [
-                        {
-                          "$type": "AddGlobalValueV2",
-                          "minValue": 0,
-                          "key": "MONSTER_WEAKNESS_VALUE",
-                          "value": [
-                            0,
-                            "ImperfectBlocking_WeaknessDamage",
-                            "SUB"
-                          ],
-                          "useLimitRange": true,
-                          "maxValue": "MONSTER_WEAKNESS_MAX"
-                        },
-                        {
-                          "$type": "AddGlobalValueV2",
-                          "minValue": 0,
-                          "key": "MONSTER_WEAKNESS_RECOVER",
-                          "value": [
-                            0,
-                            "ImperfectBlocking_WeaknessDamage",
-                            "SUB"
-                          ],
-                          "useLimitRange": true,
-                          "maxValue": "MONSTER_WEAKNESS_RECOVER"
-                        }
-                      ],
-                      "failActions": [
-                        {
-                          "$type": "Predicated",
-                          "successActions": [
-                            {
-                              "$type": "AddGlobalValueV2",
-                              "minValue": 0,
-                              "key": "MONSTER_WEAKNESS_VALUE",
-                              "value": [
-                                0,
-                                "PerfectCounter_WeaknessDamage",
-                                "SUB",
-                                "PerfectBlocking_WeaknessDamage",
-                                "ADD"
-                              ],
-                              "useLimitRange": true,
-                              "maxValue": "MONSTER_WEAKNESS_MAX"
-                            },
-                            {
-                              "$type": "AddGlobalValueV2",
-                              "minValue": 0,
-                              "key": "MONSTER_WEAKNESS_RECOVER",
-                              "value": [
-                                0,
-                                "PerfectCounter_WeaknessDamage",
-                                "SUB",
-                                "PerfectBlocking_WeaknessDamage",
-                                "ADD"
-                              ],
-                              "useLimitRange": true,
-                              "maxValue": "MONSTER_WEAKNESS_RECOVER"
-                            }
-                          ],
-                          "failActions": [
-                            {
-                              "$type": "Predicated",
-                              "successActions": [
-                                {
-                                  "$type": "AddGlobalValueV2",
-                                  "minValue": 0,
-                                  "key": "MONSTER_WEAKNESS_VALUE",
-                                  "value": [
-                                    0,
-                                    "ElementBurst_WeaknessDamage",
-                                    "SUB"
-                                  ],
-                                  "useLimitRange": true,
-                                  "maxValue": "MONSTER_WEAKNESS_MAX"
-                                },
-                                {
-                                  "$type": "AddGlobalValueV2",
-                                  "minValue": 0,
-                                  "key": "MONSTER_WEAKNESS_RECOVER",
-                                  "value": [
-                                    0,
-                                    "ElementBurst_WeaknessDamage",
-                                    "SUB"
-                                  ],
-                                  "useLimitRange": true,
-                                  "maxValue": "MONSTER_WEAKNESS_RECOVER"
-                                }
-                              ],
-                              "failActions": [
-                                {
-                                  "$type": "Predicated",
-                                  "successActions": [
-                                    {
-                                      "$type": "AddGlobalValueV2",
-                                      "minValue": 0,
-                                      "key": "MONSTER_WEAKNESS_VALUE",
-                                      "value": [
-                                        0,
-                                        "ExtraAtk_WeaknessDamage",
-                                        "SUB"
-                                      ],
-                                      "useLimitRange": true,
-                                      "maxValue": "MONSTER_WEAKNESS_MAX"
-                                    },
-                                    {
-                                      "$type": "AddGlobalValueV2",
-                                      "minValue": 0,
-                                      "key": "MONSTER_WEAKNESS_RECOVER",
-                                      "value": [
-                                        0,
-                                        "ExtraAtk_WeaknessDamage",
-                                        "SUB"
-                                      ],
-                                      "useLimitRange": true,
-                                      "maxValue": "MONSTER_WEAKNESS_RECOVER"
-                                    }
-                                  ],
-                                  "targetPredicates": [
-                                    {
-                                      "$type": "ByAttackTags",
-                                      "attackTags": [
-                                        "ExtraAttack"
-                                      ]
-                                    }
-                                  ]
-                                }
-                              ],
-                              "targetPredicates": [
-                                {
-                                  "$type": "ByAttackTags",
-                                  "attackTags": [
-                                    "BladeMaster2_FullScreenAtk"
-                                  ]
-                                }
-                              ]
-                            }
-                          ],
-                          "targetPredicates": [
-                            {
-                              "$type": "ByAttackTags",
-                              "attackTags": [
-                                "Avatar_Blocking"
-                              ]
-                            }
-                          ]
-                        }
-                      ],
-                      "targetPredicates": [
-                        {
-                          "$type": "ByAttackTags",
-                          "attackTags": [
-                            "Blocking_Bounce"
-                          ]
-                        }
-                      ]
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByAttackTags",
-                      "attackTags": [
-                        "Blocking_Perfect"
-                      ]
-                    }
-                  ]
+                  "key": "MONSTER_WEAKNESS_RECOVER",
+                  "minValue": 0
                 }
               ],
               "targetPredicates": [
@@ -278,12 +194,504 @@
                     "NormalAttack_06"
                   ]
                 }
+              ],
+              "failActions": [
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "AddGlobalValueV2",
+                      "useLimitRange": true,
+                      "maxValue": "MONSTER_WEAKNESS_MAX",
+                      "value": [
+                        0,
+                        "PerfectBlocking_WeaknessDamage",
+                        "SUB"
+                      ],
+                      "key": "MONSTER_WEAKNESS_VALUE",
+                      "minValue": 0
+                    },
+                    {
+                      "$type": "AddGlobalValueV2",
+                      "useLimitRange": true,
+                      "maxValue": "MONSTER_WEAKNESS_RECOVER",
+                      "value": [
+                        0,
+                        "PerfectBlocking_WeaknessDamage",
+                        "SUB"
+                      ],
+                      "key": "MONSTER_WEAKNESS_RECOVER",
+                      "minValue": 0
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByAttackTags",
+                      "attackTags": [
+                        "Blocking_Perfect"
+                      ]
+                    }
+                  ],
+                  "failActions": [
+                    {
+                      "$type": "Predicated",
+                      "successActions": [
+                        {
+                          "$type": "AddGlobalValueV2",
+                          "useLimitRange": true,
+                          "maxValue": "MONSTER_WEAKNESS_MAX",
+                          "value": [
+                            0,
+                            "ImperfectBlocking_WeaknessDamage",
+                            "SUB"
+                          ],
+                          "key": "MONSTER_WEAKNESS_VALUE",
+                          "minValue": 0
+                        },
+                        {
+                          "$type": "AddGlobalValueV2",
+                          "useLimitRange": true,
+                          "maxValue": "MONSTER_WEAKNESS_RECOVER",
+                          "value": [
+                            0,
+                            "ImperfectBlocking_WeaknessDamage",
+                            "SUB"
+                          ],
+                          "key": "MONSTER_WEAKNESS_RECOVER",
+                          "minValue": 0
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByAttackTags",
+                          "attackTags": [
+                            "Blocking_Bounce"
+                          ]
+                        }
+                      ],
+                      "failActions": [
+                        {
+                          "$type": "Predicated",
+                          "successActions": [
+                            {
+                              "$type": "AddGlobalValueV2",
+                              "useLimitRange": true,
+                              "maxValue": "MONSTER_WEAKNESS_MAX",
+                              "value": [
+                                0,
+                                "PerfectCounter_WeaknessDamage",
+                                "SUB",
+                                "PerfectBlocking_WeaknessDamage",
+                                "ADD"
+                              ],
+                              "key": "MONSTER_WEAKNESS_VALUE",
+                              "minValue": 0
+                            },
+                            {
+                              "$type": "AddGlobalValueV2",
+                              "useLimitRange": true,
+                              "maxValue": "MONSTER_WEAKNESS_RECOVER",
+                              "value": [
+                                0,
+                                "PerfectCounter_WeaknessDamage",
+                                "SUB",
+                                "PerfectBlocking_WeaknessDamage",
+                                "ADD"
+                              ],
+                              "key": "MONSTER_WEAKNESS_RECOVER",
+                              "minValue": 0
+                            }
+                          ],
+                          "targetPredicates": [
+                            {
+                              "$type": "ByAttackTags",
+                              "attackTags": [
+                                "Avatar_Blocking"
+                              ]
+                            }
+                          ],
+                          "failActions": [
+                            {
+                              "$type": "Predicated",
+                              "successActions": [
+                                {
+                                  "$type": "AddGlobalValueV2",
+                                  "useLimitRange": true,
+                                  "maxValue": "MONSTER_WEAKNESS_MAX",
+                                  "value": [
+                                    0,
+                                    "ElementBurst_WeaknessDamage",
+                                    "SUB"
+                                  ],
+                                  "key": "MONSTER_WEAKNESS_VALUE",
+                                  "minValue": 0
+                                },
+                                {
+                                  "$type": "AddGlobalValueV2",
+                                  "useLimitRange": true,
+                                  "maxValue": "MONSTER_WEAKNESS_RECOVER",
+                                  "value": [
+                                    0,
+                                    "ElementBurst_WeaknessDamage",
+                                    "SUB"
+                                  ],
+                                  "key": "MONSTER_WEAKNESS_RECOVER",
+                                  "minValue": 0
+                                }
+                              ],
+                              "targetPredicates": [
+                                {
+                                  "$type": "ByAttackTags",
+                                  "attackTags": [
+                                    "BladeMaster2_FullScreenAtk"
+                                  ]
+                                }
+                              ],
+                              "failActions": [
+                                {
+                                  "$type": "Predicated",
+                                  "successActions": [
+                                    {
+                                      "$type": "AddGlobalValueV2",
+                                      "useLimitRange": true,
+                                      "maxValue": "MONSTER_WEAKNESS_MAX",
+                                      "value": [
+                                        0,
+                                        "ExtraAtk_WeaknessDamage",
+                                        "SUB"
+                                      ],
+                                      "key": "MONSTER_WEAKNESS_VALUE",
+                                      "minValue": 0
+                                    },
+                                    {
+                                      "$type": "AddGlobalValueV2",
+                                      "useLimitRange": true,
+                                      "maxValue": "MONSTER_WEAKNESS_RECOVER",
+                                      "value": [
+                                        0,
+                                        "ExtraAtk_WeaknessDamage",
+                                        "SUB"
+                                      ],
+                                      "key": "MONSTER_WEAKNESS_RECOVER",
+                                      "minValue": 0
+                                    }
+                                  ],
+                                  "targetPredicates": [
+                                    {
+                                      "$type": "ByAttackTags",
+                                      "attackTags": [
+                                        "ExtraAttack"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
               ]
             }
-          ]
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Monster_Execute_State": {
           "$type": "ConfigAbilityModifier",
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "target": "AllPlayerAvatars",
+              "successActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "target": "AllPlayerAvatars",
+                  "modifierName": "Monster_Execute_Handler"
+                },
+                {
+                  "$type": "SendEffectTrigger",
+                  "effectPattern": "Eff_Monster_Activity_BladeHeart_Enable_Execution",
+                  "value": 1,
+                  "type": "Bool",
+                  "parameter": "EnableExecution"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "logic": "LesserOrEqual",
+                  "value": "ExecuteZone"
+                }
+              ],
+              "failActions": [
+                {
+                  "$type": "SendEffectTrigger",
+                  "effectPattern": "Eff_Monster_Activity_BladeHeart_Enable_Execution",
+                  "type": "Bool",
+                  "parameter": "EnableExecution"
+                }
+              ]
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "IN_EXECUTION",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "EXECUTE_WEAKNESS_DAMAGE_LOCK",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            },
+            {
+              "$type": "RemoveModifier",
+              "target": "AllPlayerAvatars",
+              "modifierName": "Monster_Execute_Handler"
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "HitLock"
+            },
+            {
+              "$type": "SetAnimatorTrigger",
+              "triggerID": "EndWeak"
+            },
+            {
+              "$type": "NotifyUI",
+              "uiContextName": "BladeheartInGame",
+              "message": "BrokenLoopOff"
+            },
+            {
+              "$type": "SendEffectTrigger",
+              "effectPattern": "Eff_Monster_Activity_BladeHeart_Enable_Execution",
+              "parameter": "end"
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Monster_Activity_BladeHeart_Enable_Execution"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Weak_Timer"
+            },
+            {
+              "$type": "Predicated",
+              "target": "AllPlayerAvatars",
+              "successActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "target": "AllPlayerAvatars",
+                  "modifierName": "Monster_Execute_Handler"
+                },
+                {
+                  "$type": "SendEffectTrigger",
+                  "effectPattern": "Eff_Monster_Activity_BladeHeart_Enable_Execution",
+                  "value": 1,
+                  "type": "Bool",
+                  "parameter": "EnableExecution"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "logic": "LesserOrEqual",
+                  "value": "ExecuteZone"
+                }
+              ],
+              "failActions": [
+                {
+                  "$type": "SendEffectTrigger",
+                  "effectPattern": "Eff_Monster_Activity_BladeHeart_Enable_Execution",
+                  "type": "Bool",
+                  "parameter": "EnableExecution"
+                }
+              ]
+            },
+            {
+              "$type": "NotifyUI",
+              "uiContextName": "BladeheartInGame",
+              "message": "BrokenLoopOn"
+            },
+            {
+              "$type": "NotifyUI",
+              "uiContextName": "BladeheartInGame",
+              "message": "Execute"
+            },
+            {
+              "$type": "ServerLuaCall",
+              "funcName": "SLC_Show_Master_Break_Rmd",
+              "param2": 0,
+              "luaCallType": "FromGroup",
+              "param1": 0,
+              "param3": 0
+            }
+          ],
+          "onBeingHit": [
+            {
+              "$type": "Predicated",
+              "target": "Target",
+              "successActions": [
+                {
+                  "$type": "RemoveUniqueModifier",
+                  "modifierName": "UNIQUE_Monster_PerfectCounter_WitchTime"
+                },
+                {
+                  "$type": "SetAnimatorTrigger",
+                  "triggerID": "ExecuteStart"
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "IN_EXECUTION",
+                  "maxValue": 0,
+                  "minValue": 0,
+                  "value": 1
+                },
+                {
+                  "$type": "SetAnimatorBool",
+                  "boolID": "HitLock"
+                },
+                {
+                  "$type": "SetGlobalPos",
+                  "target": "SelfAttackTarget",
+                  "born": {
+                    "$type": "ConfigBornByTarget",
+                    "useRotation": true
+                  },
+                  "key": "AVATAR_POS",
+                  "KCPIGJLELMH": false
+                },
+                {
+                  "$type": "TurnDirectionToPos",
+                  "toPos": {
+                    "$type": "ConfigBornByGlobalValue",
+                    "positionKey": "AVATAR_POS"
+                  }
+                },
+                {
+                  "$type": "SendEffectTrigger",
+                  "effectPattern": "Eff_Monster_Activity_BladeHeart_Enable_Execution",
+                  "parameter": "endEnable"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByAttackTags",
+                  "attackTags": [
+                    "Blocking_WitchTime"
+                  ]
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "target": "Target",
+              "successActions": [
+                {
+                  "$type": "GetFightProperty",
+                  "fightProp": "FIGHT_PROP_CUR_HP",
+                  "globalValueKey": "_EXECUTE_CUR_HP"
+                },
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "key": "EXECUTE_WEAKNESS_DAMAGE_LOCK",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": 1
+                    },
+                    {
+                      "$type": "AddGlobalValueV2",
+                      "useLimitRange": true,
+                      "maxValue": "_EXECUTE_WEAKNESS_MAX",
+                      "value": [
+                        0,
+                        "_EXECUTE_WEAKNESS_MAX_DAMAGE",
+                        "SUB"
+                      ],
+                      "key": "MONSTER_WEAKNESS_MAX",
+                      "minValue": [
+                        "Monster_OriginWeaknessMax_Min",
+                        "_EXECUTE_WEAKNESS_MAX",
+                        "MUL"
+                      ]
+                    },
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "key": "MONSTER_WEAKNESS_RECOVER",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": "MONSTER_WEAKNESS_MAX"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "value": 1,
+                          "key": "EXECUTE_WEAKNESS_DAMAGE_LOCK"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "$type": "NotifyUI",
+                  "uiContextName": "BladeheartInGame",
+                  "message": "ExecuteOff"
+                },
+                {
+                  "$type": "RemoveUniqueModifier",
+                  "modifierName": "UNIQUE_Monster_Execute_WitchTime"
+                },
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "key": "MONSTER_BLOCKING_CAN_EXECUTE",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": 2
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "value": "_EXECUTE_THRESHOLD_HP",
+                      "compareType": "MoreThan",
+                      "key": "_EXECUTE_CUR_HP"
+                    }
+                  ]
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByAttackTags",
+                  "attackTags": [
+                    "Blocking_Execute"
+                  ]
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 0.1,
+          "elementDurability": 100,
           "onReconnect": [
             {
               "$type": "SetAnimatorTrigger",
@@ -312,32 +720,32 @@
                   "successActions": [
                     {
                       "$type": "SetGlobalValueV2",
-                      "minValue": 0,
                       "key": "EXECUTE_WEAKNESS_DAMAGE_LOCK",
                       "maxValue": 0,
+                      "minValue": 0,
                       "value": 1
                     },
                     {
                       "$type": "AddGlobalValueV2",
-                      "minValue": [
-                        "Monster_OriginWeaknessMax_Min",
-                        "_EXECUTE_WEAKNESS_MAX",
-                        "MUL"
-                      ],
-                      "key": "MONSTER_WEAKNESS_MAX",
+                      "useLimitRange": true,
+                      "maxValue": "_EXECUTE_WEAKNESS_MAX",
                       "value": [
                         0,
                         "_EXECUTE_WEAKNESS_MAX_DAMAGE",
                         "SUB"
                       ],
-                      "useLimitRange": true,
-                      "maxValue": "_EXECUTE_WEAKNESS_MAX"
+                      "key": "MONSTER_WEAKNESS_MAX",
+                      "minValue": [
+                        "Monster_OriginWeaknessMax_Min",
+                        "_EXECUTE_WEAKNESS_MAX",
+                        "MUL"
+                      ]
                     },
                     {
                       "$type": "SetGlobalValueV2",
-                      "minValue": 0,
                       "key": "MONSTER_WEAKNESS_RECOVER",
                       "maxValue": 0,
+                      "minValue": 0,
                       "value": "MONSTER_WEAKNESS_MAX"
                     }
                   ],
@@ -367,9 +775,9 @@
             },
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "IN_EXECUTION",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             },
             {
@@ -380,302 +788,11 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Monster_Activity_BladeHeart_Enable_Execution",
-              "effectTempleteID": -1
-            }
-          ],
-          "thinkInterval": 0.1,
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValueV2",
-              "minValue": 0,
-              "key": "IN_EXECUTION",
-              "maxValue": 0,
-              "value": 0
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "minValue": 0,
-              "key": "EXECUTE_WEAKNESS_DAMAGE_LOCK",
-              "maxValue": 0,
-              "value": 0
-            },
-            {
-              "$type": "RemoveModifier",
-              "target": "AllPlayerAvatars",
-              "modifierName": "Monster_Execute_Handler"
-            },
-            {
-              "$type": "SetAnimatorBool",
-              "boolID": "HitLock"
-            },
-            {
-              "$type": "SetAnimatorTrigger",
-              "triggerID": "EndWeak"
-            },
-            {
-              "$type": "NotifyUI",
-              "uiContextName": "BladeheartInGame",
-              "message": "BrokenLoopOff"
-            },
-            {
-              "$type": "SendEffectTrigger",
-              "parameter": "end",
+              "effectTempleteID": -1,
               "effectPattern": "Eff_Monster_Activity_BladeHeart_Enable_Execution"
             }
           ],
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectPattern": "Eff_Monster_Activity_BladeHeart_Enable_Execution",
-              "effectTempleteID": -1
-            },
-            {
-              "$type": "ApplyModifier",
-              "modifierName": "Weak_Timer"
-            },
-            {
-              "$type": "Predicated",
-              "target": "AllPlayerAvatars",
-              "successActions": [
-                {
-                  "$type": "ApplyModifier",
-                  "target": "AllPlayerAvatars",
-                  "modifierName": "Monster_Execute_Handler"
-                },
-                {
-                  "$type": "SendEffectTrigger",
-                  "parameter": "EnableExecution",
-                  "value": 1,
-                  "effectPattern": "Eff_Monster_Activity_BladeHeart_Enable_Execution",
-                  "type": "Bool"
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "SendEffectTrigger",
-                  "parameter": "EnableExecution",
-                  "effectPattern": "Eff_Monster_Activity_BladeHeart_Enable_Execution",
-                  "type": "Bool"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "logic": "LesserOrEqual",
-                  "value": "ExecuteZone"
-                }
-              ]
-            },
-            {
-              "$type": "NotifyUI",
-              "uiContextName": "BladeheartInGame",
-              "message": "BrokenLoopOn"
-            },
-            {
-              "$type": "NotifyUI",
-              "uiContextName": "BladeheartInGame",
-              "message": "Execute"
-            },
-            {
-              "$type": "ServerLuaCall",
-              "param1": 0,
-              "param2": 0,
-              "funcName": "SLC_Show_Master_Break_Rmd",
-              "param3": 0,
-              "luaCallType": "FromGroup"
-            }
-          ],
-          "elementDurability": 100,
-          "onThinkInterval": [
-            {
-              "$type": "Predicated",
-              "target": "AllPlayerAvatars",
-              "successActions": [
-                {
-                  "$type": "ApplyModifier",
-                  "target": "AllPlayerAvatars",
-                  "modifierName": "Monster_Execute_Handler"
-                },
-                {
-                  "$type": "SendEffectTrigger",
-                  "parameter": "EnableExecution",
-                  "value": 1,
-                  "effectPattern": "Eff_Monster_Activity_BladeHeart_Enable_Execution",
-                  "type": "Bool"
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "SendEffectTrigger",
-                  "parameter": "EnableExecution",
-                  "effectPattern": "Eff_Monster_Activity_BladeHeart_Enable_Execution",
-                  "type": "Bool"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "logic": "LesserOrEqual",
-                  "value": "ExecuteZone"
-                }
-              ]
-            }
-          ],
-          "AIHNJLDFEGJ": 0,
-          "onBeingHit": [
-            {
-              "$type": "Predicated",
-              "target": "Target",
-              "successActions": [
-                {
-                  "$type": "RemoveUniqueModifier",
-                  "modifierName": "UNIQUE_Monster_PerfectCounter_WitchTime"
-                },
-                {
-                  "$type": "SetAnimatorTrigger",
-                  "triggerID": "ExecuteStart"
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "minValue": 0,
-                  "key": "IN_EXECUTION",
-                  "maxValue": 0,
-                  "value": 1
-                },
-                {
-                  "$type": "SetAnimatorBool",
-                  "boolID": "HitLock"
-                },
-                {
-                  "$type": "SetGlobalPos",
-                  "target": "SelfAttackTarget",
-                  "LINAHBPILJD": false,
-                  "key": "AVATAR_POS",
-                  "born": {
-                    "$type": "ConfigBornByTarget",
-                    "useRotation": true
-                  }
-                },
-                {
-                  "$type": "TurnDirectionToPos",
-                  "toPos": {
-                    "$type": "ConfigBornByGlobalValue",
-                    "positionKey": "AVATAR_POS"
-                  }
-                },
-                {
-                  "$type": "SendEffectTrigger",
-                  "parameter": "endEnable",
-                  "effectPattern": "Eff_Monster_Activity_BladeHeart_Enable_Execution"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByAttackTags",
-                  "attackTags": [
-                    "Blocking_WitchTime"
-                  ]
-                }
-              ]
-            },
-            {
-              "$type": "Predicated",
-              "target": "Target",
-              "successActions": [
-                {
-                  "$type": "GetFightProperty",
-                  "globalValueKey": "_EXECUTE_CUR_HP",
-                  "fightProp": "FIGHT_PROP_CUR_HP"
-                },
-                {
-                  "$type": "Predicated",
-                  "successActions": [
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "minValue": 0,
-                      "key": "EXECUTE_WEAKNESS_DAMAGE_LOCK",
-                      "maxValue": 0,
-                      "value": 1
-                    },
-                    {
-                      "$type": "AddGlobalValueV2",
-                      "minValue": [
-                        "Monster_OriginWeaknessMax_Min",
-                        "_EXECUTE_WEAKNESS_MAX",
-                        "MUL"
-                      ],
-                      "key": "MONSTER_WEAKNESS_MAX",
-                      "value": [
-                        0,
-                        "_EXECUTE_WEAKNESS_MAX_DAMAGE",
-                        "SUB"
-                      ],
-                      "useLimitRange": true,
-                      "maxValue": "_EXECUTE_WEAKNESS_MAX"
-                    },
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "minValue": 0,
-                      "key": "MONSTER_WEAKNESS_RECOVER",
-                      "maxValue": 0,
-                      "value": "MONSTER_WEAKNESS_MAX"
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByNot",
-                      "predicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "value": 1,
-                          "key": "EXECUTE_WEAKNESS_DAMAGE_LOCK"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "$type": "NotifyUI",
-                  "uiContextName": "BladeheartInGame",
-                  "message": "ExecuteOff"
-                },
-                {
-                  "$type": "RemoveUniqueModifier",
-                  "modifierName": "UNIQUE_Monster_Execute_WitchTime"
-                },
-                {
-                  "$type": "Predicated",
-                  "successActions": [
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "minValue": 0,
-                      "key": "MONSTER_BLOCKING_CAN_EXECUTE",
-                      "maxValue": 0,
-                      "value": 2
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": "_EXECUTE_THRESHOLD_HP",
-                      "compareType": "MoreThan",
-                      "key": "_EXECUTE_CUR_HP"
-                    }
-                  ]
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByAttackTags",
-                  "attackTags": [
-                    "Blocking_Execute"
-                  ]
-                }
-              ]
-            }
-          ]
+          "IAKNCBDLFKJ": 0
         },
         "Monster_Normal_State": {
           "$type": "ConfigAbilityModifier",
@@ -689,15 +806,10 @@
               "triggerID": "EndWeak"
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "modifierNameSteps": [
-                "Monster_WeaknessBar_Broken",
-                "Monster_WeaknessBar_Normal"
-              ],
-              "globalValueKey": "MONSTER_WEAKNESS_VALUE",
+              "EECIIMBIDGB": true,
               "valueSteps": [
                 -0.5,
                 0.5,
@@ -707,14 +819,54 @@
                   "ADD"
                 ]
               ],
-              "DEFOFMOIAAI": true
+              "globalValueKey": "MONSTER_WEAKNESS_VALUE",
+              "modifierNameSteps": [
+                "Monster_WeaknessBar_Broken",
+                "Monster_WeaknessBar_Normal"
+              ]
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Monster_Recover_State": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 0.01,
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "AddGlobalValueV2",
+                  "useLimitRange": true,
+                  "maxValue": "MONSTER_WEAKNESS_RECOVER",
+                  "value": 150,
+                  "key": "MONSTER_WEAKNESS_VALUE",
+                  "minValue": 0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "value": "MONSTER_WEAKNESS_RECOVER",
+                      "key": "MONSTER_WEAKNESS_VALUE"
+                    }
+                  ]
+                }
+              ],
+              "failActions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "MONSTER_BLOCKING_CAN_EXECUTE",
+                  "maxValue": 0,
+                  "minValue": 0,
+                  "value": 1
+                }
+              ]
+            }
+          ],
           "onAdded": [
             {
               "$type": "ResetAnimatorTrigger",
@@ -729,20 +881,11 @@
               "successActions": [
                 {
                   "$type": "AddGlobalValueV2",
-                  "minValue": 0,
-                  "key": "MONSTER_WEAKNESS_VALUE",
-                  "value": 150,
                   "useLimitRange": true,
-                  "maxValue": "MONSTER_WEAKNESS_RECOVER"
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "minValue": 0,
-                  "key": "MONSTER_BLOCKING_CAN_EXECUTE",
-                  "maxValue": 0,
-                  "value": 1
+                  "maxValue": "MONSTER_WEAKNESS_RECOVER",
+                  "value": 150,
+                  "key": "MONSTER_WEAKNESS_VALUE",
+                  "minValue": 0
                 }
               ],
               "targetPredicates": [
@@ -756,77 +899,51 @@
                     }
                   ]
                 }
+              ],
+              "failActions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "MONSTER_BLOCKING_CAN_EXECUTE",
+                  "maxValue": 0,
+                  "minValue": 0,
+                  "value": 1
+                }
               ]
             }
           ],
+          "thinkInterval": 0.01,
           "elementDurability": 100,
-          "onThinkInterval": [
-            {
-              "$type": "Predicated",
-              "successActions": [
-                {
-                  "$type": "AddGlobalValueV2",
-                  "minValue": 0,
-                  "key": "MONSTER_WEAKNESS_VALUE",
-                  "value": 150,
-                  "useLimitRange": true,
-                  "maxValue": "MONSTER_WEAKNESS_RECOVER"
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "minValue": 0,
-                  "key": "MONSTER_BLOCKING_CAN_EXECUTE",
-                  "maxValue": 0,
-                  "value": 1
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByNot",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": "MONSTER_WEAKNESS_RECOVER",
-                      "key": "MONSTER_WEAKNESS_VALUE"
-                    }
-                  ]
-                }
-              ]
-            }
-          ],
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Monster_WeaknessBar_Normal": {
           "$type": "ConfigAbilityModifier",
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "WEAKNESS_NORMAL_INDICATOR",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             }
           ],
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "WEAKNESS_NORMAL_INDICATOR",
               "maxValue": 0,
+              "minValue": 0,
               "value": 1
             },
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "WEAK_END_INDICATOR",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Monster_WeaknessBar_Broken": {
           "$type": "ConfigAbilityModifier",
@@ -842,14 +959,14 @@
             },
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "MONSTER_BLOCKING_CAN_EXECUTE",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Weak_Timer": {
           "$type": "ConfigAbilityModifier",
@@ -860,16 +977,16 @@
               "successActions": [
                 {
                   "$type": "SetGlobalValueV2",
-                  "minValue": 0,
                   "key": "MONSTER_WEAKNESS_RECOVER",
                   "maxValue": 0,
+                  "minValue": 0,
                   "value": "MONSTER_WEAKNESS_MAX"
                 },
                 {
                   "$type": "SetGlobalValueV2",
-                  "minValue": 0,
                   "key": "MONSTER_BLOCKING_CAN_EXECUTE",
                   "maxValue": 0,
+                  "minValue": 0,
                   "value": 2
                 }
               ],
@@ -898,79 +1015,81 @@
             },
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "WEAK_END_INDICATOR",
               "maxValue": 0,
+              "minValue": 0,
               "value": 1
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "WeaknessBar_UI_Ninken": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "_EXECUTE_WEAKNESS_MAX",
               "maxValue": 0,
+              "minValue": 0,
               "value": "Monster_OriginWeaknessMax_Ninken"
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "MonsterWeaknessBarMixin",
-              "JEONDAEPNKI": "MONSTER_WEAKNESS_MAX",
-              "BAOGHMABMFF": "Monster_OriginWeaknessMax_Ninken",
-              "DLIGFAINHBH": "MONSTER_WEAKNESS_VALUE"
+              "BPOAIIKMNOP": "MONSTER_WEAKNESS_VALUE",
+              "BBMCKJOFPIN": "Monster_OriginWeaknessMax_Ninken",
+              "LHPJIJAHIBN": "MONSTER_WEAKNESS_MAX"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "WeaknessBar_UI_Normal": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "_EXECUTE_WEAKNESS_MAX",
               "maxValue": 0,
+              "minValue": 0,
               "value": "Monster_OriginWeaknessMax"
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "MonsterWeaknessBarMixin",
-              "JEONDAEPNKI": "MONSTER_WEAKNESS_MAX",
-              "BAOGHMABMFF": "Monster_OriginWeaknessMax",
-              "DLIGFAINHBH": "MONSTER_WEAKNESS_VALUE"
+              "BPOAIIKMNOP": "MONSTER_WEAKNESS_VALUE",
+              "BBMCKJOFPIN": "Monster_OriginWeaknessMax",
+              "LHPJIJAHIBN": "MONSTER_WEAKNESS_MAX"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "UNIQUE_Monster_Execute_WitchTime": {
           "$type": "ConfigAbilityModifier",
+          "isUnique": true,
           "properties": {
             "Animator_OverallSpeedRatioMultiplied": 0
           },
           "elementDurability": 100,
-          "isUnique": true,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "UNIQUE_Monster_PerfectCounter_WitchTime": {
           "$type": "ConfigAbilityModifier",
+          "isUnique": true,
           "properties": {
             "Animator_OverallSpeedRatioMultiplied": 0
           },
           "elementDurability": 100,
-          "isUnique": true,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "PerfectCounter": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0,
           "onHittingOther": [
             {
               "$type": "Predicated",
@@ -978,7 +1097,7 @@
               "successActions": [
                 {
                   "$type": "RemoveEffect",
-                  "ILLLPEOODKP": "Blocking_Special"
+                  "JHAGIJGAKMK": "Blocking_Special"
                 },
                 {
                   "$type": "ApplyModifier",
@@ -994,8 +1113,8 @@
                       "modifierName": "Blocking_NoDamage"
                     },
                     {
-                      "$type": "FODKMMKKJFM",
-                      "IFKACJEBAKF": [
+                      "$type": "OIHDPEEJLDB",
+                      "KPFMLMGKJMK": [
                         "Blocking_Back"
                       ]
                     }
@@ -1017,9 +1136,7 @@
                 }
               ]
             }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          ]
         },
         "PerfectCounter_WitchTime": {
           "$type": "ConfigAbilityModifier",
@@ -1031,9 +1148,9 @@
             },
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "_IN_PERFECT_COUNTER",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             }
           ],
@@ -1044,14 +1161,12 @@
             },
             {
               "$type": "SetGlobalValueV2",
-              "minValue": 0,
               "key": "_IN_PERFECT_COUNTER",
               "maxValue": 0,
+              "minValue": 0,
               "value": 1
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "DoActionByAnimatorStateIDMixin",
@@ -1066,7 +1181,9 @@
               ]
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Monster_Execute_Handler": {
           "$type": "ConfigAbilityModifier",
@@ -1074,34 +1191,34 @@
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "minValue": 0,
               "key": "AVATAR_BLOCKING_CAN_EXECUTE",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             }
           ],
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "minValue": 0,
               "key": "AVATAR_BLOCKING_CAN_EXECUTE",
               "maxValue": 0,
+              "minValue": 0,
               "value": 100
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
-      "ANHJPOLNHIG": [
+      "CELKHCPEMFI": [
         "MONSTER_WEAKNESS_VALUE",
         "MONSTER_WEAKNESS_MAX",
         "_EXECUTE_WEAKNESS_MAX_DAMAGE",
@@ -1109,28 +1226,23 @@
         "_EXECUTE_WEAKNESS_MAX",
         "_EXECUTE_THRESHOLD_HP"
       ],
-      "onKill": [
-        {
-          "$type": "RemoveModifier",
-          "modifierName": "WeaknessBar_Handler"
-        }
-      ],
+      "abilityName": "ActivityAbility_Monster_Blocking_6_6_WeaknessBar",
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "modifierNameSteps": [
-            "Monster_Execute_State",
-            "Monster_Normal_State",
-            "Monster_Recover_State"
-          ],
-          "globalValueKey": "MONSTER_BLOCKING_CAN_EXECUTE",
+          "EECIIMBIDGB": true,
           "valueSteps": [
             -0.5,
             0.5,
             1.5,
             2.5
           ],
-          "DEFOFMOIAAI": true
+          "globalValueKey": "MONSTER_BLOCKING_CAN_EXECUTE",
+          "modifierNameSteps": [
+            "Monster_Execute_State",
+            "Monster_Normal_State",
+            "Monster_Recover_State"
+          ]
         },
         {
           "$type": "DoActionByAnimatorStateIDMixin",
@@ -1144,127 +1256,24 @@
             "Hit_H_SP"
           ]
         }
-      ],
-      "abilityName": "ActivityAbility_Monster_Blocking_6_6_WeaknessBar",
-      "isDynamicAbility": true,
-      "onAdded": [
-        {
-          "$type": "SetGlobalValueV2",
-          "minValue": 0,
-          "key": "MONSTER_BLOCKING_CAN_EXECUTE",
-          "maxValue": 0,
-          "value": 1
-        },
-        {
-          "$type": "AttachModifier",
-          "modifierName": "WeaknessBar_Handler"
-        },
-        {
-          "$type": "AttachModifier",
-          "modifierName": "PerfectCounter"
-        },
-        {
-          "$type": "Predicated",
-          "successActions": [
-            {
-              "$type": "SetGlobalValueV2",
-              "minValue": 0,
-              "key": "_EXECUTE_WEAKNESS_MAX_DAMAGE",
-              "maxValue": 0,
-              "value": "Execute_WeaknessMaxDamage_Ninken"
-            }
-          ],
-          "failActions": [
-            {
-              "$type": "SetGlobalValueV2",
-              "minValue": 0,
-              "key": "_EXECUTE_WEAKNESS_MAX_DAMAGE",
-              "maxValue": 0,
-              "value": "Execute_WeaknessMaxDamage"
-            }
-          ],
-          "targetPredicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "value": 1,
-              "key": "_IS_NINKEN"
-            }
-          ]
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "minValue": 0,
-          "key": "_EXECUTE_THRESHOLD_HP",
-          "maxValue": 0,
-          "value": [
-            "FIGHT_PROP_MAX_HP",
-            0.25,
-            "MUL"
-          ]
-        }
-      ],
-      "abilitySpecials": {
-        "ExecuteZone": {
-          "$type": "GNPGOLDCAGO",
-          "value": 5.0
-        },
-        "Monster_OriginWeaknessMax": {
-          "$type": "GNPGOLDCAGO",
-          "value": 7500.0
-        },
-        "Monster_OriginWeaknessMax_Ninken": {
-          "$type": "GNPGOLDCAGO",
-          "value": 6000.0
-        },
-        "Monster_OriginWeaknessMax_Min": {
-          "$type": "GNPGOLDCAGO",
-          "value": 0.4000000059604645
-        },
-        "Weak_Duration": {
-          "$type": "GNPGOLDCAGO",
-          "value": 10.0
-        },
-        "NormalAtk_WeaknessDamage": {
-          "$type": "GNPGOLDCAGO",
-          "value": 36.0
-        },
-        "ImperfectBlocking_WeaknessDamage": {
-          "$type": "GNPGOLDCAGO",
-          "value": 420.0
-        },
-        "PerfectBlocking_WeaknessDamage": {
-          "$type": "GNPGOLDCAGO",
-          "value": 600.0
-        },
-        "PerfectCounter_WeaknessDamage": {
-          "$type": "GNPGOLDCAGO",
-          "value": 2400.0
-        },
-        "ElementBurst_WeaknessDamage": {
-          "$type": "GNPGOLDCAGO",
-          "value": 1200.0
-        },
-        "ExtraAtk_WeaknessDamage": {
-          "$type": "GNPGOLDCAGO",
-          "value": 45.0
-        },
-        "Execute_WeaknessMaxDamage": {
-          "$type": "GNPGOLDCAGO",
-          "value": 1500.0
-        },
-        "Execute_WeaknessMaxDamage_Ninken": {
-          "$type": "GNPGOLDCAGO",
-          "value": 1200.0
-        }
-      }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "isDynamicAbility": true,
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Monster_Blocking_PushBack_Handler"
+        }
+      ],
       "modifiers": {
         "Monster_Blocking_PushBack_Handler": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0,
           "onHittingOther": [
             {
               "$type": "Predicated",
@@ -1273,16 +1282,16 @@
                 {
                   "$type": "SetGlobalPos",
                   "target": "SelfAttackActiveTarget",
-                  "LINAHBPILJD": false,
-                  "key": "PUSH_BACK_INIT_POS",
                   "born": {
                     "$type": "ConfigBornByTargetLinearPoint",
-                    "alongGround": true,
                     "onGround": true,
+                    "alongGround": true,
+                    "linearMax": 50,
                     "linearMin": 0,
-                    "linearOffset": -1,
-                    "linearMax": 50
-                  }
+                    "linearOffset": -1
+                  },
+                  "key": "PUSH_BACK_INIT_POS",
+                  "KCPIGJLELMH": false
                 },
                 {
                   "$type": "ApplyModifier",
@@ -1298,8 +1307,8 @@
                   ]
                 },
                 {
-                  "$type": "FODKMMKKJFM",
-                  "IFKACJEBAKF": [
+                  "$type": "OIHDPEEJLDB",
+                  "KPFMLMGKJMK": [
                     "Blocking_BS",
                     "Blocking_Loop",
                     "Blocking_Bounce",
@@ -1309,26 +1318,20 @@
                 }
               ]
             }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          ]
         },
         "Monster_Blocking_PushBack_Force": {
           "$type": "ConfigAbilityModifier",
           "duration": 0.05,
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "WindZoneMixin",
-              "targetType": "Enemy",
-              "innerRadius": 0,
               "strength": -2.8,
               "attenuation": 0,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
                 "positionKey": "PUSH_BACK_INIT_POS"
               },
-              "shapeName": "CircleR5",
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
@@ -1336,61 +1339,26 @@
                     "Avatar"
                   ]
                 }
-              ]
+              ],
+              "innerRadius": 0,
+              "shapeName": "CircleR5",
+              "targetType": "Enemy"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         }
       },
-      "ANHJPOLNHIG": [
+      "CELKHCPEMFI": [
         "MONSTER_WEAKNESS_VALUE",
         "MONSTER_WEAKNESS_MAX"
       ],
-      "abilityName": "ActivityAbility_Monster_Blocking_6_6_BlockPushBack",
-      "isDynamicAbility": true,
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "modifierName": "Monster_Blocking_PushBack_Handler"
-        }
-      ]
+      "abilityName": "ActivityAbility_Monster_Blocking_6_6_BlockPushBack"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "SkillSet_Reconnect_Handler": {
-          "$type": "ConfigAbilityModifier",
-          "onReconnect": [
-            {
-              "$type": "Predicated",
-              "successActions": [
-                {
-                  "$type": "UseSkillEliteSet",
-                  "skillEliteSetID": 1
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "UseSkillEliteSet",
-                  "skillEliteSetID": 2
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_IS_NINKEN"
-                }
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        }
-      },
-      "abilityName": "ActivityAbility_Monster_Blocking_6_6_SkillEliteSet",
       "isDynamicAbility": true,
       "onAdded": [
         {
@@ -1401,17 +1369,17 @@
               "skillEliteSetID": 1
             }
           ],
-          "failActions": [
-            {
-              "$type": "UseSkillEliteSet",
-              "skillEliteSetID": 2
-            }
-          ],
           "targetPredicates": [
             {
               "$type": "ByTargetGlobalValue",
               "value": 1,
               "key": "_IS_NINKEN"
+            }
+          ],
+          "failActions": [
+            {
+              "$type": "UseSkillEliteSet",
+              "skillEliteSetID": 2
             }
           ]
         },
@@ -1419,47 +1387,69 @@
           "$type": "ApplyModifier",
           "modifierName": "SkillSet_Reconnect_Handler"
         }
-      ]
+      ],
+      "modifiers": {
+        "SkillSet_Reconnect_Handler": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onReconnect": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "UseSkillEliteSet",
+                  "skillEliteSetID": 1
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 1,
+                  "key": "_IS_NINKEN"
+                }
+              ],
+              "failActions": [
+                {
+                  "$type": "UseSkillEliteSet",
+                  "skillEliteSetID": 2
+                }
+              ]
+            }
+          ],
+          "IAKNCBDLFKJ": 0
+        }
+      },
+      "abilityName": "ActivityAbility_Monster_Blocking_6_6_SkillEliteSet"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "abilityName": "MonsterAffix_Ninken_Difficulty",
       "isDynamicAbility": true,
       "onAdded": [
         {
           "$type": "SetGlobalValueV2",
-          "minValue": 0,
           "key": "_IS_NINKEN",
           "maxValue": 0,
+          "minValue": 0,
           "value": 1
         }
-      ]
+      ],
+      "abilityName": "MonsterAffix_Ninken_Difficulty"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Monster_CounterRangeAttack_Handler"
+        }
+      ],
       "modifiers": {
         "Monster_CounterRangeAttack_Handler": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 0.3,
-          "onAdded": [
-            {
-              "$type": "ApplyModifier",
-              "target": "SelfAttackActiveTarget",
-              "predicates": [
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "logic": "Lesser",
-                  "value": 50
-                }
-              ],
-              "modifierName": "Monster_CounterRangeAttack_Handler_OnAvatar"
-            }
-          ],
-          "elementDurability": 100,
           "onThinkInterval": [
             {
               "$type": "ApplyModifier",
@@ -1474,13 +1464,27 @@
               "modifierName": "Monster_CounterRangeAttack_Handler_OnAvatar"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "onAdded": [
+            {
+              "$type": "ApplyModifier",
+              "target": "SelfAttackActiveTarget",
+              "predicates": [
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "logic": "Lesser",
+                  "value": 50
+                }
+              ],
+              "modifierName": "Monster_CounterRangeAttack_Handler_OnAvatar"
+            }
+          ],
+          "thinkInterval": 0.3,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Monster_CounterRangeAttack_Handler_OnAvatar": {
           "$type": "ConfigAbilityModifier",
           "duration": 1,
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0,
           "onBeingHit": [
             {
               "$type": "Predicated",
@@ -1491,9 +1495,9 @@
                     {
                       "$type": "TriggerBullet",
                       "target": "Applier",
+                      "propOwnerIs": "Applier",
                       "born": {
                         "$type": "ConfigBornByTargetLinearPoint",
-                        "useRotation": true,
                         "offset": {
                           "$type": "DynamicFloatVector",
                           "y": 1.2
@@ -1503,13 +1507,13 @@
                           "useCorrectDir": true,
                           "namedTransform": "Body"
                         },
-                        "OJCNJLECDHI": false,
+                        "useRotation": true,
+                        "linearMax": 50,
+                        "IOOMPIOLCIN": false,
                         "linearMin": 0,
-                        "linearOffset": 1,
-                        "linearMax": 50
+                        "linearOffset": 1
                       },
                       "bulletID": 42307030,
-                      "propOwnerIs": "Applier",
                       "trackTarget": "Applier"
                     }
                   ],
@@ -1528,9 +1532,9 @@
                     {
                       "$type": "TriggerBullet",
                       "target": "Applier",
+                      "propOwnerIs": "Applier",
                       "born": {
                         "$type": "ConfigBornByTargetLinearPoint",
-                        "useRotation": true,
                         "offset": {
                           "$type": "DynamicFloatVector",
                           "y": 1.2
@@ -1540,13 +1544,13 @@
                           "useCorrectDir": true,
                           "namedTransform": "Body"
                         },
-                        "OJCNJLECDHI": false,
+                        "useRotation": true,
+                        "linearMax": 50,
+                        "IOOMPIOLCIN": false,
                         "linearMin": 0,
-                        "linearOffset": 1,
-                        "linearMax": 50
+                        "linearOffset": 1
                       },
                       "bulletID": 42607017,
-                      "propOwnerIs": "Applier",
                       "trackTarget": "Applier"
                     }
                   ],
@@ -1565,9 +1569,9 @@
                     {
                       "$type": "TriggerBullet",
                       "target": "Applier",
+                      "propOwnerIs": "Applier",
                       "born": {
                         "$type": "ConfigBornByTargetLinearPoint",
-                        "useRotation": true,
                         "offset": {
                           "$type": "DynamicFloatVector",
                           "y": 1.2
@@ -1577,13 +1581,13 @@
                           "useCorrectDir": true,
                           "namedTransform": "Body"
                         },
-                        "OJCNJLECDHI": false,
+                        "useRotation": true,
+                        "linearMax": 50,
+                        "IOOMPIOLCIN": false,
                         "linearMin": 0,
-                        "linearOffset": 1,
-                        "linearMax": 50
+                        "linearOffset": 1
                       },
                       "bulletID": 42607017,
-                      "propOwnerIs": "Applier",
                       "trackTarget": "Applier"
                     }
                   ],
@@ -1607,8 +1611,8 @@
                       "modifierName": "Blocking_NoDamage"
                     },
                     {
-                      "$type": "FODKMMKKJFM",
-                      "IFKACJEBAKF": [
+                      "$type": "OIHDPEEJLDB",
+                      "KPFMLMGKJMK": [
                         "Blocking_Back"
                       ]
                     }
@@ -1616,16 +1620,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         }
       },
-      "abilityName": "ActivityAbility_Monster_Blocking_6_6_CounterRangeAttack",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Monster_CounterRangeAttack_Handler"
-        }
-      ]
+      "abilityName": "ActivityAbility_Monster_Blocking_6_6_CounterRangeAttack"
     }
   }
 ]

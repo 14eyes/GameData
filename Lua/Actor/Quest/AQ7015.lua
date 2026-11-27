@@ -460,10 +460,12 @@ function Quest7015:OnSubStart701513(arg1)
     this:CreateQuestNpc(arg1, npcs.Npc1341.id, 0, false, 0)
     this:GetQuestNpcActor(npcs.Npc1341.alias, 7015):DoFreeStyle(1190, true, nil, true, true, false, true)
     this:CreateQuestNpc(arg1, npcs.Npc17519.id, 0, false, 0)
+    this:CreateLocalGadget(74035004, "101", {x = 465.455, y = 225.919, z = 669.127}, {x = 0, y = 0, z = 0}, 20367, nil, nil, false, 0, true, nil)
 end
 
 function Quest7015:OnSubFinish701513(arg1)
     print("OnSubFinish701513")
+    this:RemoveLocalGadget(74035004, "101")
 end
 
 function Quest7015:OnSubFailed701513(arg1)

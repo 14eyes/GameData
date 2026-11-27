@@ -2,754 +2,6 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "WindHuntBasicLogic": {
-          "$type": "ConfigAbilityModifier",
-          "onReconnect": [
-            {
-              "$type": "SetAnimatorBool",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "key": "_WildHunt_INSTABLE_Active"
-                }
-              ],
-              "boolID": "Instable"
-            }
-          ],
-          "properties": {
-            "Actor_HpThresholdRatio": 0
-          },
-          "onKill": [
-            {
-              "$type": "SetGlobalValueV2",
-              "minValue": 0,
-              "key": "_HP_CORROSION_VALUE",
-              "maxValue": 0,
-              "value": 0
-            },
-            {
-              "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "Instable"
-            }
-          ],
-          "elementDurability": 100,
-          "modifierMixins": [
-            {
-              "$type": "MonsterDrownIgnoreLimboMixin"
-            },
-            {
-              "$type": "HPCorrosionMixin",
-              "DFOLBCDILPA": 1
-            },
-            {
-              "$type": "OnAttackReceivedMixin",
-              "actions": [
-                {
-                  "$type": "GetDamage",
-                  "globalValue": "_Damage_Received"
-                },
-                {
-                  "$type": "Predicated",
-                  "successActions": [
-                    {
-                      "$type": "GetFightProperty",
-                      "globalValueKey": "_MAX_HP",
-                      "fightProp": "FIGHT_PROP_MAX_HP"
-                    },
-                    {
-                      "$type": "PredicatedBySelectTarget",
-                      "successActions": [
-                        {
-                          "$type": "AddGlobalValue",
-                          "useLimitRange": true,
-                          "key": "_HP_CORROSION_VALUE",
-                          "maxValue": 1,
-                          "minValue": 0,
-                          "value": [
-                            0,
-                            1,
-                            "instable_damage_ratio_moon_team",
-                            "MUL",
-                            "_Damage_Received",
-                            "MUL",
-                            "_MAX_HP",
-                            "DIV",
-                            "SUB"
-                          ]
-                        }
-                      ],
-                      "failActions": [
-                        {
-                          "$type": "AddGlobalValue",
-                          "useLimitRange": true,
-                          "key": "_HP_CORROSION_VALUE",
-                          "maxValue": 1,
-                          "minValue": 0,
-                          "value": [
-                            0,
-                            1,
-                            "instable_damage_ratio_common",
-                            "MUL",
-                            "_Damage_Received",
-                            "MUL",
-                            "_MAX_HP",
-                            "DIV",
-                            "SUB"
-                          ]
-                        }
-                      ],
-                      "targetPredicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "target": "Team",
-                          "value": 2,
-                          "compareType": "MoreThanAndEqual",
-                          "key": "SGV_MoonPhaseLevel"
-                        }
-                      ]
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByHasModifier",
-                      "modifierName": "Instable_Active"
-                    }
-                  ]
-                },
-                {
-                  "$type": "Predicated",
-                  "successActions": [
-                    {
-                      "$type": "ClearEndura"
-                    },
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "minValue": 0,
-                      "key": "_WildHunt_FakeDie_Reason_DmgReceived",
-                      "maxValue": 0,
-                      "value": 1
-                    },
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "predicates": [
-                        {
-                          "$type": "ByAny",
-                          "predicates": [
-                            {
-                              "$type": "GOBNKFIFGFJ",
-                              "predicates": [
-                                {
-                                  "$type": "ByTargetGlobalValue",
-                                  "value": 1,
-                                  "key": "_WildHunt_FakeDie_Reason_HPDown"
-                                },
-                                {
-                                  "$type": "ByTargetGlobalValue",
-                                  "value": 1,
-                                  "key": "_WildHunt_FakeDie_Reason_DmgReceived"
-                                }
-                              ]
-                            },
-                            {
-                              "$type": "ByTargetHPValue",
-                              "logic": "LesserOrEqual",
-                              "HP": 1
-                            }
-                          ]
-                        }
-                      ],
-                      "minValue": 0,
-                      "key": "_WildHunt_INSTABLE_FakeDie",
-                      "maxValue": 0,
-                      "value": 1
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 0,
-                      "key": "_WildHunt_INSTABLE_FakeDie"
-                    },
-                    {
-                      "$type": "ByTargetHPValue",
-                      "logic": "LesserOrEqual",
-                      "HP": [
-                        1,
-                        "_Damage_Received",
-                        "ADD"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ],
-          "state": "Limbo",
-          "AIHNJLDFEGJ": 0
-        },
-        "Alive": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SetPoseBool",
-              "boolID": "FakeDie"
-            },
-            {
-              "$type": "SetAnimatorBool",
-              "boolID": "FakeDieState"
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Instable_MoonPhase": {
-          "$type": "ConfigAbilityModifier",
-          "duration": "moon_phase_instable_duration",
-          "onRemoved": [
-            {
-              "$type": "AddGlobalValue",
-              "useLimitRange": true,
-              "key": "_WildHunt_INSTABLE_Active",
-              "maxValue": 2,
-              "minValue": 0,
-              "value": -1
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "AddGlobalValue",
-              "useLimitRange": true,
-              "key": "_WildHunt_INSTABLE_Active",
-              "maxValue": 2,
-              "minValue": 0,
-              "value": 1
-            },
-            {
-              "$type": "RemoveModifier",
-              "modifierName": "zzz_InvincibleStateDelay"
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "Instable_FakeDie_Unfreeze": {
-          "$type": "ConfigAbilityModifier",
-          "onReconnect": [
-            {
-              "$type": "RemoveModifier",
-              "modifierName": "Instable_FakeDie_Unfreeze"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "AttachAbilityStateResistance",
-              "resistanceBuffDebuffs": [
-                "ElementFreeze",
-                "ElementFrozen"
-              ]
-            },
-            {
-              "$type": "RemoveModifierByAbilityStateResistanceID",
-              "resistanceListID": 14002
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "modifierMixins": [
-            {
-              "$type": "DoActionByStateIDMixin",
-              "exitActions": [
-                {
-                  "$type": "RemoveModifier",
-                  "modifierName": "Instable_FakeDie_Unfreeze"
-                }
-              ],
-              "stateIDs": [
-                "FakeDie_Loop",
-                "FakeDie_AS"
-              ]
-            }
-          ],
-          "AIHNJLDFEGJ": 0
-        },
-        "Instable_FakeDie": {
-          "$type": "ConfigAbilityModifier",
-          "thinkInterval": 9.5,
-          "onRemoved": [
-            {
-              "$type": "AddGlobalValue",
-              "useLimitRange": true,
-              "key": "_WildHunt_INSTABLE_Active",
-              "maxValue": 2,
-              "minValue": 0,
-              "value": -1
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "AttachAbilityStateResistance",
-              "resistanceBuffDebuffs": [
-                "Struggle"
-              ]
-            },
-            {
-              "$type": "Predicated",
-              "successActions": [
-                {
-                  "$type": "SetGlobalValue",
-                  "key": "WildHunt_FakeDie_Dec_HP_Limit_Ratio",
-                  "minValue": 0,
-                  "maxValue": 0,
-                  "value": "add_hp_limit_ratio_when_fake_die"
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "AddGlobalValue",
-                  "key": "WildHunt_FakeDie_Dec_HP_Limit_Ratio",
-                  "maxValue": 0,
-                  "minValue": 0,
-                  "value": "extra_hp_limit_ratio_per_die"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "compareType": "NoneOrEqual",
-                  "key": "WildHunt_FakeDie_Dec_HP_Limit_Ratio"
-                }
-              ]
-            },
-            {
-              "$type": "AddGlobalValue",
-              "useLimitRange": true,
-              "key": "_HP_CORROSION_VALUE",
-              "maxValue": 1,
-              "minValue": 0,
-              "value": [
-                0,
-                "WildHunt_FakeDie_Dec_HP_Limit_Ratio",
-                "SUB"
-              ]
-            },
-            {
-              "$type": "Predicated",
-              "successActions": [
-                {
-                  "$type": "KillSelf",
-                  "target": "Caster"
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "SetAnimatorTrigger",
-                  "triggerID": "FakeDie"
-                },
-                {
-                  "$type": "AddGlobalValue",
-                  "useLimitRange": true,
-                  "key": "_WildHunt_INSTABLE_Active",
-                  "maxValue": 2,
-                  "minValue": 0,
-                  "value": 1
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 0.01,
-                  "compareType": "LessAndEqual",
-                  "key": "_HP_CORROSION_VALUE"
-                }
-              ]
-            },
-            {
-              "$type": "SetPoseBool",
-              "value": true,
-              "boolID": "FakeDie"
-            },
-            {
-              "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "FakeDieState"
-            }
-          ],
-          "properties": {
-            "Actor_EndureDelta": 0.0001,
-            "Entity_WeightRatio": 0.5
-          },
-          "elementDurability": 100,
-          "modifierMixins": [
-            {
-              "$type": "VelocityForceMixin",
-              "excludeForces": [
-                "RetreatAirType",
-                "RetreatType"
-              ]
-            }
-          ],
-          "onThinkInterval": [
-            {
-              "$type": "ApplyModifier",
-              "modifierName": "Instable_FakeDie_Unfreeze"
-            }
-          ],
-          "AIHNJLDFEGJ": 0
-        },
-        "Instable_Active": {
-          "$type": "ConfigAbilityModifier",
-          "onRemoved": [
-            {
-              "$type": "SetAnimatorBool",
-              "boolID": "Instable"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "Predicated",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 0.01,
-                  "compareType": "MoreThan",
-                  "key": "_HP_CORROSION_VALUE"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "Instable_Enter_VFX_Type"
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "FireEffect",
-                  "effectPattern": "Eff_Monster_WildHunt_Instable_Enter",
-                  "scale": 1,
-                  "effectTempleteID": -1
-                }
-              ]
-            },
-            {
-              "$type": "Predicated",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 0.01,
-                  "compareType": "MoreThan",
-                  "key": "_HP_CORROSION_VALUE"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 2,
-                  "key": "Instable_Enter_VFX_Type"
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "FireEffect",
-                  "effectPattern": "Eff_Monster_WildHunt_Elite_Instable_Enter",
-                  "scale": 1,
-                  "effectTempleteID": -1
-                }
-              ]
-            },
-            {
-              "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "Instable"
-            }
-          ],
-          "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
-        },
-        "zzz_InvincibleStateDelay": {
-          "$type": "ConfigAbilityModifier",
-          "thinkInterval": 0.5,
-          "duration": 6,
-          "elementDurability": 100,
-          "onThinkInterval": [
-            {
-              "$type": "AttachModifier",
-              "predicates": [
-                {
-                  "$type": "ByNot",
-                  "predicates": [
-                    {
-                      "$type": "ByHasModifier",
-                      "modifierName": "Instable_MoonPhase"
-                    }
-                  ]
-                }
-              ],
-              "modifierName": "zzz_InvincibleState"
-            }
-          ],
-          "AIHNJLDFEGJ": 0
-        },
-        "zzz_InvincibleState": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 6,
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "state": "Invincible",
-          "AIHNJLDFEGJ": 0
-        }
-      },
-      "onAbilityStart": [
-        {
-          "$type": "SetGlobalValueV2",
-          "minValue": 0,
-          "key": "WildHunt_Revive_Confirm",
-          "maxValue": 0,
-          "value": 1
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "zzz_InvincibleStateDelay"
-        },
-        {
-          "$type": "HealHP",
-          "amountByCasterMaxHPRatio": "_HP_CORROSION_VALUE"
-        },
-        {
-          "$type": "RemoveModifier",
-          "modifierName": "Instable_FakeDie_Unfreeze"
-        }
-      ],
-      "ANHJPOLNHIG": [
-        "moon_phase_instable_duration",
-        "instable_damage_ratio_common",
-        "instable_damage_ratio_moon_team",
-        "add_hp_limit_ratio_when_fake_die",
-        "extra_hp_limit_ratio_per_die",
-        "_Damage_Received",
-        "_MAX_HP",
-        "_HP_CORROSION_VALUE",
-        "WildHunt_FakeDie_Dec_HP_Limit_Ratio"
-      ],
-      "abilityMixins": [
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "Alive",
-            "Instable_FakeDie"
-          ],
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "globalValueKey": "_WildHunt_INSTABLE_FakeDie",
-          "defaultGlobalValueOnCreate": 0
-        },
-        {
-          "$type": "DoActionBySkillEventMixin",
-          "onEvent": [
-            {
-              "$type": "ApplyModifier",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "compareType": "NoneOrEqual",
-                  "key": "_WildHunt_Disable_MoonPhase_Trigger"
-                }
-              ],
-              "modifierName": "Instable_MoonPhase"
-            }
-          ],
-          "LABOIMCPHOD": "MoonPhaseSkill"
-        },
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "Instable_Active"
-          ],
-          "valueSteps": [
-            0.5,
-            2.5
-          ],
-          "globalValueKey": "_WildHunt_INSTABLE_Active",
-          "defaultGlobalValueOnCreate": 0
-        },
-        {
-          "$type": "AttachModifierToFightPropMixin",
-          "GJOPBDDHBNE": [
-            {
-              "$type": "Predicated",
-              "successActions": [
-                {
-                  "$type": "ClearEndura"
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "minValue": 0,
-                  "key": "_WildHunt_FakeDie_Reason_HPDown",
-                  "maxValue": 0,
-                  "value": 1
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_WildHunt_FakeDie_Reason_HPDown"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_WildHunt_FakeDie_Reason_DmgReceived"
-                    }
-                  ],
-                  "minValue": 0,
-                  "key": "_WildHunt_INSTABLE_FakeDie",
-                  "maxValue": 0,
-                  "value": 1
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "key": "_WildHunt_INSTABLE_FakeDie"
-                },
-                {
-                  "$type": "ByTargetHPValue",
-                  "logic": "LesserOrEqual",
-                  "HP": 1
-                }
-              ]
-            }
-          ],
-          "fightProp": "FIGHT_PROP_CUR_HP",
-          "BLDMFADOBBI": [
-            {
-              "$type": "LoseHP",
-              "predicates": [
-                {
-                  "$type": "ByTargetHPRatio",
-                  "target": "Self",
-                  "HPRatio": "_HP_CORROSION_VALUE"
-                }
-              ],
-              "limboByTargetMaxHPRatio": "_HP_CORROSION_VALUE",
-              "amountByCasterMaxHPRatio": 1
-            },
-            {
-              "$type": "Predicated",
-              "successActions": [
-                {
-                  "$type": "SetPoseBool",
-                  "boolID": "FakeDie"
-                },
-                {
-                  "$type": "SetAnimatorBool",
-                  "boolID": "FakeDieState"
-                },
-                {
-                  "$type": "SetGlobalValueListV2",
-                  "BGGHGEAHCGN": [
-                    {
-                      "$type": "HFKJGLMKJEF",
-                      "maxValue": 0,
-                      "value": 0,
-                      "key": "_WildHunt_INSTABLE_FakeDie",
-                      "minValue": 0
-                    },
-                    {
-                      "$type": "HFKJGLMKJEF",
-                      "maxValue": 0,
-                      "value": 0,
-                      "key": "_WildHunt_FakeDie_Reason_HPDown",
-                      "minValue": 0
-                    },
-                    {
-                      "$type": "HFKJGLMKJEF",
-                      "maxValue": 0,
-                      "value": 0,
-                      "key": "_WildHunt_FakeDie_Reason_DmgReceived",
-                      "minValue": 0
-                    },
-                    {
-                      "$type": "HFKJGLMKJEF",
-                      "maxValue": 0,
-                      "value": 0,
-                      "key": "WildHunt_Revive_Confirm",
-                      "minValue": 0
-                    }
-                  ]
-                },
-                {
-                  "$type": "ServerMonsterLog",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "Monster_Sigurd_Mark"
-                    }
-                  ],
-                  "paramList": [
-                    0
-                  ]
-                },
-                {
-                  "$type": "RemoveModifier",
-                  "modifierName": "zzz_InvincibleStateDelay"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "WildHunt_Revive_Confirm"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "$type": "DoActionOnGlobalValueChangeMixin",
-          "actions": [
-            {
-              "$type": "LoseHP",
-              "predicates": [
-                {
-                  "$type": "ByTargetHPRatio",
-                  "target": "Self",
-                  "HPRatio": "_HP_CORROSION_VALUE"
-                }
-              ],
-              "limboByTargetMaxHPRatio": "_HP_CORROSION_VALUE",
-              "amountByCasterMaxHPRatio": 1
-            },
-            {
-              "$type": "Predicated",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 0.01,
-                  "compareType": "LessAndEqual",
-                  "key": "_HP_CORROSION_VALUE"
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "KillSelf",
-                  "target": "Caster"
-                }
-              ]
-            }
-          ],
-          "NBOEEIHGCPD": true,
-          "globalValueKey": "_HP_CORROSION_VALUE"
-        }
-      ],
-      "abilityName": "Monster_WildHunt_Instable_Handler",
       "onAdded": [
         {
           "$type": "SetGlobalValueV2",
@@ -761,9 +13,9 @@
               "key": "moon_phase_instable_duration"
             }
           ],
-          "minValue": 0,
           "key": "moon_phase_instable_duration",
           "maxValue": 0,
+          "minValue": 0,
           "value": 10
         },
         {
@@ -776,9 +28,9 @@
               "key": "instable_damage_ratio_common"
             }
           ],
-          "minValue": 0,
           "key": "instable_damage_ratio_common",
           "maxValue": 0,
+          "minValue": 0,
           "value": 0.65
         },
         {
@@ -791,9 +43,9 @@
               "key": "instable_damage_ratio_moon_team"
             }
           ],
-          "minValue": 0,
           "key": "instable_damage_ratio_moon_team",
           "maxValue": 0,
+          "minValue": 0,
           "value": 0.9
         },
         {
@@ -806,9 +58,9 @@
               "key": "add_hp_limit_ratio_when_fake_die"
             }
           ],
-          "minValue": 0,
           "key": "add_hp_limit_ratio_when_fake_die",
           "maxValue": 0,
+          "minValue": 0,
           "value": 0.1
         },
         {
@@ -821,9 +73,9 @@
               "key": "extra_hp_limit_ratio_per_die"
             }
           ],
-          "minValue": 0,
           "key": "extra_hp_limit_ratio_per_die",
           "maxValue": 0,
+          "minValue": 0,
           "value": 0.08
         },
         {
@@ -836,33 +88,33 @@
               "key": "_WildHunt_Simplify"
             }
           ],
-          "minValue": 0,
           "key": "_WildHunt_Simplify",
           "maxValue": 0,
+          "minValue": 0,
           "value": 0
         },
         {
           "$type": "SetGlobalValueListV2",
-          "BGGHGEAHCGN": [
+          "JNBAOPKJKFM": [
             {
-              "$type": "HFKJGLMKJEF",
+              "$type": "PCGLFOGAFEM",
               "maxValue": 0,
-              "value": 0,
               "key": "WildHunt_FakeDie_Dec_HP_Limit_Ratio",
-              "minValue": 0
-            },
-            {
-              "$type": "HFKJGLMKJEF",
-              "maxValue": 0,
-              "value": 1,
-              "key": "_HP_CORROSION_VALUE",
-              "minValue": 0
-            },
-            {
-              "$type": "HFKJGLMKJEF",
-              "maxValue": 0,
               "value": 0,
+              "minValue": 0
+            },
+            {
+              "$type": "PCGLFOGAFEM",
+              "maxValue": 0,
+              "key": "_HP_CORROSION_VALUE",
+              "value": 1,
+              "minValue": 0
+            },
+            {
+              "$type": "PCGLFOGAFEM",
+              "maxValue": 0,
               "key": "WildHunt_Revive_Confirm",
+              "value": 0,
               "minValue": 0
             }
           ]
@@ -871,53 +123,17 @@
           "$type": "ApplyModifier",
           "modifierName": "WindHuntBasicLogic"
         }
-      ]
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
+      ],
       "modifiers": {
         "WindHuntBasicLogic": {
           "$type": "ConfigAbilityModifier",
-          "onReconnect": [
-            {
-              "$type": "SetAnimatorBool",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "key": "_WildHunt_INSTABLE_Active"
-                }
-              ],
-              "boolID": "Instable"
-            }
-          ],
-          "properties": {
-            "Actor_HpThresholdRatio": 0
-          },
-          "onKill": [
-            {
-              "$type": "SetGlobalValueV2",
-              "minValue": 0,
-              "key": "_HP_CORROSION_VALUE",
-              "maxValue": 0,
-              "value": 0
-            },
-            {
-              "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "Instable"
-            }
-          ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "MonsterDrownIgnoreLimboMixin"
             },
             {
               "$type": "HPCorrosionMixin",
-              "DFOLBCDILPA": 1
+              "KAPELKCEICI": 1
             },
             {
               "$type": "OnAttackReceivedMixin",
@@ -931,18 +147,14 @@
                   "successActions": [
                     {
                       "$type": "GetFightProperty",
-                      "globalValueKey": "_MAX_HP",
-                      "fightProp": "FIGHT_PROP_MAX_HP"
+                      "fightProp": "FIGHT_PROP_MAX_HP",
+                      "globalValueKey": "_MAX_HP"
                     },
                     {
                       "$type": "PredicatedBySelectTarget",
                       "successActions": [
                         {
                           "$type": "AddGlobalValue",
-                          "useLimitRange": true,
-                          "key": "_HP_CORROSION_VALUE",
-                          "maxValue": 1,
-                          "minValue": 0,
                           "value": [
                             0,
                             1,
@@ -953,16 +165,25 @@
                             "_MAX_HP",
                             "DIV",
                             "SUB"
-                          ]
+                          ],
+                          "useLimitRange": true,
+                          "minValue": 0,
+                          "maxValue": 1,
+                          "key": "_HP_CORROSION_VALUE"
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "target": "Team",
+                          "value": 2,
+                          "compareType": "MoreThanAndEqual",
+                          "key": "SGV_MoonPhaseLevel"
                         }
                       ],
                       "failActions": [
                         {
                           "$type": "AddGlobalValue",
-                          "useLimitRange": true,
-                          "key": "_HP_CORROSION_VALUE",
-                          "maxValue": 1,
-                          "minValue": 0,
                           "value": [
                             0,
                             1,
@@ -973,16 +194,11 @@
                             "_MAX_HP",
                             "DIV",
                             "SUB"
-                          ]
-                        }
-                      ],
-                      "targetPredicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "target": "Team",
-                          "value": 2,
-                          "compareType": "MoreThanAndEqual",
-                          "key": "SGV_MoonPhaseLevel"
+                          ],
+                          "useLimitRange": true,
+                          "minValue": 0,
+                          "maxValue": 1,
+                          "key": "_HP_CORROSION_VALUE"
                         }
                       ]
                     }
@@ -1002,9 +218,9 @@
                     },
                     {
                       "$type": "SetGlobalValueV2",
-                      "minValue": 0,
                       "key": "_WildHunt_FakeDie_Reason_DmgReceived",
                       "maxValue": 0,
+                      "minValue": 0,
                       "value": 1
                     },
                     {
@@ -1014,7 +230,7 @@
                           "$type": "ByAny",
                           "predicates": [
                             {
-                              "$type": "GOBNKFIFGFJ",
+                              "$type": "GOKFMNLGING",
                               "predicates": [
                                 {
                                   "$type": "ByTargetGlobalValue",
@@ -1036,9 +252,9 @@
                           ]
                         }
                       ],
-                      "minValue": 0,
                       "key": "_WildHunt_INSTABLE_FakeDie",
                       "maxValue": 0,
+                      "minValue": 0,
                       "value": 1
                     }
                   ],
@@ -1062,8 +278,39 @@
               ]
             }
           ],
+          "properties": {
+            "Actor_HpThresholdRatio": 0
+          },
+          "onKill": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_HP_CORROSION_VALUE",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "value": true,
+              "boolID": "Instable"
+            }
+          ],
           "state": "Limbo",
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "onReconnect": [
+            {
+              "$type": "SetAnimatorBool",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 0,
+                  "key": "_WildHunt_INSTABLE_Active"
+                }
+              ],
+              "boolID": "Instable"
+            }
+          ],
+          "IAKNCBDLFKJ": 0
         },
         "Alive": {
           "$type": "ConfigAbilityModifier",
@@ -1078,17 +325,7 @@
             }
           ],
           "elementDurability": 100,
-          "modifierMixins": [
-            {
-              "$type": "VelocityForceMixin",
-              "includeForces": [
-                "RushMoveType",
-                "RetreatType",
-                "FixedRushMoveType"
-              ]
-            }
-          ],
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Instable_MoonPhase": {
           "$type": "ConfigAbilityModifier",
@@ -1096,21 +333,21 @@
           "onRemoved": [
             {
               "$type": "AddGlobalValue",
+              "value": -1,
               "useLimitRange": true,
-              "key": "_WildHunt_INSTABLE_Active",
-              "maxValue": 2,
               "minValue": 0,
-              "value": -1
+              "maxValue": 2,
+              "key": "_WildHunt_INSTABLE_Active"
             }
           ],
           "onAdded": [
             {
               "$type": "AddGlobalValue",
+              "value": 1,
               "useLimitRange": true,
-              "key": "_WildHunt_INSTABLE_Active",
-              "maxValue": 2,
               "minValue": 0,
-              "value": 1
+              "maxValue": 2,
+              "key": "_WildHunt_INSTABLE_Active"
             },
             {
               "$type": "RemoveModifier",
@@ -1118,16 +355,10 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Instable_FakeDie_Unfreeze": {
           "$type": "ConfigAbilityModifier",
-          "onReconnect": [
-            {
-              "$type": "RemoveModifier",
-              "modifierName": "Instable_FakeDie_Unfreeze"
-            }
-          ],
           "onAdded": [
             {
               "$type": "AttachAbilityStateResistance",
@@ -1141,8 +372,6 @@
               "resistanceListID": 14002
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "DoActionByStateIDMixin",
@@ -1158,19 +387,32 @@
               ]
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "onReconnect": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Instable_FakeDie_Unfreeze"
+            }
+          ],
+          "IAKNCBDLFKJ": 0
         },
         "Instable_FakeDie": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 9.5,
+          "onThinkInterval": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Instable_FakeDie_Unfreeze"
+            }
+          ],
           "onRemoved": [
             {
               "$type": "AddGlobalValue",
+              "value": -1,
               "useLimitRange": true,
-              "key": "_WildHunt_INSTABLE_Active",
-              "maxValue": 2,
               "minValue": 0,
-              "value": -1
+              "maxValue": 2,
+              "key": "_WildHunt_INSTABLE_Active"
             }
           ],
           "onAdded": [
@@ -1185,19 +427,10 @@
               "successActions": [
                 {
                   "$type": "SetGlobalValue",
-                  "key": "WildHunt_FakeDie_Dec_HP_Limit_Ratio",
                   "minValue": 0,
-                  "maxValue": 0,
-                  "value": "add_hp_limit_ratio_when_fake_die"
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "AddGlobalValue",
                   "key": "WildHunt_FakeDie_Dec_HP_Limit_Ratio",
-                  "maxValue": 0,
-                  "minValue": 0,
-                  "value": "extra_hp_limit_ratio_per_die"
+                  "value": "add_hp_limit_ratio_when_fake_die",
+                  "maxValue": 0
                 }
               ],
               "targetPredicates": [
@@ -1207,19 +440,28 @@
                   "compareType": "NoneOrEqual",
                   "key": "WildHunt_FakeDie_Dec_HP_Limit_Ratio"
                 }
+              ],
+              "failActions": [
+                {
+                  "$type": "AddGlobalValue",
+                  "value": "extra_hp_limit_ratio_per_die",
+                  "minValue": 0,
+                  "maxValue": 0,
+                  "key": "WildHunt_FakeDie_Dec_HP_Limit_Ratio"
+                }
               ]
             },
             {
               "$type": "AddGlobalValue",
-              "useLimitRange": true,
-              "key": "_HP_CORROSION_VALUE",
-              "maxValue": 1,
-              "minValue": 0,
               "value": [
                 0,
                 "WildHunt_FakeDie_Dec_HP_Limit_Ratio",
                 "SUB"
-              ]
+              ],
+              "useLimitRange": true,
+              "minValue": 0,
+              "maxValue": 1,
+              "key": "_HP_CORROSION_VALUE"
             },
             {
               "$type": "Predicated",
@@ -1229,20 +471,6 @@
                   "target": "Caster"
                 }
               ],
-              "failActions": [
-                {
-                  "$type": "SetAnimatorTrigger",
-                  "triggerID": "FakeDie"
-                },
-                {
-                  "$type": "AddGlobalValue",
-                  "useLimitRange": true,
-                  "key": "_WildHunt_INSTABLE_Active",
-                  "maxValue": 2,
-                  "minValue": 0,
-                  "value": 1
-                }
-              ],
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
@@ -1250,12 +478,26 @@
                   "compareType": "LessAndEqual",
                   "key": "_HP_CORROSION_VALUE"
                 }
+              ],
+              "failActions": [
+                {
+                  "$type": "SetAnimatorTrigger",
+                  "triggerID": "FakeDie"
+                },
+                {
+                  "$type": "AddGlobalValue",
+                  "value": 1,
+                  "useLimitRange": true,
+                  "minValue": 0,
+                  "maxValue": 2,
+                  "key": "_WildHunt_INSTABLE_Active"
+                }
               ]
             },
             {
               "$type": "SetPoseBool",
-              "value": true,
-              "boolID": "FakeDie"
+              "boolID": "FakeDie",
+              "value": true
             },
             {
               "$type": "SetAnimatorBool",
@@ -1263,11 +505,6 @@
               "boolID": "FakeDieState"
             }
           ],
-          "properties": {
-            "Actor_EndureDelta": 0.0001,
-            "Entity_WeightRatio": 0.5
-          },
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "VelocityForceMixin",
@@ -1277,13 +514,13 @@
               ]
             }
           ],
-          "onThinkInterval": [
-            {
-              "$type": "ApplyModifier",
-              "modifierName": "Instable_FakeDie_Unfreeze"
-            }
-          ],
-          "AIHNJLDFEGJ": 0
+          "properties": {
+            "Actor_EndureDelta": 0.0001,
+            "Entity_WeightRatio": 0.5
+          },
+          "thinkInterval": 9.5,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "Instable_Active": {
           "$type": "ConfigAbilityModifier",
@@ -1312,9 +549,9 @@
               "successActions": [
                 {
                   "$type": "FireEffect",
-                  "effectPattern": "Eff_Monster_WildHunt_Instable_Enter",
+                  "effectTempleteID": -1,
                   "scale": 1,
-                  "effectTempleteID": -1
+                  "effectPattern": "Eff_Monster_WildHunt_Instable_Enter"
                 }
               ]
             },
@@ -1336,9 +573,9 @@
               "successActions": [
                 {
                   "$type": "FireEffect",
-                  "effectPattern": "Eff_Monster_WildHunt_Elite_Instable_Enter",
+                  "effectTempleteID": -1,
                   "scale": 1,
-                  "effectTempleteID": -1
+                  "effectPattern": "Eff_Monster_WildHunt_Elite_Instable_Enter"
                 }
               ]
             },
@@ -1349,13 +586,10 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "zzz_InvincibleStateDelay": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 0.5,
-          "duration": 6,
-          "elementDurability": 100,
           "onThinkInterval": [
             {
               "$type": "AttachModifier",
@@ -1373,23 +607,26 @@
               "modifierName": "zzz_InvincibleState"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "duration": 6,
+          "thinkInterval": 0.5,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "zzz_InvincibleState": {
           "$type": "ConfigAbilityModifier",
           "duration": 6,
           "stacking": "Unique",
-          "elementDurability": 100,
           "state": "Invincible",
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         }
       },
       "onAbilityStart": [
         {
           "$type": "SetGlobalValueV2",
-          "minValue": 0,
           "key": "WildHunt_Revive_Confirm",
           "maxValue": 0,
+          "minValue": 0,
           "value": 1
         },
         {
@@ -1405,7 +642,7 @@
           "modifierName": "Instable_FakeDie_Unfreeze"
         }
       ],
-      "ANHJPOLNHIG": [
+      "CELKHCPEMFI": [
         "moon_phase_instable_duration",
         "instable_damage_ratio_common",
         "instable_damage_ratio_moon_team",
@@ -1416,6 +653,7 @@
         "_HP_CORROSION_VALUE",
         "WildHunt_FakeDie_Dec_HP_Limit_Ratio"
       ],
+      "abilityName": "Monster_WildHunt_Instable_Handler",
       "abilityMixins": [
         {
           "$type": "AttachModifierToSelfGlobalValueMixin",
@@ -1423,17 +661,17 @@
             "Alive",
             "Instable_FakeDie"
           ],
-          "DEFOFMOIAAI": true,
           "valueSteps": [
             -0.5,
             0.5,
             1.5
           ],
-          "globalValueKey": "_WildHunt_INSTABLE_FakeDie",
-          "defaultGlobalValueOnCreate": 0
+          "defaultGlobalValueOnCreate": 0,
+          "globalValueKey": "_WildHunt_INSTABLE_FakeDie"
         },
         {
           "$type": "DoActionBySkillEventMixin",
+          "JCMPGFNMDFC": "MoonPhaseSkill",
           "onEvent": [
             {
               "$type": "ApplyModifier",
@@ -1447,74 +685,23 @@
               ],
               "modifierName": "Instable_MoonPhase"
             }
-          ],
-          "LABOIMCPHOD": "MoonPhaseSkill"
+          ]
         },
         {
           "$type": "AttachModifierToSelfGlobalValueMixin",
           "modifierNameSteps": [
             "Instable_Active"
           ],
-          "DEFOFMOIAAI": true,
           "valueSteps": [
             0.5,
             2.5
           ],
-          "globalValueKey": "_WildHunt_INSTABLE_Active",
-          "defaultGlobalValueOnCreate": 0
+          "defaultGlobalValueOnCreate": 0,
+          "globalValueKey": "_WildHunt_INSTABLE_Active"
         },
         {
           "$type": "AttachModifierToFightPropMixin",
-          "GJOPBDDHBNE": [
-            {
-              "$type": "Predicated",
-              "successActions": [
-                {
-                  "$type": "ClearEndura"
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "minValue": 0,
-                  "key": "_WildHunt_FakeDie_Reason_HPDown",
-                  "maxValue": 0,
-                  "value": 1
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_WildHunt_FakeDie_Reason_HPDown"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_WildHunt_FakeDie_Reason_DmgReceived"
-                    }
-                  ],
-                  "minValue": 0,
-                  "key": "_WildHunt_INSTABLE_FakeDie",
-                  "maxValue": 0,
-                  "value": 1
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "key": "_WildHunt_INSTABLE_FakeDie"
-                },
-                {
-                  "$type": "ByTargetHPValue",
-                  "logic": "LesserOrEqual",
-                  "HP": 1
-                }
-              ]
-            }
-          ],
-          "fightProp": "FIGHT_PROP_CUR_HP",
-          "BLDMFADOBBI": [
+          "OKOEHJLJBID": [
             {
               "$type": "LoseHP",
               "predicates": [
@@ -1524,8 +711,8 @@
                   "HPRatio": "_HP_CORROSION_VALUE"
                 }
               ],
-              "limboByTargetMaxHPRatio": "_HP_CORROSION_VALUE",
-              "amountByCasterMaxHPRatio": 1
+              "amountByCasterMaxHPRatio": 1,
+              "limboByTargetMaxHPRatio": "_HP_CORROSION_VALUE"
             },
             {
               "$type": "Predicated",
@@ -1540,33 +727,33 @@
                 },
                 {
                   "$type": "SetGlobalValueListV2",
-                  "BGGHGEAHCGN": [
+                  "JNBAOPKJKFM": [
                     {
-                      "$type": "HFKJGLMKJEF",
+                      "$type": "PCGLFOGAFEM",
                       "maxValue": 0,
-                      "value": 0,
                       "key": "_WildHunt_INSTABLE_FakeDie",
+                      "value": 0,
                       "minValue": 0
                     },
                     {
-                      "$type": "HFKJGLMKJEF",
+                      "$type": "PCGLFOGAFEM",
                       "maxValue": 0,
-                      "value": 0,
                       "key": "_WildHunt_FakeDie_Reason_HPDown",
+                      "value": 0,
                       "minValue": 0
                     },
                     {
-                      "$type": "HFKJGLMKJEF",
+                      "$type": "PCGLFOGAFEM",
                       "maxValue": 0,
-                      "value": 0,
                       "key": "_WildHunt_FakeDie_Reason_DmgReceived",
+                      "value": 0,
                       "minValue": 0
                     },
                     {
-                      "$type": "HFKJGLMKJEF",
+                      "$type": "PCGLFOGAFEM",
                       "maxValue": 0,
-                      "value": 0,
                       "key": "WildHunt_Revive_Confirm",
+                      "value": 0,
                       "minValue": 0
                     }
                   ]
@@ -1597,10 +784,61 @@
                 }
               ]
             }
+          ],
+          "fightProp": "FIGHT_PROP_CUR_HP",
+          "GMPNFLPOFHP": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "ClearEndura"
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "_WildHunt_FakeDie_Reason_HPDown",
+                  "maxValue": 0,
+                  "minValue": 0,
+                  "value": 1
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "value": 1,
+                      "key": "_WildHunt_FakeDie_Reason_HPDown"
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "value": 1,
+                      "key": "_WildHunt_FakeDie_Reason_DmgReceived"
+                    }
+                  ],
+                  "key": "_WildHunt_INSTABLE_FakeDie",
+                  "maxValue": 0,
+                  "minValue": 0,
+                  "value": 1
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 0,
+                  "key": "_WildHunt_INSTABLE_FakeDie"
+                },
+                {
+                  "$type": "ByTargetHPValue",
+                  "logic": "LesserOrEqual",
+                  "HP": 1
+                }
+              ]
+            }
           ]
         },
         {
           "$type": "DoActionOnGlobalValueChangeMixin",
+          "globalValueKey": "_HP_CORROSION_VALUE",
+          "DHKOKKHJMHC": true,
           "actions": [
             {
               "$type": "LoseHP",
@@ -1611,8 +849,8 @@
                   "HPRatio": "_HP_CORROSION_VALUE"
                 }
               ],
-              "limboByTargetMaxHPRatio": "_HP_CORROSION_VALUE",
-              "amountByCasterMaxHPRatio": 1
+              "amountByCasterMaxHPRatio": 1,
+              "limboByTargetMaxHPRatio": "_HP_CORROSION_VALUE"
             },
             {
               "$type": "Predicated",
@@ -1631,12 +869,14 @@
                 }
               ]
             }
-          ],
-          "NBOEEIHGCPD": true,
-          "globalValueKey": "_HP_CORROSION_VALUE"
+          ]
         }
-      ],
-      "abilityName": "Monster_WildHunt_Instable_Handler_LeyLineChallenge",
+      ]
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
       "onAdded": [
         {
           "$type": "SetGlobalValueV2",
@@ -1648,9 +888,9 @@
               "key": "moon_phase_instable_duration"
             }
           ],
-          "minValue": 0,
           "key": "moon_phase_instable_duration",
           "maxValue": 0,
+          "minValue": 0,
           "value": 10
         },
         {
@@ -1663,9 +903,9 @@
               "key": "instable_damage_ratio_common"
             }
           ],
-          "minValue": 0,
           "key": "instable_damage_ratio_common",
           "maxValue": 0,
+          "minValue": 0,
           "value": 0.65
         },
         {
@@ -1678,9 +918,9 @@
               "key": "instable_damage_ratio_moon_team"
             }
           ],
-          "minValue": 0,
           "key": "instable_damage_ratio_moon_team",
           "maxValue": 0,
+          "minValue": 0,
           "value": 0.9
         },
         {
@@ -1693,9 +933,9 @@
               "key": "add_hp_limit_ratio_when_fake_die"
             }
           ],
-          "minValue": 0,
           "key": "add_hp_limit_ratio_when_fake_die",
           "maxValue": 0,
+          "minValue": 0,
           "value": 0.1
         },
         {
@@ -1708,33 +948,33 @@
               "key": "extra_hp_limit_ratio_per_die"
             }
           ],
-          "minValue": 0,
           "key": "extra_hp_limit_ratio_per_die",
           "maxValue": 0,
+          "minValue": 0,
           "value": 0.08
         },
         {
           "$type": "SetGlobalValueListV2",
-          "BGGHGEAHCGN": [
+          "JNBAOPKJKFM": [
             {
-              "$type": "HFKJGLMKJEF",
+              "$type": "PCGLFOGAFEM",
               "maxValue": 0,
-              "value": 0,
               "key": "WildHunt_FakeDie_Dec_HP_Limit_Ratio",
-              "minValue": 0
-            },
-            {
-              "$type": "HFKJGLMKJEF",
-              "maxValue": 0,
-              "value": 1,
-              "key": "_HP_CORROSION_VALUE",
-              "minValue": 0
-            },
-            {
-              "$type": "HFKJGLMKJEF",
-              "maxValue": 0,
               "value": 0,
+              "minValue": 0
+            },
+            {
+              "$type": "PCGLFOGAFEM",
+              "maxValue": 0,
+              "key": "_HP_CORROSION_VALUE",
+              "value": 1,
+              "minValue": 0
+            },
+            {
+              "$type": "PCGLFOGAFEM",
+              "maxValue": 0,
               "key": "WildHunt_Revive_Confirm",
+              "value": 0,
               "minValue": 0
             }
           ]
@@ -1743,20 +983,765 @@
           "$type": "ApplyModifier",
           "modifierName": "WindHuntBasicLogic"
         }
-      ]
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
-      "abilityName": "Monster_WildHunt_Tag",
-      "onAdded": [
+      ],
+      "modifiers": {
+        "WindHuntBasicLogic": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "MonsterDrownIgnoreLimboMixin"
+            },
+            {
+              "$type": "HPCorrosionMixin",
+              "KAPELKCEICI": 1
+            },
+            {
+              "$type": "OnAttackReceivedMixin",
+              "actions": [
+                {
+                  "$type": "GetDamage",
+                  "globalValue": "_Damage_Received"
+                },
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "GetFightProperty",
+                      "fightProp": "FIGHT_PROP_MAX_HP",
+                      "globalValueKey": "_MAX_HP"
+                    },
+                    {
+                      "$type": "PredicatedBySelectTarget",
+                      "successActions": [
+                        {
+                          "$type": "AddGlobalValue",
+                          "value": [
+                            0,
+                            1,
+                            "instable_damage_ratio_moon_team",
+                            "MUL",
+                            "_Damage_Received",
+                            "MUL",
+                            "_MAX_HP",
+                            "DIV",
+                            "SUB"
+                          ],
+                          "useLimitRange": true,
+                          "minValue": 0,
+                          "maxValue": 1,
+                          "key": "_HP_CORROSION_VALUE"
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "target": "Team",
+                          "value": 2,
+                          "compareType": "MoreThanAndEqual",
+                          "key": "SGV_MoonPhaseLevel"
+                        }
+                      ],
+                      "failActions": [
+                        {
+                          "$type": "AddGlobalValue",
+                          "value": [
+                            0,
+                            1,
+                            "instable_damage_ratio_common",
+                            "MUL",
+                            "_Damage_Received",
+                            "MUL",
+                            "_MAX_HP",
+                            "DIV",
+                            "SUB"
+                          ],
+                          "useLimitRange": true,
+                          "minValue": 0,
+                          "maxValue": 1,
+                          "key": "_HP_CORROSION_VALUE"
+                        }
+                      ]
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "Instable_Active"
+                    }
+                  ]
+                },
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "ClearEndura"
+                    },
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "key": "_WildHunt_FakeDie_Reason_DmgReceived",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": 1
+                    },
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "predicates": [
+                        {
+                          "$type": "ByAny",
+                          "predicates": [
+                            {
+                              "$type": "GOKFMNLGING",
+                              "predicates": [
+                                {
+                                  "$type": "ByTargetGlobalValue",
+                                  "value": 1,
+                                  "key": "_WildHunt_FakeDie_Reason_HPDown"
+                                },
+                                {
+                                  "$type": "ByTargetGlobalValue",
+                                  "value": 1,
+                                  "key": "_WildHunt_FakeDie_Reason_DmgReceived"
+                                }
+                              ]
+                            },
+                            {
+                              "$type": "ByTargetHPValue",
+                              "logic": "LesserOrEqual",
+                              "HP": 1
+                            }
+                          ]
+                        }
+                      ],
+                      "key": "_WildHunt_INSTABLE_FakeDie",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": 1
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "value": 0,
+                      "key": "_WildHunt_INSTABLE_FakeDie"
+                    },
+                    {
+                      "$type": "ByTargetHPValue",
+                      "logic": "LesserOrEqual",
+                      "HP": [
+                        1,
+                        "_Damage_Received",
+                        "ADD"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "Actor_HpThresholdRatio": 0
+          },
+          "onKill": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_HP_CORROSION_VALUE",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "value": true,
+              "boolID": "Instable"
+            }
+          ],
+          "state": "Limbo",
+          "elementDurability": 100,
+          "onReconnect": [
+            {
+              "$type": "SetAnimatorBool",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 0,
+                  "key": "_WildHunt_INSTABLE_Active"
+                }
+              ],
+              "boolID": "Instable"
+            }
+          ],
+          "IAKNCBDLFKJ": 0
+        },
+        "Alive": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "FakeDie"
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "FakeDieState"
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "VelocityForceMixin",
+              "includeForces": [
+                "RushMoveType",
+                "RetreatType",
+                "FixedRushMoveType"
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Instable_MoonPhase": {
+          "$type": "ConfigAbilityModifier",
+          "duration": "moon_phase_instable_duration",
+          "onRemoved": [
+            {
+              "$type": "AddGlobalValue",
+              "value": -1,
+              "useLimitRange": true,
+              "minValue": 0,
+              "maxValue": 2,
+              "key": "_WildHunt_INSTABLE_Active"
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "AddGlobalValue",
+              "value": 1,
+              "useLimitRange": true,
+              "minValue": 0,
+              "maxValue": 2,
+              "key": "_WildHunt_INSTABLE_Active"
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "zzz_InvincibleStateDelay"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Instable_FakeDie_Unfreeze": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "AttachAbilityStateResistance",
+              "resistanceBuffDebuffs": [
+                "ElementFreeze",
+                "ElementFrozen"
+              ]
+            },
+            {
+              "$type": "RemoveModifierByAbilityStateResistanceID",
+              "resistanceListID": 14002
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "DoActionByStateIDMixin",
+              "exitActions": [
+                {
+                  "$type": "RemoveModifier",
+                  "modifierName": "Instable_FakeDie_Unfreeze"
+                }
+              ],
+              "stateIDs": [
+                "FakeDie_Loop",
+                "FakeDie_AS"
+              ]
+            }
+          ],
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "onReconnect": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Instable_FakeDie_Unfreeze"
+            }
+          ],
+          "IAKNCBDLFKJ": 0
+        },
+        "Instable_FakeDie": {
+          "$type": "ConfigAbilityModifier",
+          "onThinkInterval": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Instable_FakeDie_Unfreeze"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "AddGlobalValue",
+              "value": -1,
+              "useLimitRange": true,
+              "minValue": 0,
+              "maxValue": 2,
+              "key": "_WildHunt_INSTABLE_Active"
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "AttachAbilityStateResistance",
+              "resistanceBuffDebuffs": [
+                "Struggle"
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SetGlobalValue",
+                  "minValue": 0,
+                  "key": "WildHunt_FakeDie_Dec_HP_Limit_Ratio",
+                  "value": "add_hp_limit_ratio_when_fake_die",
+                  "maxValue": 0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 0,
+                  "compareType": "NoneOrEqual",
+                  "key": "WildHunt_FakeDie_Dec_HP_Limit_Ratio"
+                }
+              ],
+              "failActions": [
+                {
+                  "$type": "AddGlobalValue",
+                  "value": "extra_hp_limit_ratio_per_die",
+                  "minValue": 0,
+                  "maxValue": 0,
+                  "key": "WildHunt_FakeDie_Dec_HP_Limit_Ratio"
+                }
+              ]
+            },
+            {
+              "$type": "AddGlobalValue",
+              "value": [
+                0,
+                "WildHunt_FakeDie_Dec_HP_Limit_Ratio",
+                "SUB"
+              ],
+              "useLimitRange": true,
+              "minValue": 0,
+              "maxValue": 1,
+              "key": "_HP_CORROSION_VALUE"
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "KillSelf",
+                  "target": "Caster"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 0.01,
+                  "compareType": "LessAndEqual",
+                  "key": "_HP_CORROSION_VALUE"
+                }
+              ],
+              "failActions": [
+                {
+                  "$type": "SetAnimatorTrigger",
+                  "triggerID": "FakeDie"
+                },
+                {
+                  "$type": "AddGlobalValue",
+                  "value": 1,
+                  "useLimitRange": true,
+                  "minValue": 0,
+                  "maxValue": 2,
+                  "key": "_WildHunt_INSTABLE_Active"
+                }
+              ]
+            },
+            {
+              "$type": "SetPoseBool",
+              "boolID": "FakeDie",
+              "value": true
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "value": true,
+              "boolID": "FakeDieState"
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "VelocityForceMixin",
+              "excludeForces": [
+                "RetreatAirType",
+                "RetreatType"
+              ]
+            }
+          ],
+          "properties": {
+            "Actor_EndureDelta": 0.0001,
+            "Entity_WeightRatio": 0.5
+          },
+          "thinkInterval": 9.5,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "Instable_Active": {
+          "$type": "ConfigAbilityModifier",
+          "onRemoved": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "Instable"
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "Predicated",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 0.01,
+                  "compareType": "MoreThan",
+                  "key": "_HP_CORROSION_VALUE"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 1,
+                  "key": "Instable_Enter_VFX_Type"
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "FireEffect",
+                  "effectTempleteID": -1,
+                  "scale": 1,
+                  "effectPattern": "Eff_Monster_WildHunt_Instable_Enter"
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 0.01,
+                  "compareType": "MoreThan",
+                  "key": "_HP_CORROSION_VALUE"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 2,
+                  "key": "Instable_Enter_VFX_Type"
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "FireEffect",
+                  "effectTempleteID": -1,
+                  "scale": 1,
+                  "effectPattern": "Eff_Monster_WildHunt_Elite_Instable_Enter"
+                }
+              ]
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "value": true,
+              "boolID": "Instable"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "zzz_InvincibleStateDelay": {
+          "$type": "ConfigAbilityModifier",
+          "onThinkInterval": [
+            {
+              "$type": "AttachModifier",
+              "predicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "Instable_MoonPhase"
+                    }
+                  ]
+                }
+              ],
+              "modifierName": "zzz_InvincibleState"
+            }
+          ],
+          "duration": 6,
+          "thinkInterval": 0.5,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "zzz_InvincibleState": {
+          "$type": "ConfigAbilityModifier",
+          "duration": 6,
+          "stacking": "Unique",
+          "state": "Invincible",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        }
+      },
+      "onAbilityStart": [
         {
-          "$type": "SetGlobalValue",
-          "key": "_ABILITY_WildHunt_Tag",
-          "minValue": 0,
+          "$type": "SetGlobalValueV2",
+          "key": "WildHunt_Revive_Confirm",
           "maxValue": 0,
+          "minValue": 0,
           "value": 1
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "zzz_InvincibleStateDelay"
+        },
+        {
+          "$type": "HealHP",
+          "amountByCasterMaxHPRatio": "_HP_CORROSION_VALUE"
+        },
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "Instable_FakeDie_Unfreeze"
+        }
+      ],
+      "CELKHCPEMFI": [
+        "moon_phase_instable_duration",
+        "instable_damage_ratio_common",
+        "instable_damage_ratio_moon_team",
+        "add_hp_limit_ratio_when_fake_die",
+        "extra_hp_limit_ratio_per_die",
+        "_Damage_Received",
+        "_MAX_HP",
+        "_HP_CORROSION_VALUE",
+        "WildHunt_FakeDie_Dec_HP_Limit_Ratio"
+      ],
+      "abilityName": "Monster_WildHunt_Instable_Handler_LeyLineChallenge",
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "modifierNameSteps": [
+            "Alive",
+            "Instable_FakeDie"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ],
+          "defaultGlobalValueOnCreate": 0,
+          "EECIIMBIDGB": true,
+          "globalValueKey": "_WildHunt_INSTABLE_FakeDie"
+        },
+        {
+          "$type": "DoActionBySkillEventMixin",
+          "JCMPGFNMDFC": "MoonPhaseSkill",
+          "onEvent": [
+            {
+              "$type": "ApplyModifier",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 0,
+                  "compareType": "NoneOrEqual",
+                  "key": "_WildHunt_Disable_MoonPhase_Trigger"
+                }
+              ],
+              "modifierName": "Instable_MoonPhase"
+            }
+          ]
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "modifierNameSteps": [
+            "Instable_Active"
+          ],
+          "valueSteps": [
+            0.5,
+            2.5
+          ],
+          "defaultGlobalValueOnCreate": 0,
+          "EECIIMBIDGB": true,
+          "globalValueKey": "_WildHunt_INSTABLE_Active"
+        },
+        {
+          "$type": "AttachModifierToFightPropMixin",
+          "OKOEHJLJBID": [
+            {
+              "$type": "LoseHP",
+              "predicates": [
+                {
+                  "$type": "ByTargetHPRatio",
+                  "target": "Self",
+                  "HPRatio": "_HP_CORROSION_VALUE"
+                }
+              ],
+              "amountByCasterMaxHPRatio": 1,
+              "limboByTargetMaxHPRatio": "_HP_CORROSION_VALUE"
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SetPoseBool",
+                  "boolID": "FakeDie"
+                },
+                {
+                  "$type": "SetAnimatorBool",
+                  "boolID": "FakeDieState"
+                },
+                {
+                  "$type": "SetGlobalValueListV2",
+                  "JNBAOPKJKFM": [
+                    {
+                      "$type": "PCGLFOGAFEM",
+                      "maxValue": 0,
+                      "key": "_WildHunt_INSTABLE_FakeDie",
+                      "value": 0,
+                      "minValue": 0
+                    },
+                    {
+                      "$type": "PCGLFOGAFEM",
+                      "maxValue": 0,
+                      "key": "_WildHunt_FakeDie_Reason_HPDown",
+                      "value": 0,
+                      "minValue": 0
+                    },
+                    {
+                      "$type": "PCGLFOGAFEM",
+                      "maxValue": 0,
+                      "key": "_WildHunt_FakeDie_Reason_DmgReceived",
+                      "value": 0,
+                      "minValue": 0
+                    },
+                    {
+                      "$type": "PCGLFOGAFEM",
+                      "maxValue": 0,
+                      "key": "WildHunt_Revive_Confirm",
+                      "value": 0,
+                      "minValue": 0
+                    }
+                  ]
+                },
+                {
+                  "$type": "ServerMonsterLog",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "value": 1,
+                      "key": "Monster_Sigurd_Mark"
+                    }
+                  ],
+                  "paramList": [
+                    0
+                  ]
+                },
+                {
+                  "$type": "RemoveModifier",
+                  "modifierName": "zzz_InvincibleStateDelay"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 1,
+                  "key": "WildHunt_Revive_Confirm"
+                }
+              ]
+            }
+          ],
+          "fightProp": "FIGHT_PROP_CUR_HP",
+          "GMPNFLPOFHP": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "ClearEndura"
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "_WildHunt_FakeDie_Reason_HPDown",
+                  "maxValue": 0,
+                  "minValue": 0,
+                  "value": 1
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "value": 1,
+                      "key": "_WildHunt_FakeDie_Reason_HPDown"
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "value": 1,
+                      "key": "_WildHunt_FakeDie_Reason_DmgReceived"
+                    }
+                  ],
+                  "key": "_WildHunt_INSTABLE_FakeDie",
+                  "maxValue": 0,
+                  "minValue": 0,
+                  "value": 1
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 0,
+                  "key": "_WildHunt_INSTABLE_FakeDie"
+                },
+                {
+                  "$type": "ByTargetHPValue",
+                  "logic": "LesserOrEqual",
+                  "HP": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "$type": "DoActionOnGlobalValueChangeMixin",
+          "globalValueKey": "_HP_CORROSION_VALUE",
+          "DHKOKKHJMHC": true,
+          "actions": [
+            {
+              "$type": "LoseHP",
+              "predicates": [
+                {
+                  "$type": "ByTargetHPRatio",
+                  "target": "Self",
+                  "HPRatio": "_HP_CORROSION_VALUE"
+                }
+              ],
+              "amountByCasterMaxHPRatio": 1,
+              "limboByTargetMaxHPRatio": "_HP_CORROSION_VALUE"
+            },
+            {
+              "$type": "Predicated",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 0.01,
+                  "compareType": "LessAndEqual",
+                  "key": "_HP_CORROSION_VALUE"
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "KillSelf",
+                  "target": "Caster"
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -1764,22 +1749,33 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "key": "_ABILITY_WildHunt_Tag",
+          "value": 1,
+          "maxValue": 0
+        }
+      ],
+      "abilityName": "Monster_WildHunt_Tag"
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "Instable_Enter_VFX_Type",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": 1
+        }
+      ],
       "modifiers": {
         "HeadFlameHandler": {
           "$type": "ConfigAbilityModifier",
-          "onKill": [
-            {
-              "$type": "FireEffect",
-              "effectPattern": "Eff_Monster_WildHunt_FlameDisappear",
-              "scale": 1,
-              "effectTempleteID": -1
-            },
-            {
-              "$type": "RemoveModifier",
-              "modifierName": "HeadFlameHandler"
-            }
-          ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
@@ -1792,11 +1788,24 @@
                 0.5,
                 2.5
               ],
-              "globalValueKey": "_WildHunt_INSTABLE_Active",
-              "defaultGlobalValueOnCreate": 0
+              "defaultGlobalValueOnCreate": 0,
+              "globalValueKey": "_WildHunt_INSTABLE_Active"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "onKill": [
+            {
+              "$type": "FireEffect",
+              "effectTempleteID": -1,
+              "scale": 1,
+              "effectPattern": "Eff_Monster_WildHunt_FlameDisappear"
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "HeadFlameHandler"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "NormalFlame": {
           "$type": "ConfigAbilityModifier",
@@ -1804,18 +1813,18 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Monster_WildHunt_Flame",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Monster_WildHunt_Flame"
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Monster_WildHunt_FlameBurst",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Monster_WildHunt_FlameBurst"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "InstableFlame": {
           "$type": "ConfigAbilityModifier",
@@ -1823,33 +1832,34 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Monster_WildHunt_Flame_02",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Monster_WildHunt_Flame_02"
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Monster_WildHunt_FlameDisappear",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Monster_WildHunt_FlameDisappear"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
+      "abilityName": "Monster_WildHunt_HeadFlame",
       "abilityMixins": [
         {
           "$type": "OverrideShaderDataMixin",
-          "LKEEIOFIMMG": [
+          "DPKHILGEAEO": [
             {
-              "$type": "ICGIKFKFJFO",
-              "CMNGJFPJCKD": "WildHuntCharacterFrozen",
-              "CJJIGCMBFJA": "CharacterFrozen"
+              "$type": "MBJABBFCHME",
+              "AKPOHGCOGGI": "WildHuntCharacterFrozen",
+              "AEJJNAFGGCL": "CharacterFrozen"
             },
             {
-              "$type": "ICGIKFKFJFO",
-              "CMNGJFPJCKD": "WildHuntPetrifaction",
-              "CJJIGCMBFJA": "CharacterPetrifaction"
+              "$type": "MBJABBFCHME",
+              "AKPOHGCOGGI": "WildHuntPetrifaction",
+              "AEJJNAFGGCL": "CharacterPetrifaction"
             }
           ]
         },
@@ -1862,18 +1872,8 @@
             0.5,
             1.5
           ],
-          "globalValueKey": "_Head_Flame",
-          "defaultGlobalValueOnCreate": 1
-        }
-      ],
-      "abilityName": "Monster_WildHunt_HeadFlame",
-      "onAdded": [
-        {
-          "$type": "SetGlobalValueV2",
-          "minValue": 0,
-          "key": "Instable_Enter_VFX_Type",
-          "maxValue": 0,
-          "value": 1
+          "defaultGlobalValueOnCreate": 1,
+          "globalValueKey": "_Head_Flame"
         }
       ]
     }
@@ -1881,23 +1881,46 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "RandomSpeedHandler"
+        },
+        {
+          "$type": "SetGlobalPos",
+          "born": {
+            "$type": "ConfigBornBySelf",
+            "useRotation": true
+          },
+          "key": "_BORN_POS"
+        }
+      ],
+      "abilitySpecials": {
+        "walk_free_random_speed": {
+          "$type": "FDECPOBJIBC",
+          "value": 1.0
+        },
+        "random_born_speed": {
+          "$type": "FDECPOBJIBC",
+          "value": 1.0
+        }
+      },
       "modifiers": {
         "RandomSpeedHandler": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "SetRandomOverrideMapValue",
-              "valueRangeMin": 0.8999999761581421,
+              "valueRangeMax": 1.2000000476837158,
               "overrideMapKey": "random_born_speed",
-              "valueRangeMax": 1.2000000476837158
+              "valueRangeMin": 0.8999999761581421
             },
             {
               "$type": "SetAnimatorFloat",
-              "floatID": "RandomBornSpeed",
-              "value": "random_born_speed"
+              "value": "random_born_speed",
+              "floatID": "RandomBornSpeed"
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "AttachToPoseIDMixin",
@@ -1908,7 +1931,8 @@
               "modifierName": "RandomSpeed"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "WalkBlink": {
           "$type": "ConfigAbilityModifier",
@@ -1916,16 +1940,16 @@
           "onRemoved": [
             {
               "$type": "SetGlobalPos",
-              "key": "_BLINK_POS",
               "born": {
                 "$type": "ConfigBornBySelf",
                 "onGround": true,
-                "useRotation": true,
                 "offset": {
                   "$type": "DynamicFloatVector",
                   "z": 1.25
-                }
-              }
+                },
+                "useRotation": true
+              },
+              "key": "_BLINK_POS"
             },
             {
               "$type": "DoBlinkByGlobalPos",
@@ -1933,9 +1957,9 @@
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Monster_WildHunt_Disappear_Out",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Monster_WildHunt_Disappear_Out"
             }
           ],
           "onAdded": [
@@ -1945,37 +1969,35 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "RandomSpeed": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 3,
+          "onThinkInterval": [
+            {
+              "$type": "SetRandomOverrideMapValue",
+              "valueRangeMax": 1.1100000143051147,
+              "overrideMapKey": "walk_free_random_speed",
+              "valueRangeMin": 0.5
+            },
+            {
+              "$type": "SetAnimatorFloat",
+              "value": "walk_free_random_speed",
+              "floatID": "WalkFreeRandomSpeed",
+              "transitionTime": 1.5
+            }
+          ],
           "onAdded": [
             {
               "$type": "TriggerThinkInterval"
             }
           ],
+          "thinkInterval": 3,
           "elementDurability": 100,
-          "onThinkInterval": [
-            {
-              "$type": "SetRandomOverrideMapValue",
-              "valueRangeMin": 0.5,
-              "overrideMapKey": "walk_free_random_speed",
-              "valueRangeMax": 1.1100000143051147
-            },
-            {
-              "$type": "SetAnimatorFloat",
-              "floatID": "WalkFreeRandomSpeed",
-              "transitionTime": 1.5,
-              "value": "walk_free_random_speed"
-            }
-          ],
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "EntityInVisibleDelay": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 0.1,
-          "elementDurability": 100,
           "onThinkInterval": [
             {
               "$type": "AttachModifierToParent",
@@ -1986,7 +2008,9 @@
               "modifierName": "EntityInVisibleDelay"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "thinkInterval": 0.1,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "VisibleManager": {
           "$type": "ConfigAbilityModifier",
@@ -1996,15 +2020,34 @@
               "modifierName": "DenyLockOn_State"
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "EntityInVisibleMixin",
-              "AAHPKGHIPPG": true,
+              "HANDACPCGMF": true,
               "reason": "SelfAbility"
             },
             {
               "$type": "AttachActionToModifierMixin",
+              "onRemoved": [
+                {
+                  "$type": "EnableHitBoxByName",
+                  "setEnable": true,
+                  "hitBoxNames": [
+                    "HitBox",
+                    "HeadBox"
+                  ]
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider"
+                  ],
+                  "setEnable": true
+                },
+                {
+                  "$type": "HideUIBillBoard"
+                }
+              ],
               "onAdded": [
                 {
                   "$type": "EnableHitBoxByName",
@@ -2023,37 +2066,18 @@
                   "$type": "HideUIBillBoard",
                   "hide": true
                 }
-              ],
-              "onRemoved": [
-                {
-                  "$type": "EnableHitBoxByName",
-                  "hitBoxNames": [
-                    "HitBox",
-                    "HeadBox"
-                  ],
-                  "setEnable": true
-                },
-                {
-                  "$type": "EnablePushColliderName",
-                  "setEnable": true,
-                  "pushColliderNames": [
-                    "PushCollider"
-                  ]
-                },
-                {
-                  "$type": "HideUIBillBoard"
-                }
               ]
             }
           ],
           "state": "IsGhostToEnemy",
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "DenyLockOn_State": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "state": "DenyLockOn",
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "WildMove_TrailVFX": {
           "$type": "ConfigAbilityModifier",
@@ -2061,22 +2085,22 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Monster_WildHunt_WildMoveTrail",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Monster_WildHunt_WildMoveTrail"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "DisappearLogic": {
           "$type": "ConfigAbilityModifier",
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
-              "key": "_Head_Flame",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 1
+              "key": "_Head_Flame",
+              "value": 1,
+              "maxValue": 0
             }
           ],
           "onAdded": [
@@ -2086,13 +2110,12 @@
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_Head_Flame",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 0
+              "key": "_Head_Flame",
+              "value": 0,
+              "maxValue": 0
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "EntityDitherMixin",
@@ -2100,7 +2123,8 @@
               "cutOutTime": 0.10000000149011612
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "ClearState": {
           "$type": "ConfigAbilityModifier",
@@ -2112,24 +2136,24 @@
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Monster_WildHunt_Disappear_Out",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Monster_WildHunt_Disappear_Out"
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_Head_Flame",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 1
+              "key": "_Head_Flame",
+              "value": 1,
+              "maxValue": 0
             }
           ],
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Monster_WildHunt_Disappear_In",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Monster_WildHunt_Disappear_In"
             },
             {
               "$type": "AttachModifier",
@@ -2141,61 +2165,61 @@
             },
             {
               "$type": "SetGlobalValueListV2",
-              "BGGHGEAHCGN": [
+              "JNBAOPKJKFM": [
                 {
-                  "$type": "HFKJGLMKJEF",
+                  "$type": "PCGLFOGAFEM",
                   "maxValue": 0,
-                  "value": 0,
                   "key": "WildHunt_FakeDie_Dec_HP_Limit_Ratio",
+                  "value": 0,
                   "minValue": 0
                 },
                 {
-                  "$type": "HFKJGLMKJEF",
+                  "$type": "PCGLFOGAFEM",
                   "maxValue": 0,
-                  "value": 1,
                   "key": "_HP_CORROSION_VALUE",
+                  "value": 1,
                   "minValue": 0
                 },
                 {
-                  "$type": "HFKJGLMKJEF",
+                  "$type": "PCGLFOGAFEM",
                   "maxValue": 0,
-                  "value": 0,
                   "key": "_Head_Flame",
+                  "value": 0,
                   "minValue": 0
                 },
                 {
-                  "$type": "HFKJGLMKJEF",
+                  "$type": "PCGLFOGAFEM",
                   "maxValue": 0,
-                  "value": 0,
                   "key": "_WildHunt_INSTABLE_FakeDie",
+                  "value": 0,
                   "minValue": 0
                 },
                 {
-                  "$type": "HFKJGLMKJEF",
+                  "$type": "PCGLFOGAFEM",
                   "maxValue": 0,
-                  "value": 0,
                   "key": "_WildHunt_FakeDie_Reason_HPDown",
+                  "value": 0,
                   "minValue": 0
                 },
                 {
-                  "$type": "HFKJGLMKJEF",
+                  "$type": "PCGLFOGAFEM",
                   "maxValue": 0,
-                  "value": 0,
                   "key": "_WildHunt_FakeDie_Reason_DmgReceived",
+                  "value": 0,
                   "minValue": 0
                 },
                 {
-                  "$type": "HFKJGLMKJEF",
+                  "$type": "PCGLFOGAFEM",
                   "maxValue": 0,
-                  "value": 0,
                   "key": "WildHunt_Revive_Confirm",
+                  "value": 0,
                   "minValue": 0
                 }
               ]
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "WildHunt_Unlock_RushMove": {
           "$type": "ConfigAbilityModifier",
@@ -2203,7 +2227,7 @@
           "onRemoved": [
             {
               "$type": "UseSkillEliteSet",
-              "skillEliteSetID": 24
+              "skillEliteSetID": 185
             }
           ],
           "onAdded": [
@@ -2213,34 +2237,36 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
       "onAbilityStart": [
         {
           "$type": "Randomed",
-          "chance": 0.13,
           "successActions": [
             {
               "$type": "ApplyModifier",
               "modifierName": "WalkBlink"
             }
-          ]
+          ],
+          "chance": 0.13
         }
       ],
+      "abilityName": "Monster_WildHunt_AnimatorControl",
       "abilityMixins": [
         {
           "$type": "SteerAttackMixin",
-          "angularSpeed": 250.0,
-          "endNormalizedTime": 100.0,
-          "AAPNADMFCNO": true,
+          "LEGDILBDLCB": true,
           "steerStateIDs": [
             "Turn"
           ],
-          "IBMKLKNGDEA": false
+          "angularSpeed": 250.0,
+          "endNormalizedTime": 100.0,
+          "OOHNGHGKBDF": false
         },
         {
           "$type": "AttachToAnimatorStateIDMixin",
+          "modifierName": "DisappearLogic",
           "stateIDs": [
             "WildHuntBackToCenter_BS",
             "WildMove_BS",
@@ -2248,17 +2274,16 @@
             "StepBack_AS1",
             "FreeWander02",
             "FreeWander03"
-          ],
-          "modifierName": "DisappearLogic"
+          ]
         },
         {
           "$type": "DoActionByAnimatorStateIDMixin",
           "enterActions": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Monster_WildHunt_Disappear_In",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Monster_WildHunt_Disappear_In"
             }
           ],
           "stateIDs": [
@@ -2267,9 +2292,9 @@
           "exitActions": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Monster_WildHunt_Disappear_Out",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Monster_WildHunt_Disappear_Out"
             }
           ]
         },
@@ -2279,21 +2304,21 @@
             {
               "$type": "FixedMonsterRushMove",
               "target": "SelfAttackActiveTarget",
-              "PGLJIHAEIAD": 0.25,
               "maxRange": 10.0,
+              "timeRange": 0.7,
               "animatorStateIDs": [
                 "WildMove_BS",
                 "WildMove_AS"
               ],
+              "KGGGGMIMKCI": 0.25,
+              "checkAnimatorStateOnExitOnly": true,
               "toPos": {
                 "$type": "ConfigBornByTargetLinearPoint",
                 "onGround": true,
+                "linearMax": 50,
                 "linearMin": 0,
-                "linearOffset": -1.25,
-                "linearMax": 50
-              },
-              "checkAnimatorStateOnExitOnly": true,
-              "timeRange": 0.7
+                "linearOffset": -1.25
+              }
             }
           ],
           "stateIDs": [
@@ -2305,17 +2330,17 @@
           "enterActions": [
             {
               "$type": "SetGlobalPos",
-              "key": "_BLINK_POS",
               "born": {
                 "$type": "ConfigBornBySelf",
                 "onGround": true,
                 "useRotation": true,
                 "bornRandom": {
                   "$type": "BornRandomFromCenter",
-                  "minRandomRange": 6,
-                  "maxRandomRange": 10
+                  "maxRandomRange": 10,
+                  "minRandomRange": 6
                 }
-              }
+              },
+              "key": "_BLINK_POS"
             },
             {
               "$type": "TurnDirectionToPos",
@@ -2326,17 +2351,17 @@
             },
             {
               "$type": "FixedMonsterRushMove",
-              "PGLJIHAEIAD": 0.30000001192092896,
               "maxRange": 10.0,
+              "timeRange": 1,
               "animatorStateIDs": [
                 "FreeWander02"
               ],
+              "KGGGGMIMKCI": 0.30000001192092896,
+              "checkAnimatorStateOnExitOnly": true,
               "toPos": {
                 "$type": "ConfigBornByGlobalValue",
                 "positionKey": "_BLINK_POS"
-              },
-              "checkAnimatorStateOnExitOnly": true,
-              "timeRange": 1
+              }
             }
           ],
           "stateIDs": [
@@ -2351,17 +2376,17 @@
           "exitActions": [
             {
               "$type": "SetGlobalPos",
-              "key": "_BLINK_POS",
               "born": {
                 "$type": "ConfigBornByGlobalValue",
                 "onGround": true,
                 "bornRandom": {
                   "$type": "BornRandomFromCenter",
-                  "minRandomRange": 5,
-                  "maxRandomRange": 10
+                  "maxRandomRange": 10,
+                  "minRandomRange": 5
                 },
                 "positionKey": "_BORN_POS"
-              }
+              },
+              "key": "_BLINK_POS"
             },
             {
               "$type": "TurnDirectionToPos",
@@ -2378,6 +2403,7 @@
         },
         {
           "$type": "AttachToAnimatorStateIDMixin",
+          "modifierName": "WildMove_TrailVFX",
           "stateIDs": [
             "WildMove_BS",
             "WildMove_AS1",
@@ -2386,13 +2412,11 @@
             "ForceStepBack_BS",
             "ForceStepBack_AS1",
             "FreeWander02"
-          ],
-          "modifierName": "WildMove_TrailVFX"
+          ]
         },
         {
           "$type": "SteerAttackMixin",
-          "angularSpeed": 800.0,
-          "AAPNADMFCNO": true,
+          "LEGDILBDLCB": true,
           "steerStateIDs": [
             "WildMove_BS",
             "WildMove_AS",
@@ -2402,16 +2426,17 @@
             "ForceStepBack_AS",
             "StepBack_BS",
             "StepBack_AS"
-          ]
+          ],
+          "angularSpeed": 800.0
         },
         {
           "$type": "SteerAttackMixin",
-          "angularSpeed": 400.0,
-          "endNormalizedTime": 0.6499999761581421,
-          "AAPNADMFCNO": true,
+          "LEGDILBDLCB": true,
           "steerStateIDs": [
             "Alert"
           ],
+          "angularSpeed": 400.0,
+          "endNormalizedTime": 0.6499999761581421,
           "startNormalizedTime": 0.2549999952316284
         },
         {
@@ -2419,8 +2444,8 @@
           "enterActions": [
             {
               "$type": "SetPoseBool",
-              "value": true,
-              "boolID": "EnsureAlert"
+              "boolID": "EnsureAlert",
+              "value": true
             }
           ],
           "stateIDs": [
@@ -2439,111 +2464,86 @@
         },
         {
           "$type": "DoActionBySkillEventMixin",
+          "JCMPGFNMDFC": "Monster_WildHunt_Coop",
           "onEvent": [
             {
               "$type": "ApplyModifier",
               "modifierName": "WildHunt_Unlock_RushMove"
             }
-          ],
-          "LABOIMCPHOD": "Monster_WildHunt_Coop"
+          ]
         }
-      ],
-      "abilityName": "Monster_WildHunt_AnimatorControl",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "RandomSpeedHandler"
-        },
-        {
-          "$type": "SetGlobalPos",
-          "key": "_BORN_POS",
-          "born": {
-            "$type": "ConfigBornBySelf",
-            "useRotation": true
-          }
-        }
-      ],
-      "abilitySpecials": {
-        "walk_free_random_speed": {
-          "$type": "GNPGOLDCAGO",
-          "value": 1.0
-        },
-        "random_born_speed": {
-          "$type": "GNPGOLDCAGO",
-          "value": 1.0
-        }
-      }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityName": "Monster_WildHunt_AttackSteer",
       "abilityMixins": [
         {
           "$type": "SteerAttackMixin",
-          "angularSpeed": 120.0,
-          "endNormalizedTime": 0.3400000035762787,
-          "AAPNADMFCNO": true,
+          "LEGDILBDLCB": true,
           "steerStateIDs": [
             "AttackMelee01"
           ],
-          "IBMKLKNGDEA": false
+          "angularSpeed": 120.0,
+          "endNormalizedTime": 0.3400000035762787,
+          "OOHNGHGKBDF": false
         },
         {
           "$type": "SteerAttackMixin",
-          "angularSpeed": 360.0,
-          "endNormalizedTime": 0.20000000298023224,
-          "AAPNADMFCNO": true,
+          "LEGDILBDLCB": true,
           "steerStateIDs": [
             "AttackMelee02"
           ],
-          "startNormalizedTime": 0.07999999821186066,
-          "IBMKLKNGDEA": false
+          "angularSpeed": 360.0,
+          "endNormalizedTime": 0.20000000298023224,
+          "OOHNGHGKBDF": false,
+          "startNormalizedTime": 0.07999999821186066
         },
         {
           "$type": "SteerAttackMixin",
-          "angularSpeed": 600.0,
-          "endNormalizedTime": 0.17499999701976776,
-          "AAPNADMFCNO": true,
+          "LEGDILBDLCB": true,
           "steerStateIDs": [
             "AttackRush"
           ],
-          "IBMKLKNGDEA": false
+          "angularSpeed": 600.0,
+          "endNormalizedTime": 0.17499999701976776,
+          "OOHNGHGKBDF": false
         },
         {
           "$type": "SteerAttackMixin",
-          "angularSpeed": 480.0,
-          "endNormalizedTime": 0.335999995470047,
-          "CHMMMGEJCME": "Right",
-          "AAPNADMFCNO": true,
+          "LEGDILBDLCB": true,
           "steerStateIDs": [
             "AttackRanged"
           ],
-          "startNormalizedTime": 0.23000000417232513,
-          "EMBOAOPDDKP": 270.0
+          "angularSpeed": 480.0,
+          "FMFBGMCOEPH": 270.0,
+          "HKABKNFAKAJ": "Right",
+          "endNormalizedTime": 0.335999995470047,
+          "startNormalizedTime": 0.23000000417232513
         },
         {
           "$type": "SteerAttackMixin",
+          "LEGDILBDLCB": true,
+          "steerStateIDs": [
+            "AttackRanged"
+          ],
           "angularSpeed": 240.0,
           "endNormalizedTime": 0.5199999809265137,
-          "AAPNADMFCNO": true,
-          "steerStateIDs": [
-            "AttackRanged"
-          ],
           "startNormalizedTime": 0.3959999978542328
         },
         {
           "$type": "SteerAttackMixin",
-          "angularSpeed": 90.0,
-          "endNormalizedTime": 0.9200000166893005,
-          "AAPNADMFCNO": true,
+          "LEGDILBDLCB": true,
           "steerStateIDs": [
             "AttackRanged"
           ],
+          "angularSpeed": 90.0,
+          "endNormalizedTime": 0.9200000166893005,
           "startNormalizedTime": 0.7710000276565552
         }
-      ],
-      "abilityName": "Monster_WildHunt_AttackSteer"
+      ]
     }
   },
   {
@@ -2553,20 +2553,20 @@
         {
           "$type": "FixedMonsterRushMove",
           "target": "SelfAttackActiveTarget",
-          "PGLJIHAEIAD": 0.30000001192092896,
           "maxRange": 3.5,
+          "timeRange": 0.6,
           "animatorStateIDs": [
             "AttackRush"
           ],
+          "KGGGGMIMKCI": 0.30000001192092896,
           "toPos": {
             "$type": "ConfigBornBySelf",
-            "useRotation": true,
             "offset": {
               "$type": "DynamicFloatVector",
               "z": 3.5
-            }
-          },
-          "timeRange": 0.6
+            },
+            "useRotation": true
+          }
         }
       ],
       "abilityName": "Monster_WildHunt_AttackRush"
@@ -2575,34 +2575,35 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityName": "Monster_WildHunt_AttackRanged_Fire",
       "abilityMixins": [
         {
           "$type": "DoActionByAnimatorStateIDMixin",
           "enterActions": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Monster_WildHunt_RangedAttack_Fire",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Monster_WildHunt_RangedAttack_Fire"
             },
             {
               "$type": "TriggerBullet",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
                 "direction": {
                   "$type": "ConfigDirectionByAttackTarget",
                   "maxAngleType": "ByConfig",
-                  "FHBHCCMDINJ": {
-                    "$type": "IBKENFFDIKB",
-                    "HCHFDCNOOOF": 15.0,
-                    "LKBGFILKLJI": 15.0,
-                    "BCNFMACKCMG": 15.0,
-                    "AKKKAPLHNAF": 20.0
+                  "GDMBFDMICMJ": {
+                    "$type": "AHHALAIGBLH",
+                    "IPHHAGFFFKA": 15.0,
+                    "BENIFHBGGPA": 15.0,
+                    "KBFCFMMCFOD": 20.0,
+                    "HBGBIOIHHGL": 15.0
                   }
                 },
-                "attachPointName": "FlameHand",
-                "attachPointTargetType": "Self"
+                "useRotation": true,
+                "attachPointTargetType": "Self",
+                "attachPointName": "FlameHand"
               },
               "bulletID": 42213001,
               "trackTarget": "SelfAttackActiveTarget"
@@ -2612,13 +2613,18 @@
             "AttackRanged"
           ]
         }
-      ],
-      "abilityName": "Monster_WildHunt_AttackRanged_Fire"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Bullet_VFX"
+        }
+      ],
       "modifiers": {
         "Bullet_VFX": {
           "$type": "ConfigAbilityModifier",
@@ -2626,18 +2632,18 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Monster_WildHunt_RangedAttack_Bullet",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Monster_WildHunt_RangedAttack_Bullet"
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Monster_WildHunt_RangedAttack_Bullet_Trail",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Monster_WildHunt_RangedAttack_Bullet_Trail"
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
       "onAbilityStart": [
@@ -2647,39 +2653,16 @@
         },
         {
           "$type": "FireHitEffect",
-          "hitEntity": "Eff_Monster_WildHunt_RangedAttack_Hit",
           "hitScene": {
             "$type": "ConfigHitScene",
             "defaultEffect": "Eff_Monster_WildHunt_RangedAttack_Hit_Scene"
-          }
+          },
+          "hitEntity": "Eff_Monster_WildHunt_RangedAttack_Hit"
         },
         {
           "$type": "TriggerAttackEvent",
-          "targetType": "Enemy",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "attackType": "Range",
-                "damagePercentageRatio": 0,
-                "strikeType": "Default",
-                "enBreak": 40.0,
-                "damagePercentage": 0.8,
-                "elementDurability": 100,
-                "arkheGrade": 0
-              },
-              "OJKMIPPGDCE": "Owner",
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "onHitEffectName": "default",
-                "hitImpulseType": "LV3"
-              },
-              "attenuationGroup": "FauneAbyssale_HermitCrab_Mature_Whirl",
-              "attenuationTag": "WildHunt_Bullet",
-              "canBeModifiedBy": "Owner"
-            },
             "attackPattern": {
               "$type": "ConfigAttackSphere",
               "triggerType": "TriggerNoRepeat",
@@ -2687,155 +2670,173 @@
                 "$type": "ConfigBornByCollisionPoint"
               },
               "radius": 1.25
+            },
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationTag": "WildHunt_Bullet",
+              "attenuationGroup": "FauneAbyssale_HermitCrab_Mature_Whirl",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitImpulseType": "LV3",
+                "onHitEffectName": "default"
+              },
+              "canBeModifiedBy": "Owner",
+              "BAPDKCDHIBM": "Owner",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "damagePercentageRatio": 0,
+                "strikeType": "Default",
+                "attackType": "Range",
+                "damagePercentage": 0.8,
+                "enBreak": 40.0,
+                "arkheGrade": 0,
+                "elementDurability": 100
+              }
             }
-          }
+          },
+          "targetType": "Enemy"
         }
       ],
-      "abilityName": "Monster_WildHunt_AttackRanged_Bullet",
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "modifierName": "Bullet_VFX"
-        }
-      ]
+      "abilityName": "Monster_WildHunt_AttackRanged_Bullet"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "abilityName": "MonsterAffix_WildHunt_Simplify",
       "isDynamicAbility": true,
       "onAdded": [
         {
           "$type": "SetGlobalValueV2",
-          "minValue": 0,
           "key": "instable_damage_ratio_common",
           "maxValue": 0,
+          "minValue": 0,
           "value": 0.8
         },
         {
           "$type": "SetGlobalValueV2",
-          "minValue": 0,
           "key": "_WildHunt_Simplify",
           "maxValue": 0,
+          "minValue": 0,
           "value": 1
         }
-      ]
+      ],
+      "abilityName": "MonsterAffix_WildHunt_Simplify"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "abilityName": "Monster_WildHunt_VariableModifier_TestTemplate",
       "isDynamicAbility": true,
       "onAdded": [
         {
           "$type": "SetGlobalValueV2",
-          "minValue": 0,
           "key": "moon_phase_instable_duration",
           "maxValue": 0,
+          "minValue": 0,
           "value": 15
         },
         {
           "$type": "SetGlobalValueV2",
-          "minValue": 0,
           "key": "instable_damage_ratio_common",
           "maxValue": 0,
+          "minValue": 0,
           "value": 0.2
         },
         {
           "$type": "SetGlobalValueV2",
-          "minValue": 0,
           "key": "instable_damage_ratio_moon_team",
           "maxValue": 0,
+          "minValue": 0,
           "value": 0.5
         },
         {
           "$type": "SetGlobalValueV2",
-          "minValue": 0,
           "key": "add_hp_limit_ratio_when_fake_die",
           "maxValue": 0,
+          "minValue": 0,
           "value": 0.3
         },
         {
           "$type": "SetGlobalValueV2",
-          "minValue": 0,
           "key": "extra_hp_limit_ratio_per_die",
           "maxValue": 0,
+          "minValue": 0,
           "value": 0.1
         }
-      ]
+      ],
+      "abilityName": "Monster_WildHunt_VariableModifier_TestTemplate"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "isDynamicAbility": true,
       "modifiers": {
         "WildHunt_Monitor_Common": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "AttachToMultiNormalizedTimeMixin",
-              "modifierName": "LuaCallDamage",
               "normalizedStateIDList": [
                 {
-                  "$type": "BBLDAEJEMGL",
+                  "$type": "PDIEMPNKPKA",
                   "stateID": "AttackMelee01",
                   "normalizeStart": 0.43299999833106995
                 },
                 {
-                  "$type": "BBLDAEJEMGL",
+                  "$type": "PDIEMPNKPKA",
                   "stateID": "AttackMelee02",
                   "normalizeStart": 0.38999998569488525
                 },
                 {
-                  "$type": "BBLDAEJEMGL",
+                  "$type": "PDIEMPNKPKA",
                   "stateID": "AttackRanged",
                   "normalizeStart": 0.6399999856948853
                 }
-              ]
+              ],
+              "modifierName": "LuaCallDamage"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "WildHunt_Monitor_Elite": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "AttachToMultiNormalizedTimeMixin",
-              "modifierName": "LuaCallDamage",
               "normalizedStateIDList": [
                 {
-                  "$type": "BBLDAEJEMGL",
+                  "$type": "PDIEMPNKPKA",
                   "stateID": "AttackHeavy",
                   "normalizeStart": 0.5189999938011169
                 },
                 {
-                  "$type": "BBLDAEJEMGL",
+                  "$type": "PDIEMPNKPKA",
                   "stateID": "ThrowAxe",
                   "normalizeStart": 0.3400000035762787
                 }
-              ]
+              ],
+              "modifierName": "LuaCallDamage"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "LuaCallDamage": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "ServerLuaCall",
-              "param1": "GV_CommandType",
-              "param2": 0,
               "paramNum": 1,
               "funcName": "SLC_WildHunt_Attack",
-              "param3": 0,
+              "param2": 0,
+              "luaCallType": "SpecificGroup",
+              "param1": "GV_CommandType",
               "CallParamList": [
                 220293001
               ],
-              "luaCallType": "SpecificGroup"
+              "param3": 0
             },
             {
               "$type": "NotifyUI",
@@ -2844,7 +2845,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
       "onAbilityStart": [
@@ -2882,9 +2883,9 @@
             {
               "$type": "KillSelf",
               "target": "Caster",
-              "HIBDOLDJAKP": true,
-              "JFPOJJMMION": true,
-              "ELJJHIPAFKC": true
+              "IEBEJGAKPIA": true,
+              "FEFHBHCKEPE": true,
+              "KKIEMHEJMHG": true
             }
           ]
         },
@@ -2973,32 +2974,33 @@
           ]
         }
       ],
-      "ANHJPOLNHIG": [
+      "CELKHCPEMFI": [
         "GV_CommandType"
       ],
+      "abilityName": "PointAction_Monster_WildHunt_TriggerAttack",
       "abilityMixins": [
         {
           "$type": "DoActionByAnimatorStateIDMixin",
           "enterActions": [
             {
               "$type": "FixedMonsterRushMove",
-              "PGLJIHAEIAD": 0.25,
               "maxRange": 10.0,
+              "timeRange": 0.7,
               "animatorStateIDs": [
                 "WildMove_BS",
                 "WildMove_AS"
               ],
+              "KGGGGMIMKCI": 0.25,
+              "checkAnimatorStateOnExitOnly": true,
               "toPos": {
                 "$type": "ConfigBornBySelf",
                 "onGround": true,
-                "useRotation": true,
                 "offset": {
                   "$type": "DynamicFloatVector",
                   "z": 6
-                }
-              },
-              "checkAnimatorStateOnExitOnly": true,
-              "timeRange": 0.7
+                },
+                "useRotation": true
+              }
             }
           ],
           "stateIDs": [
@@ -3007,36 +3009,34 @@
         },
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "modifierNameSteps": [
-            "WildHunt_Monitor_Common",
-            "WildHunt_Monitor_Elite"
-          ],
-          "globalValueKey": "Instable_Enter_VFX_Type",
           "valueSteps": [
             0.5,
             1.5,
             2.5
+          ],
+          "globalValueKey": "Instable_Enter_VFX_Type",
+          "modifierNameSteps": [
+            "WildHunt_Monitor_Common",
+            "WildHunt_Monitor_Elite"
           ]
         }
-      ],
-      "abilityName": "PointAction_Monster_WildHunt_TriggerAttack",
-      "isDynamicAbility": true
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "abilityName": "MonsterAffix_WildHunt_Disable_Instable",
       "isDynamicAbility": true,
       "onAdded": [
         {
           "$type": "SetGlobalValueV2",
-          "minValue": 0,
           "key": "_WildHunt_Disable_MoonPhase_Trigger",
           "maxValue": 0,
+          "minValue": 0,
           "value": 1
         }
-      ]
+      ],
+      "abilityName": "MonsterAffix_WildHunt_Disable_Instable"
     }
   }
 ]

@@ -1070,14 +1070,32 @@ function QuestActorProxy:CreateQuestNpcByIdWithPos(arg1, arg2, arg3, arg4, arg5,
     return actorMgr:CreateQuestNpcActorInternal(self.mainQuestID, arg2, questData, self, arg3, arg4, arg5, arg6, arg7)
 end
 
-function QuestActorProxy:CreateQuestOrphanNpc(arg1, arg2, arg3, arg4, arg5, arg6)
-    if actorUtils.IsQuestPlaceOccupied(arg6) then
+function QuestActorProxy:CreateQuestOrphanNpc(arg1, arg2, arg3, arg4, arg5, placeList, arg7)
+    if actorUtils.IsQuestPlaceOccupied(placeList) then
         return
     end
 
+    local tbl = {isOrphan = true, placeList = placeList, radius = arg7, sceneId = 0, pos = M.Pos(0, 0, 0)}
     local questConfigId = arg1.QuestConfigId
     local questData = self.shareData:GetQuestData(questConfigId)
-    return actorMgr:CreateQuestNpcActorInternal(self.mainQuestID, arg2, questData, self, arg3, nil, nil, arg4, arg5, true, arg6)
+    return actorMgr:CreateQuestNpcActorInternal(self.mainQuestID, arg2, questData, self, arg3, nil, nil, arg4, arg5, tbl)
+end
+
+function QuestActorProxy:PrepareOrphanNpcExtData(arg1, arg2)
+    if arg2 == nil then
+        return
+    end
+
+    self.uActor:TryCacheOrphanNpcFreeStyle(arg1, self.mainQuestID)
+    if arg2.radius ~= nil then
+        if 0 < arg2.radius then
+            local get = CS.MoleMole.ExtOrphanNpcData.Get()
+            get.centerPos = arg2.pos
+            get.sceneId = arg2.sceneId
+            get.validRadius = arg2.radius
+            self.uActor:AddOrphanExtraData(arg1, self.mainQuestID, get)
+        end
+    end
 end
 
 function QuestActorProxy:CreateQuestTrigger(alias, metaPath, bornPos, bornEuler, sceneID)
@@ -1678,13 +1696,13 @@ end
 
 function QuestActorProxy:WaitNPCReadyCall(arg1, arg2)
     local realAlias = self:GetRealAlias(arg1)
-    self.uActor:WaitEntityReadyCall({realAlias}, arg2)
+    self.uActor:WaitEntityReadyCall({realAlias}, arg2, true)
 end
 
 function QuestActorProxy:WaitNPCReady(arg1, arg2)
     local npcAlias = actorUtils.GetNpcAlias(arg1)
     local realAlias = self:GetRealAlias(npcAlias)
-    self.uActor:WaitEntityReadyCall({realAlias}, arg2)
+    self.uActor:WaitEntityReadyCall({realAlias}, arg2, true)
 end
 
 function QuestActorProxy:GetQuestNpcActor(arg1)

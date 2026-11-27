@@ -1,0 +1,35 @@
+require("Actor/ActorCommon")
+local NpcConfigCommon = require("Actor/Npc/Config/NpcConfigCommon")
+
+local generalPattern = NpcConfigCommon.GeneralPattern
+local dailyCondition = NpcConfigCommon.DailyCondition
+local questState = NpcConfigCommon.QuestState
+local actionPointType = NpcConfigCommon.ActionPointType
+local compareOperation = NpcConfigCommon.CompareOperation
+local focusToPlayerType = NpcConfigCommon.FocusToPlayerType
+local reactEnableType = NpcConfigCommon.ReactEnableType
+local reactEventType = NpcConfigCommon.ReactEventType
+local actorMoveType = NpcConfigCommon.ActorMoveType
+
+return {
+    Data = {
+        NpcId = "3676",
+        Alias = "Npc3676",
+        DailyScheduleData = {
+            {
+                bornConfigId = 723676000,
+                condition = {sceneId = 0, priority = 0},
+                actionPoints = {
+                    {
+                        dummypoint = {pos = {x = 9906.572, y = -321.3802, z = 4178.95}, rot = {x = 0, y = 8.963858, z = 0}},
+                        freestyle = 1240,
+                        lookAtType = focusToPlayerType.Default,
+                        reactOnCollide = reactEnableType.Default,
+                        reactOnBodyLang = reactEnableType.Default,
+                        action = generalPattern.Stand
+                    }
+                }
+            }
+        }
+    }
+}

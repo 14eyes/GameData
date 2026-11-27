@@ -1,0 +1,1445 @@
+[
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "isDynamicAbility": true,
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "target": "Team",
+          "modifierName": "DispatchBattle_TSkill_Manager_1_Team"
+        }
+      ],
+      "abilitySpecials": {
+        "EnergyMax": {
+          "$type": "FDECPOBJIBC",
+          "value": 6000.0
+        },
+        "EnergyTimeCD": {
+          "$type": "FDECPOBJIBC",
+          "value": 1.0
+        },
+        "EnergyTimeDelta": {
+          "$type": "FDECPOBJIBC",
+          "value": 140.0
+        },
+        "EnergyTriggerCD": {
+          "$type": "FDECPOBJIBC",
+          "value": 6.0
+        },
+        "EnergyTriggerDelta": {
+          "$type": "FDECPOBJIBC",
+          "value": 1500.0
+        }
+      },
+      "modifiers": {
+        "DispatchBattle_TSkill_Manager_1_Team": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "target": "Team",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "key": "GV_DispatchBattle_TSkillEnergy",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "target": "Team",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "key": "GV_DispatchBattle_BattleScore",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "LocalAvatarsMixin",
+              "modifierName": "DispatchBattle_TSkill_Manager_1_LocalAvatars"
+            },
+            {
+              "$type": "ServerUpdateGlobalValueMixin",
+              "minValue": 0,
+              "maxValue": 0,
+              "key": "GV_DispatchBattle_TSkillEnergy"
+            },
+            {
+              "$type": "ServerUpdateGlobalValueMixin",
+              "minValue": 0,
+              "maxValue": 0,
+              "key": "GV_DispatchBattle_BattleScore"
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueTarget": "Team",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                0.5,
+                1.5
+              ],
+              "globalValueKey": "SGV_Team_Buff_TSkill",
+              "modifierNameSteps": [
+                "UNIQUE_DispatchBattle_TSkill_Type_1_Appear"
+              ]
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueTarget": "Team",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                [
+                  "EnergyMax",
+                  0.5,
+                  "SUB"
+                ],
+                9999
+              ],
+              "globalValueKey": "GV_DispatchBattle_TSkillEnergy",
+              "modifierNameSteps": [
+                "TSkillReady"
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "DispatchBattle_TSkill_Manager_1_LocalAvatars": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueTarget": "Team",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                0.5,
+                1.5
+              ],
+              "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV1_Buff_isUnlocked",
+              "modifierNameSteps": [
+                "DispatchBattle_TSkill_Type_1_Trigger"
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "UNIQUE_DispatchBattle_TSkill_Type_1_Appear": {
+          "$type": "ConfigAbilityModifier",
+          "isUnique": true,
+          "onThinkInterval": [
+            {
+              "$type": "ApplyModifier",
+              "target": "Team",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "target": "Team",
+                  "value": "EnergyMax",
+                  "compareType": "LessAndEqual",
+                  "key": "GV_DispatchBattle_TSkillEnergy"
+                }
+              ],
+              "modifierName": "TSkillEnergyWatcher_ByTime"
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "ActivitySkillMixin",
+              "priority": "Auto",
+              "LDKCCEHPOME": 20227
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueTarget": "Team",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                -0.5,
+                [
+                  "EnergyMax",
+                  0.5,
+                  "SUB"
+                ]
+              ],
+              "globalValueKey": "GV_DispatchBattle_TSkillEnergy",
+              "modifierNameSteps": [
+                "HideAction_T"
+              ]
+            }
+          ],
+          "thinkInterval": "EnergyTimeCD",
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "DispatchBattle_TSkill_Type_1_Trigger": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "DoActionByElementReactionMixin",
+              "range": 40.0,
+              "entityTypes": [
+                "Monster"
+              ],
+              "actions": [
+                {
+                  "$type": "Predicated",
+                  "doOffStage": {
+                    "$type": "ConfigStateCameraParam",
+                    "value": true
+                  },
+                  "successActions": [
+                    {
+                      "$type": "ApplyModifier",
+                      "target": "Team",
+                      "doOffStage": {
+                        "$type": "ConfigStateCameraParam",
+                        "value": true
+                      },
+                      "modifierName": "TSkillEnergyWatcher_ByTrigger"
+                    },
+                    {
+                      "$type": "ApplyModifier",
+                      "target": "Team",
+                      "doOffStage": {
+                        "$type": "ConfigStateCameraParam",
+                        "value": true
+                      },
+                      "modifierName": "TSkillEnergy_TriggerCD"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "LILEOFHCOJG"
+                    },
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByHasModifier",
+                          "target": "Team",
+                          "modifierName": "TSkillEnergy_TriggerCD"
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "target": "Team",
+                          "value": "EnergyMax",
+                          "compareType": "MoreThanAndEqual",
+                          "key": "GV_DispatchBattle_TSkillEnergy"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "reactionTypes": [
+                "Overdose",
+                "OverdoseElectric",
+                "OverdoseGrass",
+                "Overgrow",
+                "Burning",
+                "MoonOvergrow",
+                "Explode",
+                "Shock",
+                "MoonShock",
+                "Superconductor",
+                "SwirlFire",
+                "SwirlWater",
+                "SwirlElectric",
+                "SwirlIce",
+                "Stream",
+                "Melt",
+                "Freeze",
+                "FrozenBroken",
+                "CrystallizeFire",
+                "CrystallizeWater",
+                "CrystallizeElectric",
+                "CrystallizeIce",
+                "MoonCrystallizeWater",
+                "StarSuperconductor",
+                "StarSwirlIce"
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "HideAction_T": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "SlotCharge"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "TSkillReady": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "target": "Team",
+              "funcName": "SLC_TSkillReady",
+              "param2": 0,
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": 0,
+              "param3": 0
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "TSkillEnergy_TriggerCD": {
+          "$type": "ConfigAbilityModifier",
+          "duration": "EnergyTriggerCD",
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "TSkillEnergyWatcher_ByTime": {
+          "$type": "ConfigAbilityModifier",
+          "duration": 0.1,
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "paramNum": 2,
+              "funcName": "SLC_TriggerEnergyWatcher",
+              "param2": 0,
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": "EnergyTimeDelta",
+              "param3": 0
+            }
+          ],
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "TSkillEnergyWatcher_ByTrigger": {
+          "$type": "ConfigAbilityModifier",
+          "duration": 0.1,
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "paramNum": 2,
+              "funcName": "SLC_TriggerEnergyWatcher",
+              "param2": 1,
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": "EnergyTriggerDelta",
+              "param3": 0
+            }
+          ],
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        }
+      },
+      "abilityName": "ActivityAbility_DispatchBattle_TSkill_Manager_1"
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "isDynamicAbility": true,
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "target": "Team",
+          "modifierName": "DispatchBattle_TSkill_Manager_2_Team"
+        }
+      ],
+      "abilitySpecials": {
+        "EnergyMax": {
+          "$type": "FDECPOBJIBC",
+          "value": 6000.0
+        },
+        "EnergyTimeCD": {
+          "$type": "FDECPOBJIBC",
+          "value": 1.0
+        },
+        "EnergyTimeDelta": {
+          "$type": "FDECPOBJIBC",
+          "value": 140.0
+        },
+        "EnergyTriggerCD": {
+          "$type": "FDECPOBJIBC",
+          "value": 6.0
+        },
+        "EnergyTriggerDelta": {
+          "$type": "FDECPOBJIBC",
+          "value": 1500.0
+        }
+      },
+      "modifiers": {
+        "DispatchBattle_TSkill_Manager_2_Team": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "target": "Team",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "key": "GV_DispatchBattle_TSkillEnergy",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "target": "Team",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "key": "GV_DispatchBattle_BattleScore",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "LocalAvatarsMixin",
+              "modifierName": "DispatchBattle_TSkill_Manager_2_LocalAvatars"
+            },
+            {
+              "$type": "ServerUpdateGlobalValueMixin",
+              "minValue": 0,
+              "maxValue": 0,
+              "key": "GV_DispatchBattle_TSkillEnergy"
+            },
+            {
+              "$type": "ServerUpdateGlobalValueMixin",
+              "minValue": 0,
+              "maxValue": 0,
+              "key": "GV_DispatchBattle_BattleScore"
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueTarget": "Team",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                0.5,
+                1.5
+              ],
+              "globalValueKey": "SGV_Team_Buff_TSkill",
+              "modifierNameSteps": [
+                "UNIQUE_DispatchBattle_TSkill_Type_2_Appear"
+              ]
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueTarget": "Team",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                [
+                  "EnergyMax",
+                  0.5,
+                  "SUB"
+                ],
+                9999
+              ],
+              "globalValueKey": "GV_DispatchBattle_TSkillEnergy",
+              "modifierNameSteps": [
+                "TSkillReady"
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "DispatchBattle_TSkill_Manager_2_LocalAvatars": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueTarget": "Team",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                0.5,
+                1.5
+              ],
+              "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV1_Buff_isUnlocked",
+              "modifierNameSteps": [
+                "DispatchBattle_TSkill_Type_2_Trigger"
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "UNIQUE_DispatchBattle_TSkill_Type_2_Appear": {
+          "$type": "ConfigAbilityModifier",
+          "isUnique": true,
+          "onThinkInterval": [
+            {
+              "$type": "ApplyModifier",
+              "target": "Team",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "target": "Team",
+                  "value": "EnergyMax",
+                  "compareType": "LessAndEqual",
+                  "key": "GV_DispatchBattle_TSkillEnergy"
+                }
+              ],
+              "modifierName": "TSkillEnergyWatcher_ByTime"
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "ActivitySkillMixin",
+              "priority": "Auto",
+              "LDKCCEHPOME": 20228
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueTarget": "Team",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                -0.5,
+                [
+                  "EnergyMax",
+                  0.5,
+                  "SUB"
+                ]
+              ],
+              "globalValueKey": "GV_DispatchBattle_TSkillEnergy",
+              "modifierNameSteps": [
+                "HideAction_T"
+              ]
+            }
+          ],
+          "thinkInterval": "EnergyTimeCD",
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "DispatchBattle_TSkill_Type_2_Trigger": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "DoActionByElementReactionMixin",
+              "range": 40.0,
+              "entityTypes": [
+                "Monster"
+              ],
+              "actions": [
+                {
+                  "$type": "Predicated",
+                  "doOffStage": {
+                    "$type": "ConfigStateCameraParam",
+                    "value": true
+                  },
+                  "successActions": [
+                    {
+                      "$type": "ApplyModifier",
+                      "target": "Team",
+                      "doOffStage": {
+                        "$type": "ConfigStateCameraParam",
+                        "value": true
+                      },
+                      "modifierName": "TSkillEnergyWatcher_ByTrigger"
+                    },
+                    {
+                      "$type": "ApplyModifier",
+                      "target": "Team",
+                      "doOffStage": {
+                        "$type": "ConfigStateCameraParam",
+                        "value": true
+                      },
+                      "modifierName": "TSkillEnergy_TriggerCD"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByHasModifier",
+                          "target": "Team",
+                          "modifierName": "TSkillEnergy_TriggerCD"
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "target": "Team",
+                          "value": "EnergyMax",
+                          "compareType": "MoreThanAndEqual",
+                          "key": "GV_DispatchBattle_TSkillEnergy"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "reactionTypes": [
+                "CrystallizeFire",
+                "CrystallizeWater",
+                "CrystallizeElectric",
+                "CrystallizeIce",
+                "MoonCrystallizeWater"
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "HideAction_T": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "SlotCharge"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "TSkillReady": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "target": "Team",
+              "funcName": "SLC_TSkillReady",
+              "param2": 0,
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": 0,
+              "param3": 0
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "TSkillEnergy_TriggerCD": {
+          "$type": "ConfigAbilityModifier",
+          "duration": "EnergyTriggerCD",
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "TSkillEnergyWatcher_ByTime": {
+          "$type": "ConfigAbilityModifier",
+          "duration": 0.1,
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "paramNum": 2,
+              "funcName": "SLC_TriggerEnergyWatcher",
+              "param2": 0,
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": "EnergyTimeDelta",
+              "param3": 0
+            }
+          ],
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "TSkillEnergyWatcher_ByTrigger": {
+          "$type": "ConfigAbilityModifier",
+          "duration": 0.1,
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "paramNum": 2,
+              "funcName": "SLC_TriggerEnergyWatcher",
+              "param2": 2,
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": "EnergyTriggerDelta",
+              "param3": 0
+            }
+          ],
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        }
+      },
+      "abilityName": "ActivityAbility_DispatchBattle_TSkill_Manager_2"
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "isDynamicAbility": true,
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "target": "Team",
+          "modifierName": "DispatchBattle_TSkill_Manager_3_Team"
+        }
+      ],
+      "abilitySpecials": {
+        "EnergyMax": {
+          "$type": "FDECPOBJIBC",
+          "value": 6000.0
+        },
+        "EnergyTimeCD": {
+          "$type": "FDECPOBJIBC",
+          "value": 1.0
+        },
+        "EnergyTimeDelta": {
+          "$type": "FDECPOBJIBC",
+          "value": 140.0
+        },
+        "EnergyTriggerCD": {
+          "$type": "FDECPOBJIBC",
+          "value": 6.0
+        },
+        "EnergyTriggerDelta": {
+          "$type": "FDECPOBJIBC",
+          "value": 1500.0
+        }
+      },
+      "modifiers": {
+        "DispatchBattle_TSkill_Manager_3_Team": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "target": "Team",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "key": "GV_DispatchBattle_TSkillEnergy",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "target": "Team",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "key": "GV_DispatchBattle_BattleScore",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "LocalAvatarsMixin",
+              "modifierName": "DispatchBattle_TSkill_Manager_3_LocalAvatars"
+            },
+            {
+              "$type": "ServerUpdateGlobalValueMixin",
+              "minValue": 0,
+              "maxValue": 0,
+              "key": "GV_DispatchBattle_TSkillEnergy"
+            },
+            {
+              "$type": "ServerUpdateGlobalValueMixin",
+              "minValue": 0,
+              "maxValue": 0,
+              "key": "GV_DispatchBattle_BattleScore"
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueTarget": "Team",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                0.5,
+                1.5
+              ],
+              "globalValueKey": "SGV_Team_Buff_TSkill",
+              "modifierNameSteps": [
+                "UNIQUE_DispatchBattle_TSkill_Type_3_Appear"
+              ]
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueTarget": "Team",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                [
+                  "EnergyMax",
+                  0.5,
+                  "SUB"
+                ],
+                9999
+              ],
+              "globalValueKey": "GV_DispatchBattle_TSkillEnergy",
+              "modifierNameSteps": [
+                "TSkillReady"
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "DispatchBattle_TSkill_Manager_3_LocalAvatars": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueTarget": "Team",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                0.5,
+                1.5
+              ],
+              "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV1_Buff_isUnlocked",
+              "modifierNameSteps": [
+                "DispatchBattle_TSkill_Type_3_Trigger"
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "UNIQUE_DispatchBattle_TSkill_Type_3_Appear": {
+          "$type": "ConfigAbilityModifier",
+          "isUnique": true,
+          "onThinkInterval": [
+            {
+              "$type": "ApplyModifier",
+              "target": "Team",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "target": "Team",
+                  "value": "EnergyMax",
+                  "compareType": "LessAndEqual",
+                  "key": "GV_DispatchBattle_TSkillEnergy"
+                }
+              ],
+              "modifierName": "TSkillEnergyWatcher_ByTime"
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "ActivitySkillMixin",
+              "priority": "Auto",
+              "LDKCCEHPOME": 20229
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueTarget": "Team",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                -0.5,
+                [
+                  "EnergyMax",
+                  0.5,
+                  "SUB"
+                ]
+              ],
+              "globalValueKey": "GV_DispatchBattle_TSkillEnergy",
+              "modifierNameSteps": [
+                "HideAction_T"
+              ]
+            }
+          ],
+          "thinkInterval": "EnergyTimeCD",
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "DispatchBattle_TSkill_Type_3_Trigger": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "DoActionByElementReactionMixin",
+              "range": 40.0,
+              "entityTypes": [
+                "Monster"
+              ],
+              "actions": [
+                {
+                  "$type": "Predicated",
+                  "doOffStage": {
+                    "$type": "ConfigStateCameraParam",
+                    "value": true
+                  },
+                  "successActions": [
+                    {
+                      "$type": "ApplyModifier",
+                      "target": "Team",
+                      "doOffStage": {
+                        "$type": "ConfigStateCameraParam",
+                        "value": true
+                      },
+                      "modifierName": "TSkillEnergyWatcher_ByTrigger"
+                    },
+                    {
+                      "$type": "ApplyModifier",
+                      "target": "Team",
+                      "doOffStage": {
+                        "$type": "ConfigStateCameraParam",
+                        "value": true
+                      },
+                      "modifierName": "TSkillEnergy_TriggerCD"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByHasModifier",
+                          "target": "Team",
+                          "modifierName": "TSkillEnergy_TriggerCD"
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "target": "Team",
+                          "value": "EnergyMax",
+                          "compareType": "MoreThanAndEqual",
+                          "key": "GV_DispatchBattle_TSkillEnergy"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "reactionTypes": [
+                "Overgrow",
+                "MoonOvergrow",
+                "Overdose",
+                "OverdoseElectric",
+                "OverdoseGrass"
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "HideAction_T": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "SlotCharge"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "TSkillReady": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "target": "Team",
+              "funcName": "SLC_TSkillReady",
+              "param2": 0,
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": 0,
+              "param3": 0
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "TSkillEnergy_TriggerCD": {
+          "$type": "ConfigAbilityModifier",
+          "duration": "EnergyTriggerCD",
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "TSkillEnergyWatcher_ByTime": {
+          "$type": "ConfigAbilityModifier",
+          "duration": 0.1,
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "paramNum": 2,
+              "funcName": "SLC_TriggerEnergyWatcher",
+              "param2": 0,
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": "EnergyTimeDelta",
+              "param3": 0
+            }
+          ],
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "TSkillEnergyWatcher_ByTrigger": {
+          "$type": "ConfigAbilityModifier",
+          "duration": 0.1,
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "paramNum": 2,
+              "funcName": "SLC_TriggerEnergyWatcher",
+              "param2": 3,
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": "EnergyTriggerDelta",
+              "param3": 0
+            }
+          ],
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        }
+      },
+      "abilityName": "ActivityAbility_DispatchBattle_TSkill_Manager_3"
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "isDynamicAbility": true,
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "target": "Team",
+          "modifierName": "DispatchBattle_TSkill_Manager_4_Team"
+        }
+      ],
+      "abilitySpecials": {
+        "EnergyMax": {
+          "$type": "FDECPOBJIBC",
+          "value": 6000.0
+        },
+        "EnergyTimeCD": {
+          "$type": "FDECPOBJIBC",
+          "value": 1.0
+        },
+        "EnergyTimeDelta": {
+          "$type": "FDECPOBJIBC",
+          "value": 140.0
+        },
+        "EnergyTriggerCD": {
+          "$type": "FDECPOBJIBC",
+          "value": 6.0
+        },
+        "EnergyTriggerDelta": {
+          "$type": "FDECPOBJIBC",
+          "value": 1500.0
+        }
+      },
+      "modifiers": {
+        "DispatchBattle_TSkill_Manager_4_Team": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "target": "Team",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "key": "GV_DispatchBattle_TSkillEnergy",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "target": "Team",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "key": "GV_DispatchBattle_BattleScore",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "CurLocalAvatarMixinV2",
+              "modifierName": "DispatchBattle_TSkill_Manager_4_Avatar"
+            },
+            {
+              "$type": "ServerUpdateGlobalValueMixin",
+              "minValue": 0,
+              "maxValue": 0,
+              "key": "GV_DispatchBattle_TSkillEnergy"
+            },
+            {
+              "$type": "ServerUpdateGlobalValueMixin",
+              "minValue": 0,
+              "maxValue": 0,
+              "key": "GV_DispatchBattle_BattleScore"
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueTarget": "Team",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                0.5,
+                1.5
+              ],
+              "globalValueKey": "SGV_Team_Buff_TSkill",
+              "modifierNameSteps": [
+                "UNIQUE_DispatchBattle_TSkill_Type_4_Appear"
+              ]
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueTarget": "Team",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                [
+                  "EnergyMax",
+                  0.5,
+                  "SUB"
+                ],
+                9999
+              ],
+              "globalValueKey": "GV_DispatchBattle_TSkillEnergy",
+              "modifierNameSteps": [
+                "TSkillReady"
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "DispatchBattle_TSkill_Manager_4_Avatar": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "minValue": 0,
+              "key": "GV_TSkillEnergy_NyxCostAccum",
+              "value": 0,
+              "maxValue": 0
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueTarget": "Team",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                0.5,
+                1.5
+              ],
+              "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV1_Buff_isUnlocked",
+              "modifierNameSteps": [
+                "DispatchBattle_TSkill_Type_4_Trigger"
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "UNIQUE_DispatchBattle_TSkill_Type_4_Appear": {
+          "$type": "ConfigAbilityModifier",
+          "isUnique": true,
+          "onThinkInterval": [
+            {
+              "$type": "ApplyModifier",
+              "target": "Team",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "target": "Team",
+                  "value": "EnergyMax",
+                  "compareType": "LessAndEqual",
+                  "key": "GV_DispatchBattle_TSkillEnergy"
+                }
+              ],
+              "modifierName": "TSkillEnergyWatcher_ByTime"
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "ActivitySkillMixin",
+              "priority": "Auto",
+              "LDKCCEHPOME": 20230
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueTarget": "Team",
+              "EECIIMBIDGB": true,
+              "valueSteps": [
+                -0.5,
+                [
+                  "EnergyMax",
+                  0.5,
+                  "SUB"
+                ]
+              ],
+              "globalValueKey": "GV_DispatchBattle_TSkillEnergy",
+              "modifierNameSteps": [
+                "HideAction_T"
+              ]
+            }
+          ],
+          "thinkInterval": "EnergyTimeCD",
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "DispatchBattle_TSkill_Type_4_Trigger": {
+          "$type": "ConfigAbilityModifier",
+          "modifierMixins": [
+            {
+              "$type": "NyxValueMonitorMixin",
+              "MDEFEIJKFEI": true,
+              "ratio": 1,
+              "maxValue": 999,
+              "FJHNGIJHGJN": 1,
+              "minValue": 0,
+              "HKPMICLINHA": "GV_TSkillEnergy_NyxCostAccum",
+              "type": "Reduce",
+              "target": "CurLocalAvatar"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "modifierNameSteps": [
+                "TSkillEnergyWatcher_ByNyxCost_Handler"
+              ],
+              "valueSteps": [
+                0.9,
+                1000
+              ],
+              "defaultGlobalValueOnCreate": 0,
+              "EECIIMBIDGB": true,
+              "globalValueKey": "GV_TSkillEnergy_NyxCostAccum"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "TSkillEnergyWatcher_ByNyxCost_Handler": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "Predicated",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "successActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "target": "Team",
+                  "doOffStage": {
+                    "$type": "ConfigStateCameraParam",
+                    "value": true
+                  },
+                  "modifierName": "TSkillEnergyWatcher_ByTrigger"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "target": "Team",
+                  "doOffStage": {
+                    "$type": "ConfigStateCameraParam",
+                    "value": true
+                  },
+                  "modifierName": "TSkillEnergy_TriggerCD"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "target": "Team",
+                      "modifierName": "TSkillEnergy_TriggerCD"
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "target": "Team",
+                      "value": "EnergyMax",
+                      "compareType": "MoreThanAndEqual",
+                      "key": "GV_DispatchBattle_TSkillEnergy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "HideAction_T": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "target": "CurTeamAvatars",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "minValue": 0,
+              "key": "GV_TSkillEnergy_NyxCostAccum",
+              "value": 0,
+              "maxValue": 0
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "SlotCharge"
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "TSkillReady": {
+          "$type": "ConfigAbilityModifier",
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "target": "Team",
+              "funcName": "SLC_TSkillReady",
+              "param2": 0,
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": 0,
+              "param3": 0
+            }
+          ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "TSkillEnergy_TriggerCD": {
+          "$type": "ConfigAbilityModifier",
+          "duration": "EnergyTriggerCD",
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "target": "CurLocalAvatar",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "minValue": 0,
+              "key": "GV_TSkillEnergy_NyxCostAccum",
+              "value": 0,
+              "maxValue": 0
+            }
+          ],
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "TSkillEnergyWatcher_ByTime": {
+          "$type": "ConfigAbilityModifier",
+          "duration": 0.1,
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "paramNum": 2,
+              "funcName": "SLC_TriggerEnergyWatcher",
+              "param2": 0,
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": "EnergyTimeDelta",
+              "param3": 0
+            }
+          ],
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "TSkillEnergyWatcher_ByTrigger": {
+          "$type": "ConfigAbilityModifier",
+          "duration": 0.1,
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "paramNum": 2,
+              "funcName": "SLC_TriggerEnergyWatcher",
+              "param2": 4,
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": "EnergyTriggerDelta",
+              "param3": 0
+            }
+          ],
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        }
+      },
+      "abilityName": "ActivityAbility_DispatchBattle_TSkill_Manager_4"
+    }
+  }
+]

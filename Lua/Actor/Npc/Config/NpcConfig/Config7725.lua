@@ -66,7 +66,7 @@ return {
                 actionPoints = {
                     {
                         dummypoint = {pos = {x = 9343.605, y = 229.8091, z = 7528.547}, rot = {x = 0, y = 71.31305, z = 0}},
-                        freestyle = 4280,
+                        freestyle = 1190,
                         lookAtType = focusToPlayerType.Always,
                         reactOnCollide = reactEnableType.Ignore,
                         reactOnBodyLang = reactEnableType.Ignore,

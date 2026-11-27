@@ -2,14 +2,60 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "BasicSettings"
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "_UDUGAN_SHADOW_MARK",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": 1
+        },
+        {
+          "$type": "SetPoseBool",
+          "boolID": "IsShadow",
+          "value": true
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "SpecialScanInteract_OtherEntity",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": 1
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "_SHADOW_ENABLE_ATTACK",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": 1
+        },
+        {
+          "$type": "CopyGlobalPos",
+          "dstKey": "_CENTER_POS",
+          "dstTarget": "Self",
+          "srcTarget": "OriginOwner",
+          "srcKey": "_CENTER_POS"
+        },
+        {
+          "$type": "SetSkillAnchor",
+          "born": {
+            "$type": "ConfigBornByGlobalValue",
+            "positionKey": "_CENTER_POS"
+          }
+        }
+      ],
       "modifiers": {
         "BasicSettings": {
           "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "AttachAbilityStateResistance",
-              "born": {
-                "$type": "PPLILBLAJHB",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
                 "value": true
               },
               "resistanceBuffDebuffs": [
@@ -23,7 +69,7 @@
             "Actor_EndureDelta": 0.01
           },
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Shadow_Attacked_Ready": {
           "$type": "ConfigAbilityModifier",
@@ -39,19 +85,19 @@
             },
             {
               "$type": "SetGlobalValue",
-              "key": "CAN_CAUSE_UDUGAN_HIT",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 0
+              "key": "CAN_CAUSE_UDUGAN_HIT",
+              "value": 0,
+              "maxValue": 0
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Shadow_Attacked_Timer": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "ClearState": {
           "$type": "ConfigAbilityModifier",
@@ -69,7 +115,7 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         }
       },
       "onAbilityStart": [
@@ -91,6 +137,7 @@
           "abilityName": "Monster_Tribalwarrior_Udugan_EnterDeadTimeDelay"
         }
       ],
+      "abilityName": "Monster_Tribalwarrior_Udugan_SummonedShadow",
       "abilityMixins": [
         {
           "$type": "AttachModifierToSelfGlobalValueMixin",
@@ -103,8 +150,8 @@
             0.5,
             1.5
           ],
-          "globalValueKey": "SHADOW_PREPARE_TO_ATTACK",
-          "defaultGlobalValueOnCreate": 1
+          "defaultGlobalValueOnCreate": 1,
+          "globalValueKey": "SHADOW_PREPARE_TO_ATTACK"
         },
         {
           "$type": "DoActionByAnimatorStateIDMixin",
@@ -113,7 +160,7 @@
               "$type": "TriggerAbility",
               "target": "OriginOwner",
               "abilityName": "Monster_Tribalwarrior_Udugan_ResetAttackTimer",
-              "ADPHDOOEDEI": true
+              "EOKODFAINMB": true
             }
           ],
           "stateIDs": [
@@ -132,19 +179,37 @@
           "enterActions": [
             {
               "$type": "SetGlobalValue",
-              "key": "SHADOW_PREPARE_TO_ATTACK",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 0
+              "key": "SHADOW_PREPARE_TO_ATTACK",
+              "value": 0,
+              "maxValue": 0
             },
             {
               "$type": "DoDiffActionToTargets",
-              "IPGCOPKAFFH": {
+              "KHNBKLMBLPM": [
+                {
+                  "$type": "SetAnimatorBool",
+                  "boolID": "BlinkAfterAttack"
+                },
+                {
+                  "$type": "SetPoseBool",
+                  "boolID": "ShadowEnding",
+                  "value": true
+                },
+                {
+                  "$type": "SetGlobalValue",
+                  "minValue": 0,
+                  "key": "CAN_CAUSE_UDUGAN_HIT",
+                  "value": 1,
+                  "maxValue": 0
+                }
+              ],
+              "HJFBHKMNPJP": {
                 "$type": "SelectTargetsByShape",
                 "sortType": "Random",
-                "sizeRatio": 1,
+                "shapeName": "CircleR70H15C",
                 "campTargetType": "Alliance",
-                "shapeName": "CircleR70H15C"
+                "sizeRatio": 1
               },
               "targetPredicates": [
                 {
@@ -158,24 +223,6 @@
                   "target": "Other",
                   "value": 1,
                   "key": "SHADOW_PREPARE_TO_ATTACK"
-                }
-              ],
-              "LAPMNDNLBLI": [
-                {
-                  "$type": "SetAnimatorBool",
-                  "boolID": "BlinkAfterAttack"
-                },
-                {
-                  "$type": "SetPoseBool",
-                  "value": true,
-                  "boolID": "ShadowEnding"
-                },
-                {
-                  "$type": "SetGlobalValue",
-                  "key": "CAN_CAUSE_UDUGAN_HIT",
-                  "minValue": 0,
-                  "maxValue": 0,
-                  "value": 1
                 }
               ]
             }
@@ -192,9 +239,9 @@
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
                 "sortType": "Random",
-                "sizeRatio": 1,
+                "shapeName": "CircleR70H15C",
                 "campTargetType": "AllianceIncludeSelf",
-                "shapeName": "CircleR70H15C"
+                "sizeRatio": 1
               },
               "predicates": [
                 {
@@ -230,53 +277,6 @@
           ],
           "modifierName": "ClearState"
         }
-      ],
-      "abilityName": "Monster_Tribalwarrior_Udugan_SummonedShadow",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "BasicSettings"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "minValue": 0,
-          "key": "_UDUGAN_SHADOW_MARK",
-          "maxValue": 0,
-          "value": 1
-        },
-        {
-          "$type": "SetPoseBool",
-          "value": true,
-          "boolID": "IsShadow"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "minValue": 0,
-          "key": "SpecialScanInteract_OtherEntity",
-          "maxValue": 0,
-          "value": 1
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "minValue": 0,
-          "key": "_SHADOW_ENABLE_ATTACK",
-          "maxValue": 0,
-          "value": 1
-        },
-        {
-          "$type": "CopyGlobalPos",
-          "dstKey": "_CENTER_POS",
-          "srcKey": "_CENTER_POS",
-          "srcTarget": "OriginOwner",
-          "dstTarget": "Self"
-        },
-        {
-          "$type": "SetSkillAnchor",
-          "born": {
-            "$type": "ConfigBornByGlobalValue",
-            "positionKey": "_CENTER_POS"
-          }
-        }
       ]
     }
   },
@@ -292,10 +292,10 @@
         },
         {
           "$type": "SetGlobalValue",
-          "key": "SHADOW_PREPARE_TO_ATTACK",
           "minValue": 0,
-          "maxValue": 0,
-          "value": 1
+          "key": "SHADOW_PREPARE_TO_ATTACK",
+          "value": 1,
+          "maxValue": 0
         }
       ],
       "abilityName": "Monster_Tribalwarrior_Udugan_SummonedShadow_ResetAttackCD"
@@ -323,10 +323,10 @@
       "onAbilityStart": [
         {
           "$type": "SetGlobalValue",
-          "key": "SHADOW_DEAD_TIME_CONTROL",
           "minValue": 0,
-          "maxValue": 0,
-          "value": 1
+          "key": "SHADOW_DEAD_TIME_CONTROL",
+          "value": 1,
+          "maxValue": 0
         }
       ],
       "abilityName": "Monster_Tribalwarrior_Udugan_EnterDeadTimeDelay"
@@ -335,6 +335,22 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "FrozenElementShield"
+        }
+      ],
+      "abilitySpecials": {
+        "element_shield_durability": {
+          "$type": "FDECPOBJIBC",
+          "value": 200.0
+        },
+        "be_scanned_decrease": {
+          "$type": "FDECPOBJIBC",
+          "value": -50.0
+        }
+      },
       "modifiers": {
         "FrozenElementShield": {
           "$type": "ConfigAbilityModifier",
@@ -351,21 +367,21 @@
               "successActions": [
                 {
                   "$type": "SetGlobalPos",
-                  "key": "BROKEN_SHADOW_POS",
                   "born": {
                     "$type": "ConfigBornBySelf",
                     "useRotation": true
-                  }
+                  },
+                  "key": "BROKEN_SHADOW_POS"
                 },
                 {
                   "$type": "SetGlobalPos",
                   "target": "SelfAttackTarget",
-                  "LINAHBPILJD": false,
-                  "key": "FACE_DIRECTION",
                   "born": {
                     "$type": "ConfigBornByTarget",
                     "useRotation": true
-                  }
+                  },
+                  "key": "FACE_DIRECTION",
+                  "KCPIGJLELMH": false
                 },
                 {
                   "$type": "ApplyModifier",
@@ -382,14 +398,14 @@
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_Disappear",
+              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "RootNode"
               },
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_Disappear"
             },
             {
               "$type": "KillSelf",
@@ -399,29 +415,29 @@
           "onAdded": [
             {
               "$type": "SetGlobalValue",
-              "key": "_HAS_REMOVE_ACTIONS",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 1
+              "key": "_HAS_REMOVE_ACTIONS",
+              "value": 1,
+              "maxValue": 0
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "ElementShieldMixin",
+              "shieldHPRatio": 1,
+              "damageRatio": 0,
+              "elementType": "Frozen",
+              "useMutiPlayerFixData": true,
+              "shieldAngle": 360
             }
           ],
           "properties": {
             "Actor_EndureDelta": 0.0001
           },
+          "elementType": "Frozen",
           "stacking": "Unique",
           "elementDurability": "element_shield_durability",
-          "modifierMixins": [
-            {
-              "$type": "ElementShieldMixin",
-              "shieldHPRatio": 1,
-              "shieldAngle": 360,
-              "useMutiPlayerFixData": true,
-              "elementType": "Frozen",
-              "damageRatio": 0
-            }
-          ],
-          "elementType": "Frozen",
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "OnShadowBeKilled": {
           "$type": "ConfigAbilityModifier",
@@ -429,10 +445,10 @@
           "onAdded": [
             {
               "$type": "AddGlobalValue",
-              "key": "_ACHIEVEMENT_SHADOW_TOTAL_KILLED",
-              "maxValue": 0,
+              "value": 1,
               "minValue": 0,
-              "value": 1
+              "maxValue": 0,
+              "key": "_ACHIEVEMENT_SHADOW_TOTAL_KILLED"
             },
             {
               "$type": "DoWatcherSystemAction",
@@ -444,15 +460,15 @@
                   "key": "_ACHIEVEMENT_SHADOW_TOTAL_KILLED"
                 }
               ],
-              "inThreatListOnly": true,
-              "watcherId": 82277
+              "watcherId": 82277,
+              "inThreatListOnly": true
             },
             {
               "$type": "AddGlobalValue",
-              "key": "_SHADOW_ALIVE_COUNTS",
-              "maxValue": 0,
+              "value": -1,
               "minValue": 0,
-              "value": -1
+              "maxValue": 0,
+              "key": "_SHADOW_ALIVE_COUNTS"
             },
             {
               "$type": "Predicated",
@@ -460,16 +476,16 @@
                 {
                   "$type": "CopyGlobalPos",
                   "dstKey": "BROKEN_SHADOW_POS",
-                  "srcKey": "BROKEN_SHADOW_POS",
+                  "dstTarget": "Self",
                   "srcTarget": "Applier",
-                  "dstTarget": "Self"
+                  "srcKey": "BROKEN_SHADOW_POS"
                 },
                 {
                   "$type": "CopyGlobalPos",
                   "dstKey": "FACE_DIRECTION",
-                  "srcKey": "FACE_DIRECTION",
+                  "dstTarget": "Self",
                   "srcTarget": "Applier",
-                  "dstTarget": "Self"
+                  "srcKey": "FACE_DIRECTION"
                 },
                 {
                   "$type": "DoBlinkByGlobalPos",
@@ -484,10 +500,10 @@
                 },
                 {
                   "$type": "SetGlobalValue",
-                  "key": "UDUGAN_STATE",
                   "minValue": 0,
-                  "maxValue": 0,
-                  "value": 1
+                  "key": "UDUGAN_STATE",
+                  "value": 1,
+                  "maxValue": 0
                 },
                 {
                   "$type": "SetAnimatorTrigger",
@@ -495,22 +511,30 @@
                 },
                 {
                   "$type": "FireEffect",
-                  "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_Blink",
+                  "effectTempleteID": -1,
                   "scale": 1,
-                  "effectTempleteID": -1
+                  "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_Blink"
                 },
                 {
                   "$type": "SetGlobalValue",
-                  "key": "_ONE_FRAME_PROTECTION",
                   "minValue": 0,
-                  "maxValue": 0,
-                  "value": 1
+                  "key": "_ONE_FRAME_PROTECTION",
+                  "value": 1,
+                  "maxValue": 0
                 },
                 {
                   "$type": "ServerMonsterLog",
                   "paramList": [
                     2
                   ]
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "value": 0,
+                  "compareType": "LessAndEqual",
+                  "key": "_SHADOW_ALIVE_COUNTS"
                 }
               ],
               "failActions": [
@@ -520,16 +544,16 @@
                     {
                       "$type": "CopyGlobalPos",
                       "dstKey": "BROKEN_SHADOW_POS",
-                      "srcKey": "BROKEN_SHADOW_POS",
+                      "dstTarget": "Self",
                       "srcTarget": "Applier",
-                      "dstTarget": "Self"
+                      "srcKey": "BROKEN_SHADOW_POS"
                     },
                     {
                       "$type": "CopyGlobalPos",
                       "dstKey": "FACE_DIRECTION",
-                      "srcKey": "FACE_DIRECTION",
+                      "dstTarget": "Self",
                       "srcTarget": "Applier",
-                      "dstTarget": "Self"
+                      "srcKey": "FACE_DIRECTION"
                     },
                     {
                       "$type": "DoBlinkByGlobalPos",
@@ -544,10 +568,10 @@
                     },
                     {
                       "$type": "SetGlobalValue",
-                      "key": "UDUGAN_STATE",
                       "minValue": 0,
-                      "maxValue": 0,
-                      "value": 3
+                      "key": "UDUGAN_STATE",
+                      "value": 3,
+                      "maxValue": 0
                     },
                     {
                       "$type": "SetAnimatorTrigger",
@@ -555,16 +579,16 @@
                     },
                     {
                       "$type": "FireEffect",
-                      "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_Blink",
+                      "effectTempleteID": -1,
                       "scale": 1,
-                      "effectTempleteID": -1
+                      "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_Blink"
                     },
                     {
                       "$type": "SetGlobalValue",
-                      "key": "_ATTACK_RESET_TIMER",
                       "minValue": 0,
-                      "maxValue": 0,
-                      "value": 0
+                      "key": "_ATTACK_RESET_TIMER",
+                      "value": 0,
+                      "maxValue": 0
                     }
                   ],
                   "targetPredicates": [
@@ -576,20 +600,12 @@
                     }
                   ]
                 }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "compareType": "LessAndEqual",
-                  "key": "_SHADOW_ALIVE_COUNTS"
-                }
               ]
             }
           ],
           "stacking": "Multiple",
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Shadow_KillSelf": {
           "$type": "ConfigAbilityModifier",
@@ -600,31 +616,39 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "Shadow_InDeadTime": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 13.5,
+          "onThinkInterval": [
+            {
+              "$type": "SetGlobalValue",
+              "minValue": 0,
+              "key": "SHADOW_DEAD_TIME_CONTROL",
+              "value": 0,
+              "maxValue": 0
+            }
+          ],
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
-              "key": "_SHADOW_ENABLE_ATTACK",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 1
+              "key": "_SHADOW_ENABLE_ATTACK",
+              "value": 1,
+              "maxValue": 0
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_DeadTime_As",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_DeadTime_As"
             },
             {
               "$type": "SetGlobalValue",
-              "key": "SpecialScanInteract_OtherEntity",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 1
+              "key": "SpecialScanInteract_OtherEntity",
+              "value": 1,
+              "maxValue": 0
             },
             {
               "$type": "SetAnimatorBool",
@@ -634,55 +658,47 @@
           "onAdded": [
             {
               "$type": "SetGlobalValue",
-              "key": "_SHADOW_ENABLE_ATTACK",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 0
+              "key": "_SHADOW_ENABLE_ATTACK",
+              "value": 0,
+              "maxValue": 0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "SpecialScanInteract_OtherEntity",
               "minValue": 0,
-              "maxValue": 0,
-              "value": 0
+              "key": "SpecialScanInteract_OtherEntity",
+              "value": 0,
+              "maxValue": 0
             },
             {
               "$type": "AddElementDurability",
               "value": "be_scanned_decrease",
-              "useLimitRange": true,
-              "minValue": 0,
               "useMutiPlayerFixData": true,
               "maxValue": "element_shield_durability",
+              "minValue": 0,
+              "useLimitRange": true,
               "modifierName": "FrozenElementShield"
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_DeadTime",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_DeadTime"
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
-              "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_DeadTime_AimPoint",
-              "effectTempleteID": -1
+              "effectTempleteID": -1,
+              "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_DeadTime_AimPoint"
             }
           ],
           "properties": {
             "Entity_MassRatio": 10000
           },
-          "elementDurability": 100,
+          "thinkInterval": 13.5,
           "state": "ElementDeadTime",
-          "onThinkInterval": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "SHADOW_DEAD_TIME_CONTROL",
-              "minValue": 0,
-              "maxValue": 0,
-              "value": 0
-            }
-          ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         }
       },
       "onAbilityStart": [
@@ -691,17 +707,18 @@
           "target": "Caster"
         }
       ],
+      "abilityName": "Monster_Tribalwarrior_Udugan_IceShield",
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "modifierNameSteps": [
-            "Shadow_KillSelf"
-          ],
           "globalValueTarget": "Owner",
-          "globalValueKey": "_SHADOW_ALIVE_COUNTS",
           "valueSteps": [
             -0.5,
             0.5
+          ],
+          "globalValueKey": "_SHADOW_ALIVE_COUNTS",
+          "modifierNameSteps": [
+            "Shadow_KillSelf"
           ]
         },
         {
@@ -713,149 +730,148 @@
             0.5,
             1.5
           ],
-          "globalValueKey": "SHADOW_DEAD_TIME_CONTROL",
-          "defaultGlobalValueOnCreate": 0
+          "defaultGlobalValueOnCreate": 0,
+          "globalValueKey": "SHADOW_DEAD_TIME_CONTROL"
         }
-      ],
-      "abilityName": "Monster_Tribalwarrior_Udugan_IceShield",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "FrozenElementShield"
-        }
-      ],
-      "abilitySpecials": {
-        "element_shield_durability": {
-          "$type": "GNPGOLDCAGO",
-          "value": 200.0
-        },
-        "be_scanned_decrease": {
-          "$type": "GNPGOLDCAGO",
-          "value": -50.0
-        }
-      }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "key": "_SHADOW_ALIVE_COUNTS",
+          "value": 0,
+          "maxValue": 0
+        }
+      ],
+      "abilitySpecials": {
+        "distance": {
+          "$type": "FDECPOBJIBC",
+          "value": 7.5
+        }
+      },
       "onAbilityStart": [
         {
           "$type": "SetGlobalPos",
-          "key": "_SELF_POS",
           "born": {
             "$type": "ConfigBornBySelf",
             "useRotation": true
-          }
+          },
+          "key": "_SELF_POS"
         },
         {
           "$type": "SetGlobalValue",
-          "key": "_ONE_FRAME_PROTECTION",
           "minValue": 0,
-          "maxValue": 0,
-          "value": 0
+          "key": "_ONE_FRAME_PROTECTION",
+          "value": 0,
+          "maxValue": 0
         },
         {
           "$type": "CreateGadget",
-          "FGNHCAEHEJK": true,
+          "ADADIMJGCNE": true,
           "born": {
             "$type": "ConfigBornBySelf",
-            "useRotation": true,
             "offset": {
               "$type": "DynamicFloatVector",
-              "x": "distance",
-              "z": "distance"
+              "z": "distance",
+              "x": "distance"
             },
             "direction": {
-              "$type": "AHMJKPBKKHA",
+              "$type": "ICECMPNJJOJ",
               "useCorrectDir": true,
               "positionKey": "_SELF_POS"
-            }
+            },
+            "useRotation": true
           },
           "gadgetID": 42552103
         },
         {
           "$type": "CreateGadget",
-          "FGNHCAEHEJK": true,
+          "ADADIMJGCNE": true,
           "born": {
             "$type": "ConfigBornBySelf",
-            "useRotation": true,
             "offset": {
               "$type": "DynamicFloatVector",
+              "z": "distance",
               "x": [
-                0,
-                "distance",
-                "SUB"
-              ],
-              "z": "distance"
-            },
-            "direction": {
-              "$type": "AHMJKPBKKHA",
-              "useCorrectDir": true,
-              "positionKey": "_SELF_POS"
-            }
-          },
-          "gadgetID": 42552103
-        },
-        {
-          "$type": "CreateGadget",
-          "FGNHCAEHEJK": true,
-          "born": {
-            "$type": "ConfigBornBySelf",
-            "useRotation": true,
-            "offset": {
-              "$type": "DynamicFloatVector",
-              "x": "distance",
-              "z": [
                 0,
                 "distance",
                 "SUB"
               ]
             },
             "direction": {
-              "$type": "AHMJKPBKKHA",
+              "$type": "ICECMPNJJOJ",
               "useCorrectDir": true,
               "positionKey": "_SELF_POS"
-            }
+            },
+            "useRotation": true
           },
           "gadgetID": 42552103
         },
         {
           "$type": "CreateGadget",
-          "FGNHCAEHEJK": true,
+          "ADADIMJGCNE": true,
           "born": {
             "$type": "ConfigBornBySelf",
-            "useRotation": true,
             "offset": {
               "$type": "DynamicFloatVector",
-              "x": [
+              "z": [
                 0,
                 "distance",
                 "SUB"
               ],
+              "x": "distance"
+            },
+            "direction": {
+              "$type": "ICECMPNJJOJ",
+              "useCorrectDir": true,
+              "positionKey": "_SELF_POS"
+            },
+            "useRotation": true
+          },
+          "gadgetID": 42552103
+        },
+        {
+          "$type": "CreateGadget",
+          "ADADIMJGCNE": true,
+          "born": {
+            "$type": "ConfigBornBySelf",
+            "offset": {
+              "$type": "DynamicFloatVector",
               "z": [
+                0,
+                "distance",
+                "SUB"
+              ],
+              "x": [
                 0,
                 "distance",
                 "SUB"
               ]
             },
             "direction": {
-              "$type": "AHMJKPBKKHA",
+              "$type": "ICECMPNJJOJ",
               "useCorrectDir": true,
               "positionKey": "_SELF_POS"
-            }
+            },
+            "useRotation": true
           },
           "gadgetID": 42552103
         }
       ],
+      "abilityName": "Monster_Tribalwarrior_Udugan_SummonCircle_Create",
       "abilityMixins": [
         {
           "$type": "SteerAttackTraceToPosMixin",
-          "angularSpeed": 900.0,
-          "AAPNADMFCNO": true,
+          "LEGDILBDLCB": true,
           "steerStateIDs": [
             "Ultimate_BackToCenter"
           ],
+          "angularSpeed": 900.0,
           "globalPosKey": "_CENTER_POS"
         },
         {
@@ -864,119 +880,103 @@
             {
               "$type": "FixedMonsterRushMove",
               "maxRange": -1.0,
+              "timeRange": 1.2,
               "animatorStateIDs": [
                 "Ultimate_BackToCenter"
               ],
+              "HLIBOLIMBNI": 0.4000000059604645,
+              "checkAnimatorStateOnExitOnly": true,
               "toPos": {
                 "$type": "ConfigBornByGlobalValue",
                 "positionKey": "_CENTER_POS"
-              },
-              "checkAnimatorStateOnExitOnly": true,
-              "GKOFKDIFIMA": 0.4000000059604645,
-              "timeRange": 1.2
+              }
             }
           ],
           "stateIDs": [
             "Ultimate_BackToCenter"
           ]
         }
-      ],
-      "abilityName": "Monster_Tribalwarrior_Udugan_SummonCircle_Create",
-      "onAdded": [
-        {
-          "$type": "SetGlobalValue",
-          "key": "_SHADOW_ALIVE_COUNTS",
-          "minValue": 0,
-          "maxValue": 0,
-          "value": 0
-        }
-      ],
-      "abilitySpecials": {
-        "distance": {
-          "$type": "GNPGOLDCAGO",
-          "value": 7.5
-        }
-      }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAdded": [
+        {
+          "$type": "FireEffect",
+          "effectTempleteID": -1,
+          "scale": 1,
+          "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_Ultimate_Attack_Line"
+        }
+      ],
       "onAbilityStart": [
         {
           "$type": "FireEffect",
-          "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_Ultimate_Born",
+          "effectTempleteID": -1,
           "scale": 1,
-          "effectTempleteID": -1
+          "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_Ultimate_Born"
         },
         {
           "$type": "Summon",
-          "CKEDDBOLAJE": true,
+          "MLPCPJKNALC": true,
           "born": {
             "$type": "ConfigBornBySelf",
             "useRotation": true
           },
+          "ODMJLJOHHCN": true,
           "summonTag": 25520102,
           "monsterID": 25520102,
-          "CEMJCDOPCGG": true,
-          "AKMNMNKJHFP": true
+          "PJEGBFJJDOB": true
         },
         {
           "$type": "TriggerAttackEvent",
-          "targetType": "Enemy",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "elementType": "Ice",
-                "attackType": "Melee",
-                "damagePercentageRatio": 0,
-                "strikeType": "Blunt",
-                "enBreak": 200.0,
-                "damagePercentage": 0.25,
-                "elementDurability": 25,
-                "arkheGrade": 0
-              },
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "onHitEffectName": "default",
-                "overrideHitImpulse": {
-                  "$type": "ConfigHitImpulse",
-                  "hitLevel": "Heavy",
-                  "hitImpulseX": 700
-                }
-              },
-              "attenuationGroup": "default",
-              "canBeModifiedBy": "Owner"
-            },
             "attackPattern": {
               "$type": "ConfigAttackCircle",
               "triggerType": "TriggerNoRepeat",
               "born": {
                 "$type": "ConfigBornBySelf",
-                "useRotation": true,
                 "offset": {
                   "$type": "DynamicFloatVector",
                   "y": -0.4
-                }
+                },
+                "useRotation": true
               },
-              "radius": 3.25,
-              "height": 2.9000000953674316
+              "height": 2.9000000953674316,
+              "radius": 3.25
+            },
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationGroup": "default",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "overrideHitImpulse": {
+                  "$type": "ConfigHitImpulse",
+                  "hitLevel": "Heavy",
+                  "hitImpulseX": 700
+                },
+                "onHitEffectName": "default"
+              },
+              "canBeModifiedBy": "Owner",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "damagePercentageRatio": 0,
+                "strikeType": "Blunt",
+                "elementType": "Ice",
+                "attackType": "Melee",
+                "damagePercentage": 0.25,
+                "enBreak": 200.0,
+                "arkheGrade": 0,
+                "elementDurability": 25
+              }
             }
-          }
+          },
+          "targetType": "Enemy"
         }
       ],
-      "abilityName": "Monster_Tribalwarrior_Udugan_SummonCircle_SummonShadow",
-      "onAdded": [
-        {
-          "$type": "FireEffect",
-          "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_Ultimate_Attack_Line",
-          "scale": 1,
-          "effectTempleteID": -1
-        }
-      ]
+      "abilityName": "Monster_Tribalwarrior_Udugan_SummonCircle_SummonShadow"
     }
   },
   {
@@ -988,9 +988,9 @@
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_Blink",
+              "effectTempleteID": -1,
               "scale": 1,
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_Blink"
             }
           ],
           "onAdded": [
@@ -1004,20 +1004,40 @@
             },
             {
               "$type": "FireEffect",
-              "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_Disappear",
+              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "RootNode"
               },
-              "effectTempleteID": -1
+              "effectPattern": "Eff_Monster_Tribalwarrior_Udugan_Disappear"
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "AttachActionToModifierMixin",
+              "onRemoved": [
+                {
+                  "$type": "EnableHitBoxByName",
+                  "setEnable": true,
+                  "hitBoxNames": [
+                    "HitBox",
+                    "HeadBox",
+                    "ProtectHitbox"
+                  ]
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider"
+                  ],
+                  "setEnable": true
+                },
+                {
+                  "$type": "HideUIBillBoard"
+                }
+              ],
               "onAdded": [
                 {
                   "$type": "EnableHitBoxByName",
@@ -1037,58 +1057,28 @@
                   "$type": "HideUIBillBoard",
                   "hide": true
                 }
-              ],
-              "onRemoved": [
-                {
-                  "$type": "EnableHitBoxByName",
-                  "hitBoxNames": [
-                    "HitBox",
-                    "HeadBox",
-                    "ProtectHitbox"
-                  ],
-                  "setEnable": true
-                },
-                {
-                  "$type": "EnablePushColliderName",
-                  "setEnable": true,
-                  "pushColliderNames": [
-                    "PushCollider"
-                  ]
-                },
-                {
-                  "$type": "HideUIBillBoard"
-                }
               ]
             }
           ],
           "state": "DenyLockOn",
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "GhostState": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "state": "IsGhostToEnemy",
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "UNIQUE_Invincible": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
-          "state": "Invincible",
           "isUnique": true,
-          "AIHNJLDFEGJ": 0
+          "state": "Invincible",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "StartDither": {
           "$type": "ConfigAbilityModifier",
-          "thinkInterval": 0.12,
-          "duration": 0.5,
-          "onAdded": [
-            {
-              "$type": "StartDither",
-              "duration": 0.11999999731779099,
-              "CJKPCCEKEGA": 0.20000000298023224
-            }
-          ],
-          "elementDurability": 100,
           "onThinkInterval": [
             {
               "$type": "AttachModifierToParent",
@@ -1099,7 +1089,17 @@
               "modifierName": "StartDither"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "duration": 0.5,
+          "onAdded": [
+            {
+              "$type": "StartDither",
+              "FJNOBJKNBMJ": 0.20000000298023224,
+              "duration": 0.11999999731779099
+            }
+          ],
+          "thinkInterval": 0.12,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "VisibleManager": {
           "$type": "ConfigAbilityModifier",
@@ -1110,20 +1110,22 @@
               "duration": 0.05999999865889549
             }
           ],
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "EntityInVisibleMixin",
-              "AAHPKGHIPPG": true,
+              "HANDACPCGMF": true,
               "reason": "SelfAbility"
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         }
       },
+      "abilityName": "Monster_Tribalwarrior_Udugan_Blink_logic",
       "abilityMixins": [
         {
           "$type": "AttachToAnimatorStateIDMixin",
+          "modifierName": "InBlink",
           "stateIDs": [
             "Shadow_Hide",
             "Shadow_MoveB_Hide",
@@ -1131,16 +1133,15 @@
             "Shadow_Attack02_Hide",
             "Ultimate_BackToCenter_Hide",
             "StartReturn"
-          ],
-          "modifierName": "InBlink"
+          ]
         },
         {
           "$type": "AttachToAnimatorStateIDMixin",
+          "modifierName": "UNIQUE_Invincible",
           "stateIDs": [
             "Ultimate_BackToCenter_Hide",
             "StartReturn"
-          ],
-          "modifierName": "UNIQUE_Invincible"
+          ]
         },
         {
           "$type": "DoActionByAnimatorStateIDMixin",
@@ -1148,20 +1149,20 @@
             {
               "$type": "SetGlobalPos",
               "target": "SelfAttackTarget",
-              "LINAHBPILJD": false,
-              "key": "FACE_DIRECTION",
               "born": {
                 "$type": "ConfigBornByTarget",
                 "useRotation": true
-              }
+              },
+              "key": "FACE_DIRECTION",
+              "KCPIGJLELMH": false
             },
             {
               "$type": "TryFindBlinkPoint",
               "target": "SelfAttackTarget",
-              "checkInCamera": true,
-              "minRange": 1.5,
               "maxRange": 2.0,
-              "forwardAngle": 120.0
+              "minRange": 1.5,
+              "forwardAngle": 120.0,
+              "checkInCamera": true
             },
             {
               "$type": "DoBlink"
@@ -1189,27 +1190,27 @@
             {
               "$type": "SetGlobalPos",
               "target": "SelfAttackTarget",
-              "LINAHBPILJD": false,
-              "key": "FACE_DIRECTION",
               "born": {
                 "$type": "ConfigBornByTarget",
                 "useRotation": true
-              }
+              },
+              "key": "FACE_DIRECTION",
+              "KCPIGJLELMH": false
             },
             {
               "$type": "TryFindBlinkPoint",
               "target": "SelfAttackTarget",
-              "minRange": 12.0,
               "maxRange": 16.0,
+              "minRange": 12.0,
               "forwardAngle": 360.0
             },
             {
               "$type": "SetGlobalPos",
-              "key": "_DISTANCE_CALC",
               "born": {
                 "$type": "ConfigBornByTeleportToPoint",
                 "useRotation": true
-              }
+              },
+              "key": "_DISTANCE_CALC"
             },
             {
               "$type": "Predicated",
@@ -1218,21 +1219,30 @@
                   "$type": "DoBlink"
                 }
               ],
+              "targetPredicates": [
+                {
+                  "$type": "ByGlobalPosToGlobalPosDistance",
+                  "logic": "Lesser",
+                  "positionKey2": "_CENTER_POS",
+                  "value": 31,
+                  "positionKey1": "_DISTANCE_CALC"
+                }
+              ],
               "failActions": [
                 {
                   "$type": "TryFindBlinkPoint",
                   "target": "SelfAttackTarget",
-                  "minRange": 12.0,
                   "maxRange": 16.0,
+                  "minRange": 12.0,
                   "forwardAngle": 360.0
                 },
                 {
                   "$type": "SetGlobalPos",
-                  "key": "_DISTANCE_CALC",
                   "born": {
                     "$type": "ConfigBornByTeleportToPoint",
                     "useRotation": true
-                  }
+                  },
+                  "key": "_DISTANCE_CALC"
                 },
                 {
                   "$type": "Predicated",
@@ -1241,43 +1251,34 @@
                       "$type": "DoBlink"
                     }
                   ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByGlobalPosToGlobalPosDistance",
+                      "logic": "Lesser",
+                      "positionKey2": "_CENTER_POS",
+                      "value": 31,
+                      "positionKey1": "_DISTANCE_CALC"
+                    }
+                  ],
                   "failActions": [
                     {
                       "$type": "SetGlobalPos",
-                      "key": "_DISTANCE_CALC",
                       "born": {
                         "$type": "ConfigBornByGlobalValue",
                         "bornRandom": {
                           "$type": "BornRandomFromCenter",
-                          "minRandomRange": 3,
-                          "maxRandomRange": 7
+                          "maxRandomRange": 7,
+                          "minRandomRange": 3
                         },
                         "positionKey": "_CENTER_POS"
-                      }
+                      },
+                      "key": "_DISTANCE_CALC"
                     },
                     {
                       "$type": "DoBlinkByGlobalPos",
                       "positionKey": "_DISTANCE_CALC"
                     }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByGlobalPosToGlobalPosDistance",
-                      "logic": "Lesser",
-                      "positionKey1": "_DISTANCE_CALC",
-                      "positionKey2": "_CENTER_POS",
-                      "value": 31
-                    }
                   ]
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByGlobalPosToGlobalPosDistance",
-                  "logic": "Lesser",
-                  "positionKey1": "_DISTANCE_CALC",
-                  "positionKey2": "_CENTER_POS",
-                  "value": 31
                 }
               ]
             },
@@ -1302,12 +1303,12 @@
             {
               "$type": "SetGlobalPos",
               "target": "SelfAttackTarget",
-              "LINAHBPILJD": false,
-              "key": "FACE_DIRECTION",
               "born": {
                 "$type": "ConfigBornByTarget",
                 "useRotation": true
-              }
+              },
+              "key": "FACE_DIRECTION",
+              "KCPIGJLELMH": false
             },
             {
               "$type": "DoBlinkByGlobalPos",
@@ -1322,8 +1323,7 @@
             }
           ]
         }
-      ],
-      "abilityName": "Monster_Tribalwarrior_Udugan_Blink_logic"
+      ]
     }
   },
   {
@@ -1333,16 +1333,16 @@
         {
           "$type": "Predicated",
           "target": "TempTarget",
-          "DJOOHHCGMDG": {
-            "$type": "GDCEGOKEBID",
-            "GCGFDNHKCIH": "_ABILITY_Udugan_Shadow_Target"
+          "OJKHOHJPKAM": {
+            "$type": "ONKCEJNDIDN",
+            "NCANFKGNAMG": "_ABILITY_Udugan_Shadow_Target"
           },
           "successActions": [
             {
               "$type": "TriggerAbility",
               "target": "OriginOwner",
               "abilityName": "Monster_Tribalwarrior_Udugan_OlorunEasterEgg",
-              "ADPHDOOEDEI": true
+              "EOKODFAINMB": true
             }
           ],
           "targetPredicates": [
@@ -1357,16 +1357,16 @@
         {
           "$type": "Predicated",
           "target": "TempTarget",
-          "DJOOHHCGMDG": {
-            "$type": "GDCEGOKEBID",
-            "GCGFDNHKCIH": "_ABILITY_Udugan_Shadow_Target"
+          "OJKHOHJPKAM": {
+            "$type": "ONKCEJNDIDN",
+            "NCANFKGNAMG": "_ABILITY_Udugan_Shadow_Target"
           },
           "successActions": [
             {
               "$type": "TriggerAbility",
               "target": "OriginOwner",
               "abilityName": "Monster_Tribalwarrior_Udugan_CitlaliEasterEgg",
-              "ADPHDOOEDEI": true
+              "EOKODFAINMB": true
             }
           ],
           "targetPredicates": [
@@ -1383,9 +1383,9 @@
           "otherTargets": {
             "$type": "SelectTargetsByShape",
             "sortType": "Random",
-            "sizeRatio": 1,
+            "shapeName": "CircleR70H15C",
             "campTargetType": "Alliance",
-            "shapeName": "CircleR70H15C"
+            "sizeRatio": 1
           },
           "predicates": [
             {
@@ -1396,7 +1396,7 @@
             }
           ],
           "abilityName": "Monster_Tribalwarrior_Udugan_SummonedShadow",
-          "ADPHDOOEDEI": true
+          "EOKODFAINMB": true
         },
         {
           "$type": "TriggerAbility",

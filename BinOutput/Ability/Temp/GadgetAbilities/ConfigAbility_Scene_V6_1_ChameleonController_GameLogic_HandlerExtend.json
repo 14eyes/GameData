@@ -2,13 +2,36 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "isDynamicAbility": true,
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "LevelCurveDetector"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "ColorStateChange"
+        },
+        {
+          "$type": "DebugLog",
+          "content": "[LL] => GV_InDoubleJumpState => -1"
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "target": "Team",
+          "key": "GV_InDoubleJumpState",
+          "maxValue": 0,
+          "minValue": 0,
+          "value": -1
+        }
+      ],
       "modifiers": {
         "ColorStateChange": {
           "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "DoActionOnGlobalValueChangeMixin",
+              "globalValueKey": "GV_ColorChangingParkour_TeamColor",
               "actions": [
                 {
                   "$type": "Predicated",
@@ -17,10 +40,18 @@
                     {
                       "$type": "SetGlobalValueV2",
                       "target": "Team",
-                      "minValue": 0,
                       "key": "GV_ItemColorState",
                       "maxValue": 0,
+                      "minValue": 0,
                       "value": 0
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "target": "Team",
+                      "value": 0,
+                      "key": "GV_HoldItemColor"
                     }
                   ],
                   "failActions": [
@@ -39,10 +70,18 @@
                               "key": "GV_ItemColorState"
                             }
                           ],
-                          "minValue": 0,
                           "key": "GV_ItemColorState",
                           "maxValue": 0,
+                          "minValue": 0,
                           "value": 1
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "target": "Team",
+                          "value": "GV_ColorChangingParkour_TeamColor",
+                          "key": "GV_HoldItemColor"
                         }
                       ],
                       "failActions": [
@@ -57,29 +96,13 @@
                               "key": "GV_ItemColorState"
                             }
                           ],
-                          "minValue": 0,
                           "key": "GV_ItemColorState",
                           "maxValue": 0,
+                          "minValue": 0,
                           "value": -1
-                        }
-                      ],
-                      "targetPredicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "target": "Team",
-                          "value": "GV_ColorChangingParkour_TeamColor",
-                          "key": "GV_HoldItemColor"
                         }
                       ]
                     }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Team",
-                      "value": 0,
-                      "key": "GV_HoldItemColor"
-                    }
                   ]
                 },
                 {
@@ -89,20 +112,10 @@
                     {
                       "$type": "SetGlobalValueV2",
                       "target": "Team",
-                      "minValue": 0,
                       "key": "GV_CurveColorState",
                       "maxValue": 0,
+                      "minValue": 0,
                       "value": 1
-                    }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "target": "Team",
-                      "minValue": 0,
-                      "key": "GV_CurveColorState",
-                      "maxValue": 0,
-                      "value": -1
                     }
                   ],
                   "targetPredicates": [
@@ -112,269 +125,198 @@
                       "value": "GV_AttachArcLightColor",
                       "key": "GV_ColorChangingParkour_TeamColor"
                     }
-                  ]
-                }
-              ],
-              "globalValueKey": "GV_ColorChangingParkour_TeamColor"
-            },
-            {
-              "$type": "DoActionOnGlobalValueChangeMixin",
-              "actions": [
-                {
-                  "$type": "Predicated",
-                  "target": "Team",
-                  "successActions": [
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "target": "Team",
-                      "minValue": 0,
-                      "key": "GV_ItemColorState",
-                      "maxValue": 0,
-                      "value": 0
-                    }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "Predicated",
-                      "target": "Team",
-                      "successActions": [
-                        {
-                          "$type": "SetGlobalValueV2",
-                          "target": "Team",
-                          "minValue": 0,
-                          "key": "GV_ItemColorState",
-                          "maxValue": 0,
-                          "value": 1
-                        }
-                      ],
-                      "failActions": [
-                        {
-                          "$type": "SetGlobalValueV2",
-                          "target": "Team",
-                          "minValue": 0,
-                          "key": "GV_ItemColorState",
-                          "maxValue": 0,
-                          "value": -1
-                        }
-                      ],
-                      "targetPredicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "target": "Team",
-                          "value": "GV_ColorChangingParkour_TeamColor",
-                          "key": "GV_HoldItemColor"
-                        }
-                      ]
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Team",
-                      "value": 0,
-                      "key": "GV_HoldItemColor"
-                    }
-                  ]
-                },
-                {
-                  "$type": "Predicated",
-                  "target": "Team",
-                  "successActions": [
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "target": "Team",
-                      "minValue": 0,
-                      "key": "GV_CurveColorState",
-                      "maxValue": 0,
-                      "value": 1
-                    }
                   ],
                   "failActions": [
                     {
                       "$type": "SetGlobalValueV2",
                       "target": "Team",
-                      "minValue": 0,
                       "key": "GV_CurveColorState",
                       "maxValue": 0,
+                      "minValue": 0,
                       "value": -1
                     }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Team",
-                      "value": "GV_AttachArcLightColor",
-                      "key": "GV_ColorChangingParkour_TeamColor"
-                    }
                   ]
                 }
-              ],
-              "globalValueKey": "GV_HoldItemColor"
-            },
-            {
-              "$type": "DoActionOnGlobalValueChangeMixin",
-              "actions": [
-                {
-                  "$type": "Predicated",
-                  "target": "Team",
-                  "successActions": [
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "target": "Team",
-                      "minValue": 0,
-                      "key": "GV_ItemColorState",
-                      "maxValue": 0,
-                      "value": 1
-                    }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "target": "Team",
-                      "minValue": 0,
-                      "key": "GV_ItemColorState",
-                      "maxValue": 0,
-                      "value": 0
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Team",
-                      "value": "GV_AttachArcLightColor",
-                      "key": "GV_HoldItemColor"
-                    }
-                  ]
-                },
-                {
-                  "$type": "Predicated",
-                  "target": "Team",
-                  "successActions": [
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "target": "Team",
-                      "minValue": 0,
-                      "key": "GV_CurveColorState",
-                      "maxValue": 0,
-                      "value": 1
-                    }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "target": "Team",
-                      "minValue": 0,
-                      "key": "GV_CurveColorState",
-                      "maxValue": 0,
-                      "value": -1
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Team",
-                      "value": "GV_AttachArcLightColor",
-                      "key": "GV_ColorChangingParkour_TeamColor"
-                    }
-                  ]
-                }
-              ],
-              "globalValueKey": "GV_AttachArcLightColor"
-            }
-          ],
-          "AIHNJLDFEGJ": 0
-        },
-        "LevelCurveDetector": {
-          "$type": "ConfigAbilityModifier",
-          "thinkInterval": 1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "target": "Team",
-              "minValue": 0,
-              "key": "GV_ColorChangingParkour_CurveMovePause",
-              "maxValue": 0,
-              "value": 0
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "target": "Team",
-              "minValue": 0,
-              "key": "GV_AttachArcLightColor",
-              "maxValue": 0,
-              "value": -1
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "target": "Team",
-              "minValue": 0,
-              "key": "GV_AvatarJumpStateArcLight_Common",
-              "maxValue": 0,
-              "value": 0
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "target": "Team",
-              "minValue": 0,
-              "key": "GV_CurveColorState",
-              "maxValue": 0,
-              "value": 1
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "target": "Team",
-              "minValue": 0,
-              "key": "GV_HoldItemColor",
-              "maxValue": 0,
-              "value": 0
-            },
-            {
-              "$type": "AttachModifier",
-              "target": "Vehicle",
-              "modifierName": "DetectVehicleOnTrack"
-            }
-          ],
-          "elementDurability": 100,
-          "modifierMixins": [
-            {
-              "$type": "LevelCurveMoveGVMixin",
-              "isTeam": true,
-              "MPDDBCKMOAP": "GV_IsInTempCurve",
-              "CIFADBDOAFI": "GV_CurveSpeed",
-              "KANDAGINNDK": "GV_AvatarIn_ArcLight_Common"
-            },
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
-              "modifierNameSteps": [
-                "DetectAvatarOffTrack"
-              ],
-              "globalValueKey": "GV_AvatarIn_ArcLight_Common",
-              "valueSteps": [
-                -0.5,
-                0.5
               ]
             },
             {
               "$type": "DoActionOnGlobalValueChangeMixin",
+              "globalValueKey": "GV_HoldItemColor",
               "actions": [
                 {
-                  "$type": "AttachModifier",
-                  "target": "Vehicle",
-                  "modifierName": "DetectVehicleOnTrack"
+                  "$type": "Predicated",
+                  "target": "Team",
+                  "successActions": [
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "target": "Team",
+                      "key": "GV_ItemColorState",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": 0
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "target": "Team",
+                      "value": 0,
+                      "key": "GV_HoldItemColor"
+                    }
+                  ],
+                  "failActions": [
+                    {
+                      "$type": "Predicated",
+                      "target": "Team",
+                      "successActions": [
+                        {
+                          "$type": "SetGlobalValueV2",
+                          "target": "Team",
+                          "key": "GV_ItemColorState",
+                          "maxValue": 0,
+                          "minValue": 0,
+                          "value": 1
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "target": "Team",
+                          "value": "GV_ColorChangingParkour_TeamColor",
+                          "key": "GV_HoldItemColor"
+                        }
+                      ],
+                      "failActions": [
+                        {
+                          "$type": "SetGlobalValueV2",
+                          "target": "Team",
+                          "key": "GV_ItemColorState",
+                          "maxValue": 0,
+                          "minValue": 0,
+                          "value": -1
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "$type": "Predicated",
+                  "target": "Team",
+                  "successActions": [
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "target": "Team",
+                      "key": "GV_CurveColorState",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": 1
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "target": "Team",
+                      "value": "GV_AttachArcLightColor",
+                      "key": "GV_ColorChangingParkour_TeamColor"
+                    }
+                  ],
+                  "failActions": [
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "target": "Team",
+                      "key": "GV_CurveColorState",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": -1
+                    }
+                  ]
                 }
-              ],
-              "NBOEEIHGCPD": true,
-              "globalValueKey": "GV_ColorChangingParkour_TeamColor"
+              ]
+            },
+            {
+              "$type": "DoActionOnGlobalValueChangeMixin",
+              "globalValueKey": "GV_AttachArcLightColor",
+              "actions": [
+                {
+                  "$type": "Predicated",
+                  "target": "Team",
+                  "successActions": [
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "target": "Team",
+                      "key": "GV_ItemColorState",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": 1
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "target": "Team",
+                      "value": "GV_AttachArcLightColor",
+                      "key": "GV_HoldItemColor"
+                    }
+                  ],
+                  "failActions": [
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "target": "Team",
+                      "key": "GV_ItemColorState",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": 0
+                    }
+                  ]
+                },
+                {
+                  "$type": "Predicated",
+                  "target": "Team",
+                  "successActions": [
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "target": "Team",
+                      "key": "GV_CurveColorState",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": 1
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "target": "Team",
+                      "value": "GV_AttachArcLightColor",
+                      "key": "GV_ColorChangingParkour_TeamColor"
+                    }
+                  ],
+                  "failActions": [
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "target": "Team",
+                      "key": "GV_CurveColorState",
+                      "maxValue": 0,
+                      "minValue": 0,
+                      "value": -1
+                    }
+                  ]
+                }
+              ]
             }
           ],
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
+        },
+        "LevelCurveDetector": {
+          "$type": "ConfigAbilityModifier",
           "onThinkInterval": [
             {
               "$type": "AddGlobalValueV2",
               "target": "Team",
-              "minValue": 0,
-              "key": "GV_LevelCurveDetectorTimer",
+              "maxValue": 0,
               "value": 1,
-              "maxValue": 0
+              "key": "GV_LevelCurveDetectorTimer",
+              "minValue": 0
             },
             {
               "$type": "SetGlobalValueV2",
@@ -387,13 +329,94 @@
                   "key": "GV_LevelCurveDetectorTimer"
                 }
               ],
-              "minValue": 0,
               "key": "GV_CurveSpeedStateEnd",
               "maxValue": 0,
+              "minValue": 0,
               "value": 1
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "target": "Team",
+              "key": "GV_ColorChangingParkour_CurveMovePause",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "target": "Team",
+              "key": "GV_AttachArcLightColor",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": -1
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "target": "Team",
+              "key": "GV_AvatarJumpStateArcLight_Common",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "target": "Team",
+              "key": "GV_CurveColorState",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 1
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "target": "Team",
+              "key": "GV_HoldItemColor",
+              "maxValue": 0,
+              "minValue": 0,
+              "value": 0
+            },
+            {
+              "$type": "AttachModifier",
+              "target": "Vehicle",
+              "modifierName": "DetectVehicleOnTrack"
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "LevelCurveMoveGVMixin",
+              "isTeam": true,
+              "NCMLGHOEEMA": "GV_IsInTempCurve",
+              "NCCMGACIJOH": "GV_CurveSpeed",
+              "PNIFFLNDCDL": "GV_AvatarIn_ArcLight_Common"
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "valueSteps": [
+                -0.5,
+                0.5
+              ],
+              "globalValueKey": "GV_AvatarIn_ArcLight_Common",
+              "modifierNameSteps": [
+                "DetectAvatarOffTrack"
+              ]
+            },
+            {
+              "$type": "DoActionOnGlobalValueChangeMixin",
+              "globalValueKey": "GV_ColorChangingParkour_TeamColor",
+              "DHKOKKHJMHC": true,
+              "actions": [
+                {
+                  "$type": "AttachModifier",
+                  "target": "Vehicle",
+                  "modifierName": "DetectVehicleOnTrack"
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 1,
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "DetectVehicleOnTrack": {
           "$type": "ConfigAbilityModifier",
@@ -403,27 +426,27 @@
               "modifierName": "UNIQUE_Avatar_NormalMoveOnTrack"
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "AttachToAnimatorStateIDMixin",
+              "modifierName": "UNIQUE_Avatar_NormalMoveOnTrack",
               "stateIDs": [
                 "ArcLightBS",
                 "ArcLightLoop",
                 "ArcLightToRail"
-              ],
-              "modifierName": "UNIQUE_Avatar_NormalMoveOnTrack"
+              ]
             },
             {
               "$type": "AttachToAnimatorStateIDMixin",
+              "modifierName": "InDoubleJumpState",
               "stateIDs": [
                 "ArcDash"
-              ],
-              "modifierName": "InDoubleJumpState"
+              ]
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "stacking": "Unique",
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "InDoubleJumpState": {
           "$type": "ConfigAbilityModifier",
@@ -431,9 +454,9 @@
             {
               "$type": "SetGlobalValueV2",
               "target": "Team",
-              "minValue": 0,
               "key": "GV_InDoubleJumpState",
               "maxValue": 0,
+              "minValue": 0,
               "value": 1
             },
             {
@@ -442,17 +465,18 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "UNIQUE_Avatar_NormalMoveOnTrack": {
           "$type": "ConfigAbilityModifier",
+          "isUnique": true,
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
               "target": "Team",
-              "minValue": 0,
               "key": "GV_InDoubleJumpState",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             },
             {
@@ -470,17 +494,17 @@
                   "key": "GV_IsInTempCurve"
                 }
               ],
-              "minValue": 0,
               "key": "GV_AvatarJumpStateArcLight_Common",
               "maxValue": 0,
+              "minValue": 0,
               "value": 1
             },
             {
               "$type": "SetGlobalValueV2",
               "target": "Team",
-              "minValue": 0,
               "key": "GV_CurveSpeedStateEnd",
               "maxValue": 0,
+              "minValue": 0,
               "value": 1
             }
           ],
@@ -488,9 +512,9 @@
             {
               "$type": "SetGlobalValueV2",
               "target": "Team",
-              "minValue": 0,
               "key": "GV_InDoubleJumpState",
               "maxValue": 0,
+              "minValue": 0,
               "value": -1
             },
             {
@@ -500,17 +524,17 @@
             {
               "$type": "SetGlobalValueV2",
               "target": "Team",
-              "minValue": 0,
               "key": "GV_CurveSpeedStateEnd",
               "maxValue": 0,
+              "minValue": 0,
               "value": 1
             },
             {
               "$type": "SetGlobalValueV2",
               "target": "Team",
-              "minValue": 0,
               "key": "GV_AvatarJumpStateArcLight_Common",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             },
             {
@@ -525,9 +549,9 @@
                   "key": "GV_SpeedMode_VehicleArcLight"
                 }
               ],
-              "minValue": 0,
               "key": "GV_SpeedMode_VehicleArcLight",
               "maxValue": 0,
+              "minValue": 0,
               "value": 0
             },
             {
@@ -542,15 +566,14 @@
                   "key": "GV_SpeedMode_VehicleArcLight"
                 }
               ],
-              "minValue": 0,
               "key": "GV_CurveSpeedStateEnd",
               "maxValue": 0,
+              "minValue": 0,
               "value": 1
             }
           ],
           "elementDurability": 100,
-          "isUnique": true,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "DetectAvatarOffTrack": {
           "$type": "ConfigAbilityModifier",
@@ -583,38 +606,38 @@
             }
           ],
           "elementDurability": 100,
-          "AIHNJLDFEGJ": 0
+          "IAKNCBDLFKJ": 0
         },
         "TempSpeedUp": {
           "$type": "ConfigAbilityModifier",
           "duration": 0.5,
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "OverrideCurveSpeedMixin",
-              "JKKIFHJPKGJ": 0.20000000298023224,
-              "AMGFHPIKHDB": "SGV_DefineMaxSpeed",
-              "lerpInTime": 0.20000000298023224
+              "lerpInTime": 0.20000000298023224,
+              "NKCGBMCFFNJ": "SGV_DefineMaxSpeed",
+              "KJIGCKHAKMM": 0.20000000298023224
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         },
         "TempSpeedDown": {
           "$type": "ConfigAbilityModifier",
           "duration": 0.2,
-          "elementDurability": 100,
           "modifierMixins": [
             {
               "$type": "OverrideCurveSpeedMixin",
-              "JKKIFHJPKGJ": 0.20000000298023224,
-              "AMGFHPIKHDB": "SGV_DefineMaxSpeed",
-              "lerpInTime": 0.20000000298023224
+              "lerpInTime": 0.20000000298023224,
+              "NKCGBMCFFNJ": "SGV_DefineMaxSpeed",
+              "KJIGCKHAKMM": 0.20000000298023224
             }
           ],
-          "AIHNJLDFEGJ": 0
+          "elementDurability": 100,
+          "IAKNCBDLFKJ": 0
         }
       },
-      "ANHJPOLNHIG": [
+      "CELKHCPEMFI": [
         "GV_IsInTempCurve",
         "GV_AvatarIn_ArcLight_Common",
         "SGV_ContextData",
@@ -625,30 +648,7 @@
         "GV_AttachArcLightColor",
         "GV_ColorChangingParkour_TeamColor"
       ],
-      "abilityName": "Team_6_1_ChameleonController_GameLogic_HandlerExtend",
-      "isDynamicAbility": true,
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "modifierName": "LevelCurveDetector"
-        },
-        {
-          "$type": "AttachModifier",
-          "modifierName": "ColorStateChange"
-        },
-        {
-          "$type": "DebugLog",
-          "content": "[LL] => GV_InDoubleJumpState => -1"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "target": "Team",
-          "minValue": 0,
-          "key": "GV_InDoubleJumpState",
-          "maxValue": 0,
-          "value": -1
-        }
-      ]
+      "abilityName": "Team_6_1_ChameleonController_GameLogic_HandlerExtend"
     }
   }
 ]

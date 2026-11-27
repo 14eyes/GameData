@@ -36,17 +36,32 @@ local data = {
 
 local billboardMarkData = {}
 local markDatas = {}
-local tbl = {icon = "UI_NPCTopIcon_ReputationSnez", priority = 0}
+local tbl = {icon = "UI_NPCTopIcon_ReputationSnez", priority = 0, isBanDaily = false}
+local validQuestIds = {}
+local n = 77658
+local v = 77659
+local n2 = 77660
+local n3 = 77661
+local n4 = 77662
+local n5 = 77663
+validQuestIds[1] = 77657
+validQuestIds[2] = n
+validQuestIds[3] = v
+validQuestIds[4] = n2
+validQuestIds[5] = n3
+validQuestIds[6] = n4
+validQuestIds[7] = n5
+tbl.validQuestIds = validQuestIds
 local conditions = {}
-local v = {}
-local tbl2 = {_type_ = LuaVirtualType.NpcActionCommonCondition, condType = 1}
+local tbl2 = {}
+local tbl3 = {_type_ = LuaVirtualType.NpcActionCommonCondition, condType = 1}
 local paramList = {}
-local n = 3
+local n6 = 3
 paramList[1] = 7765701
-paramList[2] = n
-tbl2.paramList = paramList
-v[1] = tbl2
-conditions[1] = v
+paramList[2] = n6
+tbl3.paramList = paramList
+tbl2[1] = tbl3
+conditions[1] = tbl2
 tbl.conditions = conditions
 markDatas[1] = tbl
 billboardMarkData.markDatas = markDatas
