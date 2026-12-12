@@ -2,8 +2,8 @@
 
 | | Files |
 |-|-|
-| BinOutput | 176,140 (incl. 2,553 in `_meta`, 195 in `_unknown`) |
-| ExcelBinOutput | 2,043 |
+| BinOutput | 176,137 (incl. 2,506 in `_meta`, 185 in `_unknown`) |
+| ExcelBinOutput | 2,050 |
 | Lua | 31,000 |
 
 ## Notes
@@ -42,10 +42,10 @@
 
 **6 BinOutput files** have no reader found in the client: `Widget/ConfigWidget`, `ResourceCollection/ConfigResourceCollection`, `SGVRegister/ConfigSGVRegister`, `WhiteList/ConfigWhiteList`, `HomeworldFurnitureLight`, `UGCLevelRecommend`.
 
-**100 excels** ship in game files but the client has no reader found for them. Other excels missing here are not shipped.
+**93 excels** ship in game files but the client has no reader found for them. Other excels missing here are not shipped.
 
 <details>
-<summary>List of the 100</summary>
+<summary>List of the 93</summary>
 ActivityAdventurerStatueWatcherTypeConfigData
 ActivityAutoTimeStopMonsterExcelConfigData
 ActivityBubbleDramaBladeOverallExcelConfigData
@@ -86,16 +86,11 @@ DungeonExcelConfigDataSceneIndex
 DungeonRosterConfigData
 EnvAnimalGatherOverloadExcelConfigData
 EnvAnimalWeightExcelConfigData
-ForgeRandomExcelConfigData
 GamblingChessPosExcelConfigData
 GatherBundleExcelConfigData
 GCGMatchExcelConfigData
 GCGSceneDistributionExcelConfigData
 GCGWeekRefreshExcelConfigData
-HomeWorldServerGadgetExcelConfigData
-LanV3ShadowCameraExcelConfigData
-LanV3ShadowExcelConfigData
-LanV3ShadowLevelExcelConfigData
 LevelTagGroupsExcelConfigData
 MatchNewRuleExcelConfigData
 MatchNewRuleSpecifiedExcelConfigData
@@ -108,7 +103,6 @@ MonsterChessV2TurnRuleExcelConfigData
 MonsterRelationshipExcelConfigData
 MonsterRelOverloadExcelConfigData
 MoonFatigueLevelExcelConfigData
-MultistageExcelConfigData
 NicoleReputationOverallExcelConfigData
 OfferingRandomRewardExcelConfigData
 OraionokamiDescExcelConfigData
@@ -134,7 +128,6 @@ QuestAbyssWarMistExcelConfigData
 QuestChoicesExcelConfigData
 QuestSummarizationTextExcelConfigData
 RaffleTicketMarkExcelConfigData
-RandTaskRewardConfigData
 RefreshPolicyExcelConfigData
 SnezhnayaTrainSGVExcelConfigData
 SnezhnayaTrainTrackGraphExcelConfigData
