@@ -2,34 +2,127 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "isDynamicAbility": true,
-      "onAdded": [
+      "onAbilityStart": [
         {
-          "$type": "AttachModifier",
-          "modifierName": "Init_Handler"
-        },
-        {
-          "$type": "AttachModifier",
-          "modifierName": "UNIQUE_Thunderbird_BossBattle_LockHp"
+          "$type": "Predicated",
+          "failActions": [
+            {
+              "$type": "SetExtraAbilityState"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Defend_ElecImmune_Handler"
+            }
+          ],
+          "successActions": [
+            {
+              "$type": "TriggerAbility",
+              "target": "CurLocalAvatar",
+              "abilityName": "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit"
+            },
+            {
+              "$type": "ServerLuaCall",
+              "param1": 0,
+              "param2": 0,
+              "funcName": "SLC_SetStoryboardState_TSkill",
+              "CallParamList": [
+                220374020
+              ],
+              "luaCallType": "SpecificGroup",
+              "param3": 0
+            }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Team",
+              "compareType": "MoreThanAndEqual",
+              "key": "SGV_Thunderbird_BossBattle_Phase",
+              "value": 3
+            }
+          ]
         }
       ],
-      "abilitySpecials": {
-        "BuffTime": {
-          "$type": "FDECPOBJIBC",
-          "value": 4.0
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "modifierNameSteps": [
+            "Phase0_Handler",
+            "Phase1_Handler",
+            "Phase2_Handler",
+            "Phase3_Handler"
+          ],
+          "globalValueKey": "SGV_Thunderbird_BossBattle_Phase",
+          "DMMGGANFIBI": true,
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5,
+            2.5,
+            3.5
+          ],
+          "globalValueTarget": "Team"
         },
-        "ElecImmuneHitCD": {
-          "$type": "FDECPOBJIBC",
-          "value": 5.0
-        },
-        "FinalSkillDuration": {
-          "$type": "FDECPOBJIBC",
-          "value": 20.0
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "modifierNameSteps": [
+            "T_Hidden_Handler"
+          ],
+          "globalValueKey": "GV_IS_TSkill_Hidden",
+          "DMMGGANFIBI": true,
+          "valueSteps": [
+            0.5,
+            1.5
+          ],
+          "globalValueTarget": "Team"
         }
-      },
+      ],
+      "BMHLNEGPMCM": [
+        "GV_ElectricDamage_Invalid",
+        "GV_IS_IN_Summon_Skill",
+        "GV_IS_FinalSkill_Ready",
+        "GV_IS_TSkill_Hidden",
+        "GV_ElecImmune_Hit_CD",
+        "SGV_Thunderbird_BossBattle_Phase",
+        "SGV_Thunderbird_BossBattle_Immune_Duration",
+        "SGV_Thunderbird_BossBattle_FinalSkill_Duration",
+        "SGV_Thunderbird_BossBattle_CustomBarProgress",
+        "SGV_Thunderbird_BossBattle_CustomBarCount"
+      ],
+      "onRemoved": [
+        {
+          "$type": "ShowExtraAbility"
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "target": "CurLocalAvatar",
+          "doOffStage": {
+            "$type": "ConfigStateCameraParam",
+            "value": true
+          },
+          "minValue": 0,
+          "key": "GV_IS_IN_Summon_Skill",
+          "value": 0,
+          "maxValue": 0
+        },
+        {
+          "$type": "ServerLuaCall",
+          "param1": 0,
+          "param2": 0,
+          "funcName": "SLC_LeaveSummonSkill",
+          "CallParamList": [
+            220374020
+          ],
+          "luaCallType": "SpecificGroup",
+          "param3": 0
+        }
+      ],
+      "isDynamicAbility": true,
       "modifiers": {
         "Init_Handler": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
@@ -38,10 +131,10 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
+              "minValue": 0,
               "key": "GV_ElectricDamage_Invalid",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 0
+              "value": 0,
+              "maxValue": 0
             },
             {
               "$type": "SetGlobalValueV2",
@@ -50,10 +143,10 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
+              "minValue": 0,
               "key": "GV_IS_IN_Summon_Skill",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 0
+              "value": 0,
+              "maxValue": 0
             },
             {
               "$type": "SetGlobalValueV2",
@@ -62,10 +155,10 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "key": "GV_IS_FinalSkill_Ready",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "GV_IS_FinalSkill_Ready",
+              "value": 0,
+              "maxValue": 0
             },
             {
               "$type": "SetGlobalValueV2",
@@ -74,10 +167,10 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "key": "GV_IS_TSkill_Hidden",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "GV_IS_TSkill_Hidden",
+              "value": 0,
+              "maxValue": 0
             },
             {
               "$type": "SetGlobalValueV2",
@@ -86,10 +179,10 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "key": "GV_ElecImmune_Hit_CD",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "GV_ElecImmune_Hit_CD",
+              "value": 0,
+              "maxValue": 0
             },
             {
               "$type": "ShowExtraAbility",
@@ -104,50 +197,54 @@
               "modifierName": "T_SkillIcon_Shield"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_Thunderbird_BossBattle_LockHp": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "modifierMixins": [
             {
               "$type": "LocalAvatarsMixin",
               "modifierName": "UNIQUE_Thunderbird_BossBattle_LockHp_Avatar"
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_Thunderbird_BossBattle_LockHp_Avatar": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "stacking": "Unique",
           "state": "Limbo",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "T_SkillIcon_Shield": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "modifierMixins": [
             {
               "$type": "ActionPanelControllerMixin",
-              "FENDDPPKIPH": {
-                "$type": "DKKAMNFHNHL",
+              "BHFCLIIAKJO": {
+                "$type": "OOFFLMABDBG",
+                "BABJNIGNIBC": false,
+                "PJFKGAILKAH": false,
                 "skillId": 20240,
-                "KMDHCICKDIJ": false,
-                "GGFCONGEGMI": false,
-                "CMDJLOFJFKH": false
+                "NOKNNCAIFNI": false
               }
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Defend_ElecImmune_Handler": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": "BuffTime",
           "modifierMixins": [
             {
@@ -159,21 +256,12 @@
               "modifierName": "Defend_ElecImmune_Loop_Effect"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Defend_ElecImmune_Hit_Handler": {
           "$type": "ConfigAbilityModifier",
-          "properties": {
-            "Actor_PhysicalMuteHurtDelta": 1,
-            "Actor_FireMuteHurtDelta": 1,
-            "Actor_ElecMuteHurtDelta": 1,
-            "Actor_WaterMuteHurtDelta": 1,
-            "Actor_GrassMuteHurtDelta": 1,
-            "Actor_WindMuteHurtDelta": 1,
-            "Actor_IceMuteHurtDelta": 1,
-            "Actor_RockMuteHurtDelta": 1
-          },
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onBeingHit": [
             {
               "$type": "Predicated",
@@ -191,20 +279,29 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "CurLocalAvatar",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "GV_ElecImmune_Hit_CD"
+                  "key": "GV_ElecImmune_Hit_CD",
+                  "value": 0
                 }
               ]
             }
           ],
           "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "properties": {
+            "Actor_PhysicalMuteHurtDelta": 1,
+            "Actor_FireMuteHurtDelta": 1,
+            "Actor_ElecMuteHurtDelta": 1,
+            "Actor_WaterMuteHurtDelta": 1,
+            "Actor_GrassMuteHurtDelta": 1,
+            "Actor_WindMuteHurtDelta": 1,
+            "Actor_IceMuteHurtDelta": 1,
+            "Actor_RockMuteHurtDelta": 1
+          }
         },
         "Defend_ElecImmune_Hit_Once": {
           "$type": "ConfigAbilityModifier",
-          "duration": "ElecImmuneHitCD",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
@@ -213,12 +310,15 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "key": "GV_ElecImmune_Hit_CD",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "GV_ElecImmune_Hit_CD",
+              "value": 0,
+              "maxValue": 0
             }
           ],
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "duration": "ElecImmuneHitCD",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
@@ -227,35 +327,39 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "key": "GV_ElecImmune_Hit_CD",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 1
+              "key": "GV_ElecImmune_Hit_CD",
+              "value": 1,
+              "maxValue": 0
             },
             {
               "$type": "ServerLuaCall",
-              "funcName": "SLC_RecordElecImmuneHit",
-              "param2": 0,
-              "luaCallType": "SpecificGroup",
               "param1": 0,
+              "param2": 0,
+              "funcName": "SLC_RecordElecImmuneHit",
               "CallParamList": [
                 220374020
               ],
+              "luaCallType": "SpecificGroup",
               "param3": 0
             },
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_Balloon_01_Disappear"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Balloon_01_Disappear"
+              }
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Defend_ElecImmune_Loop_Effect": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
@@ -264,12 +368,13 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "key": "GV_ElectricDamage_Invalid",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "GV_ElectricDamage_Invalid",
+              "value": 0,
+              "maxValue": 0
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
@@ -278,87 +383,97 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "key": "GV_ElectricDamage_Invalid",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 1
+              "key": "GV_ElectricDamage_Invalid",
+              "value": 1,
+              "maxValue": 0
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Thunderbird_BossBattle_BarProgress": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "CustomBarMixin",
-              "MOKLEIMMPHO": [
+              "LCHFJKOOMDJ": "SGV_Thunderbird_BossBattle_CustomBarProgress",
+              "FMJNAJBCMPJ": "InLevelSGSkillBar",
+              "CPOEDFLONEO": [
                 {
-                  "$type": "CBJIOODNNLE",
+                  "$type": "NPPEDMMPINL",
+                  "gvName": "SGV_Thunderbird_BossBattle_CustomBarProgress",
+                  "EKBPHBHOKKC": "Bool",
+                  "MAEPGNJCEJH": 1,
+                  "ACIOEIGMIPC": 0.0,
                   "paramName": "IsFull",
-                  "PMNCKENJDMK": "Bool",
-                  "NLEIMMOLBNP": 1,
-                  "gvName": "SGV_Thunderbird_BossBattle_CustomBarProgress",
-                  "CHOAEDCKMGM": "GreaterOrEqual"
+                  "NJODFNEGCMI": "GreaterOrEqual"
                 },
                 {
-                  "$type": "CBJIOODNNLE",
-                  "paramName": "Ultimate",
-                  "PMNCKENJDMK": "Bool",
-                  "NLEIMMOLBNP": 0,
+                  "$type": "NPPEDMMPINL",
                   "gvName": "SGV_Thunderbird_BossBattle_CustomBarCount",
-                  "CHOAEDCKMGM": "GreaterOrEqual"
+                  "EKBPHBHOKKC": "Bool",
+                  "MAEPGNJCEJH": 0,
+                  "ACIOEIGMIPC": 0.0,
+                  "paramName": "Ultimate",
+                  "NJODFNEGCMI": "GreaterOrEqual"
                 },
                 {
-                  "$type": "CBJIOODNNLE",
-                  "paramName": "Add",
-                  "PMNCKENJDMK": "Trigger",
+                  "$type": "NPPEDMMPINL",
+                  "HLOJBHAJNIG": 0.02,
                   "gvName": "SGV_Thunderbird_BossBattle_CustomBarProgress",
-                  "HELHKPBIGLE": 0.02,
-                  "CGEIJECELGC": "DeltaGreaterThan"
+                  "EKBPHBHOKKC": "Trigger",
+                  "EMFENFPLNCG": "DeltaGreaterThan",
+                  "ACIOEIGMIPC": 0.0,
+                  "paramName": "Add"
                 },
                 {
-                  "$type": "CBJIOODNNLE",
-                  "paramName": "Reduce",
-                  "PMNCKENJDMK": "Trigger",
+                  "$type": "NPPEDMMPINL",
+                  "HLOJBHAJNIG": -1,
                   "gvName": "SGV_Thunderbird_BossBattle_CustomBarProgress",
-                  "HELHKPBIGLE": -1,
-                  "CGEIJECELGC": "DeltaLessThan"
+                  "EKBPHBHOKKC": "Trigger",
+                  "EMFENFPLNCG": "DeltaLessThan",
+                  "ACIOEIGMIPC": 0.0,
+                  "paramName": "Reduce"
                 }
-              ],
-              "NINMHJEFKKN": "SGV_Thunderbird_BossBattle_CustomBarProgress",
-              "IAIFGGNOBPF": "InLevelSGSkillBar"
+              ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Phase0_Handler": {
           "$type": "ConfigAbilityModifier",
-          "stacking": "Unique",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "GIJKMFOJHFA": 0
         },
         "Phase1_Handler": {
           "$type": "ConfigAbilityModifier",
-          "stacking": "Unique",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "GIJKMFOJHFA": 0
         },
         "Phase2_Handler": {
           "$type": "ConfigAbilityModifier",
-          "stacking": "Unique",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "GIJKMFOJHFA": 0
         },
         "Phase3_Handler": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "RemoveModifier",
               "modifierName": "Thunderbird_BossBattle_BarProgress"
             }
           ],
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "onAdded": [
             {
               "$type": "AttachModifier",
@@ -369,12 +484,13 @@
               "modifierName": "Thunderbird_BossBattle_Phase3_SkillReady"
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Thunderbird_BossBattle_Phase3_SkillReady": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "onAdded": [
             {
               "$type": "ShowExtraAbility",
@@ -392,39 +508,41 @@
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "globalValueTarget": "Team",
-              "EECIIMBIDGB": true,
+              "modifierNameSteps": [
+                "Phase3_CustomBarFirstFull"
+              ],
+              "globalValueKey": "SGV_Thunderbird_BossBattle_CustomBarProgress",
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 0.99,
                 1.01
               ],
-              "globalValueKey": "SGV_Thunderbird_BossBattle_CustomBarProgress",
-              "modifierNameSteps": [
-                "Phase3_CustomBarFirstFull"
-              ]
+              "globalValueTarget": "Team"
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "T_SkillIcon_Thunder": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "modifierMixins": [
             {
               "$type": "ActionPanelControllerMixin",
-              "FENDDPPKIPH": {
-                "$type": "DKKAMNFHNHL",
+              "BHFCLIIAKJO": {
+                "$type": "OOFFLMABDBG",
                 "skillId": 20225
               }
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Phase3_CustomBarFirstFull": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "onAdded": [
             {
               "$type": "Predicated",
@@ -436,19 +554,19 @@
                     "$type": "ConfigStateCameraParam",
                     "value": true
                   },
-                  "key": "GV_IS_FinalSkill_Ready",
-                  "maxValue": 0,
                   "minValue": 0,
-                  "value": 1
+                  "key": "GV_IS_FinalSkill_Ready",
+                  "value": 1,
+                  "maxValue": 0
                 },
                 {
                   "$type": "SetGlobalValue",
                   "target": "Team",
                   "minValue": 0,
-                  "key": "GV_Quest_7_2_Shougun_Super_ElementalBurst_Energy",
+                  "useLimitRange": true,
                   "value": 100,
                   "maxValue": 100,
-                  "useLimitRange": true
+                  "key": "GV_Quest_7_2_Shougun_Super_ElementalBurst_Energy"
                 },
                 {
                   "$type": "AttachModifier",
@@ -459,18 +577,19 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Team",
-                  "value": 0,
-                  "key": "SGV_Thunderbird_BossBattle_CustomBarCount"
+                  "key": "SGV_Thunderbird_BossBattle_CustomBarCount",
+                  "value": 0
                 }
               ]
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "T_Hidden_Handler": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "onAdded": [
             {
               "$type": "ShowExtraAbility"
@@ -479,13 +598,11 @@
               "$type": "SetExtraAbilityEnable"
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Phase3_FinalSkill_Duration_Handler": {
           "$type": "ConfigAbilityModifier",
-          "duration": "FinalSkillDuration",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
@@ -494,10 +611,10 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "key": "GV_IS_TSkill_Hidden",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 1
+              "key": "GV_IS_TSkill_Hidden",
+              "value": 1,
+              "maxValue": 0
             },
             {
               "$type": "ApplyModifier",
@@ -505,6 +622,23 @@
             },
             {
               "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "ServerLuaCall",
+                  "param1": 0,
+                  "param2": 0,
+                  "funcName": "SLC_ClearPoolAndStopSpawn",
+                  "CallParamList": [
+                    220374020
+                  ],
+                  "luaCallType": "SpecificGroup",
+                  "param3": 0
+                },
+                {
+                  "$type": "RemoveModifier",
+                  "modifierName": "Phase3_FinalSkill_Delay_Handler"
+                }
+              ],
               "successActions": [
                 {
                   "$type": "ApplyModifier",
@@ -515,48 +649,36 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "CurLocalAvatar",
-                  "value": 1,
-                  "key": "GV_IS_IN_Summon_Skill"
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "ServerLuaCall",
-                  "funcName": "SLC_ClearPoolAndStopSpawn",
-                  "param2": 0,
-                  "luaCallType": "SpecificGroup",
-                  "param1": 0,
-                  "CallParamList": [
-                    220374020
-                  ],
-                  "param3": 0
-                },
-                {
-                  "$type": "RemoveModifier",
-                  "modifierName": "Phase3_FinalSkill_Delay_Handler"
+                  "key": "GV_IS_IN_Summon_Skill",
+                  "value": 1
                 }
               ]
             }
           ],
+          "NELPEKALHIA": "",
           "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "duration": "FinalSkillDuration",
+          "GIJKMFOJHFA": 0
         },
         "Phase3_FinalSkill_Tick_Handler": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "ServerLuaCall",
-                  "funcName": "SLC_ClearPoolAndStopSpawn",
-                  "param2": 0,
-                  "luaCallType": "SpecificGroup",
                   "param1": 0,
+                  "param2": 0,
+                  "funcName": "SLC_ClearPoolAndStopSpawn",
                   "CallParamList": [
                     220374020
                   ],
+                  "luaCallType": "SpecificGroup",
                   "param3": 0
                 },
                 {
@@ -572,31 +694,28 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "CurLocalAvatar",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "GV_IS_IN_Summon_Skill"
+                  "key": "GV_IS_IN_Summon_Skill",
+                  "value": 0
                 }
               ]
             }
           ],
-          "thinkInterval": 0.5,
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 0.5
         },
         "Phase3_FinalSkill_Delay_Handler": {
           "$type": "ConfigAbilityModifier",
-          "duration": 10,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ServerLuaCall",
-              "funcName": "SLC_ClearPoolAndStopSpawn",
-              "param2": 0,
-              "luaCallType": "SpecificGroup",
               "param1": 0,
+              "param2": 0,
+              "funcName": "SLC_ClearPoolAndStopSpawn",
               "CallParamList": [
                 220374020
               ],
+              "luaCallType": "SpecificGroup",
               "param3": 0
             },
             {
@@ -604,132 +723,112 @@
               "modifierName": "Phase3_FinalSkill_Tick_Handler"
             }
           ],
+          "NELPEKALHIA": "",
           "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "duration": 10,
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
-        {
-          "$type": "Predicated",
-          "successActions": [
-            {
-              "$type": "TriggerAbility",
-              "target": "CurLocalAvatar",
-              "abilityName": "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit"
-            },
-            {
-              "$type": "ServerLuaCall",
-              "funcName": "SLC_SetStoryboardState_TSkill",
-              "param2": 0,
-              "luaCallType": "SpecificGroup",
-              "param1": 0,
-              "CallParamList": [
-                220374020
-              ],
-              "param3": 0
-            }
-          ],
-          "targetPredicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Team",
-              "value": 3,
-              "compareType": "MoreThanAndEqual",
-              "key": "SGV_Thunderbird_BossBattle_Phase"
-            }
-          ],
-          "failActions": [
-            {
-              "$type": "SetExtraAbilityState"
-            },
-            {
-              "$type": "AttachModifier",
-              "modifierName": "Defend_ElecImmune_Handler"
-            }
-          ]
-        }
-      ],
-      "CELKHCPEMFI": [
-        "GV_ElectricDamage_Invalid",
-        "GV_IS_IN_Summon_Skill",
-        "GV_IS_FinalSkill_Ready",
-        "GV_IS_TSkill_Hidden",
-        "GV_ElecImmune_Hit_CD",
-        "SGV_Thunderbird_BossBattle_Phase",
-        "SGV_Thunderbird_BossBattle_Immune_Duration",
-        "SGV_Thunderbird_BossBattle_FinalSkill_Duration",
-        "SGV_Thunderbird_BossBattle_CustomBarProgress",
-        "SGV_Thunderbird_BossBattle_CustomBarCount"
-      ],
       "abilityName": "V7_2_DynamicAbility_Thunderbird_BossBattle_T",
-      "onRemoved": [
+      "onAdded": [
         {
-          "$type": "ShowExtraAbility"
+          "$type": "AttachModifier",
+          "modifierName": "Init_Handler"
         },
         {
-          "$type": "SetGlobalValueV2",
-          "target": "CurLocalAvatar",
-          "doOffStage": {
-            "$type": "ConfigStateCameraParam",
-            "value": true
-          },
-          "key": "GV_IS_IN_Summon_Skill",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 0
-        },
-        {
-          "$type": "ServerLuaCall",
-          "funcName": "SLC_LeaveSummonSkill",
-          "param2": 0,
-          "luaCallType": "SpecificGroup",
-          "param1": 0,
-          "CallParamList": [
-            220374020
-          ],
-          "param3": 0
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_Thunderbird_BossBattle_LockHp"
         }
       ],
-      "abilityMixins": [
-        {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "globalValueTarget": "Team",
-          "EECIIMBIDGB": true,
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5,
-            2.5,
-            3.5
-          ],
-          "globalValueKey": "SGV_Thunderbird_BossBattle_Phase",
-          "modifierNameSteps": [
-            "Phase0_Handler",
-            "Phase1_Handler",
-            "Phase2_Handler",
-            "Phase3_Handler"
-          ]
+      "abilitySpecials": {
+        "BuffTime": {
+          "$type": "BDBLLPLECAG",
+          "value": 4.0
         },
-        {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "globalValueTarget": "Team",
-          "EECIIMBIDGB": true,
-          "valueSteps": [
-            0.5,
-            1.5
-          ],
-          "globalValueKey": "GV_IS_TSkill_Hidden",
-          "modifierNameSteps": [
-            "T_Hidden_Handler"
-          ]
+        "ElecImmuneHitCD": {
+          "$type": "BDBLLPLECAG",
+          "value": 5.0
+        },
+        "FinalSkillDuration": {
+          "$type": "BDBLLPLECAG",
+          "value": 20.0
         }
-      ]
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "modifiers": {
+        "LifeTime_Handler": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "scale": 1.5,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "RootNode",
+                "attachPointTargetType": "Self"
+              },
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_ThunderbirdFeather_02_End_01"
+              }
+            },
+            {
+              "$type": "KillSelf",
+              "target": "Caster"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "duration": "LifeTime",
+          "GIJKMFOJHFA": 0
+        },
+        "Effect_Handler": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "EffectNode",
+                "attachPointTargetType": "Self"
+              },
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_ThunderbirdFeather_02_Appear_01"
+              }
+            },
+            {
+              "$type": "SetEffectFollowPath",
+              "LMDKILEPGCN": "EffectNode",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_ThunderbirdFeather_02_Appear_01"
+              },
+              "attachPoint": "EffectNode"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_ThunderbirdFeather_02",
       "onAdded": [
         {
           "$type": "AttachModifier",
@@ -742,62 +841,10 @@
       ],
       "abilitySpecials": {
         "LifeTime": {
-          "$type": "FDECPOBJIBC",
+          "$type": "BDBLLPLECAG",
           "value": 1.5
         }
-      },
-      "modifiers": {
-        "LifeTime_Handler": {
-          "$type": "ConfigAbilityModifier",
-          "duration": "LifeTime",
-          "onRemoved": [
-            {
-              "$type": "FireEffect",
-              "effectTempleteID": -1,
-              "scale": 1.5,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointTargetType": "Self",
-                "attachPointName": "RootNode"
-              },
-              "effectPattern": "Eff_SceneObj_ThunderbirdFeather_02_End_01"
-            },
-            {
-              "$type": "KillSelf",
-              "target": "Caster"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "Effect_Handler": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointTargetType": "Self",
-                "attachPointName": "EffectNode"
-              },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_SceneObj_ThunderbirdFeather_02_Appear_01"
-            },
-            {
-              "$type": "SetEffectFollowPath",
-              "effectPattern": "Eff_SceneObj_ThunderbirdFeather_02_Appear_01",
-              "attachPoint": "EffectNode",
-              "OCNMNHHOBPD": "EffectNode"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_ThunderbirdFeather_02"
+      }
     }
   }
 ]

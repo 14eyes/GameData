@@ -65,6 +65,8 @@ function NpcFSMBehaviour:DataInit()
                         get2.action = actionPoint.action
                         get2.time = actionPoint.time
                         get2.freestyle = actionPoint.freestyle
+                        get2.freezeState = actionPoint.freezeState
+                        get2.freezeNormalizeTime = actionPoint.freezeNormalizeTime
                         get2.stateSuiteKey = actionPoint.stateSuiteKey
                         get2.actionPointType = actionPoint.actionPointType
                         get2.actionPointId = actionPoint.actionPointId

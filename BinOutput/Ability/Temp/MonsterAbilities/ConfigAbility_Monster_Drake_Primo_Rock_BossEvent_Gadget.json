@@ -8,12 +8,12 @@
           "lifeByOwnerV2": true,
           "born": {
             "$type": "ConfigBornBySelf",
+            "useRotation": true,
             "onGround": true,
             "offset": {
               "$type": "DynamicFloatVector",
               "z": 1.6
-            },
-            "useRotation": true
+            }
           },
           "gadgetID": 42605058
         },
@@ -22,35 +22,35 @@
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 3,
               "compareType": "MoreThanAndEqual",
-              "key": "EX_PASS_COUNT"
+              "key": "EX_PASS_COUNT",
+              "value": 3
             }
           ],
           "minValue": 0,
-          "key": "EX_PASS_COUNT",
           "value": -1,
+          "maxValue": 0,
+          "key": "EX_PASS_COUNT"
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "_CAMERA_STATE",
+          "value": 0,
           "maxValue": 0
         },
         {
           "$type": "SetGlobalValueV2",
-          "key": "_CAMERA_STATE",
-          "maxValue": 0,
           "minValue": 0,
-          "value": 0
-        },
-        {
-          "$type": "SetGlobalValueV2",
           "key": "_ELEMENT_EXPLODE_ENABLE",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 0
+          "value": 0,
+          "maxValue": 0
         }
       ],
-      "abilityName": "Drake_Primo_Rock_BossEvent_ElementExplode_CreateLogicGadget",
       "abilityMixins": [
         {
           "$type": "DoActionByStateIDMixin",
+          "LPBKMDAAMFD": "",
           "enterActions": [
             {
               "$type": "ShowReminder",
@@ -59,57 +59,50 @@
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_HIT_LEVEL",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_HIT_LEVEL"
             },
             {
               "$type": "SetGlobalValueV2",
-              "key": "_CAMERA_STATE",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 4
+              "key": "_CAMERA_STATE",
+              "value": 4,
+              "maxValue": 0
             }
           ],
           "stateIDs": [
             "ElementExplode"
           ]
         }
-      ]
+      ],
+      "abilityName": "Drake_Primo_Rock_BossEvent_ElementExplode_CreateLogicGadget"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "ActCameraRadialBlur",
-          "cameraRadialBlur": {
-            "$type": "ConfigCameraRadialBlur",
-            "blurTime": 0.5,
-            "power": 2.799999952316284,
-            "fadeTime": 0.4000000059604645
-          }
-        },
-        {
-          "$type": "ActCameraShake",
-          "cameraShake": {
-            "$type": "ConfigCameraShake",
-            "extension": {
-              "$type": "ConfigCameraShakeExt",
-              "rangeAttenuation": 0.11999999731779099,
-              "baseCycle": 0.36000001430511475,
-              "cycleDamping": 0.0
-            },
-            "shakeRange": 3.75,
-            "shakeDistance": 70.0,
-            "shakeTime": 1.440000057220459
-          }
+          "$type": "AttachModifierToGlobalValueMixin",
+          "modifierNameSteps": [
+            "IceExplode",
+            "WaterExplode"
+          ],
+          "globalValueKey": "_DRAKE_PRIMO_STATE",
+          "valueSteps": [
+            0.5,
+            2.5,
+            4.5
+          ],
+          "globalValueTarget": "Owner"
         }
       ],
       "modifiers": {
         "IceExplode": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
@@ -117,9 +110,14 @@
             },
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_Monster_Drake_Primo_Rock_ElementExplode_Ice"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Drake_Primo_Rock_ElementExplode_Ice"
+              }
             },
             {
               "$type": "ApplyModifier",
@@ -136,15 +134,16 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "ElementExplode_Hit_Ice_Monitor": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
           "onAttackLanded": [
             {
               "$type": "ApplyModifier",
-              "target": "Target",
               "predicates": [
                 {
                   "$type": "ByAttackTags",
@@ -159,14 +158,15 @@
                   ]
                 }
               ],
+              "target": "Target",
               "modifierName": "ShieldDetect_Ice"
             }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          ]
         },
         "Explode_AvatarDamage_Ice": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 0.2,
           "onAdded": [
             {
@@ -175,28 +175,56 @@
               "successActions": [
                 {
                   "$type": "Predicated",
+                  "failActions": [
+                    {
+                      "$type": "DamageByAttackValue",
+                      "attackInfo": {
+                        "$type": "ConfigAttackInfo",
+                        "attenuationTag": "",
+                        "hitPattern": {
+                          "$type": "ConfigHitPattern",
+                          "onHitEffectName": "default",
+                          "hitImpulseType": "LV7"
+                        },
+                        "attackTag": "Primo_ElementExplode_Ice",
+                        "attenuationGroup": "default",
+                        "attackProperty": {
+                          "$type": "ConfigAttackProperty",
+                          "elementDurability": 100,
+                          "arkheGrade": 0,
+                          "enBreak": 500.0,
+                          "damagePercentage": 2,
+                          "elementType": "Ice",
+                          "attackType": "Range",
+                          "strikeType": "Default",
+                          "damagePercentageRatio": 0
+                        }
+                      }
+                    }
+                  ],
                   "successActions": [
                     {
                       "$type": "DamageByAttackValue",
                       "attackInfo": {
                         "$type": "ConfigAttackInfo",
-                        "attenuationGroup": "default",
+                        "attenuationTag": "",
                         "hitPattern": {
                           "$type": "ConfigHitPattern",
-                          "hitImpulseType": "LV7",
-                          "onHitEffectName": "default"
+                          "onHitEffectName": "default",
+                          "hitImpulseType": "LV7"
                         },
                         "attackTag": "Primo_ElementExplode_Ice",
+                        "attenuationGroup": "default",
                         "attackProperty": {
                           "$type": "ConfigAttackProperty",
-                          "damagePercentageRatio": 0,
-                          "strikeType": "Default",
+                          "elementDurability": 100,
+                          "arkheGrade": 0,
+                          "enBreak": 500.0,
+                          "damagePercentage": 0.4,
                           "elementType": "Ice",
                           "attackType": "Range",
-                          "damagePercentage": 0.4,
-                          "enBreak": 500.0,
-                          "arkheGrade": 0,
-                          "elementDurability": 100
+                          "strikeType": "Default",
+                          "damagePercentageRatio": 0
                         }
                       }
                     }
@@ -206,32 +234,6 @@
                       "$type": "ByHasShield",
                       "type": "All"
                     }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "DamageByAttackValue",
-                      "attackInfo": {
-                        "$type": "ConfigAttackInfo",
-                        "attenuationGroup": "default",
-                        "hitPattern": {
-                          "$type": "ConfigHitPattern",
-                          "hitImpulseType": "LV7",
-                          "onHitEffectName": "default"
-                        },
-                        "attackTag": "Primo_ElementExplode_Ice",
-                        "attackProperty": {
-                          "$type": "ConfigAttackProperty",
-                          "damagePercentageRatio": 0,
-                          "strikeType": "Default",
-                          "elementType": "Ice",
-                          "attackType": "Range",
-                          "damagePercentage": 2,
-                          "enBreak": 500.0,
-                          "arkheGrade": 0,
-                          "elementDurability": 100
-                        }
-                      }
-                    }
                   ]
                 }
               ],
@@ -239,22 +241,27 @@
                 {
                   "$type": "ByTargetPositionToSelfPosition",
                   "logic": "Lesser",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
                   "value": 20
                 },
                 {
                   "$type": "ByTargetPositionToSelfPosition",
                   "logic": "Lesser",
-                  "compareType": "Y",
-                  "value": 3
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "value": 3,
+                  "compareType": "Y"
                 }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "ShieldDetect_Ice": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 0.2,
           "onAdded": [
             {
@@ -262,21 +269,53 @@
               "successActions": [
                 {
                   "$type": "Predicated",
-                  "successActions": [
+                  "failActions": [
                     {
                       "$type": "FireEffect",
-                      "effectTempleteID": -1,
                       "scale": 1,
-                      "effectPattern": "Eff_Monster_Drake_Primo_Rock_ElementExplodeHitH_Ice"
+                      "effectTempleteID": -1,
+                      "OOCNOLPOAIC": {
+                        "$type": "LKBLAPNCELL",
+                        "FBGELJKFPEG": "Fixed",
+                        "JHLBNAOFFDD": false,
+                        "OFNFDCLCHGH": "Eff_Monster_Drake_Primo_Rock_ElementExplodeHitL"
+                      }
                     },
                     {
                       "$type": "SetGlobalPos",
                       "target": "CasterOriginOwner",
+                      "key": "_MONSTER_DRAKE_PRIMO_ROCK_BROKEN_POS",
                       "born": {
                         "$type": "ConfigBornBySelf",
                         "useRotation": true
-                      },
-                      "key": "_MONSTER_DRAKE_PRIMO_ROCK_BROKEN_POS"
+                      }
+                    },
+                    {
+                      "$type": "ApplyModifier",
+                      "target": "CasterOriginOwner",
+                      "modifierName": "BeHitBrokenL"
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "FireEffect",
+                      "scale": 1,
+                      "effectTempleteID": -1,
+                      "OOCNOLPOAIC": {
+                        "$type": "LKBLAPNCELL",
+                        "FBGELJKFPEG": "Fixed",
+                        "JHLBNAOFFDD": false,
+                        "OFNFDCLCHGH": "Eff_Monster_Drake_Primo_Rock_ElementExplodeHitH_Ice"
+                      }
+                    },
+                    {
+                      "$type": "SetGlobalPos",
+                      "target": "CasterOriginOwner",
+                      "key": "_MONSTER_DRAKE_PRIMO_ROCK_BROKEN_POS",
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "useRotation": true
+                      }
                     },
                     {
                       "$type": "ApplyModifier",
@@ -291,28 +330,6 @@
                       "type": "All",
                       "usePotentShield": true
                     }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "FireEffect",
-                      "effectTempleteID": -1,
-                      "scale": 1,
-                      "effectPattern": "Eff_Monster_Drake_Primo_Rock_ElementExplodeHitL"
-                    },
-                    {
-                      "$type": "SetGlobalPos",
-                      "target": "CasterOriginOwner",
-                      "born": {
-                        "$type": "ConfigBornBySelf",
-                        "useRotation": true
-                      },
-                      "key": "_MONSTER_DRAKE_PRIMO_ROCK_BROKEN_POS"
-                    },
-                    {
-                      "$type": "ApplyModifier",
-                      "target": "CasterOriginOwner",
-                      "modifierName": "BeHitBrokenL"
-                    }
                   ]
                 }
               ],
@@ -324,11 +341,12 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "WaterExplode": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
@@ -336,9 +354,14 @@
             },
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_Monster_Drake_Primo_Rock_ElementExplode_Water"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Drake_Primo_Rock_ElementExplode_Water"
+              }
             },
             {
               "$type": "ApplyModifier",
@@ -355,11 +378,12 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Explode_AvatarDamage_Water": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 0.2,
           "onAdded": [
             {
@@ -368,28 +392,56 @@
               "successActions": [
                 {
                   "$type": "Predicated",
+                  "failActions": [
+                    {
+                      "$type": "DamageByAttackValue",
+                      "attackInfo": {
+                        "$type": "ConfigAttackInfo",
+                        "attenuationTag": "",
+                        "hitPattern": {
+                          "$type": "ConfigHitPattern",
+                          "onHitEffectName": "default",
+                          "hitImpulseType": "LV7"
+                        },
+                        "attackTag": "Primo_ElementExplode_Water",
+                        "attenuationGroup": "default",
+                        "attackProperty": {
+                          "$type": "ConfigAttackProperty",
+                          "elementDurability": 100,
+                          "arkheGrade": 0,
+                          "enBreak": 500.0,
+                          "damagePercentage": 2,
+                          "elementType": "Water",
+                          "attackType": "Range",
+                          "strikeType": "Default",
+                          "damagePercentageRatio": 0
+                        }
+                      }
+                    }
+                  ],
                   "successActions": [
                     {
                       "$type": "DamageByAttackValue",
                       "attackInfo": {
                         "$type": "ConfigAttackInfo",
-                        "attenuationGroup": "default",
+                        "attenuationTag": "",
                         "hitPattern": {
                           "$type": "ConfigHitPattern",
-                          "hitImpulseType": "LV7",
-                          "onHitEffectName": "default"
+                          "onHitEffectName": "default",
+                          "hitImpulseType": "LV7"
                         },
                         "attackTag": "Primo_ElementExplode_Water",
+                        "attenuationGroup": "default",
                         "attackProperty": {
                           "$type": "ConfigAttackProperty",
-                          "damagePercentageRatio": 0,
-                          "strikeType": "Default",
+                          "elementDurability": 100,
+                          "arkheGrade": 0,
+                          "enBreak": 500.0,
+                          "damagePercentage": 0.4,
                           "elementType": "Water",
                           "attackType": "Range",
-                          "damagePercentage": 0.4,
-                          "enBreak": 500.0,
-                          "arkheGrade": 0,
-                          "elementDurability": 100
+                          "strikeType": "Default",
+                          "damagePercentageRatio": 0
                         }
                       }
                     }
@@ -399,32 +451,6 @@
                       "$type": "ByHasShield",
                       "type": "All"
                     }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "DamageByAttackValue",
-                      "attackInfo": {
-                        "$type": "ConfigAttackInfo",
-                        "attenuationGroup": "default",
-                        "hitPattern": {
-                          "$type": "ConfigHitPattern",
-                          "hitImpulseType": "LV7",
-                          "onHitEffectName": "default"
-                        },
-                        "attackTag": "Primo_ElementExplode_Water",
-                        "attackProperty": {
-                          "$type": "ConfigAttackProperty",
-                          "damagePercentageRatio": 0,
-                          "strikeType": "Default",
-                          "elementType": "Water",
-                          "attackType": "Range",
-                          "damagePercentage": 2,
-                          "enBreak": 500.0,
-                          "arkheGrade": 0,
-                          "elementDurability": 100
-                        }
-                      }
-                    }
                   ]
                 }
               ],
@@ -432,26 +458,31 @@
                 {
                   "$type": "ByTargetPositionToSelfPosition",
                   "logic": "Lesser",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
                   "value": 20
                 },
                 {
                   "$type": "ByTargetPositionToSelfPosition",
                   "logic": "Lesser",
-                  "compareType": "Y",
-                  "value": 3
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "value": 3,
+                  "compareType": "Y"
                 }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "ElementExplode_Hit_Water_Monitor": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
           "onAttackLanded": [
             {
               "$type": "ApplyModifier",
-              "target": "Target",
               "predicates": [
                 {
                   "$type": "ByAttackTags",
@@ -466,14 +497,15 @@
                   ]
                 }
               ],
+              "target": "Target",
               "modifierName": "ShieldDetect_Water"
             }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          ]
         },
         "ShieldDetect_Water": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 0.2,
           "onAdded": [
             {
@@ -481,12 +513,35 @@
               "successActions": [
                 {
                   "$type": "Predicated",
+                  "failActions": [
+                    {
+                      "$type": "FireEffect",
+                      "scale": 1,
+                      "effectTempleteID": -1,
+                      "OOCNOLPOAIC": {
+                        "$type": "LKBLAPNCELL",
+                        "FBGELJKFPEG": "Fixed",
+                        "JHLBNAOFFDD": false,
+                        "OFNFDCLCHGH": "Eff_Monster_Drake_Primo_Rock_ElementExplodeHitL"
+                      }
+                    },
+                    {
+                      "$type": "ApplyModifier",
+                      "target": "CasterOriginOwner",
+                      "modifierName": "BeHitBrokenL"
+                    }
+                  ],
                   "successActions": [
                     {
                       "$type": "FireEffect",
-                      "effectTempleteID": -1,
                       "scale": 1,
-                      "effectPattern": "Eff_Monster_Drake_Primo_Rock_ElementExplodeHitH_Water"
+                      "effectTempleteID": -1,
+                      "OOCNOLPOAIC": {
+                        "$type": "LKBLAPNCELL",
+                        "FBGELJKFPEG": "Fixed",
+                        "JHLBNAOFFDD": false,
+                        "OFNFDCLCHGH": "Eff_Monster_Drake_Primo_Rock_ElementExplodeHitH_Water"
+                      }
                     },
                     {
                       "$type": "ApplyModifier",
@@ -501,19 +556,6 @@
                       "type": "All",
                       "usePotentShield": true
                     }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "FireEffect",
-                      "effectTempleteID": -1,
-                      "scale": 1,
-                      "effectPattern": "Eff_Monster_Drake_Primo_Rock_ElementExplodeHitL"
-                    },
-                    {
-                      "$type": "ApplyModifier",
-                      "target": "CasterOriginOwner",
-                      "modifierName": "BeHitBrokenL"
-                    }
                   ]
                 }
               ],
@@ -525,11 +567,13 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "BeHitBrokenL": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "duration": 2,
           "onAdded": [
             {
@@ -537,14 +581,14 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "key": "_HIT_LEVEL"
+                  "key": "_HIT_LEVEL",
+                  "value": 0
                 }
               ],
               "minValue": 0,
-              "key": "_HIT_LEVEL",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_HIT_LEVEL"
             },
             {
               "$type": "TriggerAbility",
@@ -552,21 +596,22 @@
             },
             {
               "$type": "SetGlobalPos",
+              "key": "_MONSTER_DRAKE_PRIMO_ROCK_BROKEN_POS",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
-                "attachPointTargetType": "Applier",
-                "attachPointName": "RootNode"
-              },
-              "key": "_MONSTER_DRAKE_PRIMO_ROCK_BROKEN_POS"
+                "attachPointName": "RootNode",
+                "attachPointTargetType": "Applier"
+              }
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "BeHitBrokenH": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "duration": 2,
           "onAdded": [
             {
@@ -574,15 +619,15 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 1,
                   "compareType": "LessAndEqual",
-                  "key": "_HIT_LEVEL"
+                  "key": "_HIT_LEVEL",
+                  "value": 1
                 }
               ],
               "minValue": 0,
-              "key": "_HIT_LEVEL",
               "value": 2,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_HIT_LEVEL"
             },
             {
               "$type": "TriggerAbility",
@@ -590,35 +635,44 @@
             },
             {
               "$type": "SetGlobalPos",
+              "key": "_MONSTER_DRAKE_PRIMO_ROCK_BROKEN_POS",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
-                "attachPointTargetType": "Applier",
-                "attachPointName": "RootNode"
-              },
-              "key": "_MONSTER_DRAKE_PRIMO_ROCK_BROKEN_POS"
+                "attachPointName": "RootNode",
+                "attachPointTargetType": "Applier"
+              }
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
       "abilityName": "Drake_Primo_Rock_BossEvent_ElementExplode_LogicGadget",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "globalValueTarget": "Owner",
-          "valueSteps": [
-            0.5,
-            2.5,
-            4.5
-          ],
-          "globalValueKey": "_DRAKE_PRIMO_STATE",
-          "modifierNameSteps": [
-            "IceExplode",
-            "WaterExplode"
-          ]
+          "$type": "ActCameraRadialBlur",
+          "cameraRadialBlur": {
+            "$type": "ConfigCameraRadialBlur",
+            "fadeTime": 0.4000000059604645,
+            "blurTime": 0.5,
+            "power": 2.799999952316284
+          }
+        },
+        {
+          "$type": "ActCameraShake",
+          "cameraShake": {
+            "$type": "ConfigCameraShake",
+            "CPJLIDMLMCA": "",
+            "shakeTime": 1.440000057220459,
+            "shakeDistance": 70.0,
+            "extension": {
+              "$type": "ConfigCameraShakeExt",
+              "cycleDamping": 0.0,
+              "rangeAttenuation": 0.11999999731779099,
+              "baseCycle": 0.36000001430511475
+            },
+            "shakeRange": 3.75
+          }
         }
       ]
     }
@@ -626,153 +680,160 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Bullet_VFX"
-        }
-      ],
-      "modifiers": {
-        "Bullet_VFX": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Drake_Primo_Rock_ScaleBullet_Ice"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornByCollisionPoint",
-            "onGround": true,
-            "alongGround": true
+            "alongGround": true,
+            "onGround": true
           },
-          "effectPattern": "Eff_Monster_Drake_Primo_Rock_ScaleGadgetBS_Ice"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Drake_Primo_Rock_ScaleGadgetBS_Ice"
+          }
         },
         {
           "$type": "CreateGadget",
           "target": "CasterOriginOwner",
-          "MLPCPJKNALC": true,
-          "KOCOOEHAFOF": true,
-          "ownerIs": "CasterOriginOwner",
           "lifeByOwnerV2": true,
           "born": {
             "$type": "ConfigBornByCollisionPoint",
-            "onGround": true,
-            "alongGround": true
+            "alongGround": true,
+            "onGround": true
           },
+          "ALJBHNGDKAI": true,
+          "DPNGEBNOEJG": true,
+          "ownerIs": "CasterOriginOwner",
           "gadgetID": 42605054,
           "byServer": true
         }
       ],
-      "abilityName": "Drake_Primo_Rock_BossEvent_ScaleBurst_Bullet_Ice"
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Bullet_VFX"
-        }
-      ],
       "modifiers": {
         "Bullet_VFX": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Drake_Primo_Rock_ScaleBullet_Water"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Drake_Primo_Rock_ScaleBullet_Ice"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
+      "abilityName": "Drake_Primo_Rock_BossEvent_ScaleBurst_Bullet_Ice",
+      "onAdded": [
         {
-          "$type": "FireEffect",
-          "effectTempleteID": -1,
-          "scale": 1,
-          "born": {
-            "$type": "ConfigBornByCollisionPoint",
-            "onGround": true,
-            "alongGround": true
-          },
-          "effectPattern": "Eff_Monster_Drake_Primo_Rock_ScaleGadgetBS_Water"
-        },
-        {
-          "$type": "CreateGadget",
-          "target": "CasterOriginOwner",
-          "MLPCPJKNALC": true,
-          "KOCOOEHAFOF": true,
-          "ownerIs": "CasterOriginOwner",
-          "lifeByOwnerV2": true,
-          "born": {
-            "$type": "ConfigBornByCollisionPoint",
-            "onGround": true,
-            "alongGround": true
-          },
-          "gadgetID": 42605055,
-          "byServer": true
+          "$type": "ApplyModifier",
+          "modifierName": "Bullet_VFX"
         }
-      ],
-      "abilityName": "Drake_Primo_Rock_BossEvent_ScaleBurst_Bullet_Water"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "onAbilityStart": [
         {
-          "$type": "ApplyModifier",
-          "modifierName": "Gadget_CheckAvatar_Position"
+          "$type": "FireEffect",
+          "scale": 1,
+          "born": {
+            "$type": "ConfigBornByCollisionPoint",
+            "alongGround": true,
+            "onGround": true
+          },
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Drake_Primo_Rock_ScaleGadgetBS_Water"
+          }
         },
         {
-          "$type": "ApplyModifier",
-          "modifierName": "Kill_Timer"
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Calm_Timer"
-        },
-        {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "_TICK_TIMER",
-          "value": 0,
-          "maxValue": 0
+          "$type": "CreateGadget",
+          "target": "CasterOriginOwner",
+          "lifeByOwnerV2": true,
+          "born": {
+            "$type": "ConfigBornByCollisionPoint",
+            "alongGround": true,
+            "onGround": true
+          },
+          "ALJBHNGDKAI": true,
+          "DPNGEBNOEJG": true,
+          "ownerIs": "CasterOriginOwner",
+          "gadgetID": 42605055,
+          "byServer": true
         }
       ],
       "modifiers": {
+        "Bullet_VFX": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Drake_Primo_Rock_ScaleBullet_Water"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "Drake_Primo_Rock_BossEvent_ScaleBurst_Bullet_Water",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Bullet_VFX"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "modifiers": {
         "Calm_Timer": {
           "$type": "ConfigAbilityModifier",
-          "duration": 3.75,
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 3.75,
+          "GIJKMFOJHFA": 0
         },
         "Kill_Timer": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "AddGlobalValue",
-              "value": 1,
-              "minValue": 0,
               "maxValue": 0,
-              "key": "_TICK_TIMER"
+              "value": 1,
+              "key": "_TICK_TIMER",
+              "minValue": 0
             },
             {
               "$type": "KillSelf",
@@ -780,9 +841,9 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Self",
-                  "value": 5,
                   "compareType": "MoreThanAndEqual",
-                  "key": "_TICK_TIMER"
+                  "key": "_TICK_TIMER",
+                  "value": 5
                 }
               ],
               "configIdArray": [
@@ -790,16 +851,30 @@
               ]
             }
           ],
-          "thinkInterval": 6.2,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 6.2
         },
         "Gadget_CheckAvatar_Position": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Drake_Primo_Rock_ScaleGadget_Ice"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "Predicated",
-              "target": "AllPlayerAvatars",
               "predicates": [
                 {
                   "$type": "ByNot",
@@ -812,6 +887,7 @@
                   ]
                 }
               ],
+              "target": "AllPlayerAvatars",
               "successActions": [
                 {
                   "$type": "ApplyModifier",
@@ -822,25 +898,20 @@
                 {
                   "$type": "ByTargetPositionToSelfPosition",
                   "logic": "Lesser",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
                   "value": 5
                 }
               ]
             }
           ],
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Drake_Primo_Rock_ScaleGadget_Ice"
-            }
-          ],
-          "thinkInterval": 0.67,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 0.67
         },
         "Gadget_AttackHandler": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "duration": 3.75,
           "onAdded": [
             {
@@ -848,101 +919,106 @@
               "modifierName": "Attack_Alert_VFX"
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Attack_Alert_VFX": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.8,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_Monster_Drake_Primo_Rock_ScaleExplosion_Ice"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Drake_Primo_Rock_ScaleExplosion_Ice"
+              }
             },
             {
               "$type": "ApplyModifier",
               "modifierName": "Drake_Primo_Rock_ScaleExplosion_Ice_1st"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 0.8,
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_Monster_Drake_Primo_Rock_BossEvent_ScaleExplosionBS_Ice"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Drake_Primo_Rock_BossEvent_ScaleExplosionBS_Ice"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Drake_Primo_Rock_ScaleExplosion_Ice_1st": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.48,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
               "modifierName": "Drake_Primo_Rock_ScaleExplosion_Ice_2nd"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 0.48,
           "onAdded": [
             {
               "$type": "TriggerAttackEvent",
               "attackEvent": {
                 "$type": "ConfigAttackEvent",
+                "attackInfo": {
+                  "$type": "ConfigAttackInfo",
+                  "attenuationTag": "",
+                  "hitPattern": {
+                    "$type": "ConfigHitPattern",
+                    "onHitEffectName": "default",
+                    "hitImpulseType": "LV3"
+                  },
+                  "canBeModifiedBy": "OriginOwner",
+                  "attackTag": "",
+                  "attenuationGroup": "default",
+                  "attackProperty": {
+                    "$type": "ConfigAttackProperty",
+                    "elementDurability": 50,
+                    "arkheGrade": 0,
+                    "enBreak": 1.0,
+                    "damagePercentage": 0.25,
+                    "elementType": "Ice",
+                    "strikeType": "Default",
+                    "damagePercentageRatio": 0
+                  }
+                },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
                   "triggerType": "TriggerNoRepeat",
                   "height": 1.0,
                   "radius": 2.4
-                },
-                "attackInfo": {
-                  "$type": "ConfigAttackInfo",
-                  "attenuationGroup": "default",
-                  "hitPattern": {
-                    "$type": "ConfigHitPattern",
-                    "hitImpulseType": "LV3",
-                    "onHitEffectName": "default"
-                  },
-                  "canBeModifiedBy": "OriginOwner",
-                  "attackProperty": {
-                    "$type": "ConfigAttackProperty",
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Default",
-                    "elementType": "Ice",
-                    "damagePercentage": 0.25,
-                    "enBreak": 1.0,
-                    "arkheGrade": 0,
-                    "elementDurability": 50
-                  }
                 }
               },
               "targetType": "Enemy"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Drake_Primo_Rock_ScaleExplosion_Ice_2nd": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.4,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "TriggerAttackEvent",
               "attackEvent": {
                 "$type": "ConfigAttackEvent",
-                "attackPattern": {
-                  "$type": "ConfigAttackCircle",
-                  "triggerType": "TriggerNoRepeat",
-                  "height": 2.0,
-                  "radius": 6,
-                  "innerRadius": 4
-                },
                 "attackInfo": {
                   "$type": "ConfigAttackInfo",
-                  "attenuationGroup": "default",
+                  "attenuationTag": "",
                   "hitPattern": {
                     "$type": "ConfigHitPattern",
                     "overrideHitImpulse": {
@@ -950,70 +1026,78 @@
                       "hitLevel": "Heavy",
                       "hitImpulseX": 200
                     },
-                    "onHitEffectName": "default"
+                    "onHitEffectName": "default",
+                    "hitImpulseType": ""
                   },
                   "canBeModifiedBy": "OriginOwner",
+                  "attackTag": "",
+                  "attenuationGroup": "default",
                   "attackProperty": {
                     "$type": "ConfigAttackProperty",
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Default",
-                    "elementType": "Ice",
-                    "damagePercentage": 0.375,
-                    "enBreak": 1.0,
+                    "elementDurability": 50,
                     "arkheGrade": 0,
-                    "elementDurability": 50
+                    "enBreak": 1.0,
+                    "damagePercentage": 0.375,
+                    "elementType": "Ice",
+                    "strikeType": "Default",
+                    "damagePercentageRatio": 0
                   }
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackCircle",
+                  "triggerType": "TriggerNoRepeat",
+                  "height": 2.0,
+                  "innerRadius": 4,
+                  "radius": 6
                 }
               },
               "targetType": "Enemy"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 0.4,
           "onAdded": [
             {
               "$type": "TriggerAttackEvent",
               "attackEvent": {
                 "$type": "ConfigAttackEvent",
+                "attackInfo": {
+                  "$type": "ConfigAttackInfo",
+                  "attenuationTag": "",
+                  "hitPattern": {
+                    "$type": "ConfigHitPattern",
+                    "onHitEffectName": "default",
+                    "hitImpulseType": "LV3"
+                  },
+                  "canBeModifiedBy": "OriginOwner",
+                  "attackTag": "",
+                  "attenuationGroup": "default",
+                  "attackProperty": {
+                    "$type": "ConfigAttackProperty",
+                    "elementDurability": 50,
+                    "arkheGrade": 0,
+                    "enBreak": 1.0,
+                    "damagePercentage": 0.25,
+                    "elementType": "Ice",
+                    "strikeType": "Default",
+                    "damagePercentageRatio": 0
+                  }
+                },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
                   "triggerType": "TriggerNoRepeat",
                   "height": 1.5,
-                  "radius": 4.8,
-                  "innerRadius": 2.4
-                },
-                "attackInfo": {
-                  "$type": "ConfigAttackInfo",
-                  "attenuationGroup": "default",
-                  "hitPattern": {
-                    "$type": "ConfigHitPattern",
-                    "hitImpulseType": "LV3",
-                    "onHitEffectName": "default"
-                  },
-                  "canBeModifiedBy": "OriginOwner",
-                  "attackProperty": {
-                    "$type": "ConfigAttackProperty",
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Default",
-                    "elementType": "Ice",
-                    "damagePercentage": 0.25,
-                    "enBreak": 1.0,
-                    "arkheGrade": 0,
-                    "elementDurability": 50
-                  }
+                  "innerRadius": 2.4,
+                  "radius": 4.8
                 }
               },
               "targetType": "Enemy"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Drake_Primo_Rock_BossEvent_ScaleGadget_Ice"
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
+      "abilityName": "Drake_Primo_Rock_BossEvent_ScaleGadget_Ice",
       "onAdded": [
         {
           "$type": "ApplyModifier",
@@ -1030,27 +1114,36 @@
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "_TICK_TIMER",
           "value": 0,
-          "maxValue": 0
+          "maxValue": 0,
+          "key": "_TICK_TIMER"
         }
-      ],
+      ]
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
       "modifiers": {
         "Calm_Timer": {
           "$type": "ConfigAbilityModifier",
-          "duration": 3.75,
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 3.75,
+          "GIJKMFOJHFA": 0
         },
         "Kill_Timer": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "AddGlobalValue",
-              "value": 1,
-              "minValue": 0,
               "maxValue": 0,
-              "key": "_TICK_TIMER"
+              "value": 1,
+              "key": "_TICK_TIMER",
+              "minValue": 0
             },
             {
               "$type": "KillSelf",
@@ -1058,9 +1151,9 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Self",
-                  "value": 5,
                   "compareType": "MoreThanAndEqual",
-                  "key": "_TICK_TIMER"
+                  "key": "_TICK_TIMER",
+                  "value": 5
                 }
               ],
               "configIdArray": [
@@ -1068,16 +1161,30 @@
               ]
             }
           ],
-          "thinkInterval": 6.2,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 6.2
         },
         "Gadget_CheckAvatar_Position": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Drake_Primo_Rock_ScaleGadget_Water"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "Predicated",
-              "target": "AllPlayerAvatars",
               "predicates": [
                 {
                   "$type": "ByNot",
@@ -1090,6 +1197,7 @@
                   ]
                 }
               ],
+              "target": "AllPlayerAvatars",
               "successActions": [
                 {
                   "$type": "ApplyModifier",
@@ -1100,25 +1208,20 @@
                 {
                   "$type": "ByTargetPositionToSelfPosition",
                   "logic": "Lesser",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
                   "value": 5
                 }
               ]
             }
           ],
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Drake_Primo_Rock_ScaleGadget_Water"
-            }
-          ],
-          "thinkInterval": 0.67,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 0.67
         },
         "Gadget_AttackHandler": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "duration": 3.75,
           "onAdded": [
             {
@@ -1126,136 +1229,170 @@
               "modifierName": "Attack_Alert_VFX"
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Attack_Alert_VFX": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.5,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetSelfAttackTarget",
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "topLimit": 1,
-                "sortType": "Nearest",
                 "entityTypePriority": [
                   "Avatar"
                 ],
-                "shapeName": "CircleR12H5",
+                "sortType": "Nearest",
+                "topLimit": 1,
                 "campTargetType": "Enemy",
-                "sizeRatio": 1
+                "sizeRatio": 1,
+                "shapeName": "CircleR12H5"
               }
             },
             {
               "$type": "TriggerBullet",
               "target": "OriginOwner",
-              "ownerIs": "OriginOwner",
-              "KOCOOEHAFOF": true,
+              "ALJBHNGDKAI": true,
               "born": {
                 "$type": "ConfigBornBySelf",
+                "useRotation": true,
                 "direction": {
                   "$type": "ConfigDirectionByAttackTarget",
-                  "useCorrectDir": true
-                },
-                "useRotation": true
+                  "useCorrectDir": true,
+                  "startPoint": ""
+                }
               },
-              "bulletID": 42605059
+              "bulletID": 42605059,
+              "ownerIs": "OriginOwner"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 0.5,
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_Monster_Drake_Primo_Rock_BossEvent_ScaleExplosionBS_Water"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Drake_Primo_Rock_BossEvent_ScaleExplosionBS_Water"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Drake_Primo_Rock_BossEvent_ScaleGadget_Water"
+      "abilityName": "Drake_Primo_Rock_BossEvent_ScaleGadget_Water",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Gadget_CheckAvatar_Position"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Kill_Timer"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Calm_Timer"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 0,
+          "maxValue": 0,
+          "key": "_TICK_TIMER"
+        }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Bullet_TriggerDamage"
-        }
-      ],
       "modifiers": {
         "Bullet_TriggerDamage": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 1.9,
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "FireEffect",
-              "useRemoteSelfPos": true,
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornBySelf",
-                "onGround": true,
+                "useRotation": true,
                 "alongGround": true,
-                "useRotation": true
+                "onGround": true
               },
-              "effectPattern": "Eff_Monster_Drake_Primo_Rock_ScaleExplosion_Water"
+              "effectTempleteID": -1,
+              "useRemoteSelfPos": true,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Drake_Primo_Rock_ScaleExplosion_Water"
+              }
             },
             {
               "$type": "TriggerAttackEvent",
               "attackEvent": {
                 "$type": "ConfigAttackEvent",
+                "attackInfo": {
+                  "$type": "ConfigAttackInfo",
+                  "attenuationTag": "",
+                  "hitPattern": {
+                    "$type": "ConfigHitPattern",
+                    "onHitEffectName": "default",
+                    "hitImpulseType": "LV3"
+                  },
+                  "canBeModifiedBy": "OriginOwner",
+                  "attackTag": "",
+                  "attenuationGroup": "default",
+                  "attackProperty": {
+                    "$type": "ConfigAttackProperty",
+                    "elementDurability": 50,
+                    "arkheGrade": 0,
+                    "enBreak": 1.0,
+                    "damagePercentage": 0.16,
+                    "elementType": "Water",
+                    "strikeType": "Default",
+                    "damagePercentageRatio": 0
+                  }
+                },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
                   "triggerType": "TriggerNoRepeat",
                   "born": {
                     "$type": "ConfigBornBySelf",
+                    "useRotation": true,
+                    "alongGround": true,
                     "onGround": true,
                     "offset": {
                       "$type": "DynamicFloatVector",
                       "y": -0.5
-                    },
-                    "alongGround": true,
-                    "useRotation": true
+                    }
                   },
                   "height": 3.0,
                   "radius": 1.2
-                },
-                "attackInfo": {
-                  "$type": "ConfigAttackInfo",
-                  "attenuationGroup": "default",
-                  "hitPattern": {
-                    "$type": "ConfigHitPattern",
-                    "hitImpulseType": "LV3",
-                    "onHitEffectName": "default"
-                  },
-                  "canBeModifiedBy": "OriginOwner",
-                  "attackProperty": {
-                    "$type": "ConfigAttackProperty",
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Default",
-                    "elementType": "Water",
-                    "damagePercentage": 0.16,
-                    "enBreak": 1.0,
-                    "arkheGrade": 0,
-                    "elementDurability": 50
-                  }
                 }
               },
               "targetType": "Enemy"
             }
           ],
-          "duration": 1.9,
-          "thinkInterval": 0.3,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 0.3
         }
       },
-      "abilityName": "Drake_Primo_Rock_BossEvent_ScaleGadget_Water_Bullet"
+      "abilityName": "Drake_Primo_Rock_BossEvent_ScaleGadget_Water_Bullet",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Bullet_TriggerDamage"
+        }
+      ]
     }
   }
 ]

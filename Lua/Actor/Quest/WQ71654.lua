@@ -44,7 +44,10 @@ function Quest71654:OnSubStartHandlerBuild()
         ["7165423"] = self.OnSubStart7165423,
         ["7165424"] = self.OnSubStart7165424,
         ["7165425"] = self.OnSubStart7165425,
-        ["7165426"] = self.OnSubStart7165426
+        ["7165426"] = self.OnSubStart7165426,
+        ["7165427"] = self.OnSubStart7165427,
+        ["7165428"] = self.OnSubStart7165428,
+        ["7165429"] = self.OnSubStart7165429
     }
 end
 
@@ -75,7 +78,10 @@ function Quest71654:OnSubFinishHandlerBuild()
         ["7165423"] = self.OnSubFinish7165423,
         ["7165424"] = self.OnSubFinish7165424,
         ["7165425"] = self.OnSubFinish7165425,
-        ["7165426"] = self.OnSubFinish7165426
+        ["7165426"] = self.OnSubFinish7165426,
+        ["7165427"] = self.OnSubFinish7165427,
+        ["7165428"] = self.OnSubFinish7165428,
+        ["7165429"] = self.OnSubFinish7165429
     }
 end
 
@@ -363,6 +369,36 @@ end
 
 function Quest71654:OnSubFinish7165426(arg1)
     print("OnSubFinish7165426")
+end
+
+function Quest71654:OnSubStart7165427(arg1)
+    print("OnSubStart7165427")
+end
+
+function Quest71654:OnSubFinish7165427(arg1)
+    print("OnSubFinish7165427")
+end
+
+function Quest71654:OnSubStart7165428(arg1)
+    print("OnSubStart7165428")
+    local questNpcCreateTask = self:CreateQuestNpcCreateTask({"Paimon"})
+    self:LevelLoadFinishSafeCall(function(arg1_2)
+        arg1_2:TransmitPlayerById(arg1, 1, nil, function(arg1_2)
+            arg1_2:CreateQuestNpc(arg1, npcs.PaimonData.id, 0)
+        end, questNpcCreateTask)
+    end)
+end
+
+function Quest71654:OnSubFinish7165428(arg1)
+    print("OnSubFinish7165428")
+end
+
+function Quest71654:OnSubStart7165429(arg1)
+    print("OnSubStart7165429")
+end
+
+function Quest71654:OnSubFinish7165429(arg1)
+    print("OnSubFinish7165429")
 end
 
 return Quest71654

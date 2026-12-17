@@ -14,16 +14,117 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Hit_L",
+            "Hit_H",
+            "Hit_Rolling_Loop",
+            "Hit_Rolling_Loop02",
+            "Hit_Rolling_Loop_Water",
+            "Hit_Rolling_Loop_Water02",
+            "Hit_Rolling_AS",
+            "Hit_Rolling_AS_Water"
+          ],
+          "modifierName": "RollingSpeedRateHandler"
+        },
+        {
+          "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Hit_L",
+            "Hit_H",
+            "Hit_Rolling_Loop",
+            "Hit_Rolling_Loop02",
+            "Hit_Rolling_Loop_Water",
+            "Hit_Rolling_Loop_Water02",
+            "Hit_Rolling_AS",
+            "Hit_Rolling_AS_Water"
+          ],
+          "modifierName": "RollingAttack"
+        },
+        {
+          "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "StandbyLand_Sit"
+          ],
+          "modifierName": "SitFixedState"
+        }
+      ],
+      "BMHLNEGPMCM": [
+        "GV_Animal_Penguin_BeHitCounter"
+      ],
       "modifiers": {
         "RollingSpeedRateHandler": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "GV_Animal_Penguin_BeHitCounter",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "GV_Animal_Penguin_BeHitCounter"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onBeingHit": [
+            {
+              "$type": "AddGlobalValue",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
+                  "key": "GV_Animal_Penguin_BeHitCounter",
+                  "value": 2
+                }
+              ],
+              "maxValue": 0,
+              "value": 2,
+              "key": "GV_Animal_Penguin_BeHitCounter",
+              "minValue": 0
+            },
+            {
+              "$type": "SetAnimatorInt",
+              "intID": "BeHitCounter",
+              "value": "GV_Animal_Penguin_BeHitCounter"
+            },
+            {
+              "$type": "SetAnimatorFloat",
+              "floatID": "RollingSpeedRate",
+              "value": [
+                0.3,
+                0.7,
+                "GV_Animal_Penguin_BeHitCounter",
+                "MUL",
+                "ADD"
+              ]
+            },
+            {
+              "$type": "SetAnimatorFloat",
+              "transitionTime": 0.6000000238418579,
+              "floatID": "RollingSpeedRate",
+              "value": 1
+            },
+            {
+              "$type": "Randomed",
+              "chance": 0.33,
+              "successActions": [
+                {
+                  "$type": "SetAnimatorBool",
+                  "boolID": "RunVariant",
+                  "value": true
+                }
+              ],
+              "failActions": [
+                {
+                  "$type": "SetAnimatorBool",
+                  "boolID": "RunVariant"
+                }
+              ]
             }
           ],
           "onAdded": [
@@ -32,15 +133,15 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 4,
                   "compareType": "LessAndEqual",
-                  "key": "GV_Animal_Penguin_BeHitCounter"
+                  "key": "GV_Animal_Penguin_BeHitCounter",
+                  "value": 4
                 }
               ],
+              "maxValue": 0,
               "value": 4,
-              "minValue": 0,
-              "maxValue": 0,
-              "key": "GV_Animal_Penguin_BeHitCounter"
+              "key": "GV_Animal_Penguin_BeHitCounter",
+              "minValue": 0
             },
             {
               "$type": "SetAnimatorInt",
@@ -49,98 +150,43 @@
             },
             {
               "$type": "SetAnimatorFloat",
+              "floatID": "RollingSpeedRate",
               "value": [
                 0.3,
                 0.7,
                 "GV_Animal_Penguin_BeHitCounter",
                 "MUL",
                 "ADD"
-              ],
-              "floatID": "RollingSpeedRate"
+              ]
             },
             {
               "$type": "SetAnimatorFloat",
-              "value": 1,
+              "transitionTime": 0.6000000238418579,
               "floatID": "RollingSpeedRate",
-              "transitionTime": 0.6000000238418579
+              "value": 1
             }
           ],
-          "onBeingHit": [
-            {
-              "$type": "AddGlobalValue",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 2,
-                  "compareType": "LessAndEqual",
-                  "key": "GV_Animal_Penguin_BeHitCounter"
-                }
-              ],
-              "value": 2,
-              "minValue": 0,
-              "maxValue": 0,
-              "key": "GV_Animal_Penguin_BeHitCounter"
-            },
-            {
-              "$type": "SetAnimatorInt",
-              "intID": "BeHitCounter",
-              "value": "GV_Animal_Penguin_BeHitCounter"
-            },
-            {
-              "$type": "SetAnimatorFloat",
-              "value": [
-                0.3,
-                0.7,
-                "GV_Animal_Penguin_BeHitCounter",
-                "MUL",
-                "ADD"
-              ],
-              "floatID": "RollingSpeedRate"
-            },
-            {
-              "$type": "SetAnimatorFloat",
-              "value": 1,
-              "floatID": "RollingSpeedRate",
-              "transitionTime": 0.6000000238418579
-            },
-            {
-              "$type": "Randomed",
-              "successActions": [
-                {
-                  "$type": "SetAnimatorBool",
-                  "value": true,
-                  "boolID": "RunVariant"
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "SetAnimatorBool",
-                  "boolID": "RunVariant"
-                }
-              ],
-              "chance": 0.33
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "BeHitHandler": {
           "$type": "ConfigAbilityModifier",
-          "duration": 5,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "GV_Animal_Penguin_BeHitCounter",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "GV_Animal_Penguin_BeHitCounter"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 5,
+          "GIJKMFOJHFA": 0
         },
         "RollingAttack": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "KillGadgetV2",
@@ -150,167 +196,49 @@
               }
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "TriggerBullet",
-              "bulletID": 42803001,
-              "trackTarget": "Self"
+              "trackTarget": "Self",
+              "bulletID": 42803001
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "SitFixedState": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "RigidBodyFreezeMixin"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "CELKHCPEMFI": [
-        "GV_Animal_Penguin_BeHitCounter"
-      ],
-      "abilityName": "Animal_Penguin_RollingManager",
-      "abilityMixins": [
-        {
-          "$type": "AttachToAnimatorStateIDMixin",
-          "modifierName": "RollingSpeedRateHandler",
-          "stateIDs": [
-            "Hit_L",
-            "Hit_H",
-            "Hit_Rolling_Loop",
-            "Hit_Rolling_Loop02",
-            "Hit_Rolling_Loop_Water",
-            "Hit_Rolling_Loop_Water02",
-            "Hit_Rolling_AS",
-            "Hit_Rolling_AS_Water"
-          ]
-        },
-        {
-          "$type": "AttachToAnimatorStateIDMixin",
-          "modifierName": "RollingAttack",
-          "stateIDs": [
-            "Hit_L",
-            "Hit_H",
-            "Hit_Rolling_Loop",
-            "Hit_Rolling_Loop02",
-            "Hit_Rolling_Loop_Water",
-            "Hit_Rolling_Loop_Water02",
-            "Hit_Rolling_AS",
-            "Hit_Rolling_AS_Water"
-          ]
-        },
-        {
-          "$type": "AttachToAnimatorStateIDMixin",
-          "modifierName": "SitFixedState",
-          "stateIDs": [
-            "StandbyLand_Sit"
-          ]
-        }
-      ]
+      "abilityName": "Animal_Penguin_RollingManager"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "isDynamicAbility": true,
-      "modifiers": {
-        "Empty": {
-          "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "Penguin_ToSitState": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SetPoseBool",
-              "boolID": "ActionPointReacting",
-              "value": true
-            },
-            {
-              "$type": "SetNeuronEnable",
-              "neuronName": "SURROUND",
-              "enable": true
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "Penguin_FleeState": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SetPoseBool",
-              "boolID": "Flee",
-              "value": true
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "Penguin_FleeKillSelf": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "StartDither",
-              "FJNOBJKNBMJ": 10.0,
-              "duration": 1.0
-            },
-            {
-              "$type": "KillSelf",
-              "configIdArray": [
-                28030903
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "ActionPointManager": {
-          "$type": "ConfigAbilityModifier",
-          "onRemoved": [
-            {
-              "$type": "GPPDAFKABEE",
-              "pointType": "SleepPoint"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "DGDEBGPNEHO",
-              "pointType": "SleepPoint"
-            }
-          ],
-          "onKill": [
-            {
-              "$type": "GPPDAFKABEE",
-              "pointType": "SleepPoint"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "Animal_Penguin_NeuronManager",
       "abilityMixins": [
         {
           "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+          "modifierNameSteps": [
+            "Empty",
+            "Penguin_ToSitState",
+            "Penguin_FleeState"
+          ],
+          "DMMGGANFIBI": true,
           "valueSteps": [
             -0.5,
             0.5,
             1.5,
             2.5
           ],
-          "modifierNameSteps": [
-            "Empty",
-            "Penguin_ToSitState",
-            "Penguin_FleeState"
-          ],
-          "EECIIMBIDGB": true,
           "globalValueKey": "SGV_Animal_Penguin_ControlState"
         },
         {
@@ -322,105 +250,120 @@
               "intID": "RandomPose"
             }
           ],
+          "LPBKMDAAMFD": "",
           "stateIDs": [
             "ReactActionPoint_Sit"
           ]
         },
         {
           "$type": "AttachToPoseIDMixin",
+          "modifierName": "ActionPointManager",
           "poseIDs": [
             1203
-          ],
-          "modifierName": "ActionPointManager"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
-          "modifierName": "Penguin_FleeKillSelf",
+          "LPBKMDAAMFD": "",
           "stateIDs": [
             "Flee"
-          ]
+          ],
+          "modifierName": "Penguin_FleeKillSelf"
         }
-      ]
+      ],
+      "isDynamicAbility": true,
+      "modifiers": {
+        "Empty": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
+        },
+        "Penguin_ToSitState": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetPoseBool",
+              "value": true,
+              "boolID": "ActionPointReacting"
+            },
+            {
+              "$type": "SetNeuronEnable",
+              "neuronName": "SURROUND",
+              "enable": true
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "Penguin_FleeState": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetPoseBool",
+              "value": true,
+              "boolID": "Flee"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "Penguin_FleeKillSelf": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "StartDither",
+              "FMHBIIFFMFB": 10.0,
+              "duration": 1.0
+            },
+            {
+              "$type": "KillSelf",
+              "configIdArray": [
+                28030903
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "ActionPointManager": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "NMCOAGIIHNC",
+              "EDJMKAIFLOD": "SleepPoint"
+            }
+          ],
+          "onKill": [
+            {
+              "$type": "NMCOAGIIHNC",
+              "EDJMKAIFLOD": "SleepPoint"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "NCKKPJGHACN",
+              "EDJMKAIFLOD": "SleepPoint"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "Animal_Penguin_NeuronManager"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "isDynamicAbility": true,
-      "modifiers": {
-        "WaterState": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "EnableHitBoxByName",
-              "hitBoxNames": [
-                "HitBox"
-              ]
-            },
-            {
-              "$type": "EnableHitBoxByName",
-              "setEnable": true,
-              "hitBoxNames": [
-                "HitBox_Water"
-              ]
-            },
-            {
-              "$type": "EnablePushColliderName",
-              "pushColliderNames": [
-                "PushCollider"
-              ]
-            },
-            {
-              "$type": "EnablePushColliderName",
-              "pushColliderNames": [
-                "PushCollider_Water01",
-                "PushCollider_Water02"
-              ],
-              "setEnable": true
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "LandState": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "EnableHitBoxByName",
-              "setEnable": true,
-              "hitBoxNames": [
-                "HitBox"
-              ]
-            },
-            {
-              "$type": "EnableHitBoxByName",
-              "hitBoxNames": [
-                "HitBox_Water"
-              ]
-            },
-            {
-              "$type": "EnablePushColliderName",
-              "pushColliderNames": [
-                "PushCollider"
-              ],
-              "setEnable": true
-            },
-            {
-              "$type": "EnablePushColliderName",
-              "pushColliderNames": [
-                "PushCollider_Water01",
-                "PushCollider_Water02"
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "Animal_Penguin_WaterStateManager",
       "abilityMixins": [
         {
           "$type": "AttachToPoseIDMixin",
+          "modifierName": "WaterState",
           "poseIDs": [
             2001,
             2002,
@@ -429,11 +372,11 @@
             2102,
             2103,
             2301
-          ],
-          "modifierName": "WaterState"
+          ]
         },
         {
           "$type": "AttachToPoseIDMixin",
+          "modifierName": "LandState",
           "poseIDs": [
             1001,
             1002,
@@ -442,54 +385,92 @@
             1201,
             1202,
             1301
-          ],
-          "modifierName": "LandState"
+          ]
         }
-      ]
+      ],
+      "isDynamicAbility": true,
+      "modifiers": {
+        "WaterState": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "EnableHitBoxByName",
+              "hitBoxNames": [
+                "HitBox"
+              ]
+            },
+            {
+              "$type": "EnableHitBoxByName",
+              "hitBoxNames": [
+                "HitBox_Water"
+              ],
+              "setEnable": true
+            },
+            {
+              "$type": "EnablePushColliderName",
+              "pushColliderNames": [
+                "PushCollider"
+              ]
+            },
+            {
+              "$type": "EnablePushColliderName",
+              "setEnable": true,
+              "pushColliderNames": [
+                "PushCollider_Water01",
+                "PushCollider_Water02"
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "LandState": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "EnableHitBoxByName",
+              "hitBoxNames": [
+                "HitBox"
+              ],
+              "setEnable": true
+            },
+            {
+              "$type": "EnableHitBoxByName",
+              "hitBoxNames": [
+                "HitBox_Water"
+              ]
+            },
+            {
+              "$type": "EnablePushColliderName",
+              "setEnable": true,
+              "pushColliderNames": [
+                "PushCollider"
+              ]
+            },
+            {
+              "$type": "EnablePushColliderName",
+              "pushColliderNames": [
+                "PushCollider_Water01",
+                "PushCollider_Water02"
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "Animal_Penguin_WaterStateManager"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "Empty": {
-          "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "Penguin_PhlogistonEffect": {
-          "$type": "ConfigAbilityModifier",
-          "modifierMixins": [
-            {
-              "$type": "ReplaceEventPatternMixin",
-              "newPatterns": [
-                "Animal_Penguin_Water_Idle_Phlogiston",
-                "Animal_Penguin_Water_Moving_Phlogiston",
-                "Animal_Penguin_Rolling_Water_Phlogiston",
-                "Animal_Penguin_HitThrowToGround_Water_Phlogiston",
-                "Animal_Penguin_Personality1_Water_AS_Phlogiston",
-                "Animal_Penguin_Personality2_Water_Phlogiston",
-                "Animal_Penguin_WaterToGround_Phlogiston"
-              ],
-              "oldPatterns": [
-                "Animal_Penguin_Water_Idle",
-                "Animal_Penguin_Water_Moving",
-                "Animal_Penguin_Rolling_Water",
-                "Animal_Penguin_HitThrowToGround_Water",
-                "Animal_Penguin_Personality1_Water_AS",
-                "Animal_Penguin_Personality2_Water",
-                "Animal_Penguin_WaterToGround"
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "Penguin_PhlogistonEffectManager",
       "abilityMixins": [
         {
           "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "GV_Is_In_LiquidPhlogiston",
           "modifierNameSteps": [
             "Empty",
             "Penguin_PhlogistonEffect"
@@ -499,27 +480,24 @@
             0.5,
             1.5
           ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "GV_Is_In_LiquidPhlogiston"
+          "defaultGlobalValueOnCreate": 0
         }
-      ]
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
+      ],
       "modifiers": {
         "Empty": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         },
-        "Penguin_WaterEffect": {
+        "Penguin_PhlogistonEffect": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "ReplaceEventPatternMixin",
-              "newPatterns": [
+              "oldPatterns": [
                 "Animal_Penguin_Water_Idle",
                 "Animal_Penguin_Water_Moving",
                 "Animal_Penguin_Rolling_Water",
@@ -528,7 +506,7 @@
                 "Animal_Penguin_Personality2_Water",
                 "Animal_Penguin_WaterToGround"
               ],
-              "oldPatterns": [
+              "newPatterns": [
                 "Animal_Penguin_Water_Idle_Phlogiston",
                 "Animal_Penguin_Water_Moving_Phlogiston",
                 "Animal_Penguin_Rolling_Water_Phlogiston",
@@ -539,14 +517,19 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Penguin_PhlogistonEffectManager_Reverse",
+      "abilityName": "Penguin_PhlogistonEffectManager"
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
       "abilityMixins": [
         {
           "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "GV_Is_In_LiquidPhlogiston",
           "modifierNameSteps": [
             "Penguin_WaterEffect",
             "Empty"
@@ -556,66 +539,105 @@
             0.5,
             1.5
           ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "GV_Is_In_LiquidPhlogiston"
+          "defaultGlobalValueOnCreate": 0
         }
-      ]
+      ],
+      "modifiers": {
+        "Empty": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
+        },
+        "Penguin_WaterEffect": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "modifierMixins": [
+            {
+              "$type": "ReplaceEventPatternMixin",
+              "oldPatterns": [
+                "Animal_Penguin_Water_Idle_Phlogiston",
+                "Animal_Penguin_Water_Moving_Phlogiston",
+                "Animal_Penguin_Rolling_Water_Phlogiston",
+                "Animal_Penguin_HitThrowToGround_Water_Phlogiston",
+                "Animal_Penguin_Personality1_Water_AS_Phlogiston",
+                "Animal_Penguin_Personality2_Water_Phlogiston",
+                "Animal_Penguin_WaterToGround_Phlogiston"
+              ],
+              "newPatterns": [
+                "Animal_Penguin_Water_Idle",
+                "Animal_Penguin_Water_Moving",
+                "Animal_Penguin_Rolling_Water",
+                "Animal_Penguin_HitThrowToGround_Water",
+                "Animal_Penguin_Personality1_Water_AS",
+                "Animal_Penguin_Personality2_Water",
+                "Animal_Penguin_WaterToGround"
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "Penguin_PhlogistonEffectManager_Reverse"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalPos",
-          "born": {
-            "$type": "ConfigBornBySelf",
-            "offset": {
-              "$type": "DynamicFloatVector",
-              "y": -50
-            },
-            "useRotation": true
-          },
-          "key": "PENGUIN_DROP_POS"
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Drop_Loop",
+            "Drop_Land"
+          ],
+          "modifierName": "Penguin_DropHandler"
         }
       ],
       "modifiers": {
         "Penguin_DropHandler": {
           "$type": "ConfigAbilityModifier",
-          "modifierMixins": [
-            {
-              "$type": "MonsterLandMixin",
-              "onMotionChange": [
-                {
-                  "$type": "SetPoseBool",
-                  "boolID": "InAir"
-                }
-              ],
-              "IGDPFPHAAOG": true,
-              "BKBKGIBHCPN": 30.0,
-              "BOGPNBBDGKK": 10.0,
-              "dropToPos": "PENGUIN_DROP_POS"
-            }
-          ],
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onBeingHit": [
             {
               "$type": "SetPoseBool",
               "boolID": "InAir"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "modifierMixins": [
+            {
+              "$type": "MonsterLandMixin",
+              "MCMGGKHEFGO": true,
+              "IDNEFPGEPIK": 30.0,
+              "NLDJEBDNCGJ": 10.0,
+              "dropToPos": "PENGUIN_DROP_POS",
+              "onMotionChange": [
+                {
+                  "$type": "SetPoseBool",
+                  "boolID": "InAir"
+                }
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0
         }
       },
       "abilityName": "Penguin_AirStateManager",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "Penguin_DropHandler",
-          "stateIDs": [
-            "Drop_Loop",
-            "Drop_Land"
-          ]
+          "$type": "SetGlobalPos",
+          "key": "PENGUIN_DROP_POS",
+          "born": {
+            "$type": "ConfigBornBySelf",
+            "useRotation": true,
+            "offset": {
+              "$type": "DynamicFloatVector",
+              "y": -50
+            }
+          }
         }
       ]
     }
@@ -623,22 +645,20 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "StuckOnGroundManager",
+          "poseIDs": [
+            1102
+          ]
+        }
+      ],
       "modifiers": {
         "StuckOnGroundManager": {
           "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Animal_Penguin_StuckOnGround_Idle"
-            }
-          ],
-          "modifierMixins": [
-            {
-              "$type": "RigidBodyFreezeMixin"
-            }
-          ],
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onBeingHit": [
             {
               "$type": "SetPoseInt",
@@ -646,20 +666,29 @@
               "intID": "RandomPose"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Animal_Penguin_StuckOnGround_Idle"
+              }
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "RigidBodyFreezeMixin"
+            }
+          ],
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Penguin_StuckOnGroundManager",
-      "abilityMixins": [
-        {
-          "$type": "AttachToPoseIDMixin",
-          "poseIDs": [
-            1102
-          ],
-          "modifierName": "StuckOnGroundManager"
-        }
-      ]
+      "abilityName": "Penguin_StuckOnGroundManager"
     }
   },
   {
@@ -675,36 +704,43 @@
               "target": "Target",
               "attackInfo": {
                 "$type": "ConfigAttackInfo",
-                "attenuationGroup": "default",
+                "attenuationTag": "",
                 "hitPattern": {
                   "$type": "ConfigHitPattern",
-                  "hitImpulseType": "LV3",
                   "onHitEffectName": "default",
-                  "muteHitText": true
+                  "muteHitText": true,
+                  "hitImpulseType": "LV3"
                 },
+                "attackTag": "",
+                "attenuationGroup": "default",
                 "attackProperty": {
                   "$type": "ConfigAttackProperty",
-                  "damagePercentageRatio": 0,
-                  "strikeType": "Blunt",
-                  "attackType": "Melee",
-                  "damagePercentage": 0,
-                  "enBreak": 100.0,
+                  "elementDurability": 100,
                   "arkheGrade": 0,
-                  "elementDurability": 100
+                  "enBreak": 100.0,
+                  "damagePercentage": 0,
+                  "attackType": "Melee",
+                  "strikeType": "Blunt",
+                  "damagePercentageRatio": 0
                 }
               }
             },
             {
               "$type": "SetAnimatorTrigger",
               "target": "Owner",
-              "triggerID": "RollingStopTrigger"
+              "INJAALDLKBE": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "RollingStopTrigger"
+              }
             }
           ],
           "targetPredicates": [
             {
               "$type": "ByTargetType",
               "targetType": "Owner",
-              "isTarget": false
+              "FNDDIPNHCOG": false
             },
             {
               "$type": "ByNot",
@@ -725,16 +761,117 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Hit_L",
+            "Hit_H",
+            "Hit_Rolling_Loop",
+            "Hit_Rolling_Loop02",
+            "Hit_Rolling_Loop_Water",
+            "Hit_Rolling_Loop_Water02",
+            "Hit_Rolling_AS",
+            "Hit_Rolling_AS_Water"
+          ],
+          "modifierName": "RollingSpeedRateHandler"
+        },
+        {
+          "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Hit_L",
+            "Hit_H",
+            "Hit_Rolling_Loop",
+            "Hit_Rolling_Loop02",
+            "Hit_Rolling_Loop_Water",
+            "Hit_Rolling_Loop_Water02",
+            "Hit_Rolling_AS",
+            "Hit_Rolling_AS_Water"
+          ],
+          "modifierName": "RollingAttack"
+        },
+        {
+          "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "StandbyLand_Sit"
+          ],
+          "modifierName": "SitFixedState"
+        }
+      ],
+      "BMHLNEGPMCM": [
+        "GV_Animal_Penguin_BeHitCounter"
+      ],
       "modifiers": {
         "RollingSpeedRateHandler": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "GV_Animal_Penguin_BeHitCounter",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "GV_Animal_Penguin_BeHitCounter"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onBeingHit": [
+            {
+              "$type": "AddGlobalValue",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
+                  "key": "GV_Animal_Penguin_BeHitCounter",
+                  "value": 2
+                }
+              ],
+              "maxValue": 0,
+              "value": 2,
+              "key": "GV_Animal_Penguin_BeHitCounter",
+              "minValue": 0
+            },
+            {
+              "$type": "SetAnimatorInt",
+              "intID": "BeHitCounter",
+              "value": "GV_Animal_Penguin_BeHitCounter"
+            },
+            {
+              "$type": "SetAnimatorFloat",
+              "floatID": "RollingSpeedRate",
+              "value": [
+                0.3,
+                0.7,
+                "GV_Animal_Penguin_BeHitCounter",
+                "MUL",
+                "ADD"
+              ]
+            },
+            {
+              "$type": "SetAnimatorFloat",
+              "transitionTime": 0.6000000238418579,
+              "floatID": "RollingSpeedRate",
+              "value": 1
+            },
+            {
+              "$type": "Randomed",
+              "chance": 0.33,
+              "successActions": [
+                {
+                  "$type": "SetAnimatorBool",
+                  "boolID": "RunVariant",
+                  "value": true
+                }
+              ],
+              "failActions": [
+                {
+                  "$type": "SetAnimatorBool",
+                  "boolID": "RunVariant"
+                }
+              ]
             }
           ],
           "onAdded": [
@@ -743,15 +880,15 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 4,
                   "compareType": "LessAndEqual",
-                  "key": "GV_Animal_Penguin_BeHitCounter"
+                  "key": "GV_Animal_Penguin_BeHitCounter",
+                  "value": 4
                 }
               ],
+              "maxValue": 0,
               "value": 4,
-              "minValue": 0,
-              "maxValue": 0,
-              "key": "GV_Animal_Penguin_BeHitCounter"
+              "key": "GV_Animal_Penguin_BeHitCounter",
+              "minValue": 0
             },
             {
               "$type": "SetAnimatorInt",
@@ -760,98 +897,43 @@
             },
             {
               "$type": "SetAnimatorFloat",
+              "floatID": "RollingSpeedRate",
               "value": [
                 0.3,
                 0.7,
                 "GV_Animal_Penguin_BeHitCounter",
                 "MUL",
                 "ADD"
-              ],
-              "floatID": "RollingSpeedRate"
+              ]
             },
             {
               "$type": "SetAnimatorFloat",
-              "value": 1,
+              "transitionTime": 0.6000000238418579,
               "floatID": "RollingSpeedRate",
-              "transitionTime": 0.6000000238418579
+              "value": 1
             }
           ],
-          "onBeingHit": [
-            {
-              "$type": "AddGlobalValue",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 2,
-                  "compareType": "LessAndEqual",
-                  "key": "GV_Animal_Penguin_BeHitCounter"
-                }
-              ],
-              "value": 2,
-              "minValue": 0,
-              "maxValue": 0,
-              "key": "GV_Animal_Penguin_BeHitCounter"
-            },
-            {
-              "$type": "SetAnimatorInt",
-              "intID": "BeHitCounter",
-              "value": "GV_Animal_Penguin_BeHitCounter"
-            },
-            {
-              "$type": "SetAnimatorFloat",
-              "value": [
-                0.3,
-                0.7,
-                "GV_Animal_Penguin_BeHitCounter",
-                "MUL",
-                "ADD"
-              ],
-              "floatID": "RollingSpeedRate"
-            },
-            {
-              "$type": "SetAnimatorFloat",
-              "value": 1,
-              "floatID": "RollingSpeedRate",
-              "transitionTime": 0.6000000238418579
-            },
-            {
-              "$type": "Randomed",
-              "successActions": [
-                {
-                  "$type": "SetAnimatorBool",
-                  "value": true,
-                  "boolID": "RunVariant"
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "SetAnimatorBool",
-                  "boolID": "RunVariant"
-                }
-              ],
-              "chance": 0.33
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "BeHitHandler": {
           "$type": "ConfigAbilityModifier",
-          "duration": 5,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "GV_Animal_Penguin_BeHitCounter",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "GV_Animal_Penguin_BeHitCounter"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 5,
+          "GIJKMFOJHFA": 0
         },
         "RollingAttack": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "KillGadgetV2",
@@ -861,102 +943,34 @@
               }
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "TriggerBullet",
-              "bulletID": 42803002,
-              "trackTarget": "Self"
+              "trackTarget": "Self",
+              "bulletID": 42803002
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "SitFixedState": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "RigidBodyFreezeMixin"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "CELKHCPEMFI": [
-        "GV_Animal_Penguin_BeHitCounter"
-      ],
-      "abilityName": "Animal_Penguin_RollingManager_Homeworld",
-      "abilityMixins": [
-        {
-          "$type": "AttachToAnimatorStateIDMixin",
-          "modifierName": "RollingSpeedRateHandler",
-          "stateIDs": [
-            "Hit_L",
-            "Hit_H",
-            "Hit_Rolling_Loop",
-            "Hit_Rolling_Loop02",
-            "Hit_Rolling_Loop_Water",
-            "Hit_Rolling_Loop_Water02",
-            "Hit_Rolling_AS",
-            "Hit_Rolling_AS_Water"
-          ]
-        },
-        {
-          "$type": "AttachToAnimatorStateIDMixin",
-          "modifierName": "RollingAttack",
-          "stateIDs": [
-            "Hit_L",
-            "Hit_H",
-            "Hit_Rolling_Loop",
-            "Hit_Rolling_Loop02",
-            "Hit_Rolling_Loop_Water",
-            "Hit_Rolling_Loop_Water02",
-            "Hit_Rolling_AS",
-            "Hit_Rolling_AS_Water"
-          ]
-        },
-        {
-          "$type": "AttachToAnimatorStateIDMixin",
-          "modifierName": "SitFixedState",
-          "stateIDs": [
-            "StandbyLand_Sit"
-          ]
-        }
-      ]
+      "abilityName": "Animal_Penguin_RollingManager_Homeworld"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "Penguin_Homeworld_HitCount": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 1,
-          "onRemoved": [
-            {
-              "$type": "AddGlobalValueV2",
-              "target": "MPLevel",
-              "maxValue": 0,
-              "value": -1,
-              "key": "GV_Penguin_HitCount",
-              "minValue": 0
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "AddGlobalValueV2",
-              "target": "MPLevel",
-              "maxValue": 15,
-              "value": 1,
-              "key": "GV_Penguin_HitCount",
-              "minValue": 0
-            }
-          ],
-          "stacking": "Multiple",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "ApplyModifier",
@@ -964,26 +978,42 @@
           "modifierName": "Penguin_Homeworld_HitCount"
         }
       ],
+      "modifiers": {
+        "Penguin_Homeworld_HitCount": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "AddGlobalValueV2",
+              "target": "MPLevel",
+              "minValue": 0,
+              "maxValue": 0,
+              "key": "GV_Penguin_HitCount",
+              "value": -1
+            }
+          ],
+          "NELPEKALHIA": "",
+          "stacking": "Multiple",
+          "duration": 1,
+          "onAdded": [
+            {
+              "$type": "AddGlobalValueV2",
+              "target": "MPLevel",
+              "minValue": 0,
+              "maxValue": 15,
+              "key": "GV_Penguin_HitCount",
+              "value": 1
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
       "abilityName": "Penguin_Homeworld_HitManager"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "Penguin_RollingHit": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 0.2,
-          "onAdded": [
-            {
-              "$type": "TriggerAbility",
-              "abilityName": "Penguin_Homeworld_HitManager"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "Predicated",
@@ -998,29 +1028,36 @@
                   "target": "Target",
                   "attackInfo": {
                     "$type": "ConfigAttackInfo",
-                    "attenuationGroup": "default",
+                    "attenuationTag": "",
                     "hitPattern": {
                       "$type": "ConfigHitPattern",
-                      "hitImpulseType": "LV3",
                       "onHitEffectName": "default",
-                      "muteHitText": true
+                      "muteHitText": true,
+                      "hitImpulseType": "LV3"
                     },
+                    "attackTag": "",
+                    "attenuationGroup": "default",
                     "attackProperty": {
                       "$type": "ConfigAttackProperty",
-                      "damagePercentageRatio": 0,
-                      "strikeType": "Blunt",
-                      "attackType": "Melee",
-                      "damagePercentage": 0,
-                      "enBreak": 100.0,
+                      "elementDurability": 100,
                       "arkheGrade": 0,
-                      "elementDurability": 100
+                      "enBreak": 100.0,
+                      "damagePercentage": 0,
+                      "attackType": "Melee",
+                      "strikeType": "Blunt",
+                      "damagePercentageRatio": 0
                     }
                   }
                 },
                 {
                   "$type": "SetAnimatorTrigger",
                   "target": "Owner",
-                  "triggerID": "RollingStopTrigger"
+                  "INJAALDLKBE": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "RollingStopTrigger"
+                  }
                 },
                 {
                   "$type": "ApplyModifier",
@@ -1032,7 +1069,7 @@
                 {
                   "$type": "ByTargetType",
                   "targetType": "Owner",
-                  "isTarget": false
+                  "FNDDIPNHCOG": false
                 },
                 {
                   "$type": "ByNot",
@@ -1055,22 +1092,37 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "MPLevel",
-                  "value": 15,
                   "compareType": "LessAndEqual",
-                  "key": "GV_Penguin_HitCount"
+                  "key": "GV_Penguin_HitCount",
+                  "value": 15
                 },
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "MPLevel",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "GV_Penguin_HitCount"
+                  "key": "GV_Penguin_HitCount",
+                  "value": 0
                 }
               ]
             }
           ]
         }
       ],
+      "modifiers": {
+        "Penguin_RollingHit": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 0.2,
+          "onAdded": [
+            {
+              "$type": "TriggerAbility",
+              "abilityName": "Penguin_Homeworld_HitManager"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
       "abilityName": "Penguin_RollingAttack_Homeworld_Attack"
     }
   }

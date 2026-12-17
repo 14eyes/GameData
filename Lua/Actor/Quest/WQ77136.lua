@@ -310,7 +310,7 @@ end
 function Quest77136:OnSubFinish7713605(arg1)
     print("OnSubFinish7713605")
     this:NpcDestroyWithAfterIntercall(3, npcs.Npc22442.alias)
-    this:NpcDestroyWithDither(3, npcs.Npc22424.alias)
+    this:NpcDestroyWithAfterIntercall(3, npcs.Npc22424.alias)
 end
 
 function Quest77136:OnSubStart7713606(arg1)

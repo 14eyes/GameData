@@ -2,7 +2,6 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "abilityName": "Monster_Abyss_Electric_SpecialsState",
       "abilityMixins": [
         {
           "$type": "DoActionByStateIDMixin",
@@ -21,6 +20,7 @@
               "abilityName": "Monster_Abyss_Electric_ElementShield_Effect"
             }
           ],
+          "LPBKMDAAMFD": "",
           "enterActions": [
             {
               "$type": "TriggerAbility",
@@ -30,25 +30,26 @@
           "exitPredicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 0,
               "forceByCaster": true,
-              "key": "_ELEMENTSHIELD_TAG_"
+              "key": "_ELEMENTSHIELD_TAG_",
+              "value": 0
+            }
+          ],
+          "enterPredicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "forceByCaster": true,
+              "key": "_ELEMENTSHIELD_TAG_",
+              "value": 1
             }
           ],
           "stateIDs": [
             "Sacrifice",
             "TurnToSacrifice"
-          ],
-          "enterPredicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "value": 1,
-              "forceByCaster": true,
-              "key": "_ELEMENTSHIELD_TAG_"
-            }
           ]
         }
-      ]
+      ],
+      "abilityName": "Monster_Abyss_Electric_SpecialsState"
     }
   },
   {
@@ -96,12 +97,7 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "SetGlobalValueToOverrideMap",
-          "globalValueKey": "_MONSTERAFFIX_ELEMENTSHIELD_DURABILITYIMPROVE",
-          "overrideMapKey": "ElementShield_DurabilityImprove"
-        },
+      "onAbilityStart": [
         {
           "$type": "SetPoseInt",
           "value": 2,
@@ -112,31 +108,48 @@
           "modifierName": "UNIQUE_Abyss_Electric_ElementShield"
         }
       ],
-      "abilitySpecials": {
-        "ElementShield_DurabilityImprove": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
+      "abilityMixins": [
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Abyss_Electric_ElementShield_RecoverHandler",
+          "poseIDs": [
+            300,
+            301,
+            302
+          ]
         }
-      },
+      ],
       "modifiers": {
         "Abyss_Electric_ElementShield_RecoverHandler": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onReconnect": [
             {
               "$type": "ApplyModifier",
               "modifierName": "UNIQUE_Abyss_Electric_ElementShield"
             }
           ],
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_Abyss_Electric_ElementShield": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": [
+            200,
+            "ElementShield_DurabilityImprove",
+            "MUL",
+            200,
+            "ADD"
+          ],
           "onRemoved": [
             {
               "$type": "SetAnimatorTrigger",
-              "triggerID": "ShiledBrokenTrigger"
+              "INJAALDLKBE": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "ShiledBrokenTrigger"
+              }
             },
             {
               "$type": "SetPoseInt",
@@ -145,9 +158,9 @@
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_ELEMENTSHIELD_TAG_",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_ELEMENTSHIELD_TAG_"
             },
             {
               "$type": "ServerLuaCall",
@@ -155,15 +168,15 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Self",
-                  "value": 0,
                   "compareType": "MoreThan",
-                  "key": "ShieldActivity"
+                  "key": "ShieldActivity",
+                  "value": 0
                 }
               ],
-              "funcName": "SLC_BuffDungeon_50_Add_Counter",
-              "param2": 0,
-              "luaCallType": "FromGroup",
               "param1": 0,
+              "param2": 0,
+              "funcName": "SLC_BuffDungeon_50_Add_Counter",
+              "luaCallType": "FromGroup",
               "param3": 0
             },
             {
@@ -175,9 +188,9 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "_RETURNTOBORN_TAG_"
+                  "key": "_RETURNTOBORN_TAG_",
+                  "value": 0
                 }
               ],
               "modifierName": "UNIQUE_Abyss_Electric_MoveOnWaterHandler"
@@ -191,19 +204,125 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_MONSTER_ForCharAmusement_Shield"
+                  "key": "_MONSTER_ForCharAmusement_Shield",
+                  "value": 1
                 }
               ]
             }
           ],
+          "onKill": [
+            {
+              "$type": "RemoveUniqueModifier",
+              "modifierName": "UNIQUE_Abyss_Electric_ElementShield"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onBeingHit": [
+            {
+              "$type": "DamageByAttackValue",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "forceByCaster": true,
+                  "key": "_ELITEAFFIX_DEFENCE_ENHANCE",
+                  "value": 1
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Avatar",
+                    "Vehicle",
+                    "Partner"
+                  ]
+                },
+                {
+                  "$type": "ByAnimatorFloat",
+                  "target": "Caster",
+                  "logic": "GreaterOrEqual",
+                  "value": 301,
+                  "parameter": "PoseID"
+                }
+              ],
+              "target": "Target",
+              "attackInfo": {
+                "$type": "ConfigAttackInfo",
+                "attenuationTag": "",
+                "hitPattern": {
+                  "$type": "ConfigHitPattern",
+                  "onHitEffectName": "none",
+                  "muteHitText": true,
+                  "hitImpulseType": "LV0"
+                },
+                "attackTag": "",
+                "attenuationGroup": "default",
+                "attackProperty": {
+                  "$type": "ConfigAttackProperty",
+                  "elementDurability": 25,
+                  "arkheGrade": 0,
+                  "enBreak": 0.0,
+                  "damagePercentage": 0,
+                  "elementType": "Electric",
+                  "damagePercentageRatio": 0
+                }
+              }
+            },
+            {
+              "$type": "DamageByAttackValue",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "forceByCaster": true,
+                  "key": "_ELITEAFFIX_DEFENCE_ENHANCE",
+                  "value": 1
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Avatar",
+                    "Vehicle",
+                    "Partner"
+                  ]
+                },
+                {
+                  "$type": "ByAnimatorFloat",
+                  "target": "Caster",
+                  "logic": "GreaterOrEqual",
+                  "value": 301,
+                  "parameter": "PoseID"
+                }
+              ],
+              "target": "TargetOwner",
+              "attackInfo": {
+                "$type": "ConfigAttackInfo",
+                "attenuationTag": "",
+                "hitPattern": {
+                  "$type": "ConfigHitPattern",
+                  "onHitEffectName": "none",
+                  "muteHitText": true,
+                  "hitImpulseType": "LV0"
+                },
+                "attackTag": "",
+                "attenuationGroup": "default",
+                "attackProperty": {
+                  "$type": "ConfigAttackProperty",
+                  "elementDurability": 25,
+                  "arkheGrade": 0,
+                  "enBreak": 0.0,
+                  "damagePercentage": 0,
+                  "elementType": "Electric",
+                  "damagePercentageRatio": 0
+                }
+              }
+            }
+          ],
+          "stacking": "Unique",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_ELEMENTSHIELD_TAG_",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_ELEMENTSHIELD_TAG_"
             },
             {
               "$type": "ApplyModifier",
@@ -217,23 +336,38 @@
           "modifierMixins": [
             {
               "$type": "ElementShieldMixin",
-              "shieldHPRatio": 1,
+              "damageRatio": 0.2,
+              "showDamageText": "",
               "onShieldSuccess": [
                 {
                   "$type": "Predicated",
                   "target": "Target",
-                  "successActions": [
+                  "failActions": [
                     {
                       "$type": "SetGlobalDir",
-                      "target": "Target",
+                      "target": "TargetOriginOwner",
+                      "BCBAHMDPEFI": false,
                       "key": "_ABILITY_ABYSS_Electric_ELEMENTSHIELD_HIT",
                       "born": {
                         "$type": "ConfigBornBySelf",
                         "direction": {
                           "$type": "ConfigDirectionByLookAtEntity"
                         }
-                      },
-                      "KCPIGJLELMH": false
+                      }
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetGlobalDir",
+                      "target": "Target",
+                      "BCBAHMDPEFI": false,
+                      "key": "_ABILITY_ABYSS_Electric_ELEMENTSHIELD_HIT",
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "direction": {
+                          "$type": "ConfigDirectionByLookAtEntity"
+                        }
+                      }
                     }
                   ],
                   "targetPredicates": [
@@ -245,25 +379,10 @@
                         "Vehicle"
                       ]
                     }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "SetGlobalDir",
-                      "target": "TargetOriginOwner",
-                      "key": "_ABILITY_ABYSS_Electric_ELEMENTSHIELD_HIT",
-                      "born": {
-                        "$type": "ConfigBornBySelf",
-                        "direction": {
-                          "$type": "ConfigDirectionByLookAtEntity"
-                        }
-                      },
-                      "KCPIGJLELMH": false
-                    }
                   ]
                 },
                 {
                   "$type": "FireEffect",
-                  "effectTempleteID": -1,
                   "scale": 1,
                   "born": {
                     "$type": "ConfigBornByTarget",
@@ -272,30 +391,61 @@
                       "directionKey": "_ABILITY_ABYSS_Electric_ELEMENTSHIELD_HIT"
                     }
                   },
-                  "effectPattern": "Eff_Monster_Abyss_Electric_ElementShield_Hit_Invalid"
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_ElementShield_Hit_Invalid"
+                  }
                 },
                 {
                   "$type": "SendEffectTrigger",
-                  "effectPattern": "Eff_Monster_Abyss_Electric_ElementShield_BS",
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_ElementShield_BS"
+                  },
+                  "attachPoint": "",
                   "parameter": "BeHitInvalid"
                 }
               ],
+              "CMCJMGAHLJE": true,
+              "elementType": "Electric",
+              "useMutiPlayerFixData": true,
+              "HOIGMEPKEJE": true,
+              "shieldHPRatio": 1,
               "onShieldFailed": [
                 {
                   "$type": "Predicated",
                   "target": "Target",
-                  "successActions": [
+                  "failActions": [
                     {
                       "$type": "SetGlobalDir",
-                      "target": "Target",
+                      "target": "TargetOriginOwner",
+                      "BCBAHMDPEFI": false,
                       "key": "_ABILITY_ABYSS_Electric_ELEMENTSHIELD_HIT",
                       "born": {
                         "$type": "ConfigBornBySelf",
                         "direction": {
                           "$type": "ConfigDirectionByLookAtEntity"
                         }
-                      },
-                      "KCPIGJLELMH": false
+                      }
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetGlobalDir",
+                      "target": "Target",
+                      "BCBAHMDPEFI": false,
+                      "key": "_ABILITY_ABYSS_Electric_ELEMENTSHIELD_HIT",
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "direction": {
+                          "$type": "ConfigDirectionByLookAtEntity"
+                        }
+                      }
                     }
                   ],
                   "targetPredicates": [
@@ -307,25 +457,10 @@
                         "Vehicle"
                       ]
                     }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "SetGlobalDir",
-                      "target": "TargetOriginOwner",
-                      "key": "_ABILITY_ABYSS_Electric_ELEMENTSHIELD_HIT",
-                      "born": {
-                        "$type": "ConfigBornBySelf",
-                        "direction": {
-                          "$type": "ConfigDirectionByLookAtEntity"
-                        }
-                      },
-                      "KCPIGJLELMH": false
-                    }
                   ]
                 },
                 {
                   "$type": "FireEffect",
-                  "effectTempleteID": -1,
                   "scale": 1,
                   "born": {
                     "$type": "ConfigBornByTarget",
@@ -334,19 +469,26 @@
                       "directionKey": "_ABILITY_ABYSS_Electric_ELEMENTSHIELD_HIT"
                     }
                   },
-                  "effectPattern": "Eff_Monster_Abyss_Electric_ElementShield_Hit"
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_ElementShield_Hit"
+                  }
                 },
                 {
                   "$type": "SendEffectTrigger",
-                  "effectPattern": "Eff_Monster_Abyss_Electric_ElementShield_BS",
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_ElementShield_BS"
+                  },
+                  "attachPoint": "",
                   "parameter": "BeHit"
                 }
               ],
-              "AGDODNNPLFA": true,
-              "OECIGOFKOIL": true,
-              "damageRatio": 0.2,
-              "elementType": "Electric",
-              "useMutiPlayerFixData": true,
               "onShieldBroken": [
                 {
                   "$type": "ServerLuaCall",
@@ -354,15 +496,15 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 1,
-                      "key": "_MONSTER_MonsterTag_ForNatlanArena_"
+                      "key": "_MONSTER_MonsterTag_ForNatlanArena_",
+                      "value": 1
                     }
                   ],
-                  "paramNum": 1,
-                  "funcName": "SLC_TriggerWatcher",
-                  "param2": 0,
-                  "luaCallType": "FromGroup",
                   "param1": 1,
+                  "paramNum": 1,
+                  "param2": 0,
+                  "funcName": "SLC_TriggerWatcher",
+                  "luaCallType": "FromGroup",
                   "param3": 0
                 }
               ],
@@ -375,133 +517,33 @@
               ]
             }
           ],
+          "GIJKMFOJHFA": 0,
+          "elementType": "Electric",
+          "isUnique": true,
           "properties": {
             "Actor_EndureDelta": 0
-          },
-          "onKill": [
-            {
-              "$type": "RemoveUniqueModifier",
-              "modifierName": "UNIQUE_Abyss_Electric_ElementShield"
-            }
-          ],
-          "onBeingHit": [
-            {
-              "$type": "DamageByAttackValue",
-              "target": "Target",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "forceByCaster": true,
-                  "key": "_ELITEAFFIX_DEFENCE_ENHANCE"
-                },
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Avatar",
-                    "Vehicle",
-                    "Partner"
-                  ]
-                },
-                {
-                  "$type": "ByAnimatorFloat",
-                  "target": "Caster",
-                  "logic": "GreaterOrEqual",
-                  "value": 301,
-                  "parameter": "PoseID"
-                }
-              ],
-              "attackInfo": {
-                "$type": "ConfigAttackInfo",
-                "attenuationGroup": "default",
-                "hitPattern": {
-                  "$type": "ConfigHitPattern",
-                  "hitImpulseType": "LV0",
-                  "onHitEffectName": "none",
-                  "muteHitText": true
-                },
-                "attackProperty": {
-                  "$type": "ConfigAttackProperty",
-                  "damagePercentageRatio": 0,
-                  "elementType": "Electric",
-                  "damagePercentage": 0,
-                  "enBreak": 0.0,
-                  "arkheGrade": 0,
-                  "elementDurability": 25
-                }
-              }
-            },
-            {
-              "$type": "DamageByAttackValue",
-              "target": "TargetOwner",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "forceByCaster": true,
-                  "key": "_ELITEAFFIX_DEFENCE_ENHANCE"
-                },
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Avatar",
-                    "Vehicle",
-                    "Partner"
-                  ]
-                },
-                {
-                  "$type": "ByAnimatorFloat",
-                  "target": "Caster",
-                  "logic": "GreaterOrEqual",
-                  "value": 301,
-                  "parameter": "PoseID"
-                }
-              ],
-              "attackInfo": {
-                "$type": "ConfigAttackInfo",
-                "attenuationGroup": "default",
-                "hitPattern": {
-                  "$type": "ConfigHitPattern",
-                  "hitImpulseType": "LV0",
-                  "onHitEffectName": "none",
-                  "muteHitText": true
-                },
-                "attackProperty": {
-                  "$type": "ConfigAttackProperty",
-                  "damagePercentageRatio": 0,
-                  "elementType": "Electric",
-                  "damagePercentage": 0,
-                  "enBreak": 0.0,
-                  "arkheGrade": 0,
-                  "elementDurability": 25
-                }
-              }
-            }
-          ],
-          "elementType": "Electric",
-          "stacking": "Unique",
-          "elementDurability": [
-            200,
-            "ElementShield_DurabilityImprove",
-            "MUL",
-            200,
-            "ADD"
-          ],
-          "IAKNCBDLFKJ": 0
+          }
         },
         "UNIQUE_Abyss_Electric_MoveOnWaterHandler": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "EnableCharacterMoveOnWaterMixin"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         }
       },
-      "onAbilityStart": [
+      "abilityName": "Monster_Abyss_Electric_ElementShield",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueToOverrideMap",
+          "overrideMapKey": "ElementShield_DurabilityImprove",
+          "globalValueKey": "_MONSTERAFFIX_ELEMENTSHIELD_DURABILITYIMPROVE"
+        },
         {
           "$type": "SetPoseInt",
           "value": 2,
@@ -512,27 +554,45 @@
           "modifierName": "UNIQUE_Abyss_Electric_ElementShield"
         }
       ],
-      "abilityName": "Monster_Abyss_Electric_ElementShield",
-      "abilityMixins": [
-        {
-          "$type": "AttachToPoseIDMixin",
-          "poseIDs": [
-            300,
-            301,
-            302
-          ],
-          "modifierName": "Abyss_Electric_ElementShield_RecoverHandler"
+      "abilitySpecials": {
+        "ElementShield_DurabilityImprove": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
         }
-      ]
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAbilityStart": [
+        {
+          "$type": "ApplyModifier",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "key": "_ELEMENTSHIELD_TAG_",
+              "value": 1
+            }
+          ],
+          "modifierName": "UNIQUE_Abyss_Electric_ElementShield_Effect"
+        }
+      ],
+      "abilityMixins": [
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Abyss_Electric_ElementShield_Effect_RecoverHandler",
+          "poseIDs": [
+            300,
+            301,
+            302
+          ]
+        }
+      ],
       "modifiers": {
         "UNIQUE_Abyss_Electric_ElementShield_Effect": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "EnableHitBoxByName",
@@ -542,11 +602,11 @@
             },
             {
               "$type": "EnableHitBoxByName",
-              "setEnable": true,
               "hitBoxNames": [
                 "HitBox",
                 "HeadBox"
-              ]
+              ],
+              "setEnable": true
             },
             {
               "$type": "EnablePushColliderName",
@@ -555,13 +615,15 @@
               ]
             }
           ],
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "onAdded": [
             {
               "$type": "EnableHitBoxByName",
-              "setEnable": true,
               "hitBoxNames": [
                 "HitBox_ElementShield"
-              ]
+              ],
+              "setEnable": true
             },
             {
               "$type": "EnableHitBoxByName",
@@ -572,98 +634,95 @@
             },
             {
               "$type": "EnablePushColliderName",
+              "setEnable": true,
               "pushColliderNames": [
                 "PushCollider_ElementShield"
-              ],
-              "setEnable": true
+              ]
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Electric_ElementShield_BS"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_ElementShield_BS"
+              }
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "Abyss_Electric_ElementShield_Effect_RecoverHandler": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onReconnect": [
             {
               "$type": "ApplyModifier",
               "modifierName": "UNIQUE_Abyss_Electric_ElementShield_Effect"
             }
           ],
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
-        {
-          "$type": "ApplyModifier",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "value": 1,
-              "key": "_ELEMENTSHIELD_TAG_"
-            }
-          ],
-          "modifierName": "UNIQUE_Abyss_Electric_ElementShield_Effect"
-        }
-      ],
-      "abilityName": "Monster_Abyss_Electric_ElementShield_Effect",
-      "abilityMixins": [
-        {
-          "$type": "AttachToPoseIDMixin",
-          "poseIDs": [
-            300,
-            301,
-            302
-          ],
-          "modifierName": "Abyss_Electric_ElementShield_Effect_RecoverHandler"
-        }
-      ]
+      "abilityName": "Monster_Abyss_Electric_ElementShield_Effect"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValueToOverrideMap",
-          "globalValueKey": "_MONSTERAFFIX_ELEMENTSHIELD_GAPREDUCE",
-          "overrideMapKey": "ElementShield_GapReduce"
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Abyss_Electric_DizzyTimer_Handler",
+          "poseIDs": [
+            100,
+            101
+          ]
         }
       ],
-      "abilitySpecials": {
-        "ElementShield_GapReduce": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        }
-      },
       "modifiers": {
         "Abyss_Electric_DizzyTimer_Handler": {
           "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "ApplyModifier",
-              "modifierName": "UNIQUE_Abyss_Electric_DizzyTimer"
-            }
-          ],
           "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onReconnect": [
             {
               "$type": "ApplyModifier",
               "modifierName": "UNIQUE_Abyss_Electric_DizzyTimer"
             }
           ],
-          "IAKNCBDLFKJ": 0
+          "onAdded": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_Abyss_Electric_DizzyTimer"
+            }
+          ],
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_Abyss_Electric_DizzyTimer": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "SetPoseInt",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ELEMENTSHIELD_TAG_",
+                  "value": 0
+                }
+              ],
+              "value": 1,
+              "intID": "ElementState"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "duration": [
             12,
             "ElementShield_GapReduce",
@@ -671,146 +730,148 @@
             12,
             "ADD"
           ],
-          "onRemoved": [
-            {
-              "$type": "SetPoseInt",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "compareType": "NoneOrEqual",
-                  "key": "_ELEMENTSHIELD_TAG_"
-                }
-              ],
-              "value": 1,
-              "intID": "ElementState"
-            }
-          ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
           "properties": {
             "Actor_EndureDelta": 3
-          },
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          }
         }
       },
       "abilityName": "Monster_Abyss_Electric_DizzyTimer",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToPoseIDMixin",
-          "poseIDs": [
-            100,
-            101
-          ],
-          "modifierName": "Abyss_Electric_DizzyTimer_Handler"
+          "$type": "SetGlobalValueToOverrideMap",
+          "overrideMapKey": "ElementShield_GapReduce",
+          "globalValueKey": "_MONSTERAFFIX_ELEMENTSHIELD_GAPREDUCE"
         }
-      ]
+      ],
+      "abilitySpecials": {
+        "ElementShield_GapReduce": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        }
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "GatherEndure": {
-          "$type": "ConfigAbilityModifier",
-          "properties": {
-            "Actor_EndureDelta": 0.4
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "GatherState": {
-          "$type": "ConfigAbilityModifier",
-          "onRemoved": [
-            {
-              "$type": "SetPoseInt",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "compareType": "NoneOrEqual",
-                  "key": "_ELEMENTSHIELD_TAG_"
-                }
-              ],
-              "intID": "ElementState"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "AddGlobalValue",
-              "value": 1,
-              "useLimitRange": true,
-              "minValue": 1,
-              "maxValue": 1,
-              "key": "_GATHERFAILEDSTATE_"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "Monster_Abyss_Electric_GatherSet",
       "abilityMixins": [
         {
           "$type": "AttachToPoseIDMixin",
+          "modifierName": "GatherEndure",
           "poseIDs": [
             201
-          ],
-          "modifierName": "GatherEndure"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
-          "modifierName": "GatherState",
+          "LPBKMDAAMFD": "",
           "stateIDs": [
             "GatherStart",
             "GatherLoop",
             "GatherSuccess_Alert"
-          ]
+          ],
+          "modifierName": "GatherState"
         }
-      ]
+      ],
+      "modifiers": {
+        "GatherEndure": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
+          "properties": {
+            "Actor_EndureDelta": 0.4
+          }
+        },
+        "GatherState": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "SetPoseInt",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ELEMENTSHIELD_TAG_",
+                  "value": 0
+                }
+              ],
+              "intID": "ElementState"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AddGlobalValue",
+              "maxValue": 1,
+              "value": 1,
+              "key": "_GATHERFAILEDSTATE_",
+              "useLimitRange": true,
+              "minValue": 1
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "Monster_Abyss_Electric_GatherSet"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "_GATHER_BARRAGE_DIRECTION_",
-          "value": 0,
-          "maxValue": 0
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "GatherLoop"
+          ],
+          "modifierName": "GatherLoop_Effect"
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "GatherStart",
+            "GatherLoop"
+          ],
+          "modifierName": "Gather_Barrage_Handler"
         }
       ],
       "modifiers": {
         "GatherLoop_Effect": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Electric_Gather"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_Gather"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Gather_Barrage_Handler": {
           "$type": "ConfigAbilityModifier",
-          "onThinkInterval": [
-            {
-              "$type": "ApplyModifier",
-              "modifierName": "Gather_Barrage"
-            }
-          ],
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_GATHER_BARRAGE_DIRECTION_",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_GATHER_BARRAGE_DIRECTION_"
             },
             {
               "$type": "RemoveModifier",
@@ -831,118 +892,117 @@
               }
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
               "modifierName": "Gather_Barrage"
             }
           ],
-          "thinkInterval": 1.5,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "onThinkInterval": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Gather_Barrage"
+            }
+          ],
+          "thinkInterval": 1.5
         },
         "Gather_Barrage": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 0.2,
           "onAdded": [
             {
               "$type": "Predicated",
-              "successActions": [
+              "failActions": [
                 {
                   "$type": "CreateGadget",
-                  "lifeByOwnerIsAlive": true,
                   "born": {
                     "$type": "ConfigBornBySelf",
-                    "offset": {
-                      "$type": "DynamicFloatVector",
-                      "z": 0,
-                      "y": 0,
-                      "x": 0
-                    },
                     "direction": {
                       "$type": "ConfigDirectionByDefault",
                       "angleOffset": {
                         "$type": "DynamicFloatVector",
+                        "y": 0,
                         "z": 0,
-                        "y": 45,
                         "x": 0
                       }
+                    },
+                    "offset": {
+                      "$type": "DynamicFloatVector",
+                      "y": 0,
+                      "z": 0,
+                      "x": 0
                     }
                   },
+                  "lifeByOwnerIsAlive": true,
                   "gadgetID": 42201020,
                   "byServer": true
                 },
                 {
                   "$type": "SetGlobalValue",
                   "minValue": 0,
-                  "key": "_GATHER_BARRAGE_DIRECTION_",
+                  "value": 0,
+                  "maxValue": 0,
+                  "key": "_GATHER_BARRAGE_DIRECTION_"
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "CreateGadget",
+                  "born": {
+                    "$type": "ConfigBornBySelf",
+                    "direction": {
+                      "$type": "ConfigDirectionByDefault",
+                      "angleOffset": {
+                        "$type": "DynamicFloatVector",
+                        "y": 45,
+                        "z": 0,
+                        "x": 0
+                      }
+                    },
+                    "offset": {
+                      "$type": "DynamicFloatVector",
+                      "y": 0,
+                      "z": 0,
+                      "x": 0
+                    }
+                  },
+                  "lifeByOwnerIsAlive": true,
+                  "gadgetID": 42201020,
+                  "byServer": true
+                },
+                {
+                  "$type": "SetGlobalValue",
+                  "minValue": 0,
                   "value": 1,
-                  "maxValue": 0
+                  "maxValue": 0,
+                  "key": "_GATHER_BARRAGE_DIRECTION_"
                 }
               ],
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Self",
-                  "value": 0,
-                  "key": "_GATHER_BARRAGE_DIRECTION_"
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "CreateGadget",
-                  "lifeByOwnerIsAlive": true,
-                  "born": {
-                    "$type": "ConfigBornBySelf",
-                    "offset": {
-                      "$type": "DynamicFloatVector",
-                      "z": 0,
-                      "y": 0,
-                      "x": 0
-                    },
-                    "direction": {
-                      "$type": "ConfigDirectionByDefault",
-                      "angleOffset": {
-                        "$type": "DynamicFloatVector",
-                        "z": 0,
-                        "y": 0,
-                        "x": 0
-                      }
-                    }
-                  },
-                  "gadgetID": 42201020,
-                  "byServer": true
-                },
-                {
-                  "$type": "SetGlobalValue",
-                  "minValue": 0,
                   "key": "_GATHER_BARRAGE_DIRECTION_",
-                  "value": 0,
-                  "maxValue": 0
+                  "value": 0
                 }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
       "abilityName": "Monster_Abyss_Electric_GatherLoop",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "GatherLoop_Effect",
-          "stateIDs": [
-            "GatherLoop"
-          ]
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "Gather_Barrage_Handler",
-          "stateIDs": [
-            "GatherStart",
-            "GatherLoop"
-          ]
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 0,
+          "maxValue": 0,
+          "key": "_GATHER_BARRAGE_DIRECTION_"
         }
       ]
     }
@@ -950,51 +1010,44 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "GatherSuccess_Alert"
+          ],
+          "modifierName": "GatherAlert"
+        }
+      ],
       "modifiers": {
         "GatherAlert": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Electric_Gather_Alert"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_Gather_Alert"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Monster_Abyss_Electric_GatherAlert",
-      "abilityMixins": [
-        {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "GatherAlert",
-          "stateIDs": [
-            "GatherSuccess_Alert"
-          ]
-        }
-      ]
+      "abilityName": "Monster_Abyss_Electric_GatherAlert"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onKill": [
-        {
-          "$type": "DoWatcherSystemAction",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 1,
-              "key": "_GATHERFAILEDSTATE_"
-            }
-          ],
-          "watcherId": 82006,
-          "inThreatListOnly": true
-        }
-      ],
       "onAbilityStart": [
         {
           "$type": "RemoveUniqueModifier",
@@ -1002,23 +1055,50 @@
         },
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornByTarget",
             "offset": {
               "$type": "DynamicFloatVector",
-              "z": 0,
               "y": 1,
+              "z": 0,
               "x": 0
             }
           },
-          "effectPattern": "Eff_Monster_Abyss_Electric_Gather_AS_Hor"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_Gather_AS_Hor"
+          }
         },
         {
           "$type": "TriggerAttackEvent",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationTag": "",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitHaltTimeScale": 0.05000000074505806,
+                "onHitEffectName": "default",
+                "hitImpulseType": "LV5"
+              },
+              "attackTag": "",
+              "attenuationGroup": "default",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "elementDurability": 50,
+                "arkheGrade": 0,
+                "enBreak": 200.0,
+                "damagePercentage": 1.2,
+                "elementType": "Electric",
+                "strikeType": "Default",
+                "damagePercentageRatio": 0
+              }
+            },
             "attackPattern": {
               "$type": "ConfigAttackCircle",
               "triggerType": "TriggerNoRepeat",
@@ -1026,55 +1106,62 @@
                 "$type": "ConfigBornBySelf",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": 0,
                   "y": 0.75,
+                  "z": 0,
                   "x": 0
                 }
               },
               "radius": 5
-            },
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attenuationGroup": "default",
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "hitImpulseType": "LV5",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.05000000074505806
-              },
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "damagePercentageRatio": 0,
-                "strikeType": "Default",
-                "elementType": "Electric",
-                "damagePercentage": 1.2,
-                "enBreak": 200.0,
-                "arkheGrade": 0,
-                "elementDurability": 50
-              }
             }
           },
           "targetType": "Enemy"
         },
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornByTarget",
             "offset": {
               "$type": "DynamicFloatVector",
-              "z": 0,
               "y": 0,
+              "z": 0,
               "x": 0
             }
           },
-          "effectPattern": "Eff_Monster_Abyss_Electric_Gather_AS_Ver"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_Gather_AS_Ver"
+          }
         },
         {
           "$type": "TriggerAttackEvent",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationTag": "",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitHaltTimeScale": 0.05000000074505806,
+                "onHitEffectName": "default",
+                "hitImpulseType": "LV5"
+              },
+              "attackTag": "",
+              "attenuationGroup": "default",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "elementDurability": 50,
+                "arkheGrade": 0,
+                "enBreak": 200.0,
+                "damagePercentage": 1.6,
+                "elementType": "Electric",
+                "strikeType": "Default",
+                "damagePercentageRatio": 0
+              }
+            },
             "attackPattern": {
               "$type": "ConfigAttackBox",
               "triggerType": "TriggerNoRepeat",
@@ -1082,36 +1169,16 @@
                 "$type": "ConfigBornBySelf",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": -0.5,
                   "y": 5,
+                  "z": -0.5,
                   "x": 0
                 }
               },
               "size": {
                 "$type": "DynamicFloatVector",
-                "z": 1,
                 "y": 10,
+                "z": 1,
                 "x": 1
-              }
-            },
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attenuationGroup": "default",
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "hitImpulseType": "LV5",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.05000000074505806
-              },
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "damagePercentageRatio": 0,
-                "strikeType": "Default",
-                "elementType": "Electric",
-                "damagePercentage": 1.6,
-                "enBreak": 200.0,
-                "arkheGrade": 0,
-                "elementDurability": 50
               }
             }
           },
@@ -1121,29 +1188,45 @@
           "$type": "ActCameraShake",
           "cameraShake": {
             "$type": "ConfigCameraShake",
-            "extension": {
-              "$type": "ConfigCameraShakeExt",
-              "rangeAttenuation": 0.8999999761581421,
-              "baseCycle": 0.07999999821186066,
-              "cycleDamping": 0.03999999910593033
-            },
-            "shakeRange": 0.1599999964237213,
-            "shakeDistance": 25.0,
+            "shakeType": "CustomVector",
+            "CPJLIDMLMCA": "",
             "shakeDir": {
-              "$type": "MFDCPCDMCNP",
+              "$type": "NNDNANICNEA",
               "y": 1.0
             },
-            "shakeType": "CustomVector",
-            "shakeTime": 0.30000001192092896
+            "shakeTime": 0.30000001192092896,
+            "shakeDistance": 25.0,
+            "extension": {
+              "$type": "ConfigCameraShakeExt",
+              "cycleDamping": 0.03999999910593033,
+              "rangeAttenuation": 0.8999999761581421,
+              "baseCycle": 0.07999999821186066
+            },
+            "shakeRange": 0.1599999964237213
           }
         },
         {
           "$type": "AddGlobalValue",
-          "value": 0,
-          "useLimitRange": true,
-          "minValue": 0,
           "maxValue": 0,
-          "key": "_GATHERFAILEDSTATE_"
+          "value": 0,
+          "key": "_GATHERFAILEDSTATE_",
+          "useLimitRange": true,
+          "minValue": 0
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "DoWatcherSystemAction",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "key": "_GATHERFAILEDSTATE_",
+              "value": 1
+            }
+          ],
+          "inThreatListOnly": true,
+          "watcherId": 82006
         }
       ],
       "abilityName": "Monster_Abyss_Electric_GatherSuccess"
@@ -1152,12 +1235,6 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "GatherBarrageWave"
-        }
-      ],
       "onKill": [
         {
           "$type": "RemoveModifier",
@@ -1167,21 +1244,23 @@
       "modifiers": {
         "GatherBarrageWave": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "TriggerBullet",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": 0,
-                  "y": 0,
-                  "x": 0
-                },
                 "direction": {
                   "$type": "ConfigDirectionByAttachPoint",
                   "attachPointTargetType": "Self",
                   "attachPointName": "BarrageAttachPoint1"
+                },
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "y": 0,
+                  "z": 0,
+                  "x": 0
                 },
                 "attachPointName": "BarrageAttachPoint1"
               },
@@ -1191,16 +1270,16 @@
               "$type": "TriggerBullet",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": 0,
-                  "y": 0,
-                  "x": 0
-                },
                 "direction": {
                   "$type": "ConfigDirectionByAttachPoint",
                   "attachPointTargetType": "Self",
                   "attachPointName": "BarrageAttachPoint2"
+                },
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "y": 0,
+                  "z": 0,
+                  "x": 0
                 },
                 "attachPointName": "BarrageAttachPoint2"
               },
@@ -1210,16 +1289,16 @@
               "$type": "TriggerBullet",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": 0,
-                  "y": 0,
-                  "x": 0
-                },
                 "direction": {
                   "$type": "ConfigDirectionByAttachPoint",
                   "attachPointTargetType": "Self",
                   "attachPointName": "BarrageAttachPoint3"
+                },
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "y": 0,
+                  "z": 0,
+                  "x": 0
                 },
                 "attachPointName": "BarrageAttachPoint3"
               },
@@ -1229,27 +1308,32 @@
               "$type": "TriggerBullet",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": 0,
-                  "y": 0,
-                  "x": 0
-                },
                 "direction": {
                   "$type": "ConfigDirectionByAttachPoint",
                   "attachPointTargetType": "Self",
                   "attachPointName": "BarrageAttachPoint4"
+                },
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "y": 0,
+                  "z": 0,
+                  "x": 0
                 },
                 "attachPointName": "BarrageAttachPoint4"
               },
               "bulletID": 42201018
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Abyss_Electric_GatherBarrageEmitter"
+      "abilityName": "Abyss_Electric_GatherBarrageEmitter",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "GatherBarrageWave"
+        }
+      ]
     }
   },
   {
@@ -1260,35 +1344,37 @@
           "$type": "TriggerAttackEvent",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationTag": "",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitHaltTimeScale": 0.009999999776482582,
+                "onHitEffectName": "default",
+                "hitImpulseType": "LV3"
+              },
+              "canBeModifiedBy": "OriginOwner",
+              "attackTag": "",
+              "attenuationGroup": "default",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "elementDurability": 25,
+                "arkheGrade": 0,
+                "enBreak": 50.0,
+                "damagePercentage": 0.4,
+                "elementType": "Electric",
+                "strikeType": "Blunt",
+                "damagePercentageRatio": 0
+              }
+            },
             "attackPattern": {
               "$type": "ConfigAttackSphere",
-              "ignoreMassive": true,
               "triggerType": "TriggerNoRepeat",
+              "ignoreMassive": true,
               "born": {
                 "$type": "ConfigBornByCollisionPoint"
               },
               "radius": 1.25
-            },
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attenuationGroup": "default",
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "hitImpulseType": "LV3",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.009999999776482582
-              },
-              "canBeModifiedBy": "OriginOwner",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "damagePercentageRatio": 0,
-                "strikeType": "Blunt",
-                "elementType": "Electric",
-                "damagePercentage": 0.4,
-                "enBreak": 50.0,
-                "arkheGrade": 0,
-                "elementDurability": 25
-              }
             }
           },
           "targetType": "Enemy"
@@ -1311,64 +1397,119 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "GatherBarrage_BS"
-        }
-      ],
       "onKill": [
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
-          "effectPattern": "Eff_Monster_Abyss_Electric_GatherBullet_AS"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_GatherBullet_AS"
+          }
         }
       ],
       "modifiers": {
         "GatherBarrage_BS": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.8,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
               "modifierName": "GatherBarrage_Loop"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 0.8,
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Electric_GatherBullet_BS"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_GatherBullet_BS"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "GatherBarrage_Loop": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Electric_GatherBullet_Loop"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_GatherBullet_Loop"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Abyss_Electric_GatherBarrage_Effect"
+      "abilityName": "Abyss_Electric_GatherBarrage_Effect",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "GatherBarrage_BS"
+        }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAbilityStart": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_Blink_Shield"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_Blink_Actions"
+        },
+        {
+          "$type": "FireEffect",
+          "scale": 1,
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_Blink_BS"
+          }
+        },
+        {
+          "$type": "ClearLockTarget",
+          "target": "CurLocalAvatar"
+        }
+      ],
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Blink"
+          ],
+          "modifierName": "Blink_State"
+        }
+      ],
       "modifiers": {
         "Blink_State": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "RemoveUniqueModifier",
@@ -1379,52 +1520,53 @@
               "modifierName": "UNIQUE_Blink_Actions"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_Blink_Shield": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "TriggerAbility",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_ELEMENTSHIELD_TAG_"
+                  "key": "_ELEMENTSHIELD_TAG_",
+                  "value": 1
                 }
               ],
               "abilityName": "Monster_Abyss_Electric_ElementShield_Effect"
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "RemoveUniqueModifier",
               "modifierName": "UNIQUE_Abyss_Electric_ElementShield_Effect"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_Blink_Actions": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "EnableHitBoxByName",
-              "setEnable": true,
               "hitBoxNames": [
                 "HitBox",
                 "HeadBox"
-              ]
+              ],
+              "setEnable": true
             },
             {
               "$type": "EnablePushColliderName",
+              "setEnable": true,
               "pushColliderNames": [
                 "PushCollider"
-              ],
-              "setEnable": true
+              ]
             },
             {
               "$type": "TriggerSetVisible",
@@ -1432,15 +1574,16 @@
             },
             {
               "$type": "TriggerHideWeapon",
+              "visible": true,
               "partNames": [
                 "equip01"
-              ],
-              "visible": true
+              ]
             },
             {
               "$type": "HideUIBillBoard"
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
@@ -1477,52 +1620,25 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "Blink_Invincible": {
           "$type": "ConfigAbilityModifier",
-          "state": "Invincible",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "state": "Invincible",
+          "GIJKMFOJHFA": 0
         },
         "Blink_DenyLockOn": {
           "$type": "ConfigAbilityModifier",
-          "state": "DenyLockOn",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "state": "DenyLockOn",
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "UNIQUE_Blink_Shield"
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "UNIQUE_Blink_Actions"
-        },
-        {
-          "$type": "FireEffect",
-          "effectTempleteID": -1,
-          "scale": 1,
-          "effectPattern": "Eff_Monster_Abyss_Electric_Blink_BS"
-        },
-        {
-          "$type": "ClearLockTarget",
-          "target": "CurLocalAvatar"
-        }
-      ],
-      "abilityName": "Monster_Abyss_Electric_BlinkEffect",
-      "abilityMixins": [
-        {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "Blink_State",
-          "stateIDs": [
-            "Blink"
-          ]
-        }
-      ]
+      "abilityName": "Monster_Abyss_Electric_BlinkEffect"
     }
   },
   {
@@ -1533,17 +1649,22 @@
           "$type": "TryFindBlinkPoint",
           "target": "SelfAttackTarget",
           "maxRange": 2.5,
-          "minRange": 1.0,
-          "forwardAngle": 45.0
+          "forwardAngle": 45.0,
+          "minRange": 1.0
         },
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornByTeleportToPoint"
           },
-          "effectPattern": "Eff_Monster_Abyss_Electric_Blink"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_Blink"
+          }
         }
       ],
       "abilityName": "Monster_Abyss_Electric_FindBlinkPoint"
@@ -1561,8 +1682,8 @@
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 1,
-              "key": "_ELITEAFFIX_ATTACK_ENHANCE"
+              "key": "_ELITEAFFIX_ATTACK_ENHANCE",
+              "value": 1
             }
           ],
           "abilityName": "Monster_Abyss_Electric_Elite_BlinkAction"
@@ -1577,18 +1698,23 @@
       "onAbilityStart": [
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornByTarget",
             "offset": {
               "$type": "DynamicFloatVector",
-              "z": 0,
               "y": 0.65,
+              "z": 0,
               "x": 0
             }
           },
-          "effectPattern": "Eff_Monster_Abyss_Electric_Blink_AS"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_Blink_AS"
+          }
         },
         {
           "$type": "RemoveUniqueModifier",
@@ -1604,23 +1730,50 @@
       "onAbilityStart": [
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornBySelf",
             "offset": {
               "$type": "DynamicFloatVector",
-              "z": 0,
               "y": 1.2,
+              "z": 0,
               "x": 0
             }
           },
-          "effectPattern": "Eff_Monster_Abyss_Electric_MagneticStorm"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_MagneticStorm"
+          }
         },
         {
           "$type": "TriggerAttackEvent",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationTag": "",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitHaltTimeScale": 0.05000000074505806,
+                "onHitEffectName": "default",
+                "hitImpulseType": "LV5"
+              },
+              "attackTag": "",
+              "attenuationGroup": "default",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "elementDurability": 50,
+                "arkheGrade": 0,
+                "enBreak": 200.0,
+                "damagePercentage": 1,
+                "elementType": "Electric",
+                "strikeType": "Default",
+                "damagePercentageRatio": 0
+              }
+            },
             "attackPattern": {
               "$type": "ConfigAttackSphere",
               "triggerType": "TriggerNoRepeat",
@@ -1628,32 +1781,12 @@
                 "$type": "ConfigBornBySelf",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": 0,
                   "y": 1,
+                  "z": 0,
                   "x": 0
                 }
               },
               "radius": 2.5
-            },
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attenuationGroup": "default",
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "hitImpulseType": "LV5",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.05000000074505806
-              },
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "damagePercentageRatio": 0,
-                "strikeType": "Default",
-                "elementType": "Electric",
-                "damagePercentage": 1,
-                "enBreak": 200.0,
-                "arkheGrade": 0,
-                "elementDurability": 50
-              }
             }
           },
           "targetType": "Enemy"
@@ -1677,10 +1810,16 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAbilityStart": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Abyss_Electric_Elite_BlinkDelay"
+        }
+      ],
       "modifiers": {
         "Abyss_Electric_Elite_BlinkDelay": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.3,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "TriggerBullet",
@@ -1691,58 +1830,72 @@
               "modifierName": "UNIQUE_Abyss_Electric_Elite_ElectricCircle_Timer"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 0.3,
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_Abyss_Electric_Elite_ElectricCircle_Timer": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "duration": 6.5,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetPoseBool",
               "boolID": "ElectricCircle"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 6.5,
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "boolID": "ElectricCircle",
-              "value": true
+              "value": true,
+              "boolID": "ElectricCircle"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         }
       },
-      "onAbilityStart": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Abyss_Electric_Elite_BlinkDelay"
-        }
-      ],
       "abilityName": "Monster_Abyss_Electric_Elite_BlinkAction"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "ForceDefend",
+          "poseIDs": [
+            101
+          ]
+        }
+      ],
       "modifiers": {
         "ForceDefend": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "MonsterDefendMixin",
-              "AEFOJAHHBJG": false,
-              "MBGDAIJDPBK": 0,
-              "defendProbabilityDelta": 0,
               "defendTimeInterval": 8,
-              "defendTriggerID": "DefendTrigger",
+              "NODFIHCKGJI": {
+                "$type": "ABLHBNEKAMF",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "ANBCFHKJIPO": 0
+              },
               "defendProbability": 0.2,
               "stateIDs": [
                 "BeHit",
                 "BeHitThrow"
               ],
+              "defendTriggerID": "DefendTrigger",
+              "BLEGNEPMMNP": false,
+              "LPBKMDAAMFD": "",
+              "defendProbabilityDelta": 0,
+              "KNONBHGDFHJ": "",
               "onDefendSucceded": [
                 {
                   "$type": "TriggerAbility",
@@ -1755,55 +1908,84 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Monster_Abyss_Electric_ForceDefend",
-      "abilityMixins": [
-        {
-          "$type": "AttachToPoseIDMixin",
-          "poseIDs": [
-            101
-          ],
-          "modifierName": "ForceDefend"
-        }
-      ]
+      "abilityName": "Monster_Abyss_Electric_ForceDefend"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAbilityStart": [
+        {
+          "$type": "RemoveUniqueModifier",
+          "modifierName": "UNIQUE_Abyss_Electric_DizzyTimer"
+        },
+        {
+          "$type": "TryFindBlinkPoint",
+          "target": "SelfAttackTarget",
+          "maxRange": 12.0,
+          "forwardAngle": 30.0,
+          "minRange": 9.0
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_ForceBlink_Actions"
+        },
+        {
+          "$type": "FireEffect",
+          "scale": 1,
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_Blink_BS"
+          }
+        }
+      ],
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "ForceBlink"
+          ],
+          "modifierName": "ForceBlink_State"
+        }
+      ],
       "modifiers": {
         "ForceBlink_State": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "RemoveUniqueModifier",
               "modifierName": "UNIQUE_ForceBlink_Actions"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_ForceBlink_Actions": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "EnableHitBoxByName",
-              "setEnable": true,
               "hitBoxNames": [
                 "HitBox",
                 "HeadBox"
-              ]
+              ],
+              "setEnable": true
             },
             {
               "$type": "EnablePushColliderName",
+              "setEnable": true,
               "pushColliderNames": [
                 "PushCollider"
-              ],
-              "setEnable": true
+              ]
             },
             {
               "$type": "TriggerSetVisible",
@@ -1811,15 +1993,16 @@
             },
             {
               "$type": "TriggerHideWeapon",
+              "visible": true,
               "partNames": [
                 "equip01"
-              ],
-              "visible": true
+              ]
             },
             {
               "$type": "HideUIBillBoard"
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
@@ -1856,55 +2039,25 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "ForceBlink_Invincible": {
           "$type": "ConfigAbilityModifier",
-          "state": "Invincible",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "state": "Invincible",
+          "GIJKMFOJHFA": 0
         },
         "ForceBlink_DenyLockOn": {
           "$type": "ConfigAbilityModifier",
-          "state": "DenyLockOn",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "state": "DenyLockOn",
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
-        {
-          "$type": "RemoveUniqueModifier",
-          "modifierName": "UNIQUE_Abyss_Electric_DizzyTimer"
-        },
-        {
-          "$type": "TryFindBlinkPoint",
-          "target": "SelfAttackTarget",
-          "maxRange": 12.0,
-          "minRange": 9.0,
-          "forwardAngle": 30.0
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "UNIQUE_ForceBlink_Actions"
-        },
-        {
-          "$type": "FireEffect",
-          "effectTempleteID": -1,
-          "scale": 1,
-          "effectPattern": "Eff_Monster_Abyss_Electric_Blink_BS"
-        }
-      ],
-      "abilityName": "Monster_Abyss_Electric_ForceBlink",
-      "abilityMixins": [
-        {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "ForceBlink_State",
-          "stateIDs": [
-            "ForceBlink"
-          ]
-        }
-      ]
+      "abilityName": "Monster_Abyss_Electric_ForceBlink"
     }
   },
   {
@@ -1916,21 +2069,26 @@
         },
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornByAttachPoint",
             "attachPointName": "RootNode"
           },
-          "effectPattern": "Eff_Monster_Abyss_Electric_Blink_AS"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_Blink_AS"
+          }
         },
         {
           "$type": "TriggerAbility",
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 1,
-              "key": "_ELITEAFFIX_ATTACK_ENHANCE"
+              "key": "_ELITEAFFIX_ATTACK_ENHANCE",
+              "value": 1
             }
           ],
           "abilityName": "Monster_Abyss_Electric_Elite_BlinkAction"
@@ -1967,34 +2125,37 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "_RETURNTOBORN_TAG_",
-          "value": 0,
-          "maxValue": 0
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "ReturnToBorn"
+          ],
+          "modifierName": "ReturnToBorn_Disappear"
         }
       ],
       "modifiers": {
         "ReturnToBorn_Disappear": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_RETURNTOBORN_TAG_",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_RETURNTOBORN_TAG_"
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_RETURNTOBORN_TAG_",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_RETURNTOBORN_TAG_"
             },
             {
               "$type": "AttachModifier",
@@ -2010,17 +2171,21 @@
             },
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_Monster_Abyss_Electric_Blink_BS"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_Blink_BS"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_ReturnToBorn_Shield": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetPoseInt",
@@ -2032,6 +2197,7 @@
               "abilityName": "Monster_Abyss_Electric_ElementShield"
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "RemoveUniqueModifier",
@@ -2050,12 +2216,12 @@
               "modifierName": "ReturnToBorn_DenyLockOn"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_ReturnToBorn_Dizzy": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "RemoveUniqueModifier",
@@ -2075,12 +2241,13 @@
               "abilityName": "Monster_Abyss_Electric_ElementShield_Effect"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_ReturnToBorn_Actions": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "TriggerSetVisible",
@@ -2088,30 +2255,31 @@
             },
             {
               "$type": "TriggerHideWeapon",
+              "visible": true,
               "partNames": [
                 "equip01"
-              ],
-              "visible": true
+              ]
             },
             {
               "$type": "HideUIBillBoard"
             },
             {
               "$type": "EnableHitBoxByName",
-              "setEnable": true,
               "hitBoxNames": [
                 "HitBox",
                 "HeadBox"
-              ]
+              ],
+              "setEnable": true
             },
             {
               "$type": "EnablePushColliderName",
+              "setEnable": true,
               "pushColliderNames": [
                 "PushCollider"
-              ],
-              "setEnable": true
+              ]
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "TriggerSetVisible"
@@ -2142,30 +2310,32 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "ReturnToBorn_Invincible": {
           "$type": "ConfigAbilityModifier",
-          "state": "Invincible",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "state": "Invincible",
+          "GIJKMFOJHFA": 0
         },
         "ReturnToBorn_DenyLockOn": {
           "$type": "ConfigAbilityModifier",
-          "state": "DenyLockOn",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "state": "DenyLockOn",
+          "GIJKMFOJHFA": 0
         }
       },
       "abilityName": "Monster_Abyss_Electric_ReturnToBorn",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "ReturnToBorn_Disappear",
-          "stateIDs": [
-            "ReturnToBorn"
-          ]
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 0,
+          "maxValue": 0,
+          "key": "_RETURNTOBORN_TAG_"
         }
       ]
     }
@@ -2176,18 +2346,23 @@
       "onAbilityStart": [
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornByTarget",
             "offset": {
               "$type": "DynamicFloatVector",
-              "z": 0,
               "y": 0.65,
+              "z": 0,
               "x": 0
             }
           },
-          "effectPattern": "Eff_Monster_Abyss_Electric_Blink_AS"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_Blink_AS"
+          }
         },
         {
           "$type": "RemoveUniqueModifier",
@@ -2231,21 +2406,22 @@
             {
               "$type": "ByTargetGlobalValue",
               "target": "Self",
-              "value": 0,
               "compareType": "NoneOrEqual",
-              "key": "_ELITEAFFIX_ATTACK_ENHANCE"
+              "key": "_ELITEAFFIX_ATTACK_ENHANCE",
+              "value": 0
             }
           ],
           "born": {
             "$type": "ConfigBornByAttachPoint",
+            "direction": {
+              "$type": "ConfigDirectionByAttackTarget",
+              "startPoint": ""
+            },
             "offset": {
               "$type": "DynamicFloatVector",
-              "z": 0,
               "y": 0,
+              "z": 0,
               "x": 0
-            },
-            "direction": {
-              "$type": "ConfigDirectionByAttackTarget"
             },
             "attachPointName": "ElectricBall"
           },
@@ -2257,20 +2433,21 @@
             {
               "$type": "ByTargetGlobalValue",
               "target": "Self",
-              "value": 1,
-              "key": "_ELITEAFFIX_ATTACK_ENHANCE"
+              "key": "_ELITEAFFIX_ATTACK_ENHANCE",
+              "value": 1
             }
           ],
           "born": {
             "$type": "ConfigBornByAttachPoint",
+            "direction": {
+              "$type": "ConfigDirectionByAttackTarget",
+              "startPoint": ""
+            },
             "offset": {
               "$type": "DynamicFloatVector",
-              "z": 0,
               "y": 0,
+              "z": 0,
               "x": 0
-            },
-            "direction": {
-              "$type": "ConfigDirectionByAttackTarget"
             },
             "attachPointName": "ElectricBall"
           },
@@ -2288,6 +2465,29 @@
           "$type": "TriggerAttackEvent",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationTag": "",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitHaltTimeScale": 0.009999999776482582,
+                "onHitEffectName": "default",
+                "hitImpulseType": "LV3"
+              },
+              "canBeModifiedBy": "OriginOwner",
+              "attackTag": "",
+              "attenuationGroup": "default",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "elementDurability": 50,
+                "arkheGrade": 0,
+                "enBreak": 150.0,
+                "damagePercentage": 0.6,
+                "elementType": "Electric",
+                "strikeType": "Blunt",
+                "damagePercentageRatio": 0
+              }
+            },
             "attackPattern": {
               "$type": "ConfigAttackSphere",
               "triggerType": "TriggerNoRepeat",
@@ -2295,27 +2495,6 @@
                 "$type": "ConfigBornByCollisionPoint"
               },
               "radius": 0.5
-            },
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attenuationGroup": "default",
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "hitImpulseType": "LV3",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.009999999776482582
-              },
-              "canBeModifiedBy": "OriginOwner",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "damagePercentageRatio": 0,
-                "strikeType": "Blunt",
-                "elementType": "Electric",
-                "damagePercentage": 0.6,
-                "enBreak": 150.0,
-                "arkheGrade": 0,
-                "elementDurability": 50
-              }
             }
           },
           "targetType": "Enemy"
@@ -2338,12 +2517,6 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "ElectricBall_Effect"
-        }
-      ],
       "onKill": [
         {
           "$type": "FireHitEffect",
@@ -2353,66 +2526,46 @@
       "modifiers": {
         "ElectricBall_Effect": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Electric_ElectricBullet_Loop"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_ElectricBullet_Loop"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Abyss_Electric_ElectricBall_Effect"
+      "abilityName": "Abyss_Electric_ElectricBall_Effect",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "ElectricBall_Effect"
+        }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onKill": [
-        {
-          "$type": "KillSelf",
-          "otherTargets": {
-            "$type": "SelectTargetsByChildren",
-            "configID": 42201021
-          },
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 0,
-              "compareType": "NoneOrEqual",
-              "key": "_ELITEAFFIX_ATTACK_ENHANCE"
-            }
-          ]
-        },
-        {
-          "$type": "KillSelf",
-          "otherTargets": {
-            "$type": "SelectTargetsByChildren",
-            "configID": 42201022
-          },
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 1,
-              "key": "_ELITEAFFIX_ATTACK_ENHANCE"
-            }
-          ]
-        }
-      ],
       "onAbilityStart": [
         {
           "$type": "TriggerBullet",
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 0,
               "compareType": "NoneOrEqual",
-              "key": "_ELITEAFFIX_ATTACK_ENHANCE"
+              "key": "_ELITEAFFIX_ATTACK_ENHANCE",
+              "value": 0
             }
           ],
           "bulletID": 42201021
@@ -2422,34 +2575,72 @@
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 0,
               "compareType": "NoneOrEqual",
-              "key": "_ELITEAFFIX_ATTACK_ENHANCE"
+              "key": "_ELITEAFFIX_ATTACK_ENHANCE",
+              "value": 0
             }
           ],
-          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornBySelf",
             "offset": {
               "$type": "DynamicFloatVector",
-              "z": 0,
               "y": 1,
+              "z": 0,
               "x": 0
             }
           },
-          "effectPattern": "Eff_Monster_Abyss_Electric_ElectricCircle_Damage"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_ElectricCircle_Damage"
+          }
         },
         {
           "$type": "TriggerBullet",
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 1,
-              "key": "_ELITEAFFIX_ATTACK_ENHANCE"
+              "key": "_ELITEAFFIX_ATTACK_ENHANCE",
+              "value": 1
             }
           ],
           "bulletID": 42201022
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "KillSelf",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "compareType": "NoneOrEqual",
+              "key": "_ELITEAFFIX_ATTACK_ENHANCE",
+              "value": 0
+            }
+          ],
+          "otherTargets": {
+            "$type": "SelectTargetsByChildren",
+            "configID": 42201021
+          }
+        },
+        {
+          "$type": "KillSelf",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "key": "_ELITEAFFIX_ATTACK_ENHANCE",
+              "value": 1
+            }
+          ],
+          "otherTargets": {
+            "$type": "SelectTargetsByChildren",
+            "configID": 42201022
+          }
         }
       ],
       "abilityName": "Monster_Abyss_Electric_ElectricCircle"
@@ -2458,32 +2649,88 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "onAbilityStart": [
         {
-          "$type": "ApplyModifier",
-          "modifierName": "ElectricCircle_Timer"
+          "$type": "DamageByAttackValue",
+          "target": "Target",
+          "attackInfo": {
+            "$type": "ConfigAttackInfo",
+            "attenuationTag": "",
+            "hitPattern": {
+              "$type": "ConfigHitPattern",
+              "hitHaltTimeScale": 0.009999999776482582,
+              "onHitEffectName": "default",
+              "hitImpulseType": "LV3"
+            },
+            "canBeModifiedBy": "OriginOwner",
+            "attackTag": "",
+            "attenuationGroup": "default",
+            "attackProperty": {
+              "$type": "ConfigAttackProperty",
+              "elementDurability": 25,
+              "arkheGrade": 0,
+              "enBreak": 100.0,
+              "damagePercentage": 0.8,
+              "elementType": "Electric",
+              "strikeType": "Blunt",
+              "damagePercentageRatio": 0
+            }
+          }
         }
       ],
       "modifiers": {
         "ElectricCircle_Timer": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.23,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
               "modifierName": "ElectricCircle_Damage"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 0.23,
+          "GIJKMFOJHFA": 0
         },
         "ElectricCircle_Damage": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 2.9,
+          "onAdded": [
+            {
+              "$type": "EnableBulletCollisionPluginTrigger"
+            }
+          ],
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "TriggerAttackEvent",
               "attackEvent": {
                 "$type": "ConfigAttackEvent",
+                "attackInfo": {
+                  "$type": "ConfigAttackInfo",
+                  "attenuationTag": "Monster_Abyss_Electric_ElectricCircle",
+                  "hitPattern": {
+                    "$type": "ConfigHitPattern",
+                    "hitHaltTimeScale": 0.009999999776482582,
+                    "onHitEffectName": "default",
+                    "hitImpulseType": "LV3"
+                  },
+                  "canBeModifiedBy": "OriginOwner",
+                  "attackTag": "",
+                  "attenuationGroup": "Monster_Abyss_Electric_ElectricCircle",
+                  "attackProperty": {
+                    "$type": "ConfigAttackProperty",
+                    "elementDurability": 25,
+                    "arkheGrade": 0,
+                    "enBreak": 100.0,
+                    "damagePercentage": 0.8,
+                    "elementType": "Electric",
+                    "strikeType": "Blunt",
+                    "damagePercentageRatio": 0
+                  }
+                },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
                   "triggerType": "TriggerNoRepeat",
@@ -2491,85 +2738,196 @@
                     "$type": "ConfigBornBySelf",
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "z": 0,
                       "y": 0,
+                      "z": 0,
                       "x": 0
                     }
                   },
                   "height": 1.2000000476837158,
-                  "radius": 5.75,
-                  "innerRadius": 4.5
-                },
-                "attackInfo": {
-                  "$type": "ConfigAttackInfo",
-                  "attenuationTag": "Monster_Abyss_Electric_ElectricCircle",
-                  "attenuationGroup": "Monster_Abyss_Electric_ElectricCircle",
-                  "hitPattern": {
-                    "$type": "ConfigHitPattern",
-                    "hitImpulseType": "LV3",
-                    "onHitEffectName": "default",
-                    "hitHaltTimeScale": 0.009999999776482582
-                  },
-                  "canBeModifiedBy": "OriginOwner",
-                  "attackProperty": {
-                    "$type": "ConfigAttackProperty",
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Blunt",
-                    "elementType": "Electric",
-                    "damagePercentage": 0.8,
-                    "enBreak": 100.0,
-                    "arkheGrade": 0,
-                    "elementDurability": 25
-                  }
+                  "innerRadius": 4.5,
+                  "radius": 5.75
                 }
               },
               "targetType": "Enemy"
             }
           ],
-          "duration": 2.9,
-          "onAdded": [
-            {
-              "$type": "EnableBulletCollisionPluginTrigger"
-            }
-          ],
-          "thinkInterval": 0.1,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 0.1
         }
       },
+      "abilityName": "Abyss_Electric_ElectricCircle_Hit",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "ElectricCircle_Timer"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
       "onAbilityStart": [
         {
           "$type": "DamageByAttackValue",
           "target": "Target",
           "attackInfo": {
             "$type": "ConfigAttackInfo",
-            "attenuationGroup": "default",
+            "attenuationTag": "",
             "hitPattern": {
               "$type": "ConfigHitPattern",
-              "hitImpulseType": "LV3",
+              "hitHaltTimeScale": 0.009999999776482582,
               "onHitEffectName": "default",
-              "hitHaltTimeScale": 0.009999999776482582
+              "hitImpulseType": "LV3"
             },
             "canBeModifiedBy": "OriginOwner",
+            "attackTag": "",
+            "attenuationGroup": "default",
             "attackProperty": {
               "$type": "ConfigAttackProperty",
-              "damagePercentageRatio": 0,
-              "strikeType": "Blunt",
-              "elementType": "Electric",
-              "damagePercentage": 0.8,
-              "enBreak": 100.0,
+              "elementDurability": 25,
               "arkheGrade": 0,
-              "elementDurability": 25
+              "enBreak": 100.0,
+              "damagePercentage": 0.8,
+              "elementType": "Electric",
+              "strikeType": "Blunt",
+              "damagePercentageRatio": 0
             }
           }
         }
       ],
-      "abilityName": "Abyss_Electric_ElectricCircle_Hit"
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
+      "onKill": [
+        {
+          "$type": "FireEffect",
+          "scale": 1,
+          "born": {
+            "$type": "ConfigBornBySelf",
+            "offset": {
+              "$type": "DynamicFloatVector",
+              "y": 1,
+              "z": 0,
+              "x": 0
+            }
+          },
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_Elite_ElectricCircle_Damage_AS"
+          }
+        }
+      ],
+      "modifiers": {
+        "ElectricCircle_Elite_Timer": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "ElectricCircle_Elite_Damage"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "duration": 0.23,
+          "GIJKMFOJHFA": 0
+        },
+        "ElectricCircle_Elite_Damage": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "KillSelf"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "duration": 5.8,
+          "onAdded": [
+            {
+              "$type": "EnableBulletCollisionPluginTrigger"
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "onThinkInterval": [
+            {
+              "$type": "TriggerAttackEvent",
+              "attackEvent": {
+                "$type": "ConfigAttackEvent",
+                "attackInfo": {
+                  "$type": "ConfigAttackInfo",
+                  "attenuationTag": "Monster_Abyss_Electric_ElectricCircle",
+                  "hitPattern": {
+                    "$type": "ConfigHitPattern",
+                    "hitHaltTimeScale": 0.009999999776482582,
+                    "onHitEffectName": "default",
+                    "hitImpulseType": "LV3"
+                  },
+                  "canBeModifiedBy": "OriginOwner",
+                  "attackTag": "",
+                  "attenuationGroup": "Monster_Abyss_Electric_ElectricCircle",
+                  "attackProperty": {
+                    "$type": "ConfigAttackProperty",
+                    "elementDurability": 25,
+                    "arkheGrade": 0,
+                    "enBreak": 100.0,
+                    "damagePercentage": 1,
+                    "elementType": "Electric",
+                    "strikeType": "Blunt",
+                    "damagePercentageRatio": 0
+                  }
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackCircle",
+                  "triggerType": "TriggerNoRepeat",
+                  "born": {
+                    "$type": "ConfigBornBySelf",
+                    "offset": {
+                      "$type": "DynamicFloatVector",
+                      "y": 0,
+                      "z": 0,
+                      "x": 0
+                    }
+                  },
+                  "height": 1.2000000476837158,
+                  "innerRadius": 4.5,
+                  "radius": 5.75
+                }
+              },
+              "targetType": "Enemy"
+            }
+          ],
+          "thinkInterval": 0.1
+        },
+        "ElectricCircle_Elite_Effect": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "y": 1,
+                  "z": 0,
+                  "x": 0
+                }
+              },
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Electric_Elite_ElectricCircle_Damage"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "Abyss_Electric_Elite_ElectricCircle_Hit",
       "onAdded": [
         {
           "$type": "ApplyModifier",
@@ -2579,184 +2937,45 @@
           "$type": "ApplyModifier",
           "modifierName": "ElectricCircle_Elite_Effect"
         }
-      ],
-      "onKill": [
-        {
-          "$type": "FireEffect",
-          "effectTempleteID": -1,
-          "scale": 1,
-          "born": {
-            "$type": "ConfigBornBySelf",
-            "offset": {
-              "$type": "DynamicFloatVector",
-              "z": 0,
-              "y": 1,
-              "x": 0
-            }
-          },
-          "effectPattern": "Eff_Monster_Abyss_Electric_Elite_ElectricCircle_Damage_AS"
-        }
-      ],
-      "modifiers": {
-        "ElectricCircle_Elite_Timer": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 0.23,
-          "onRemoved": [
-            {
-              "$type": "ApplyModifier",
-              "modifierName": "ElectricCircle_Elite_Damage"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "ElectricCircle_Elite_Damage": {
-          "$type": "ConfigAbilityModifier",
-          "onThinkInterval": [
-            {
-              "$type": "TriggerAttackEvent",
-              "attackEvent": {
-                "$type": "ConfigAttackEvent",
-                "attackPattern": {
-                  "$type": "ConfigAttackCircle",
-                  "triggerType": "TriggerNoRepeat",
-                  "born": {
-                    "$type": "ConfigBornBySelf",
-                    "offset": {
-                      "$type": "DynamicFloatVector",
-                      "z": 0,
-                      "y": 0,
-                      "x": 0
-                    }
-                  },
-                  "height": 1.2000000476837158,
-                  "radius": 5.75,
-                  "innerRadius": 4.5
-                },
-                "attackInfo": {
-                  "$type": "ConfigAttackInfo",
-                  "attenuationTag": "Monster_Abyss_Electric_ElectricCircle",
-                  "attenuationGroup": "Monster_Abyss_Electric_ElectricCircle",
-                  "hitPattern": {
-                    "$type": "ConfigHitPattern",
-                    "hitImpulseType": "LV3",
-                    "onHitEffectName": "default",
-                    "hitHaltTimeScale": 0.009999999776482582
-                  },
-                  "canBeModifiedBy": "OriginOwner",
-                  "attackProperty": {
-                    "$type": "ConfigAttackProperty",
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Blunt",
-                    "elementType": "Electric",
-                    "damagePercentage": 1,
-                    "enBreak": 100.0,
-                    "arkheGrade": 0,
-                    "elementDurability": 25
-                  }
-                }
-              },
-              "targetType": "Enemy"
-            }
-          ],
-          "duration": 5.8,
-          "onRemoved": [
-            {
-              "$type": "KillSelf"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "EnableBulletCollisionPluginTrigger"
-            }
-          ],
-          "thinkInterval": 0.1,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "ElectricCircle_Elite_Effect": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "born": {
-                "$type": "ConfigBornBySelf",
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": 0,
-                  "y": 1,
-                  "x": 0
-                }
-              },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Electric_Elite_ElectricCircle_Damage"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "onAbilityStart": [
-        {
-          "$type": "DamageByAttackValue",
-          "target": "Target",
-          "attackInfo": {
-            "$type": "ConfigAttackInfo",
-            "attenuationGroup": "default",
-            "hitPattern": {
-              "$type": "ConfigHitPattern",
-              "hitImpulseType": "LV3",
-              "onHitEffectName": "default",
-              "hitHaltTimeScale": 0.009999999776482582
-            },
-            "canBeModifiedBy": "OriginOwner",
-            "attackProperty": {
-              "$type": "ConfigAttackProperty",
-              "damagePercentageRatio": 0,
-              "strikeType": "Blunt",
-              "elementType": "Electric",
-              "damagePercentage": 0.8,
-              "enBreak": 100.0,
-              "arkheGrade": 0,
-              "elementDurability": 25
-            }
-          }
-        }
-      ],
-      "abilityName": "Abyss_Electric_Elite_ElectricCircle_Hit"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "abilityName": "Monster_Abyss_Electric_AnimationSteer",
       "abilityMixins": [
         {
           "$type": "SteerAttackMixin",
+          "attackDistance": 12.0,
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "angularSpeed": 180.0,
           "steerStateIDs": [
             "NormalAtk"
-          ],
-          "angularSpeed": 180.0,
-          "attackDistance": 12.0
+          ]
         },
         {
           "$type": "SteerAttackMixin",
+          "attackDistance": 12.0,
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "angularSpeed": 180.0,
           "steerStateIDs": [
             "SpecialAtk"
-          ],
-          "angularSpeed": 180.0,
-          "attackDistance": 12.0
+          ]
         },
         {
           "$type": "SteerAttackMixin",
+          "attackDistance": 12.0,
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "angularSpeed": 180.0,
           "steerStateIDs": [
             "RandomAction"
-          ],
-          "angularSpeed": 180.0,
-          "attackDistance": 12.0
+          ]
         }
-      ]
+      ],
+      "abilityName": "Monster_Abyss_Electric_AnimationSteer"
     }
   },
   {
@@ -2768,54 +2987,55 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityName": "Monster_Abyss_Electric_WeaponInit",
       "onAdded": [
         {
           "$type": "TriggerAbility",
           "target": "Owner",
           "abilityName": "Monster_Abyss_Electric_WeaponElementEffect"
         }
-      ],
-      "abilityName": "Monster_Abyss_Electric_WeaponInit"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "value": 0,
-              "compareType": "NoneOrEqual",
-              "key": "_ELITEAFFIX_ATTACK_ENHANCE"
-            },
-            {
-              "$type": "ByTargetGlobalValue",
-              "value": 0,
-              "compareType": "NoneOrEqual",
-              "key": "_ELITEAFFIX_DEFENCE_ENHANCE"
-            }
-          ],
-          "modifierName": "UNIQUE_MonsterEliteAffix_DefaultState"
-        }
-      ],
       "modifiers": {
         "UNIQUE_MonsterEliteAffix_DefaultState": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "UseSkillEliteSet",
               "skillEliteSetID": 1
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         }
       },
-      "abilityName": "Monster_Abyss_Electric_EliteSet"
+      "abilityName": "Monster_Abyss_Electric_EliteSet",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
+              "key": "_ELITEAFFIX_ATTACK_ENHANCE",
+              "value": 0
+            },
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
+              "key": "_ELITEAFFIX_DEFENCE_ENHANCE",
+              "value": 0
+            }
+          ],
+          "modifierName": "UNIQUE_MonsterEliteAffix_DefaultState"
+        }
+      ]
     }
   }
 ]

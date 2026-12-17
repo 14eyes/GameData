@@ -2,39 +2,40 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "abilitySpecials": {
-        "ForlornVessel_Endure": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.5
-        }
-      },
-      "modifiers": {
-        "UNIQUE_ForlornVessel_EndureDelta": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "properties": {
-            "Actor_EndureDelta": "ForlornVessel_Endure"
-          },
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "ApplyModifier",
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 0,
               "compareType": "NoneOrEqual",
-              "key": "ForlornVessel_ElementShield"
+              "key": "ForlornVessel_ElementShield",
+              "value": 0
             }
           ],
           "modifierName": "UNIQUE_ForlornVessel_EndureDelta"
         }
       ],
-      "abilityName": "Monster_ForlornVessel_EndureDelta_Add"
+      "modifiers": {
+        "UNIQUE_ForlornVessel_EndureDelta": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
+          "properties": {
+            "Actor_EndureDelta": "ForlornVessel_Endure"
+          }
+        }
+      },
+      "abilityName": "Monster_ForlornVessel_EndureDelta_Add",
+      "abilitySpecials": {
+        "ForlornVessel_Endure": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.5
+        }
+      }
     }
   },
   {
@@ -52,9 +53,21 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "BeHitThrow"
+          ],
+          "modifierName": "ForlornVessel_HitThrowHandler"
+        }
+      ],
       "modifiers": {
         "ForlornVessel_HitThrowHandler": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ClearEndura"
@@ -66,18 +79,23 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Monster_ForlornVessel_BeHitThrow",
-      "abilityMixins": [
+      "abilityName": "Monster_ForlornVessel_BeHitThrow"
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "abilityName": "Monster_ForlornVessel_BeHeal",
+      "onAdded": [
         {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "ForlornVessel_HitThrowHandler",
-          "stateIDs": [
-            "BeHitThrow"
-          ]
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 0,
+          "maxValue": 0,
+          "key": "ForlornVessel_Lance_Heal"
         }
       ]
     }
@@ -85,41 +103,99 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "ForlornVessel_Lance_Heal",
-          "value": 0,
-          "maxValue": 0
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "ForlornVessel_Strong_Salute_Detect",
+          "poseIDs": [
+            9001
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Salute"
+          ],
+          "modifierName": "ForlornVessel_Strong_Salute"
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "facingTargetTypes": [
+            "BuddyTarget"
+          ],
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "AMLEDNGJDDB": false,
+          "angularSpeed": 180.0,
+          "endNormalizedTime": 0.20000000298023224,
+          "steerStateIDs": [
+            "Salute"
+          ]
         }
       ],
-      "abilityName": "Monster_ForlornVessel_BeHeal"
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
       "modifiers": {
         "ForlornVessel_Strong_Salute_Detect": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "Predicated",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "sortType": "Nearest",
+                "campTargetType": "Alliance",
+                "sizeRatio": 1,
+                "shapeName": "CircleR10"
+              },
+              "successActions": [
+                {
+                  "$type": "SetGlobalValue",
+                  "minValue": 0,
+                  "value": 1,
+                  "maxValue": 0,
+                  "key": "ForlornVessel_Salute"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "ForlornVessel_Strong_Salute_Wait"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByHasFeatureTag",
+                  "featureTagIDs": [
+                    4014
+                  ]
+                }
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "Predicated",
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
                 "sortType": "Nearest",
-                "shapeName": "CircleR10",
                 "campTargetType": "Alliance",
-                "sizeRatio": 1
+                "sizeRatio": 1,
+                "shapeName": "CircleR10"
               },
               "successActions": [
                 {
                   "$type": "SetGlobalValue",
                   "minValue": 0,
-                  "key": "ForlornVessel_Salute",
                   "value": 1,
-                  "maxValue": 0
+                  "maxValue": 0,
+                  "key": "ForlornVessel_Salute"
                 },
                 {
                   "$type": "ApplyModifier",
@@ -142,75 +218,37 @@
               ]
             }
           ],
-          "onAdded": [
-            {
-              "$type": "Predicated",
-              "otherTargets": {
-                "$type": "SelectTargetsByShape",
-                "sortType": "Nearest",
-                "shapeName": "CircleR10",
-                "campTargetType": "Alliance",
-                "sizeRatio": 1
-              },
-              "successActions": [
-                {
-                  "$type": "SetGlobalValue",
-                  "minValue": 0,
-                  "key": "ForlornVessel_Salute",
-                  "value": 1,
-                  "maxValue": 0
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "modifierName": "ForlornVessel_Strong_Salute_Wait"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Monster"
-                  ]
-                },
-                {
-                  "$type": "ByHasFeatureTag",
-                  "featureTagIDs": [
-                    4014
-                  ]
-                }
-              ]
-            }
-          ],
-          "thinkInterval": 15,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 15
         },
         "ForlornVessel_Strong_Salute_Wait": {
           "$type": "ConfigAbilityModifier",
-          "duration": 1,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "ForlornVessel_Salute",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "ForlornVessel_Salute"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 1,
+          "GIJKMFOJHFA": 0
         },
         "ForlornVessel_Strong_Salute": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "Predicated",
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
                 "sortType": "Nearest",
-                "shapeName": "CircleR15",
                 "campTargetType": "Alliance",
-                "sizeRatio": 1
+                "sizeRatio": 1,
+                "shapeName": "CircleR15"
               },
               "successActions": [
                 {
@@ -235,11 +273,13 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "ForlornVessel_Strong_Salute_Command": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "duration": 5,
           "onAdded": [
             {
@@ -251,45 +291,15 @@
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "Darkwraith_Salute",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "Darkwraith_Salute"
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Monster_ForlornVessel_Strong_Salute",
-      "abilityMixins": [
-        {
-          "$type": "AttachToPoseIDMixin",
-          "poseIDs": [
-            9001
-          ],
-          "modifierName": "ForlornVessel_Strong_Salute_Detect"
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "ForlornVessel_Strong_Salute",
-          "stateIDs": [
-            "Salute"
-          ]
-        },
-        {
-          "$type": "SteerAttackMixin",
-          "steerStateIDs": [
-            "Salute"
-          ],
-          "angularSpeed": 180.0,
-          "endNormalizedTime": 0.20000000298023224,
-          "OOHNGHGKBDF": false,
-          "facingTargetTypes": [
-            "BuddyTarget"
-          ]
-        }
-      ]
+      "abilityName": "Monster_ForlornVessel_Strong_Salute"
     }
   }
 ]

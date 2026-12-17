@@ -279,7 +279,7 @@ end
 
 function Quest7030:OnSubStart703005(arg1)
     print("OnSubStart703005")
-    this:NpcCreateWithNpcTrigger(npcs.Npc1341.id, 0, 15, 703005)
+    this:NpcCreateWithNpcTrigger(npcs.Npc1341.id, 0, 25, 703005)
     this:GetQuestNpcActor(npcs.Npc1341.alias, 7030):DoFreeStyle(4503, true, nil, true, true, false, false)
     this:GetQuestNpcActor(npcs.Npc1341.alias, 7030):DisableInteeHeadCtrl(true)
     this:CreateQuestNpc(arg1, npcs.Npc17346.id, 0, false, 0)

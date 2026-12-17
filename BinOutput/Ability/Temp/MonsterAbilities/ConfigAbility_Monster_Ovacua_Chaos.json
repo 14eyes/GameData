@@ -2,18 +2,20 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "abilityName": "Monster_Ovacua_Chaos_01_Steer",
       "abilityMixins": [
         {
           "$type": "SteerAttackMixin",
-          "steerStateIDs": [
-            "Order_HeavyShoot"
-          ],
+          "attackDistance": 12.0,
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
           "angularSpeed": 120.0,
           "endNormalizedTime": 0.5,
-          "attackDistance": 12.0
+          "steerStateIDs": [
+            "Order_HeavyShoot"
+          ]
         }
-      ]
+      ],
+      "abilityName": "Monster_Ovacua_Chaos_01_Steer"
     }
   },
   {
@@ -39,8 +41,13 @@
               "equip01"
             ]
           },
-          "MPTriggerOnRemote": true,
-          "triggerID": "DoSkill"
+          "INJAALDLKBE": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "DoSkill"
+          },
+          "MPTriggerOnRemote": true
         }
       ],
       "abilityName": "Monster_Ovacua_Chaos_OuterRing_Chaos_Idle01"
@@ -73,56 +80,570 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "Height01": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SetAnimatorFloat",
-              "value": 0,
-              "floatID": "GrowthAnimHeight"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "Monster_Ovacua_Chaos_GrowthSkillHeightManager",
       "abilityMixins": [
         {
           "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "normalizeEnd": 0.44999998807907104,
+          "modifierName": "Height01",
           "stateID": "Chaos_Growth_BS",
-          "modifierName": "Height01",
-          "normalizeStart": 0.2590000033378601,
-          "normalizeEnd": 0.44999998807907104
+          "normalizeStart": 0.2590000033378601
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "normalizeEnd": 0.44999998807907104,
+          "modifierName": "Height01",
           "stateID": "Chaos_Growth_Loop",
-          "modifierName": "Height01",
-          "normalizeStart": 0.2590000033378601,
-          "normalizeEnd": 0.44999998807907104
+          "normalizeStart": 0.2590000033378601
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Chaos_Growth_AS",
+          "LPBKMDAAMFD": "",
+          "normalizeEnd": 0.44999998807907104,
           "modifierName": "Height01",
-          "normalizeStart": 0.2590000033378601,
-          "normalizeEnd": 0.44999998807907104
+          "stateID": "Chaos_Growth_AS",
+          "normalizeStart": 0.2590000033378601
         }
-      ]
+      ],
+      "modifiers": {
+        "Height01": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorFloat",
+              "floatID": "GrowthAnimHeight",
+              "value": 0
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "Monster_Ovacua_Chaos_GrowthSkillHeightManager"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAbilityStart": [
+        {
+          "$type": "SetGlobalValueToOverrideMap",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "MoreThan",
+              "key": "_MONSTER_OVACUA_GROWTH_ELEMENTDURABILITY",
+              "value": 0
+            }
+          ],
+          "overrideMapKey": "GrowthShieldDurability",
+          "globalValueKey": "_MONSTER_OVACUA_GROWTH_ELEMENTDURABILITY"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 1,
+          "maxValue": 0,
+          "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE"
+        }
+      ],
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE",
+          "modifierNameSteps": [
+            "Ovacua_Chaos_GrowthState_Off",
+            "Ovacua_Chaos_GrowthState_On",
+            "Ovacua_Chaos_GrowthState_Break"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5,
+            2.5
+          ],
+          "defaultGlobalValueOnCreate": 0
+        }
+      ],
+      "modifiers": {
+        "Ovacua_Chaos_GrowthState_Off": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "Faint"
+            },
+            {
+              "$type": "EnableHitBoxByName",
+              "hitBoxNames": [
+                "HitBox_Lockable_Growth"
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "Ovacua_Chaos_GrowthState_On": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": "GrowthShieldDurability",
+          "onRemoved": [
+            {
+              "$type": "Predicated",
+              "canBeHandledOnRecover": true,
+              "successActions": [
+                {
+                  "$type": "TriggerAttackEvent",
+                  "attackEvent": {
+                    "$type": "ConfigAttackEvent",
+                    "attackInfo": {
+                      "$type": "ConfigAttackInfo",
+                      "attenuationTag": "",
+                      "cameraShake": {
+                        "$type": "ConfigCameraShake",
+                        "shakeType": "CustomVector",
+                        "CPJLIDMLMCA": "",
+                        "shakeDir": {
+                          "$type": "NNDNANICNEA",
+                          "z": 2.0
+                        },
+                        "shakeTime": 2.0,
+                        "shakeDistance": 35.0,
+                        "extension": {
+                          "$type": "ConfigCameraShakeExt",
+                          "baseOnCamera": true,
+                          "rangeAttenuation": 0.0
+                        },
+                        "shakeRange": 1.0
+                      },
+                      "hitPattern": {
+                        "$type": "ConfigHitPattern",
+                        "onHitEffectName": "none",
+                        "muteHitText": true,
+                        "hitImpulseType": "LV0"
+                      },
+                      "attackTag": "",
+                      "attenuationGroup": "default",
+                      "attackProperty": {
+                        "$type": "ConfigAttackProperty",
+                        "elementDurability": 100,
+                        "arkheGrade": 0,
+                        "damagePercentage": 0,
+                        "damagePercentageRatio": 0
+                      }
+                    },
+                    "attackPattern": {
+                      "$type": "ConfigAttackBox",
+                      "triggerType": "TriggerNoRepeat",
+                      "ignoreMassive": true,
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "useRotation": true
+                      },
+                      "size": {
+                        "$type": "DynamicFloatVector",
+                        "y": 0.1,
+                        "z": 0.1,
+                        "x": 0.1
+                      }
+                    }
+                  }
+                },
+                {
+                  "$type": "SetAnimatorTrigger",
+                  "INJAALDLKBE": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "GrowthBreakTrigger"
+                  }
+                },
+                {
+                  "$type": "ServerMonsterLog",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE_REMOVEBYARKHE",
+                      "value": 0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE_ALREADYREMOVED_BYSHIELDBROKEN",
+                      "value": 0
+                    }
+                  ],
+                  "paramList": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "$type": "SetGlobalValue",
+                  "minValue": 0,
+                  "value": 2,
+                  "maxValue": 0,
+                  "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE_REMOVEBYSELF",
+                  "value": 0
+                }
+              ]
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onBeingHit": [
+            {
+              "$type": "Predicated",
+              "target": "Target",
+              "successActions": [
+                {
+                  "$type": "DoWatcherSystemAction",
+                  "inThreatListOnly": true,
+                  "watcherId": 82176
+                },
+                {
+                  "$type": "TriggerAttackEvent",
+                  "attackEvent": {
+                    "$type": "ConfigAttackEvent",
+                    "attackInfo": {
+                      "$type": "ConfigAttackInfo",
+                      "attenuationTag": "",
+                      "cameraShake": {
+                        "$type": "ConfigCameraShake",
+                        "shakeType": "CustomVector",
+                        "CPJLIDMLMCA": "",
+                        "shakeDir": {
+                          "$type": "NNDNANICNEA",
+                          "z": 2.0
+                        },
+                        "shakeTime": 2.0,
+                        "shakeDistance": 35.0,
+                        "extension": {
+                          "$type": "ConfigCameraShakeExt",
+                          "baseOnCamera": true,
+                          "rangeAttenuation": 0.0
+                        },
+                        "shakeRange": 1.0
+                      },
+                      "hitPattern": {
+                        "$type": "ConfigHitPattern",
+                        "onHitEffectName": "none",
+                        "muteHitText": true,
+                        "hitImpulseType": "LV0"
+                      },
+                      "attackTag": "",
+                      "attenuationGroup": "default",
+                      "attackProperty": {
+                        "$type": "ConfigAttackProperty",
+                        "elementDurability": 100,
+                        "arkheGrade": 0,
+                        "damagePercentage": 0,
+                        "damagePercentageRatio": 0
+                      }
+                    },
+                    "attackPattern": {
+                      "$type": "ConfigAttackBox",
+                      "triggerType": "TriggerNoRepeat",
+                      "ignoreMassive": true,
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "useRotation": true
+                      },
+                      "size": {
+                        "$type": "DynamicFloatVector",
+                        "y": 0.1,
+                        "z": 0.1,
+                        "x": 0.1
+                      }
+                    }
+                  }
+                },
+                {
+                  "$type": "FireEffect",
+                  "scale": 1,
+                  "born": {
+                    "$type": "ConfigBornByAttachPoint",
+                    "useRotation": true,
+                    "attachPointName": "Core"
+                  },
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_MachinaIustitia_Fusion"
+                  }
+                },
+                {
+                  "$type": "SetAnimatorTrigger",
+                  "INJAALDLKBE": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "GrowthBreakTrigger"
+                  }
+                },
+                {
+                  "$type": "ServerMonsterLog",
+                  "paramList": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "$type": "SetGlobalValue",
+                  "minValue": 0,
+                  "value": 1,
+                  "maxValue": 0,
+                  "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE_REMOVEBYARKHE"
+                },
+                {
+                  "$type": "SetGlobalValue",
+                  "minValue": 0,
+                  "value": 2,
+                  "maxValue": 0,
+                  "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "GMHLCFCHNGL",
+                      "CLIBGJBOJMP": 0
+                    },
+                    {
+                      "$type": "GMHLCFCHNGL",
+                      "logic": "Lesser",
+                      "CLIBGJBOJMP": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "Faint"
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Ovacua_Chaos_MH"
+              }
+            },
+            {
+              "$type": "SetGlobalValue",
+              "minValue": 0,
+              "value": 0,
+              "maxValue": 0,
+              "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE_REMOVEBYSELF"
+            },
+            {
+              "$type": "SetGlobalValue",
+              "minValue": 0,
+              "value": 0,
+              "maxValue": 0,
+              "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE_REMOVEBYARKHE"
+            },
+            {
+              "$type": "SetGlobalValue",
+              "minValue": 0,
+              "value": 0,
+              "maxValue": 0,
+              "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE_ALREADYREMOVED_BYSHIELDBROKEN"
+            },
+            {
+              "$type": "EnableHitBoxByName",
+              "hitBoxNames": [
+                "HitBox_Lockable_Growth"
+              ],
+              "setEnable": true
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "ShieldBarMixin",
+              "onShieldBroken": [
+                {
+                  "$type": "TriggerAttackEvent",
+                  "attackEvent": {
+                    "$type": "ConfigAttackEvent",
+                    "attackInfo": {
+                      "$type": "ConfigAttackInfo",
+                      "attenuationTag": "",
+                      "cameraShake": {
+                        "$type": "ConfigCameraShake",
+                        "shakeType": "CustomVector",
+                        "CPJLIDMLMCA": "",
+                        "shakeDir": {
+                          "$type": "NNDNANICNEA",
+                          "z": 2.0
+                        },
+                        "shakeTime": 2.0,
+                        "shakeDistance": 35.0,
+                        "extension": {
+                          "$type": "ConfigCameraShakeExt",
+                          "baseOnCamera": true,
+                          "rangeAttenuation": 0.0
+                        },
+                        "shakeRange": 1.0
+                      },
+                      "hitPattern": {
+                        "$type": "ConfigHitPattern",
+                        "onHitEffectName": "none",
+                        "muteHitText": true,
+                        "hitImpulseType": "LV0"
+                      },
+                      "attackTag": "",
+                      "attenuationGroup": "default",
+                      "attackProperty": {
+                        "$type": "ConfigAttackProperty",
+                        "elementDurability": 100,
+                        "arkheGrade": 0,
+                        "damagePercentage": 0,
+                        "damagePercentageRatio": 0
+                      }
+                    },
+                    "attackPattern": {
+                      "$type": "ConfigAttackBox",
+                      "triggerType": "TriggerNoRepeat",
+                      "ignoreMassive": true,
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "useRotation": true
+                      },
+                      "size": {
+                        "$type": "DynamicFloatVector",
+                        "y": 0.1,
+                        "z": 0.1,
+                        "x": 0.1
+                      }
+                    }
+                  }
+                },
+                {
+                  "$type": "SetAnimatorTrigger",
+                  "INJAALDLKBE": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "GrowthBreakTrigger"
+                  }
+                },
+                {
+                  "$type": "ServerMonsterLog",
+                  "paramList": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "$type": "SetGlobalValue",
+                  "minValue": 0,
+                  "value": 1,
+                  "maxValue": 0,
+                  "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE_ALREADYREMOVED_BYSHIELDBROKEN"
+                },
+                {
+                  "$type": "SetGlobalValue",
+                  "minValue": 0,
+                  "value": 2,
+                  "maxValue": 0,
+                  "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE"
+                }
+              ],
+              "OPECIJKGGBF": "",
+              "useMutiPlayerFixData": true
+            },
+            {
+              "$type": "VelocityForceMixin",
+              "excludeForces": [
+                "RetreatAirType",
+                "WindZoneType",
+                "RetreatType"
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "elementType": "Grass"
+        },
+        "Ovacua_Chaos_GrowthState_Break": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "EnableHitBoxByName",
+              "hitBoxNames": [
+                "HitBox"
+              ],
+              "setEnable": true
+            },
+            {
+              "$type": "EnableHitBoxByName",
+              "hitBoxNames": [
+                "HitBox_Core"
+              ]
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetPoseBool",
+              "value": true,
+              "boolID": "Faint"
+            },
+            {
+              "$type": "EnableHitBoxByName",
+              "hitBoxNames": [
+                "HitBox"
+              ]
+            },
+            {
+              "$type": "EnableHitBoxByName",
+              "hitBoxNames": [
+                "HitBox_Core"
+              ],
+              "setEnable": true
+            },
+            {
+              "$type": "EnableHitBoxByName",
+              "hitBoxNames": [
+                "HitBox_Lockable_Growth"
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "Monster_Ovacua_Chaos_01_GrowthState",
       "onAdded": [
         {
           "$type": "EnableHitBoxByName",
-          "setEnable": true,
           "hitBoxNames": [
             "HitBox"
-          ]
+          ],
+          "setEnable": true
         },
         {
           "$type": "EnableHitBoxByName",
@@ -139,479 +660,10 @@
       ],
       "abilitySpecials": {
         "GrowthShieldDurability": {
-          "$type": "FDECPOBJIBC",
+          "$type": "BDBLLPLECAG",
           "value": 100.0
         }
-      },
-      "modifiers": {
-        "Ovacua_Chaos_GrowthState_Off": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SetPoseBool",
-              "boolID": "Faint"
-            },
-            {
-              "$type": "EnableHitBoxByName",
-              "hitBoxNames": [
-                "HitBox_Lockable_Growth"
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "Ovacua_Chaos_GrowthState_On": {
-          "$type": "ConfigAbilityModifier",
-          "onRemoved": [
-            {
-              "$type": "Predicated",
-              "canBeHandledOnRecover": true,
-              "successActions": [
-                {
-                  "$type": "TriggerAttackEvent",
-                  "attackEvent": {
-                    "$type": "ConfigAttackEvent",
-                    "attackPattern": {
-                      "$type": "ConfigAttackBox",
-                      "ignoreMassive": true,
-                      "triggerType": "TriggerNoRepeat",
-                      "born": {
-                        "$type": "ConfigBornBySelf",
-                        "useRotation": true
-                      },
-                      "size": {
-                        "$type": "DynamicFloatVector",
-                        "z": 0.1,
-                        "y": 0.1,
-                        "x": 0.1
-                      }
-                    },
-                    "attackInfo": {
-                      "$type": "ConfigAttackInfo",
-                      "cameraShake": {
-                        "$type": "ConfigCameraShake",
-                        "extension": {
-                          "$type": "ConfigCameraShakeExt",
-                          "rangeAttenuation": 0.0,
-                          "baseOnCamera": true
-                        },
-                        "shakeRange": 1.0,
-                        "shakeDistance": 35.0,
-                        "shakeDir": {
-                          "$type": "MFDCPCDMCNP",
-                          "z": 2.0
-                        },
-                        "shakeType": "CustomVector",
-                        "shakeTime": 2.0
-                      },
-                      "attenuationGroup": "default",
-                      "hitPattern": {
-                        "$type": "ConfigHitPattern",
-                        "hitImpulseType": "LV0",
-                        "onHitEffectName": "none",
-                        "muteHitText": true
-                      },
-                      "attackProperty": {
-                        "$type": "ConfigAttackProperty",
-                        "damagePercentageRatio": 0,
-                        "damagePercentage": 0,
-                        "arkheGrade": 0,
-                        "elementDurability": 100
-                      }
-                    }
-                  }
-                },
-                {
-                  "$type": "SetAnimatorTrigger",
-                  "triggerID": "GrowthBreakTrigger"
-                },
-                {
-                  "$type": "ServerMonsterLog",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 0,
-                      "compareType": "NoneOrEqual",
-                      "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE_REMOVEBYARKHE"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 0,
-                      "compareType": "NoneOrEqual",
-                      "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE_ALREADYREMOVED_BYSHIELDBROKEN"
-                    }
-                  ],
-                  "paramList": [
-                    1,
-                    0,
-                    0
-                  ]
-                },
-                {
-                  "$type": "SetGlobalValue",
-                  "minValue": 0,
-                  "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE",
-                  "value": 2,
-                  "maxValue": 0
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "compareType": "NoneOrEqual",
-                  "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE_REMOVEBYSELF"
-                }
-              ]
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "SetPoseBool",
-              "boolID": "Faint"
-            },
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Ovacua_Chaos_MH"
-            },
-            {
-              "$type": "SetGlobalValue",
-              "minValue": 0,
-              "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE_REMOVEBYSELF",
-              "value": 0,
-              "maxValue": 0
-            },
-            {
-              "$type": "SetGlobalValue",
-              "minValue": 0,
-              "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE_REMOVEBYARKHE",
-              "value": 0,
-              "maxValue": 0
-            },
-            {
-              "$type": "SetGlobalValue",
-              "minValue": 0,
-              "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE_ALREADYREMOVED_BYSHIELDBROKEN",
-              "value": 0,
-              "maxValue": 0
-            },
-            {
-              "$type": "EnableHitBoxByName",
-              "setEnable": true,
-              "hitBoxNames": [
-                "HitBox_Lockable_Growth"
-              ]
-            }
-          ],
-          "modifierMixins": [
-            {
-              "$type": "ShieldBarMixin",
-              "onShieldBroken": [
-                {
-                  "$type": "TriggerAttackEvent",
-                  "attackEvent": {
-                    "$type": "ConfigAttackEvent",
-                    "attackPattern": {
-                      "$type": "ConfigAttackBox",
-                      "ignoreMassive": true,
-                      "triggerType": "TriggerNoRepeat",
-                      "born": {
-                        "$type": "ConfigBornBySelf",
-                        "useRotation": true
-                      },
-                      "size": {
-                        "$type": "DynamicFloatVector",
-                        "z": 0.1,
-                        "y": 0.1,
-                        "x": 0.1
-                      }
-                    },
-                    "attackInfo": {
-                      "$type": "ConfigAttackInfo",
-                      "cameraShake": {
-                        "$type": "ConfigCameraShake",
-                        "extension": {
-                          "$type": "ConfigCameraShakeExt",
-                          "rangeAttenuation": 0.0,
-                          "baseOnCamera": true
-                        },
-                        "shakeRange": 1.0,
-                        "shakeDistance": 35.0,
-                        "shakeDir": {
-                          "$type": "MFDCPCDMCNP",
-                          "z": 2.0
-                        },
-                        "shakeType": "CustomVector",
-                        "shakeTime": 2.0
-                      },
-                      "attenuationGroup": "default",
-                      "hitPattern": {
-                        "$type": "ConfigHitPattern",
-                        "hitImpulseType": "LV0",
-                        "onHitEffectName": "none",
-                        "muteHitText": true
-                      },
-                      "attackProperty": {
-                        "$type": "ConfigAttackProperty",
-                        "damagePercentageRatio": 0,
-                        "damagePercentage": 0,
-                        "arkheGrade": 0,
-                        "elementDurability": 100
-                      }
-                    }
-                  }
-                },
-                {
-                  "$type": "SetAnimatorTrigger",
-                  "triggerID": "GrowthBreakTrigger"
-                },
-                {
-                  "$type": "ServerMonsterLog",
-                  "paramList": [
-                    1,
-                    0,
-                    0
-                  ]
-                },
-                {
-                  "$type": "SetGlobalValue",
-                  "minValue": 0,
-                  "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE_ALREADYREMOVED_BYSHIELDBROKEN",
-                  "value": 1,
-                  "maxValue": 0
-                },
-                {
-                  "$type": "SetGlobalValue",
-                  "minValue": 0,
-                  "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE",
-                  "value": 2,
-                  "maxValue": 0
-                }
-              ],
-              "useMutiPlayerFixData": true
-            },
-            {
-              "$type": "VelocityForceMixin",
-              "excludeForces": [
-                "RetreatAirType",
-                "WindZoneType",
-                "RetreatType"
-              ]
-            }
-          ],
-          "onBeingHit": [
-            {
-              "$type": "Predicated",
-              "target": "Target",
-              "successActions": [
-                {
-                  "$type": "DoWatcherSystemAction",
-                  "watcherId": 82176,
-                  "inThreatListOnly": true
-                },
-                {
-                  "$type": "TriggerAttackEvent",
-                  "attackEvent": {
-                    "$type": "ConfigAttackEvent",
-                    "attackPattern": {
-                      "$type": "ConfigAttackBox",
-                      "ignoreMassive": true,
-                      "triggerType": "TriggerNoRepeat",
-                      "born": {
-                        "$type": "ConfigBornBySelf",
-                        "useRotation": true
-                      },
-                      "size": {
-                        "$type": "DynamicFloatVector",
-                        "z": 0.1,
-                        "y": 0.1,
-                        "x": 0.1
-                      }
-                    },
-                    "attackInfo": {
-                      "$type": "ConfigAttackInfo",
-                      "cameraShake": {
-                        "$type": "ConfigCameraShake",
-                        "extension": {
-                          "$type": "ConfigCameraShakeExt",
-                          "rangeAttenuation": 0.0,
-                          "baseOnCamera": true
-                        },
-                        "shakeRange": 1.0,
-                        "shakeDistance": 35.0,
-                        "shakeDir": {
-                          "$type": "MFDCPCDMCNP",
-                          "z": 2.0
-                        },
-                        "shakeType": "CustomVector",
-                        "shakeTime": 2.0
-                      },
-                      "attenuationGroup": "default",
-                      "hitPattern": {
-                        "$type": "ConfigHitPattern",
-                        "hitImpulseType": "LV0",
-                        "onHitEffectName": "none",
-                        "muteHitText": true
-                      },
-                      "attackProperty": {
-                        "$type": "ConfigAttackProperty",
-                        "damagePercentageRatio": 0,
-                        "damagePercentage": 0,
-                        "arkheGrade": 0,
-                        "elementDurability": 100
-                      }
-                    }
-                  }
-                },
-                {
-                  "$type": "FireEffect",
-                  "effectTempleteID": -1,
-                  "scale": 1,
-                  "born": {
-                    "$type": "ConfigBornByAttachPoint",
-                    "useRotation": true,
-                    "attachPointName": "Core"
-                  },
-                  "effectPattern": "Eff_Monster_MachinaIustitia_Fusion"
-                },
-                {
-                  "$type": "SetAnimatorTrigger",
-                  "triggerID": "GrowthBreakTrigger"
-                },
-                {
-                  "$type": "ServerMonsterLog",
-                  "paramList": [
-                    0,
-                    0,
-                    0
-                  ]
-                },
-                {
-                  "$type": "SetGlobalValue",
-                  "minValue": 0,
-                  "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE_REMOVEBYARKHE",
-                  "value": 1,
-                  "maxValue": 0
-                },
-                {
-                  "$type": "SetGlobalValue",
-                  "minValue": 0,
-                  "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE",
-                  "value": 2,
-                  "maxValue": 0
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByAny",
-                  "predicates": [
-                    {
-                      "$type": "GLPIGOJHCHJ"
-                    },
-                    {
-                      "$type": "GLPIGOJHCHJ",
-                      "logic": "Lesser"
-                    }
-                  ]
-                }
-              ]
-            }
-          ],
-          "elementType": "Grass",
-          "elementDurability": "GrowthShieldDurability",
-          "IAKNCBDLFKJ": 0
-        },
-        "Ovacua_Chaos_GrowthState_Break": {
-          "$type": "ConfigAbilityModifier",
-          "onRemoved": [
-            {
-              "$type": "EnableHitBoxByName",
-              "setEnable": true,
-              "hitBoxNames": [
-                "HitBox"
-              ]
-            },
-            {
-              "$type": "EnableHitBoxByName",
-              "hitBoxNames": [
-                "HitBox_Core"
-              ]
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "SetPoseBool",
-              "boolID": "Faint",
-              "value": true
-            },
-            {
-              "$type": "EnableHitBoxByName",
-              "hitBoxNames": [
-                "HitBox"
-              ]
-            },
-            {
-              "$type": "EnableHitBoxByName",
-              "setEnable": true,
-              "hitBoxNames": [
-                "HitBox_Core"
-              ]
-            },
-            {
-              "$type": "EnableHitBoxByName",
-              "hitBoxNames": [
-                "HitBox_Lockable_Growth"
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "onAbilityStart": [
-        {
-          "$type": "SetGlobalValueToOverrideMap",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "value": 0,
-              "compareType": "MoreThan",
-              "key": "_MONSTER_OVACUA_GROWTH_ELEMENTDURABILITY"
-            }
-          ],
-          "globalValueKey": "_MONSTER_OVACUA_GROWTH_ELEMENTDURABILITY",
-          "overrideMapKey": "GrowthShieldDurability"
-        },
-        {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE",
-          "value": 1,
-          "maxValue": 0
-        }
-      ],
-      "abilityName": "Monster_Ovacua_Chaos_01_GrowthState",
-      "abilityMixins": [
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "Ovacua_Chaos_GrowthState_Off",
-            "Ovacua_Chaos_GrowthState_On",
-            "Ovacua_Chaos_GrowthState_Break"
-          ],
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5,
-            2.5
-          ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE"
-        }
-      ]
+      }
     }
   },
   {
@@ -621,16 +673,16 @@
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE_REMOVEBYSELF",
           "value": 1,
-          "maxValue": 0
+          "maxValue": 0,
+          "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE_REMOVEBYSELF"
         },
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE",
           "value": 0,
-          "maxValue": 0
+          "maxValue": 0,
+          "key": "_MONSTER_OVACUA_CHAOS_GROWTHSTATE"
         }
       ],
       "abilityName": "Monster_Ovacua_Chaos_01_GrowthState_Off"
@@ -642,15 +694,43 @@
       "onAbilityStart": [
         {
           "$type": "FireSubEmitterEffect",
-          "effectPattern": "Eff_Monster_Ovacua_Chaos_Growth_Bullet_Hit",
           "born": {
             "$type": "ConfigBornByCollisionPoint"
+          },
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Ovacua_Chaos_Growth_Bullet_Hit"
           }
         },
         {
           "$type": "TriggerAttackEvent",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationTag": "Ovacua_Chaos_GrowthBullet",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitHaltTimeScale": 0.05000000074505806,
+                "onHitEffectName": "default",
+                "hitImpulseType": "LV3"
+              },
+              "attackTag": "Ovacua_Chaos_GrowthBullet",
+              "attenuationGroup": "Ovacua_Chaos_GrowthBullet",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "elementDurability": 100,
+                "arkheGrade": 0,
+                "enBreak": 25.0,
+                "damagePercentage": 0.75,
+                "elementType": "Grass",
+                "attackType": "Range",
+                "strikeType": "Blunt",
+                "damagePercentageRatio": 0
+              }
+            },
             "attackPattern": {
               "$type": "ConfigAttackSphere",
               "triggerType": "TriggerNoRepeat",
@@ -658,29 +738,6 @@
                 "$type": "ConfigBornByCollisionPoint"
               },
               "radius": 1.5
-            },
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attenuationTag": "Ovacua_Chaos_GrowthBullet",
-              "attenuationGroup": "Ovacua_Chaos_GrowthBullet",
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "hitImpulseType": "LV3",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.05000000074505806
-              },
-              "attackTag": "Ovacua_Chaos_GrowthBullet",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "damagePercentageRatio": 0,
-                "strikeType": "Blunt",
-                "elementType": "Grass",
-                "attackType": "Range",
-                "damagePercentage": 0.75,
-                "enBreak": 25.0,
-                "arkheGrade": 0,
-                "elementDurability": 100
-              }
             }
           },
           "targetType": "Enemy"
@@ -695,15 +752,43 @@
       "onAbilityStart": [
         {
           "$type": "FireSubEmitterEffect",
-          "effectPattern": "Eff_Monster_Ovacua_Chaos_02_Growth_Bullet_Hit",
           "born": {
             "$type": "ConfigBornByCollisionPoint"
+          },
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Ovacua_Chaos_02_Growth_Bullet_Hit"
           }
         },
         {
           "$type": "TriggerAttackEvent",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationTag": "Ovacua_Chaos_GrowthBullet",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitHaltTimeScale": 0.05000000074505806,
+                "onHitEffectName": "default",
+                "hitImpulseType": "LV3"
+              },
+              "attackTag": "Ovacua_Chaos_GrowthBullet",
+              "attenuationGroup": "Ovacua_Chaos_GrowthBullet",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "elementDurability": 100,
+                "arkheGrade": 0,
+                "enBreak": 25.0,
+                "damagePercentage": 0.75,
+                "elementType": "Grass",
+                "attackType": "Range",
+                "strikeType": "Blunt",
+                "damagePercentageRatio": 0
+              }
+            },
             "attackPattern": {
               "$type": "ConfigAttackSphere",
               "triggerType": "TriggerNoRepeat",
@@ -711,29 +796,6 @@
                 "$type": "ConfigBornByCollisionPoint"
               },
               "radius": 0.75
-            },
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attenuationTag": "Ovacua_Chaos_GrowthBullet",
-              "attenuationGroup": "Ovacua_Chaos_GrowthBullet",
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "hitImpulseType": "LV3",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.05000000074505806
-              },
-              "attackTag": "Ovacua_Chaos_GrowthBullet",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "damagePercentageRatio": 0,
-                "strikeType": "Blunt",
-                "elementType": "Grass",
-                "attackType": "Range",
-                "damagePercentage": 0.75,
-                "enBreak": 25.0,
-                "arkheGrade": 0,
-                "elementDurability": 100
-              }
             }
           },
           "targetType": "Enemy"

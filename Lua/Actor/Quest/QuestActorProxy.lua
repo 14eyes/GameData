@@ -401,6 +401,7 @@ function QuestActorProxy:RecycleAllRes()
     actorUtils.DisableMainPageByQuest(self.mainQuestID, false, "")
     self.uActor:DestroyAllGlobalObjects()
     self.uActor:RemoveAllIceCreatureHideRegion(0)
+    self:ResetForceAvatarWalkInRadius()
 end
 
 function QuestActorProxy:DestroyAllNpc()
@@ -3274,6 +3275,21 @@ function QuestActorProxy:NpcResetForceAvatarWalk(arg1)
 
     self:FinishTaskByCmdType(ActorCommandType.QUEST_FORCE_AVATAR_WALK)
     arg1:ResetForceAvatarWalk()
+end
+
+function QuestActorProxy:ForceAvatarWalkInRadius(arg1, arg2, arg3, arg4)
+    self:ClearTask(TaskID.FORCE_WALK_ID)
+    local task = self:CreateTask(TaskID.FORCE_WALK_ID, LuaTaskType.FORCE_WALK)
+    task:SetCenterPos(arg1, arg2)
+    if arg4 == nil or arg4 < arg3 then
+        arg4 = arg3 + 0.01
+    end
+
+    task:InitParams(arg3, arg4)
+end
+
+function QuestActorProxy:ResetForceAvatarWalkInRadius()
+    self:ClearTask(TaskID.FORCE_WALK_ID)
 end
 
 function QuestActorProxy:NpcBeFollowTaskByRoutePointsWithDiffLen(arg1, points, pauseLen, resumeLen, beFollowFailed, onFinish, onPause, onResume, onMovePause, onMoveResume, onMoveFailed, isWalk)

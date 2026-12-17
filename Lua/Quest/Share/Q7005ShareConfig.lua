@@ -153,6 +153,11 @@ rewind_data = {
                 room_id = 0,
                 data_index = 11
             }
+        },
+        avatar = {
+            offline_dungeon_id = 1321,
+            scene_id = 20352,
+            pos = "[20352_5:60.970,-4.171,-460.577,0.000,271.159,0.000]"
         }
     },
     ["700515"] = {},

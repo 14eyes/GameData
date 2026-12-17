@@ -23,6 +23,10 @@ function Quest77017:OnSubStartHandlerBuild()
         ["7701704"] = self.OnSubStart7701704,
         ["7701705"] = self.OnSubStart7701705,
         ["7701706"] = self.OnSubStart7701706,
+        ["7701707"] = self.OnSubStart7701707,
+        ["7701708"] = self.OnSubStart7701708,
+        ["7701709"] = self.OnSubStart7701709,
+        ["7701710"] = self.OnSubStart7701710,
         ["7701750"] = self.OnSubStart7701750,
         ["7701752"] = self.OnSubStart7701752
     }
@@ -36,6 +40,10 @@ function Quest77017:OnSubFinishHandlerBuild()
         ["7701704"] = self.OnSubFinish7701704,
         ["7701705"] = self.OnSubFinish7701705,
         ["7701706"] = self.OnSubFinish7701706,
+        ["7701707"] = self.OnSubFinish7701707,
+        ["7701708"] = self.OnSubFinish7701708,
+        ["7701709"] = self.OnSubFinish7701709,
+        ["7701710"] = self.OnSubFinish7701710,
         ["7701750"] = self.OnSubFinish7701750,
         ["7701752"] = self.OnSubFinish7701752
     }
@@ -116,6 +124,38 @@ end
 
 function Quest77017:OnSubFinish7701706(arg1)
     print("OnSubFinish7701706")
+end
+
+function Quest77017:OnSubStart7701707(arg1)
+    print("OnSubStart7701707")
+end
+
+function Quest77017:OnSubFinish7701707(arg1)
+    print("OnSubFinish7701707")
+end
+
+function Quest77017:OnSubStart7701708(arg1)
+    print("OnSubStart7701708")
+end
+
+function Quest77017:OnSubFinish7701708(arg1)
+    print("OnSubFinish7701708")
+end
+
+function Quest77017:OnSubStart7701709(arg1)
+    print("OnSubStart7701709")
+end
+
+function Quest77017:OnSubFinish7701709(arg1)
+    print("OnSubFinish7701709")
+end
+
+function Quest77017:OnSubStart7701710(arg1)
+    print("OnSubStart7701710")
+end
+
+function Quest77017:OnSubFinish7701710(arg1)
+    print("OnSubFinish7701710")
 end
 
 function Quest77017:OnSubStart7701750(arg1)

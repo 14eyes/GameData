@@ -2,91 +2,183 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValueV2",
-          "key": "_AMMO_RELOADING",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 0
+          "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+          "modifierNameSteps": [
+            "Auto_Trigger_Reload"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5
+          ],
+          "globalValueKey": "_CURRENT_AMMO_NUMBER"
         },
         {
-          "$type": "SetGlobalValueV2",
-          "key": "_CURRENT_AMMO_NUMBER",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 1
+          "$type": "DoActionOnGlobalValueChangeMixin",
+          "globalValueKey": "GV_Filmfest_Sniper_Pos",
+          "actions": [
+            {
+              "$type": "CopyGlobalValue",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "otherTargets": {
+                "$type": "SelectTargetsByTag",
+                "tag": "Is_SniperCamera"
+              },
+              "dstTarget": "Other",
+              "srcKey": "GV_Filmfest_Sniper_Pos",
+              "dstKey": "GV_Filmfest_Sniper_Pos",
+              "srcTarget": "Self"
+            }
+          ]
         },
         {
-          "$type": "SetGlobalValueV2",
-          "key": "_AMMO_COST",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 0
+          "$type": "DoActionOnGlobalValueChangeMixin",
+          "globalValueKey": "GV_Is_Scope_On",
+          "actions": [
+            {
+              "$type": "CopyGlobalValue",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "otherTargets": {
+                "$type": "SelectTargetsByTag",
+                "tag": "Is_SniperCamera"
+              },
+              "dstTarget": "Other",
+              "srcKey": "GV_Is_Scope_On",
+              "dstKey": "GV_Is_Scope_On",
+              "srcTarget": "Self"
+            }
+          ]
         },
         {
-          "$type": "SetGlobalValueV2",
-          "key": "GV_Filmfest_Sniper_Pos",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 0
-        },
-        {
-          "$type": "ServerLuaCall",
-          "funcName": "SLC_Filmfest_Sniper_OnInit",
-          "param2": 0,
-          "luaCallType": "CurGalleryControlGroup",
-          "param1": 0,
-          "param3": 0
+          "$type": "ShootFromCameraMixin",
+          "actionList": [
+            {
+              "$type": "Predicated",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "target": "Self",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "_CURRENT_AMMO_NUMBER",
+                  "value": 1
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "TriggerBullet",
+                  "born": {
+                    "$type": "ConfigBornByGlobalValue",
+                    "directionKey": "GV_ShootDir",
+                    "positionKey": "GV_ShootPos"
+                  },
+                  "bulletID": 70331002
+                },
+                {
+                  "$type": "ActCameraShake",
+                  "cameraShake": {
+                    "$type": "ConfigCameraShake",
+                    "shakeType": "CustomVector",
+                    "CPJLIDMLMCA": "",
+                    "shakeDir": {
+                      "$type": "NNDNANICNEA",
+                      "y": 1.0
+                    },
+                    "shakeTime": 0.6000000238418579,
+                    "shakeDistance": 500.0,
+                    "extension": {
+                      "$type": "ConfigCameraShakeExt",
+                      "baseOnCamera": true,
+                      "cycleDamping": 0.0,
+                      "rangeAttenuation": 0.10000000149011612,
+                      "baseCycle": 1.0
+                    },
+                    "shakeRange": 1.2000000476837158
+                  }
+                },
+                {
+                  "$type": "AddGlobalValueV2",
+                  "minValue": 0,
+                  "maxValue": 0,
+                  "key": "_CURRENT_AMMO_NUMBER",
+                  "value": -1
+                }
+              ]
+            }
+          ],
+          "gvBulletForward": "GV_ShootDir",
+          "gvBulletInitPos": "GV_ShootPos",
+          "ui_message_id": "FireBullet_FromCamera",
+          "offsetFromCamera": {
+            "$type": "NNDNANICNEA",
+            "y": -0.15000000596046448,
+            "z": -2.0,
+            "x": -0.029999999329447746
+          }
         }
+      ],
+      "BMHLNEGPMCM": [
+        "_AMMO_COST"
       ],
       "modifiers": {
         "Reload_Performance": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 1.2,
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "ActCameraShake",
               "cameraShake": {
                 "$type": "ConfigCameraShake",
+                "shakeType": "CustomVector",
+                "CPJLIDMLMCA": "",
+                "shakeDir": {
+                  "$type": "NNDNANICNEA",
+                  "y": 1.0,
+                  "x": 1.0
+                },
+                "shakeTime": 1.5,
+                "shakeDistance": 500.0,
                 "extension": {
                   "$type": "ConfigCameraShakeExt",
                   "baseOnCamera": true,
                   "baseCycle": 1.0
                 },
-                "shakeRange": 0.5,
-                "shakeDistance": 500.0,
-                "shakeDir": {
-                  "$type": "MFDCPCDMCNP",
-                  "y": 1.0,
-                  "x": 1.0
-                },
-                "shakeType": "CustomVector",
-                "shakeTime": 1.5
+                "shakeRange": 0.5
               }
             }
           ],
-          "duration": 1.2,
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 1
         },
         "Reload_Performance_UI": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 1,
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "NotifyUI",
-              "floatParam": 1.2000000476837158,
               "uiContextName": "FilmfestSniperPlayPage",
+              "floatParam": 1.2000000476837158,
+              "stringParam": "",
               "message": "ReloadStart"
             }
           ],
-          "duration": 1,
-          "thinkInterval": 0.8,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 0.8
         },
         "Auto_Trigger_Reload": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 0.2,
           "onAdded": [
             {
@@ -104,139 +196,53 @@
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 1,
                   "compareType": "NoneOrEqual",
-                  "key": "SGV_FilmFestSniper_HasBullet"
+                  "key": "SGV_FilmFestSniper_HasBullet",
+                  "value": 1
                 }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "CELKHCPEMFI": [
-        "_AMMO_COST"
-      ],
       "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_Snipper_01",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-          "valueSteps": [
-            -0.5,
-            0.5
-          ],
-          "modifierNameSteps": [
-            "Auto_Trigger_Reload"
-          ],
-          "globalValueKey": "_CURRENT_AMMO_NUMBER"
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "_AMMO_RELOADING",
+          "value": 0,
+          "maxValue": 0
         },
         {
-          "$type": "DoActionOnGlobalValueChangeMixin",
-          "globalValueKey": "GV_Filmfest_Sniper_Pos",
-          "actions": [
-            {
-              "$type": "CopyGlobalValue",
-              "otherTargets": {
-                "$type": "SelectTargetsByTag",
-                "tag": "Is_SniperCamera"
-              },
-              "doOffStage": {
-                "$type": "ConfigStateCameraParam",
-                "value": true
-              },
-              "dstKey": "GV_Filmfest_Sniper_Pos",
-              "srcKey": "GV_Filmfest_Sniper_Pos",
-              "srcTarget": "Self",
-              "dstTarget": "Other"
-            }
-          ]
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "_CURRENT_AMMO_NUMBER",
+          "value": 1,
+          "maxValue": 0
         },
         {
-          "$type": "DoActionOnGlobalValueChangeMixin",
-          "globalValueKey": "GV_Is_Scope_On",
-          "actions": [
-            {
-              "$type": "CopyGlobalValue",
-              "otherTargets": {
-                "$type": "SelectTargetsByTag",
-                "tag": "Is_SniperCamera"
-              },
-              "doOffStage": {
-                "$type": "ConfigStateCameraParam",
-                "value": true
-              },
-              "dstKey": "GV_Is_Scope_On",
-              "srcKey": "GV_Is_Scope_On",
-              "srcTarget": "Self",
-              "dstTarget": "Other"
-            }
-          ]
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "_AMMO_COST",
+          "value": 0,
+          "maxValue": 0
         },
         {
-          "$type": "ShootFromCameraMixin",
-          "actionList": [
-            {
-              "$type": "Predicated",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Self",
-                  "value": 1,
-                  "compareType": "MoreThanAndEqual",
-                  "key": "_CURRENT_AMMO_NUMBER"
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "TriggerBullet",
-                  "born": {
-                    "$type": "ConfigBornByGlobalValue",
-                    "positionKey": "GV_ShootPos",
-                    "directionKey": "GV_ShootDir"
-                  },
-                  "bulletID": 70331002
-                },
-                {
-                  "$type": "ActCameraShake",
-                  "cameraShake": {
-                    "$type": "ConfigCameraShake",
-                    "extension": {
-                      "$type": "ConfigCameraShakeExt",
-                      "rangeAttenuation": 0.10000000149011612,
-                      "baseOnCamera": true,
-                      "baseCycle": 1.0,
-                      "cycleDamping": 0.0
-                    },
-                    "shakeRange": 1.2000000476837158,
-                    "shakeDistance": 500.0,
-                    "shakeDir": {
-                      "$type": "MFDCPCDMCNP",
-                      "y": 1.0
-                    },
-                    "shakeType": "CustomVector",
-                    "shakeTime": 0.6000000238418579
-                  }
-                },
-                {
-                  "$type": "AddGlobalValueV2",
-                  "maxValue": 0,
-                  "value": -1,
-                  "key": "_CURRENT_AMMO_NUMBER",
-                  "minValue": 0
-                }
-              ]
-            }
-          ],
-          "offsetFromCamera": {
-            "$type": "MFDCPCDMCNP",
-            "z": -2.0,
-            "y": -0.15000000596046448,
-            "x": -0.029999999329447746
-          },
-          "gvBulletInitPos": "GV_ShootPos",
-          "gvBulletForward": "GV_ShootDir",
-          "ui_message_id": "FireBullet_FromCamera"
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "GV_Filmfest_Sniper_Pos",
+          "value": 0,
+          "maxValue": 0
+        },
+        {
+          "$type": "ServerLuaCall",
+          "param1": 0,
+          "param2": 0,
+          "funcName": "SLC_Filmfest_Sniper_OnInit",
+          "luaCallType": "CurGalleryControlGroup",
+          "param3": 0
         }
       ]
     }
@@ -244,128 +250,124 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "Snipper_Reload": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 2,
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValue",
-              "minValue": 0,
-              "key": "_AMMO_RELOADING",
-              "value": 0,
-              "maxValue": 0
-            },
-            {
-              "$type": "AddGlobalValueV2",
-              "maxValue": 0,
-              "value": 1,
-              "key": "_CURRENT_AMMO_NUMBER",
-              "minValue": 0
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "minValue": 0,
-              "key": "_AMMO_RELOADING",
-              "value": 1,
-              "maxValue": 0
-            },
-            {
-              "$type": "AddGlobalValueV2",
-              "maxValue": 0,
-              "value": 1,
-              "key": "_AMMO_COST",
-              "minValue": 0
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "ApplyModifier",
           "modifierName": "Snipper_Reload"
         }
       ],
+      "modifiers": {
+        "Snipper_Reload": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "minValue": 0,
+              "value": 0,
+              "maxValue": 0,
+              "key": "_AMMO_RELOADING"
+            },
+            {
+              "$type": "AddGlobalValueV2",
+              "minValue": 0,
+              "maxValue": 0,
+              "key": "_CURRENT_AMMO_NUMBER",
+              "value": 1
+            }
+          ],
+          "NELPEKALHIA": "",
+          "duration": 2,
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "minValue": 0,
+              "value": 1,
+              "maxValue": 0,
+              "key": "_AMMO_RELOADING"
+            },
+            {
+              "$type": "AddGlobalValueV2",
+              "minValue": 0,
+              "maxValue": 0,
+              "key": "_AMMO_COST",
+              "value": 1
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
       "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_Snipper_Reload"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "FireEffect",
-          "effectTempleteID": -1,
-          "scale": 1,
-          "effectPattern": "Eff_SceneObj_FilmfestSniper_01_BalloonBombAppear"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "Is_FilmfestSniper_Breakable",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 1
-        },
-        {
-          "$type": "AttachModifier",
-          "modifierName": "BalloonBomb_Eff"
+          "$type": "AttachToGadgetStateMixin",
+          "modifierName": "BalloonBomb_Suicide",
+          "gadgetState": 202
         }
       ],
       "onKill": [
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
-          "effectPattern": "Eff_SceneObj_FilmfestSniper_01_BalloonBombExplode"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_SceneObj_FilmfestSniper_01_BalloonBombExplode"
+          }
         },
         {
           "$type": "TriggerAttackEvent",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationTag": "",
+              "cameraShake": {
+                "$type": "ConfigCameraShake",
+                "CPJLIDMLMCA": "",
+                "shakeTime": 0.36000001430511475,
+                "shakeRange": 0.36000001430511475
+              },
+              "forceCameraShake": true,
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitHaltTimeScale": 0.05000000074505806,
+                "onHitEffectName": "default",
+                "hitImpulseType": "LV6"
+              },
+              "attackTag": "FilmfestSniper_Bomb",
+              "attenuationGroup": "default",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "elementDurability": 50,
+                "arkheGrade": 0,
+                "enBreak": 9999999.0,
+                "damagePercentage": 9999999,
+                "strikeType": "Blunt",
+                "damagePercentageRatio": 0
+              }
+            },
             "attackPattern": {
               "$type": "ConfigAttackSphere",
-              "ignoreMassive": true,
               "triggerType": "TriggerNoRepeat",
+              "ignoreMassive": true,
               "born": {
                 "$type": "ConfigBornByTarget",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": 0,
                   "y": 0.5,
+                  "z": 0,
                   "x": 0
                 }
               },
               "radius": 6
-            },
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "cameraShake": {
-                "$type": "ConfigCameraShake",
-                "shakeRange": 0.36000001430511475,
-                "shakeTime": 0.36000001430511475
-              },
-              "attenuationGroup": "default",
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "hitImpulseType": "LV6",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.05000000074505806
-              },
-              "forceCameraShake": true,
-              "attackTag": "FilmfestSniper_Bomb",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "damagePercentageRatio": 0,
-                "strikeType": "Blunt",
-                "damagePercentage": 9999999,
-                "enBreak": 9999999.0,
-                "arkheGrade": 0,
-                "elementDurability": 50
-              }
             }
           },
           "targetType": "Enemy"
@@ -374,6 +376,21 @@
           "$type": "TriggerAttackEvent",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationTag": "",
+              "attackTag": "",
+              "attenuationGroup": "default",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "elementDurability": 50,
+                "arkheGrade": 0,
+                "enBreak": 0.0,
+                "damagePercentage": 1,
+                "strikeType": "Blunt",
+                "damagePercentageRatio": 0
+              }
+            },
             "attackPattern": {
               "$type": "ConfigAttackSphere",
               "triggerType": "TriggerNoRepeat",
@@ -381,19 +398,6 @@
                 "$type": "ConfigBornByTarget"
               },
               "radius": 2
-            },
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attenuationGroup": "default",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "damagePercentageRatio": 0,
-                "strikeType": "Blunt",
-                "damagePercentage": 1,
-                "enBreak": 0.0,
-                "arkheGrade": 0,
-                "elementDurability": 50
-              }
             }
           },
           "targetType": "All"
@@ -402,34 +406,59 @@
       "modifiers": {
         "BalloonBomb_Eff": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_SceneObj_FilmfestSniper_01_BalloonBombMoving"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_FilmfestSniper_01_BalloonBombMoving"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "BalloonBomb_Suicide": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "KillSelf"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
       "abilityName": "SceneObj_Level_Fd_Property_Ani_Prop_FilmfestSniper_BalloonBomb_01",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToGadgetStateMixin",
-          "modifierName": "BalloonBomb_Suicide",
-          "gadgetState": 202
+          "$type": "FireEffect",
+          "scale": 1,
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_SceneObj_FilmfestSniper_01_BalloonBombAppear"
+          }
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "Is_FilmfestSniper_Breakable",
+          "value": 1,
+          "maxValue": 0
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "BalloonBomb_Eff"
         }
       ]
     }
@@ -458,6 +487,51 @@
           ]
         }
       ],
+      "modifiers": {
+        "GateForbidArea_GateMarkRemove": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 0.1,
+          "onAdded": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "GateForbidArea_GateMark"
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "GV_GateForbidArea_GateMark",
+              "value": 0,
+              "maxValue": 0
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "GateForbidArea_GateMark": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 0.1,
+          "onAdded": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "GateForbidArea_GateMarkRemove"
+            },
+            {
+              "$type": "CopyGlobalValue",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "dstTarget": "Self",
+              "srcKey": "SGV_GateForbidArea_GateMark",
+              "dstKey": "GV_GateForbidArea_GateMark"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
       "onFieldEnter": [
         {
           "$type": "Predicated",
@@ -479,565 +553,122 @@
           ]
         }
       ],
-      "modifiers": {
-        "GateForbidArea_GateMarkRemove": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 0.1,
-          "onAdded": [
-            {
-              "$type": "RemoveModifier",
-              "modifierName": "GateForbidArea_GateMark"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "GV_GateForbidArea_GateMark",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 0
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "GateForbidArea_GateMark": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 0.1,
-          "onAdded": [
-            {
-              "$type": "RemoveModifier",
-              "modifierName": "GateForbidArea_GateMarkRemove"
-            },
-            {
-              "$type": "CopyGlobalValue",
-              "doOffStage": {
-                "$type": "ConfigStateCameraParam",
-                "value": true
-              },
-              "dstKey": "GV_GateForbidArea_GateMark",
-              "srcKey": "SGV_GateForbidArea_GateMark",
-              "dstTarget": "Self"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "abilityName": "SceneObj_Level_Fd_Property_Ani_Prop_FilmfestSniper_GateForbidArea_01"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "FilmFest_SniperBullet_Effect"
-        },
-        {
-          "$type": "SetSystemValueToOverrideMap",
-          "type": "ElementLevelCo",
-          "key": "LevelEntity_AvatarDot_SystemValue",
-          "KKFCNNHEPEL": -1
-        }
-      ],
-      "abilitySpecials": {
-        "DamagePercentage": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        },
-        "LevelEntity_AvatarDot_SystemValue": {
-          "$type": "FDECPOBJIBC",
-          "value": 1.0
-        }
-      },
-      "modifiers": {
-        "Blank": {
-          "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "FilmFest_SniperBullet_HitGroundRespond": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 0.5,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "GV_RespondType",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 2
-            },
-            {
-              "$type": "TriggerAbility",
-              "abilityName": "MonsterAffix_FilmFest_Shooting_MonsterStateSwitch"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "FilmFest_SniperBullet_HitGadgetRespond": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 0.5,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "GV_RespondType",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 3
-            },
-            {
-              "$type": "TriggerAbility",
-              "abilityName": "MonsterAffix_FilmFest_Shooting_MonsterStateSwitch"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "FilmFest_SniperBullet_HitMonsterRespond": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 0.5,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "GV_RespondType",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 3
-            },
-            {
-              "$type": "TriggerAbility",
-              "abilityName": "MonsterAffix_FilmFest_Shooting_MonsterStateSwitch"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "FilmFest_SniperBullet_Killer": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 0.5,
-          "onAdded": [
-            {
-              "$type": "ServerLuaCall",
-              "target": "CasterOwner",
-              "funcName": "SLC_Filmfest_Sniper_HitMonster",
-              "param2": 0,
-              "luaCallType": "CurGalleryControlGroup",
-              "param1": 0,
-              "param3": 0
-            },
-            {
-              "$type": "Predicated",
-              "successActions": [
-                {
-                  "$type": "NotifyUI",
-                  "uiContextName": "FilmfestSniperPlayPage",
-                  "intParam": 1,
-                  "message": "MonsterKill"
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "key": "GV_FilmfestSniper_MonsterResponsable",
-                  "maxValue": 0,
-                  "minValue": 0,
-                  "value": 0
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByAny",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetHPRatio",
-                      "logic": "Lesser",
-                      "HPRatio": 0.5
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "compareType": "NoneOrEqual",
-                      "key": "_FilmFest_Shooting_MonsterLabel"
-                    }
-                  ]
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "NotifyUI",
-                  "uiContextName": "FilmfestSniperPlayPage",
-                  "message": "MonsterKill"
-                }
-              ]
-            },
-            {
-              "$type": "Predicated",
-              "successActions": [
-                {
-                  "$type": "LoseHP",
-                  "amountByTargetMaxHPRatio": 1,
-                  "configIdArray": [
-                    70000000
-                  ]
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "compareType": "NoneOrEqual",
-                  "key": "_FilmFest_Shooting_MonsterLabel"
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "LoseHP",
-                  "amountByTargetMaxHPRatio": 0.51,
-                  "configIdArray": [
-                    70000000
-                  ]
-                }
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "FilmFest_SniperBullet_Effect": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_FilmfestSniper_Bullet_01"
-            },
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_FilmfestSniper_Bullet_01_Trail"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "Predicated",
-          "target": "Target",
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
               "target": "Self",
-              "value": 0,
               "compareType": "NoneOrEqual",
-              "key": "GV_Filmfest_SniperBullet_Triggered"
-            }
-          ],
-          "successActions": [
-            {
-              "$type": "FireEffect",
-              "target": "Target",
-              "effectTempleteID": -1,
-              "scale": 1,
-              "born": {
-                "$type": "KOEEOIDIENB"
-              },
-              "effectPattern": "Eff_FilmfestSniper_Bullet_HitEffect_01"
-            },
-            {
-              "$type": "DebugLog",
-              "content": "############# HitMonster ###############"
-            },
-            {
-              "$type": "SetGlobalValueV2",
               "key": "GV_Filmfest_SniperBullet_Triggered",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 1
-            },
-            {
-              "$type": "DamageByAttackValue",
-              "target": "Other",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "compareType": "NoneOrEqual",
-                  "key": "_FilmFest_Shooting_MonsterLabel"
-                }
-              ],
-              "attackInfo": {
-                "$type": "ConfigAttackInfo",
-                "attenuationGroup": "default",
-                "hitPattern": {
-                  "$type": "ConfigHitPattern",
-                  "hitImpulseType": "LV5",
-                  "onHitEffectName": "none",
-                  "hitHaltTimeScale": 0.009999999776482582,
-                  "muteHitText": true
-                },
-                "attackProperty": {
-                  "$type": "ConfigAttackProperty",
-                  "damagePercentageRatio": 0,
-                  "strikeType": "Blunt",
-                  "damagePercentage": 0,
-                  "enBreak": 99999.0,
-                  "arkheGrade": 0,
-                  "elementDurability": 0,
-                  "ignoreLevelDiff": true
-                }
-              }
-            },
-            {
-              "$type": "DamageByAttackValue",
-              "target": "Other",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 2,
-                  "key": "_FilmFest_Shooting_MonsterLabel"
-                }
-              ],
-              "attackInfo": {
-                "$type": "ConfigAttackInfo",
-                "attenuationGroup": "default",
-                "hitPattern": {
-                  "$type": "ConfigHitPattern",
-                  "hitImpulseType": "LV4",
-                  "onHitEffectName": "none",
-                  "hitHaltTimeScale": 0.009999999776482582,
-                  "muteHitText": true
-                },
-                "attackProperty": {
-                  "$type": "ConfigAttackProperty",
-                  "damagePercentageRatio": 0,
-                  "strikeType": "Blunt",
-                  "damagePercentage": 0,
-                  "enBreak": 99999.0,
-                  "arkheGrade": 0,
-                  "elementDurability": 0,
-                  "ignoreLevelDiff": true
-                }
-              }
-            },
-            {
-              "$type": "ApplyModifier",
-              "target": "Target",
-              "modifierName": "FilmFest_SniperBullet_Killer"
-            },
-            {
-              "$type": "SetGlobalPos",
-              "target": "Target",
-              "born": {
-                "$type": "KOEEOIDIENB"
-              },
-              "key": "GV_Hit_Pos",
-              "KCPIGJLELMH": false
-            },
-            {
-              "$type": "Predicated",
-              "otherTargets": {
-                "$type": "SelectTargetsByTag",
-                "tag": "Filmfest_Monster"
-              },
-              "successActions": [
-                {
-                  "$type": "Predicated",
-                  "target": "Target",
-                  "successActions": [
-                    {
-                      "$type": "CopyGlobalValue",
-                      "target": "Target",
-                      "dstKey": "GV_Hit_Pos_0",
-                      "srcKey": "GV_Hit_Pos_0",
-                      "srcTarget": "Self"
-                    },
-                    {
-                      "$type": "CopyGlobalValue",
-                      "target": "Target",
-                      "dstKey": "GV_Hit_Pos_1",
-                      "srcKey": "GV_Hit_Pos_1",
-                      "srcTarget": "Self"
-                    },
-                    {
-                      "$type": "CopyGlobalValue",
-                      "target": "Target",
-                      "dstKey": "GV_Hit_Pos_2",
-                      "srcKey": "GV_Hit_Pos_2",
-                      "srcTarget": "Self"
-                    },
-                    {
-                      "$type": "ApplyModifier",
-                      "target": "Target",
-                      "modifierName": "FilmFest_SniperBullet_HitMonsterRespond"
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "GV_FilmfestSniper_MonsterResponsable"
-                    }
-                  ]
-                }
-              ]
+              "value": 0
             }
           ],
-          "targetPredicates": [
-            {
-              "$type": "ByEntityTypes",
-              "entityTypes": [
-                "Monster"
-              ]
-            }
-          ],
+          "target": "Target",
           "failActions": [
             {
               "$type": "Predicated",
               "target": "Target",
-              "successActions": [
-                {
-                  "$type": "DebugLog",
-                  "content": "############# HitGadget ###############"
-                },
-                {
-                  "$type": "SetGlobalPos",
-                  "target": "Target",
-                  "born": {
-                    "$type": "KOEEOIDIENB"
-                  },
-                  "key": "GV_Hit_Pos",
-                  "KCPIGJLELMH": false
-                },
-                {
-                  "$type": "Predicated",
-                  "otherTargets": {
-                    "$type": "SelectTargetsByTag",
-                    "tag": "Filmfest_Monster"
-                  },
-                  "successActions": [
-                    {
-                      "$type": "Predicated",
-                      "target": "Target",
-                      "successActions": [
-                        {
-                          "$type": "CopyGlobalValue",
-                          "target": "Other",
-                          "dstKey": "GV_Hit_Pos_0",
-                          "srcKey": "GV_Hit_Pos_0",
-                          "srcTarget": "Self",
-                          "dstTarget": "Other"
-                        },
-                        {
-                          "$type": "CopyGlobalValue",
-                          "target": "Other",
-                          "dstKey": "GV_Hit_Pos_1",
-                          "srcKey": "GV_Hit_Pos_1",
-                          "srcTarget": "Self",
-                          "dstTarget": "Other"
-                        },
-                        {
-                          "$type": "CopyGlobalValue",
-                          "target": "Other",
-                          "dstKey": "GV_Hit_Pos_2",
-                          "srcKey": "GV_Hit_Pos_2",
-                          "srcTarget": "Self",
-                          "dstTarget": "Other"
-                        },
-                        {
-                          "$type": "ApplyModifier",
-                          "target": "Other",
-                          "modifierName": "FilmFest_SniperBullet_HitGadgetRespond"
-                        }
-                      ],
-                      "targetPredicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "value": 1,
-                          "key": "GV_FilmfestSniper_MonsterResponsable"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "$type": "FireEffect",
-                  "target": "Target",
-                  "effectTempleteID": -1,
-                  "scale": 1,
-                  "born": {
-                    "$type": "KOEEOIDIENB"
-                  },
-                  "effectPattern": "Eff_FilmfestSniper_Bullet_HitEffect_01"
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "key": "GV_Filmfest_SniperBullet_Triggered",
-                  "maxValue": 0,
-                  "minValue": 0,
-                  "value": 1
-                },
-                {
-                  "$type": "ServerLuaCall",
-                  "target": "CasterOwner",
-                  "doOffStage": {
-                    "$type": "ConfigStateCameraParam",
-                    "value": true
-                  },
-                  "funcName": "SLC_Filmfest_Sniper_HitGadget",
-                  "param2": 0,
-                  "luaCallType": "CurGalleryControlGroup",
-                  "param1": 0,
-                  "param3": 0
-                },
-                {
-                  "$type": "DamageByAttackValue",
-                  "target": "Target",
-                  "attackInfo": {
-                    "$type": "ConfigAttackInfo",
-                    "attenuationGroup": "default",
-                    "hitPattern": {
-                      "$type": "ConfigHitPattern",
-                      "hitImpulseType": "LV1",
-                      "onHitEffectName": "default",
-                      "hitHaltTimeScale": 0.05000000074505806
-                    },
-                    "attackTag": "FilmfestSniper_Bullet",
-                    "attackProperty": {
-                      "$type": "ConfigAttackProperty",
-                      "damageExtra": 99999,
-                      "damagePercentageRatio": 0,
-                      "strikeType": "Default",
-                      "damagePercentage": 1,
-                      "arkheGrade": 0,
-                      "elementDurability": 25
-                    }
-                  }
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "compareType": "MoreThanAndEqual",
-                  "key": "Is_FilmfestSniper_Breakable"
-                }
-              ],
               "failActions": [
                 {
                   "$type": "SetGlobalPos",
                   "target": "Target",
-                  "born": {
-                    "$type": "KOEEOIDIENB"
-                  },
+                  "BCBAHMDPEFI": false,
                   "key": "GV_Hit_Pos",
-                  "KCPIGJLELMH": false
+                  "born": {
+                    "$type": "DDCJEFKEEML"
+                  }
                 },
                 {
                   "$type": "Predicated",
                   "target": "Target",
+                  "failActions": [
+                    {
+                      "$type": "DebugLog",
+                      "content": "############# HitGround ###############"
+                    },
+                    {
+                      "$type": "ServerLuaCall",
+                      "target": "CasterOwner",
+                      "param1": 0,
+                      "param2": 0,
+                      "funcName": "SLC_Filmfest_Sniper_HitGround",
+                      "luaCallType": "CurGalleryControlGroup",
+                      "param3": 0
+                    },
+                    {
+                      "$type": "Predicated",
+                      "otherTargets": {
+                        "$type": "SelectTargetsByTag",
+                        "tag": "Filmfest_Monster"
+                      },
+                      "successActions": [
+                        {
+                          "$type": "Predicated",
+                          "target": "Target",
+                          "successActions": [
+                            {
+                              "$type": "CopyGlobalValue",
+                              "target": "Target",
+                              "srcKey": "GV_Hit_Pos_0",
+                              "dstKey": "GV_Hit_Pos_0",
+                              "srcTarget": "Self"
+                            },
+                            {
+                              "$type": "CopyGlobalValue",
+                              "target": "Target",
+                              "srcKey": "GV_Hit_Pos_1",
+                              "dstKey": "GV_Hit_Pos_1",
+                              "srcTarget": "Self"
+                            },
+                            {
+                              "$type": "CopyGlobalValue",
+                              "target": "Target",
+                              "srcKey": "GV_Hit_Pos_2",
+                              "dstKey": "GV_Hit_Pos_2",
+                              "srcTarget": "Self"
+                            },
+                            {
+                              "$type": "ApplyModifier",
+                              "target": "Target",
+                              "modifierName": "FilmFest_SniperBullet_HitGroundRespond"
+                            }
+                          ],
+                          "targetPredicates": [
+                            {
+                              "$type": "ByTargetGlobalValue",
+                              "key": "GV_FilmfestSniper_MonsterResponsable",
+                              "value": 1
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "FireHitEffect",
+                      "hitScene": {
+                        "$type": "ConfigHitScene",
+                        "defaultEffect": "Eff_Arrow_Hit_Earth",
+                        "surfaceEffect": {
+                          "Water": "Eff_Arrow_Hit_Water"
+                        }
+                      }
+                    },
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "minValue": 0,
+                      "key": "GV_Filmfest_SniperBullet_Triggered",
+                      "value": 1,
+                      "maxValue": 0
+                    }
+                  ],
                   "successActions": [
                     {
                       "$type": "DebugLog",
@@ -1057,22 +688,22 @@
                             {
                               "$type": "CopyGlobalValue",
                               "target": "Target",
-                              "dstKey": "GV_Hit_Pos_0",
                               "srcKey": "GV_Hit_Pos_0",
+                              "dstKey": "GV_Hit_Pos_0",
                               "srcTarget": "Self"
                             },
                             {
                               "$type": "CopyGlobalValue",
                               "target": "Target",
-                              "dstKey": "GV_Hit_Pos_1",
                               "srcKey": "GV_Hit_Pos_1",
+                              "dstKey": "GV_Hit_Pos_1",
                               "srcTarget": "Self"
                             },
                             {
                               "$type": "CopyGlobalValue",
                               "target": "Target",
-                              "dstKey": "GV_Hit_Pos_2",
                               "srcKey": "GV_Hit_Pos_2",
+                              "dstKey": "GV_Hit_Pos_2",
                               "srcTarget": "Self"
                             },
                             {
@@ -1084,8 +715,8 @@
                           "targetPredicates": [
                             {
                               "$type": "ByTargetGlobalValue",
-                              "value": 1,
-                              "key": "GV_FilmfestSniper_MonsterResponsable"
+                              "key": "GV_FilmfestSniper_MonsterResponsable",
+                              "value": 1
                             }
                           ]
                         }
@@ -1094,27 +725,32 @@
                     {
                       "$type": "FireEffect",
                       "target": "Target",
-                      "effectTempleteID": -1,
                       "scale": 1,
                       "born": {
-                        "$type": "KOEEOIDIENB"
+                        "$type": "DDCJEFKEEML"
                       },
-                      "effectPattern": "Eff_FilmfestSniper_Bullet_HitEffect_01"
+                      "effectTempleteID": -1,
+                      "OOCNOLPOAIC": {
+                        "$type": "LKBLAPNCELL",
+                        "FBGELJKFPEG": "Fixed",
+                        "JHLBNAOFFDD": false,
+                        "OFNFDCLCHGH": "Eff_FilmfestSniper_Bullet_HitEffect_01"
+                      }
                     },
                     {
                       "$type": "SetGlobalValueV2",
-                      "key": "GV_Filmfest_SniperBullet_Triggered",
-                      "maxValue": 0,
                       "minValue": 0,
-                      "value": 1
+                      "key": "GV_Filmfest_SniperBullet_Triggered",
+                      "value": 1,
+                      "maxValue": 0
                     },
                     {
                       "$type": "ServerLuaCall",
                       "target": "CasterOwner",
-                      "funcName": "SLC_Filmfest_Sniper_HitGround",
-                      "param2": 0,
-                      "luaCallType": "CurGalleryControlGroup",
                       "param1": 0,
+                      "param2": 0,
+                      "funcName": "SLC_Filmfest_Sniper_HitGround",
+                      "luaCallType": "CurGalleryControlGroup",
                       "param3": 0
                     }
                   ],
@@ -1125,121 +761,562 @@
                         "Gadget"
                       ]
                     }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "DebugLog",
-                      "content": "############# HitGround ###############"
-                    },
-                    {
-                      "$type": "ServerLuaCall",
-                      "target": "CasterOwner",
-                      "funcName": "SLC_Filmfest_Sniper_HitGround",
-                      "param2": 0,
-                      "luaCallType": "CurGalleryControlGroup",
-                      "param1": 0,
-                      "param3": 0
-                    },
+                  ]
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "DebugLog",
+                  "content": "############# HitGadget ###############"
+                },
+                {
+                  "$type": "SetGlobalPos",
+                  "target": "Target",
+                  "BCBAHMDPEFI": false,
+                  "key": "GV_Hit_Pos",
+                  "born": {
+                    "$type": "DDCJEFKEEML"
+                  }
+                },
+                {
+                  "$type": "Predicated",
+                  "otherTargets": {
+                    "$type": "SelectTargetsByTag",
+                    "tag": "Filmfest_Monster"
+                  },
+                  "successActions": [
                     {
                       "$type": "Predicated",
-                      "otherTargets": {
-                        "$type": "SelectTargetsByTag",
-                        "tag": "Filmfest_Monster"
-                      },
+                      "target": "Target",
                       "successActions": [
                         {
-                          "$type": "Predicated",
-                          "target": "Target",
-                          "successActions": [
-                            {
-                              "$type": "CopyGlobalValue",
-                              "target": "Target",
-                              "dstKey": "GV_Hit_Pos_0",
-                              "srcKey": "GV_Hit_Pos_0",
-                              "srcTarget": "Self"
-                            },
-                            {
-                              "$type": "CopyGlobalValue",
-                              "target": "Target",
-                              "dstKey": "GV_Hit_Pos_1",
-                              "srcKey": "GV_Hit_Pos_1",
-                              "srcTarget": "Self"
-                            },
-                            {
-                              "$type": "CopyGlobalValue",
-                              "target": "Target",
-                              "dstKey": "GV_Hit_Pos_2",
-                              "srcKey": "GV_Hit_Pos_2",
-                              "srcTarget": "Self"
-                            },
-                            {
-                              "$type": "ApplyModifier",
-                              "target": "Target",
-                              "modifierName": "FilmFest_SniperBullet_HitGroundRespond"
-                            }
-                          ],
-                          "targetPredicates": [
-                            {
-                              "$type": "ByTargetGlobalValue",
-                              "value": 1,
-                              "key": "GV_FilmfestSniper_MonsterResponsable"
-                            }
-                          ]
+                          "$type": "CopyGlobalValue",
+                          "target": "Other",
+                          "dstTarget": "Other",
+                          "srcKey": "GV_Hit_Pos_0",
+                          "dstKey": "GV_Hit_Pos_0",
+                          "srcTarget": "Self"
+                        },
+                        {
+                          "$type": "CopyGlobalValue",
+                          "target": "Other",
+                          "dstTarget": "Other",
+                          "srcKey": "GV_Hit_Pos_1",
+                          "dstKey": "GV_Hit_Pos_1",
+                          "srcTarget": "Self"
+                        },
+                        {
+                          "$type": "CopyGlobalValue",
+                          "target": "Other",
+                          "dstTarget": "Other",
+                          "srcKey": "GV_Hit_Pos_2",
+                          "dstKey": "GV_Hit_Pos_2",
+                          "srcTarget": "Self"
+                        },
+                        {
+                          "$type": "ApplyModifier",
+                          "target": "Other",
+                          "modifierName": "FilmFest_SniperBullet_HitGadgetRespond"
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "key": "GV_FilmfestSniper_MonsterResponsable",
+                          "value": 1
                         }
                       ]
+                    }
+                  ]
+                },
+                {
+                  "$type": "FireEffect",
+                  "target": "Target",
+                  "scale": 1,
+                  "born": {
+                    "$type": "DDCJEFKEEML"
+                  },
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_FilmfestSniper_Bullet_HitEffect_01"
+                  }
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "minValue": 0,
+                  "key": "GV_Filmfest_SniperBullet_Triggered",
+                  "value": 1,
+                  "maxValue": 0
+                },
+                {
+                  "$type": "ServerLuaCall",
+                  "target": "CasterOwner",
+                  "doOffStage": {
+                    "$type": "ConfigStateCameraParam",
+                    "value": true
+                  },
+                  "param1": 0,
+                  "param2": 0,
+                  "funcName": "SLC_Filmfest_Sniper_HitGadget",
+                  "luaCallType": "CurGalleryControlGroup",
+                  "param3": 0
+                },
+                {
+                  "$type": "DamageByAttackValue",
+                  "target": "Target",
+                  "attackInfo": {
+                    "$type": "ConfigAttackInfo",
+                    "attenuationTag": "",
+                    "hitPattern": {
+                      "$type": "ConfigHitPattern",
+                      "hitHaltTimeScale": 0.05000000074505806,
+                      "onHitEffectName": "default",
+                      "hitImpulseType": "LV1"
+                    },
+                    "attackTag": "FilmfestSniper_Bullet",
+                    "attenuationGroup": "default",
+                    "attackProperty": {
+                      "$type": "ConfigAttackProperty",
+                      "elementDurability": 25,
+                      "arkheGrade": 0,
+                      "damagePercentage": 1,
+                      "damageExtra": 99999,
+                      "strikeType": "Default",
+                      "damagePercentageRatio": 0
+                    }
+                  }
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "Is_FilmfestSniper_Breakable",
+                  "value": 1
+                }
+              ]
+            }
+          ],
+          "successActions": [
+            {
+              "$type": "FireEffect",
+              "target": "Target",
+              "scale": 1,
+              "born": {
+                "$type": "DDCJEFKEEML"
+              },
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_FilmfestSniper_Bullet_HitEffect_01"
+              }
+            },
+            {
+              "$type": "DebugLog",
+              "content": "############# HitMonster ###############"
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "GV_Filmfest_SniperBullet_Triggered",
+              "value": 1,
+              "maxValue": 0
+            },
+            {
+              "$type": "DamageByAttackValue",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_FilmFest_Shooting_MonsterLabel",
+                  "value": 1
+                }
+              ],
+              "target": "Other",
+              "attackInfo": {
+                "$type": "ConfigAttackInfo",
+                "attenuationTag": "",
+                "hitPattern": {
+                  "$type": "ConfigHitPattern",
+                  "hitHaltTimeScale": 0.009999999776482582,
+                  "onHitEffectName": "none",
+                  "muteHitText": true,
+                  "hitImpulseType": "LV5"
+                },
+                "attackTag": "",
+                "attenuationGroup": "default",
+                "attackProperty": {
+                  "$type": "ConfigAttackProperty",
+                  "elementDurability": 0,
+                  "arkheGrade": 0,
+                  "enBreak": 99999.0,
+                  "damagePercentage": 0,
+                  "strikeType": "Blunt",
+                  "damagePercentageRatio": 0,
+                  "ignoreLevelDiff": true
+                }
+              }
+            },
+            {
+              "$type": "DamageByAttackValue",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_FilmFest_Shooting_MonsterLabel",
+                  "value": 2
+                }
+              ],
+              "target": "Other",
+              "attackInfo": {
+                "$type": "ConfigAttackInfo",
+                "attenuationTag": "",
+                "hitPattern": {
+                  "$type": "ConfigHitPattern",
+                  "hitHaltTimeScale": 0.009999999776482582,
+                  "onHitEffectName": "none",
+                  "muteHitText": true,
+                  "hitImpulseType": "LV4"
+                },
+                "attackTag": "",
+                "attenuationGroup": "default",
+                "attackProperty": {
+                  "$type": "ConfigAttackProperty",
+                  "elementDurability": 0,
+                  "arkheGrade": 0,
+                  "enBreak": 99999.0,
+                  "damagePercentage": 0,
+                  "strikeType": "Blunt",
+                  "damagePercentageRatio": 0,
+                  "ignoreLevelDiff": true
+                }
+              }
+            },
+            {
+              "$type": "ApplyModifier",
+              "target": "Target",
+              "modifierName": "FilmFest_SniperBullet_Killer"
+            },
+            {
+              "$type": "SetGlobalPos",
+              "target": "Target",
+              "BCBAHMDPEFI": false,
+              "key": "GV_Hit_Pos",
+              "born": {
+                "$type": "DDCJEFKEEML"
+              }
+            },
+            {
+              "$type": "Predicated",
+              "otherTargets": {
+                "$type": "SelectTargetsByTag",
+                "tag": "Filmfest_Monster"
+              },
+              "successActions": [
+                {
+                  "$type": "Predicated",
+                  "target": "Target",
+                  "successActions": [
+                    {
+                      "$type": "CopyGlobalValue",
+                      "target": "Target",
+                      "srcKey": "GV_Hit_Pos_0",
+                      "dstKey": "GV_Hit_Pos_0",
+                      "srcTarget": "Self"
                     },
                     {
-                      "$type": "FireHitEffect",
-                      "hitScene": {
-                        "$type": "ConfigHitScene",
-                        "defaultEffect": "Eff_Arrow_Hit_Earth",
-                        "surfaceEffect": {
-                          "Water": "Eff_Arrow_Hit_Water"
-                        }
-                      }
+                      "$type": "CopyGlobalValue",
+                      "target": "Target",
+                      "srcKey": "GV_Hit_Pos_1",
+                      "dstKey": "GV_Hit_Pos_1",
+                      "srcTarget": "Self"
                     },
                     {
-                      "$type": "SetGlobalValueV2",
-                      "key": "GV_Filmfest_SniperBullet_Triggered",
-                      "maxValue": 0,
-                      "minValue": 0,
+                      "$type": "CopyGlobalValue",
+                      "target": "Target",
+                      "srcKey": "GV_Hit_Pos_2",
+                      "dstKey": "GV_Hit_Pos_2",
+                      "srcTarget": "Self"
+                    },
+                    {
+                      "$type": "ApplyModifier",
+                      "target": "Target",
+                      "modifierName": "FilmFest_SniperBullet_HitMonsterRespond"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "GV_FilmfestSniper_MonsterResponsable",
                       "value": 1
                     }
                   ]
                 }
               ]
             }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByEntityTypes",
+              "entityTypes": [
+                "Monster"
+              ]
+            }
           ]
         }
       ],
-      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_SnipperBullet_01"
+      "modifiers": {
+        "Blank": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
+        },
+        "FilmFest_SniperBullet_HitGroundRespond": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 0.5,
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "GV_RespondType",
+              "value": 2,
+              "maxValue": 0
+            },
+            {
+              "$type": "TriggerAbility",
+              "abilityName": "MonsterAffix_FilmFest_Shooting_MonsterStateSwitch"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "FilmFest_SniperBullet_HitGadgetRespond": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 0.5,
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "GV_RespondType",
+              "value": 3,
+              "maxValue": 0
+            },
+            {
+              "$type": "TriggerAbility",
+              "abilityName": "MonsterAffix_FilmFest_Shooting_MonsterStateSwitch"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "FilmFest_SniperBullet_HitMonsterRespond": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 0.5,
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "GV_RespondType",
+              "value": 3,
+              "maxValue": 0
+            },
+            {
+              "$type": "TriggerAbility",
+              "abilityName": "MonsterAffix_FilmFest_Shooting_MonsterStateSwitch"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "FilmFest_SniperBullet_Killer": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 0.5,
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "target": "CasterOwner",
+              "param1": 0,
+              "param2": 0,
+              "funcName": "SLC_Filmfest_Sniper_HitMonster",
+              "luaCallType": "CurGalleryControlGroup",
+              "param3": 0
+            },
+            {
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "NotifyUI",
+                  "uiContextName": "FilmfestSniperPlayPage",
+                  "stringParam": "",
+                  "message": "MonsterKill"
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "NotifyUI",
+                  "uiContextName": "FilmfestSniperPlayPage",
+                  "stringParam": "",
+                  "message": "MonsterKill",
+                  "intParam": 1
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "minValue": 0,
+                  "key": "GV_FilmfestSniper_MonsterResponsable",
+                  "value": 0,
+                  "maxValue": 0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetHPRatio",
+                      "logic": "Lesser",
+                      "HPRatio": 0.5
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_FilmFest_Shooting_MonsterLabel",
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "LoseHP",
+                  "configIdArray": [
+                    70000000
+                  ],
+                  "PKFEKIACDAG": "",
+                  "amountByTargetMaxHPRatio": 0.51
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "LoseHP",
+                  "configIdArray": [
+                    70000000
+                  ],
+                  "PKFEKIACDAG": "",
+                  "amountByTargetMaxHPRatio": 1
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_FilmFest_Shooting_MonsterLabel",
+                  "value": 1
+                }
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "FilmFest_SniperBullet_Effect": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_FilmfestSniper_Bullet_01"
+              }
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_FilmfestSniper_Bullet_01_Trail"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_SnipperBullet_01",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "FilmFest_SniperBullet_Effect"
+        },
+        {
+          "$type": "SetSystemValueToOverrideMap",
+          "type": "ElementLevelCo",
+          "EGEPCNJHALI": -1,
+          "key": "LevelEntity_AvatarDot_SystemValue"
+        }
+      ],
+      "abilitySpecials": {
+        "DamagePercentage": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "LevelEntity_AvatarDot_SystemValue": {
+          "$type": "BDBLLPLECAG",
+          "value": 1.0
+        }
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "ChangeTag",
-          "tag": "Is_SniperCamera",
-          "isAdd": true
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "GV_Filmfest_Sniper_Pos",
+          "modifierNameSteps": [
+            "CameraPos_01_Normal"
+          ],
+          "valueSteps": [
+            -0.5,
+            1.5
+          ],
+          "defaultGlobalValueOnCreate": 0
         }
       ],
       "modifiers": {
         "CameraPos_01_Normal": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "SpawnCameraStateMixin",
-              "FPOFFPADBMF": {
-                "$type": "AKGKDCFCPIG",
-                "CIDHEFNJDEH": true,
-                "OLHDAGOGPIB": -20.0,
-                "NBJMOCMLKCH": 150.0,
-                "AMPBENAOFID": "CameraPivot_1",
-                "EJALLCAIOEE": 0.10000000149011612,
-                "INBHPCIOIDA": 35.0,
-                "NAACCICJMGM": [
+              "GEFPBMLMKJN": {
+                "$type": "ONPPCEHPCAN",
+                "DMHEFGODALG": 4.411799907684326,
+                "LEMECMLEPDE": [
                   21010105,
                   21020704,
                   21010404,
@@ -1249,35 +1326,33 @@
                   70331003,
                   70331033
                 ],
-                "MNNADJAMEMN": 1.0,
-                "GFMLDIIOFCE": -55.0,
-                "CECBDILJPLC": 55.0,
-                "BAKILNPIPOB": {
-                  "$type": "MFDCPCDMCNP",
+                "IEFFAJAJEPA": 35.0,
+                "BJKPCLNNCJE": 0.10000000149011612,
+                "BKPHHMDFPEO": {
+                  "$type": "NNDNANICNEA",
                   "z": -1.0
                 },
-                "EFFEAMECIDC": 4.411799907684326,
+                "DJDMIPEEFDC": -55.0,
+                "IFKIEKKKJKL": "",
+                "MDPDEEABHKC": "CameraPivot_1",
+                "ICEAPACFOLO": 55.0,
+                "POALAPDFOEJ": 1.0,
+                "HDANKGLICAN": true,
+                "PNPNFMKOMPG": -20.0,
+                "DMDGHKIBHHH": 150.0,
                 "fov": 40.0
               }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
       "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_FilmFestSniperCamera_01",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "CameraPos_01_Normal"
-          ],
-          "valueSteps": [
-            -0.5,
-            1.5
-          ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "GV_Filmfest_Sniper_Pos"
+          "$type": "ChangeTag",
+          "isAdd": true,
+          "tag": "Is_SniperCamera"
         }
       ]
     }
@@ -1285,28 +1360,34 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "ChangeTag",
-          "tag": "Is_SniperCamera",
-          "isAdd": true
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "GV_Filmfest_Sniper_Pos",
+          "modifierNameSteps": [
+            "CameraPos_01_Normal",
+            "CameraPos_02_Normal"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ],
+          "defaultGlobalValueOnCreate": 0
         }
       ],
       "modifiers": {
         "CameraPos_01_Normal": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "SpawnCameraStateMixin",
-              "FPOFFPADBMF": {
-                "$type": "AKGKDCFCPIG",
-                "CIDHEFNJDEH": true,
-                "OLHDAGOGPIB": -20.0,
-                "NBJMOCMLKCH": 150.0,
-                "AMPBENAOFID": "CameraPivot_1",
-                "EJALLCAIOEE": 0.10000000149011612,
-                "INBHPCIOIDA": 30.0,
-                "NAACCICJMGM": [
+              "GEFPBMLMKJN": {
+                "$type": "ONPPCEHPCAN",
+                "DMHEFGODALG": 4.411799907684326,
+                "LEMECMLEPDE": [
                   21010105,
                   21020704,
                   21010404,
@@ -1316,35 +1397,37 @@
                   70331003,
                   70331033
                 ],
-                "MNNADJAMEMN": 1.0,
-                "GFMLDIIOFCE": -50.0,
-                "CECBDILJPLC": 80.0,
-                "BAKILNPIPOB": {
-                  "$type": "MFDCPCDMCNP",
+                "IEFFAJAJEPA": 30.0,
+                "BJKPCLNNCJE": 0.10000000149011612,
+                "BKPHHMDFPEO": {
+                  "$type": "NNDNANICNEA",
                   "z": -1.0
                 },
-                "EFFEAMECIDC": 4.411799907684326,
+                "DJDMIPEEFDC": -50.0,
+                "IFKIEKKKJKL": "",
+                "MDPDEEABHKC": "CameraPivot_1",
+                "ICEAPACFOLO": 80.0,
+                "POALAPDFOEJ": 1.0,
+                "HDANKGLICAN": true,
+                "PNPNFMKOMPG": -20.0,
+                "DMDGHKIBHHH": 150.0,
                 "fov": 40.0
               }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "CameraPos_02_Normal": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "SpawnCameraStateMixin",
-              "FPOFFPADBMF": {
-                "$type": "AKGKDCFCPIG",
-                "CIDHEFNJDEH": true,
-                "OLHDAGOGPIB": -30.0,
-                "NBJMOCMLKCH": 150.0,
-                "AMPBENAOFID": "CameraPivot_2",
-                "EJALLCAIOEE": 0.10000000149011612,
-                "INBHPCIOIDA": 30.0,
-                "NAACCICJMGM": [
+              "GEFPBMLMKJN": {
+                "$type": "ONPPCEHPCAN",
+                "DMHEFGODALG": 4.411799907684326,
+                "LEMECMLEPDE": [
                   21010105,
                   21020704,
                   21010404,
@@ -1354,37 +1437,33 @@
                   70331003,
                   70331033
                 ],
-                "MNNADJAMEMN": 1.0,
-                "GFMLDIIOFCE": -40.0,
-                "CECBDILJPLC": 80.0,
-                "BAKILNPIPOB": {
-                  "$type": "MFDCPCDMCNP",
+                "IEFFAJAJEPA": 30.0,
+                "BJKPCLNNCJE": 0.10000000149011612,
+                "BKPHHMDFPEO": {
+                  "$type": "NNDNANICNEA",
                   "z": -1.0
                 },
-                "EFFEAMECIDC": 4.411799907684326,
+                "DJDMIPEEFDC": -40.0,
+                "IFKIEKKKJKL": "",
+                "MDPDEEABHKC": "CameraPivot_2",
+                "ICEAPACFOLO": 80.0,
+                "POALAPDFOEJ": 1.0,
+                "HDANKGLICAN": true,
+                "PNPNFMKOMPG": -30.0,
+                "DMDGHKIBHHH": 150.0,
                 "fov": 40.0
               }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
       "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_FilmFestSniperCamera_02",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "CameraPos_01_Normal",
-            "CameraPos_02_Normal"
-          ],
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "GV_Filmfest_Sniper_Pos"
+          "$type": "ChangeTag",
+          "isAdd": true,
+          "tag": "Is_SniperCamera"
         }
       ]
     }
@@ -1392,28 +1471,32 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "ChangeTag",
-          "tag": "Is_SniperCamera",
-          "isAdd": true
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "GV_Filmfest_Sniper_Pos",
+          "modifierNameSteps": [
+            "CameraPos_01_Normal"
+          ],
+          "valueSteps": [
+            -0.5,
+            1.5
+          ],
+          "defaultGlobalValueOnCreate": 0
         }
       ],
       "modifiers": {
         "CameraPos_01_Normal": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "SpawnCameraStateMixin",
-              "FPOFFPADBMF": {
-                "$type": "AKGKDCFCPIG",
-                "CIDHEFNJDEH": true,
-                "OLHDAGOGPIB": -30.0,
-                "NBJMOCMLKCH": 150.0,
-                "AMPBENAOFID": "CameraPivot_1",
-                "EJALLCAIOEE": 0.10000000149011612,
-                "INBHPCIOIDA": 40.0,
-                "NAACCICJMGM": [
+              "GEFPBMLMKJN": {
+                "$type": "ONPPCEHPCAN",
+                "DMHEFGODALG": 4.411799907684326,
+                "LEMECMLEPDE": [
                   21010105,
                   21020704,
                   21010404,
@@ -1423,35 +1506,33 @@
                   70331003,
                   70331033
                 ],
-                "MNNADJAMEMN": 1.0,
-                "GFMLDIIOFCE": -50.0,
-                "CECBDILJPLC": 80.0,
-                "BAKILNPIPOB": {
-                  "$type": "MFDCPCDMCNP",
+                "IEFFAJAJEPA": 40.0,
+                "BJKPCLNNCJE": 0.10000000149011612,
+                "BKPHHMDFPEO": {
+                  "$type": "NNDNANICNEA",
                   "z": -1.0
                 },
-                "EFFEAMECIDC": 4.411799907684326,
+                "DJDMIPEEFDC": -50.0,
+                "IFKIEKKKJKL": "",
+                "MDPDEEABHKC": "CameraPivot_1",
+                "ICEAPACFOLO": 80.0,
+                "POALAPDFOEJ": 1.0,
+                "HDANKGLICAN": true,
+                "PNPNFMKOMPG": -30.0,
+                "DMDGHKIBHHH": 150.0,
                 "fov": 40.0
               }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
       "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_FilmFestSniperCamera_03",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "CameraPos_01_Normal"
-          ],
-          "valueSteps": [
-            -0.5,
-            1.5
-          ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "GV_Filmfest_Sniper_Pos"
+          "$type": "ChangeTag",
+          "isAdd": true,
+          "tag": "Is_SniperCamera"
         }
       ]
     }
@@ -1459,95 +1540,10 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ChangeTag",
-          "tag": "Is_SniperCamera",
-          "isAdd": true
-        }
-      ],
-      "modifiers": {
-        "CameraPos_01_Normal": {
-          "$type": "ConfigAbilityModifier",
-          "modifierMixins": [
-            {
-              "$type": "SpawnCameraStateMixin",
-              "FPOFFPADBMF": {
-                "$type": "AKGKDCFCPIG",
-                "CIDHEFNJDEH": true,
-                "OLHDAGOGPIB": -30.0,
-                "NBJMOCMLKCH": 150.0,
-                "AMPBENAOFID": "CameraPivot_1",
-                "EJALLCAIOEE": 0.10000000149011612,
-                "INBHPCIOIDA": 25.0,
-                "NAACCICJMGM": [
-                  21010105,
-                  21020704,
-                  21010404,
-                  24060903,
-                  24061103,
-                  25010226,
-                  70331003,
-                  70331033
-                ],
-                "MNNADJAMEMN": 1.0,
-                "GFMLDIIOFCE": -25.0,
-                "CECBDILJPLC": 85.0,
-                "BAKILNPIPOB": {
-                  "$type": "MFDCPCDMCNP",
-                  "z": -1.0
-                },
-                "EFFEAMECIDC": 4.411799907684326,
-                "fov": 40.0
-              }
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "CameraPos_02_Normal": {
-          "$type": "ConfigAbilityModifier",
-          "modifierMixins": [
-            {
-              "$type": "SpawnCameraStateMixin",
-              "FPOFFPADBMF": {
-                "$type": "AKGKDCFCPIG",
-                "CIDHEFNJDEH": true,
-                "OLHDAGOGPIB": -30.0,
-                "NBJMOCMLKCH": 150.0,
-                "AMPBENAOFID": "CameraPivot_2",
-                "EJALLCAIOEE": 0.10000000149011612,
-                "INBHPCIOIDA": 30.0,
-                "NAACCICJMGM": [
-                  21010105,
-                  21020704,
-                  21010404,
-                  24060903,
-                  24061103,
-                  25010226,
-                  70331003,
-                  70331033
-                ],
-                "MNNADJAMEMN": 1.0,
-                "GFMLDIIOFCE": -90.0,
-                "CECBDILJPLC": 60.0,
-                "BAKILNPIPOB": {
-                  "$type": "MFDCPCDMCNP",
-                  "z": -1.0
-                },
-                "EFFEAMECIDC": 4.411799907684326,
-                "fov": 40.0
-              }
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_FilmFestSniperCamera_04",
       "abilityMixins": [
         {
           "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "GV_Filmfest_Sniper_Pos",
           "modifierNameSteps": [
             "CameraPos_01_Normal",
             "CameraPos_02_Normal"
@@ -1557,37 +1553,21 @@
             0.5,
             1.5
           ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "GV_Filmfest_Sniper_Pos"
-        }
-      ]
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ChangeTag",
-          "tag": "Is_SniperCamera",
-          "isAdd": true
+          "defaultGlobalValueOnCreate": 0
         }
       ],
       "modifiers": {
         "CameraPos_01_Normal": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "SpawnCameraStateMixin",
-              "FPOFFPADBMF": {
-                "$type": "AKGKDCFCPIG",
-                "CIDHEFNJDEH": true,
-                "OLHDAGOGPIB": -30.0,
-                "NBJMOCMLKCH": 150.0,
-                "AMPBENAOFID": "CameraPivot_1",
-                "EJALLCAIOEE": 0.10000000149011612,
-                "INBHPCIOIDA": 20.0,
-                "NAACCICJMGM": [
+              "GEFPBMLMKJN": {
+                "$type": "ONPPCEHPCAN",
+                "DMHEFGODALG": 4.411799907684326,
+                "LEMECMLEPDE": [
                   21010105,
                   21020704,
                   21010404,
@@ -1597,35 +1577,73 @@
                   70331003,
                   70331033
                 ],
-                "MNNADJAMEMN": 1.0,
-                "GFMLDIIOFCE": -55.0,
-                "CECBDILJPLC": 55.0,
-                "BAKILNPIPOB": {
-                  "$type": "MFDCPCDMCNP",
+                "IEFFAJAJEPA": 25.0,
+                "BJKPCLNNCJE": 0.10000000149011612,
+                "BKPHHMDFPEO": {
+                  "$type": "NNDNANICNEA",
                   "z": -1.0
                 },
-                "EFFEAMECIDC": 4.411799907684326,
+                "DJDMIPEEFDC": -25.0,
+                "IFKIEKKKJKL": "",
+                "MDPDEEABHKC": "CameraPivot_1",
+                "ICEAPACFOLO": 85.0,
+                "POALAPDFOEJ": 1.0,
+                "HDANKGLICAN": true,
+                "PNPNFMKOMPG": -30.0,
+                "DMDGHKIBHHH": 150.0,
                 "fov": 40.0
               }
             }
           ],
+          "GIJKMFOJHFA": 0
+        },
+        "CameraPos_02_Normal": {
+          "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "modifierMixins": [
+            {
+              "$type": "SpawnCameraStateMixin",
+              "GEFPBMLMKJN": {
+                "$type": "ONPPCEHPCAN",
+                "DMHEFGODALG": 4.411799907684326,
+                "LEMECMLEPDE": [
+                  21010105,
+                  21020704,
+                  21010404,
+                  24060903,
+                  24061103,
+                  25010226,
+                  70331003,
+                  70331033
+                ],
+                "IEFFAJAJEPA": 30.0,
+                "BJKPCLNNCJE": 0.10000000149011612,
+                "BKPHHMDFPEO": {
+                  "$type": "NNDNANICNEA",
+                  "z": -1.0
+                },
+                "DJDMIPEEFDC": -90.0,
+                "IFKIEKKKJKL": "",
+                "MDPDEEABHKC": "CameraPivot_2",
+                "ICEAPACFOLO": 60.0,
+                "POALAPDFOEJ": 1.0,
+                "HDANKGLICAN": true,
+                "PNPNFMKOMPG": -30.0,
+                "DMDGHKIBHHH": 150.0,
+                "fov": 40.0
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_FilmFestSniperCamera_05",
-      "abilityMixins": [
+      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_FilmFestSniperCamera_04",
+      "onAdded": [
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "CameraPos_01_Normal"
-          ],
-          "valueSteps": [
-            -0.5,
-            1.5
-          ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "GV_Filmfest_Sniper_Pos"
+          "$type": "ChangeTag",
+          "isAdd": true,
+          "tag": "Is_SniperCamera"
         }
       ]
     }
@@ -1633,154 +1651,265 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "GV_Filmfest_Sniper_Pos",
+          "modifierNameSteps": [
+            "CameraPos_01_Normal"
+          ],
+          "valueSteps": [
+            -0.5,
+            1.5
+          ],
+          "defaultGlobalValueOnCreate": 0
+        }
+      ],
+      "modifiers": {
+        "CameraPos_01_Normal": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "modifierMixins": [
+            {
+              "$type": "SpawnCameraStateMixin",
+              "GEFPBMLMKJN": {
+                "$type": "ONPPCEHPCAN",
+                "DMHEFGODALG": 4.411799907684326,
+                "LEMECMLEPDE": [
+                  21010105,
+                  21020704,
+                  21010404,
+                  24060903,
+                  24061103,
+                  25010226,
+                  70331003,
+                  70331033
+                ],
+                "IEFFAJAJEPA": 20.0,
+                "BJKPCLNNCJE": 0.10000000149011612,
+                "BKPHHMDFPEO": {
+                  "$type": "NNDNANICNEA",
+                  "z": -1.0
+                },
+                "DJDMIPEEFDC": -55.0,
+                "IFKIEKKKJKL": "",
+                "MDPDEEABHKC": "CameraPivot_1",
+                "ICEAPACFOLO": 55.0,
+                "POALAPDFOEJ": 1.0,
+                "HDANKGLICAN": true,
+                "PNPNFMKOMPG": -30.0,
+                "DMDGHKIBHHH": 150.0,
+                "fov": 40.0
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_FilmFestSniperCamera_05",
       "onAdded": [
         {
-          "$type": "FireEffect",
-          "effectTempleteID": -1,
-          "scale": 1.2,
-          "effectPattern": "Eff_SceneObj_FilmfestSniper_01_Appear"
+          "$type": "ChangeTag",
+          "isAdd": true,
+          "tag": "Is_SniperCamera"
         }
-      ],
-      "onKill": [
-        {
-          "$type": "FireEffect",
-          "effectTempleteID": -1,
-          "scale": 1.2,
-          "effectPattern": "Eff_SceneObj_FilmfestSniper_01_Appear"
-        }
-      ],
-      "abilityName": "SceneObj_Level_Fd_Property_Ani_Prop_FilmfestSniper_Blindage_01"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onKill": [
+        {
+          "$type": "FireEffect",
+          "scale": 1.2,
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_SceneObj_FilmfestSniper_01_Appear"
+          }
+        }
+      ],
+      "abilityName": "SceneObj_Level_Fd_Property_Ani_Prop_FilmfestSniper_Blindage_01",
+      "onAdded": [
+        {
+          "$type": "FireEffect",
+          "scale": 1.2,
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_SceneObj_FilmfestSniper_01_Appear"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "modifiers": {
+        "FilmfestBallGame": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "modifierMixins": [
+            {
+              "$type": "ActivityFilmfestBallGameMixin",
+              "pingInterval": 100,
+              "JFFJLGKCDBF": 300,
+              "NHLHIIGPBNL": 3.0,
+              "OILNHCIEMBD": "",
+              "CEIJONPJMEB": "SGV_FilmFestBallGame_Start",
+              "DDHHACGIHHD": 100
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "FilmfestBallGame_Preload": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_FilmfestBallGame_SealBall_01_Appear"
+              }
+            },
+            {
+              "$type": "FireEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_FilmfestBallGame_SealBall_01_Die"
+              }
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_FilmfestBallGame_SealBall_01_Loop"
+              }
+            },
+            {
+              "$type": "FireEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_FilmfestBallGame_SealBall_02_Appear"
+              }
+            },
+            {
+              "$type": "FireEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_FilmfestBallGame_SealBall_02_Die"
+              }
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_FilmfestBallGame_SealBall_02_Loop"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_FilmFestBallGame_01",
       "onAdded": [
         {
           "$type": "AttachModifier",
           "modifierName": "FilmfestBallGame"
         }
-      ],
-      "modifiers": {
-        "FilmfestBallGame": {
-          "$type": "ConfigAbilityModifier",
-          "modifierMixins": [
-            {
-              "$type": "ActivityFilmfestBallGameMixin",
-              "NDGMCHGOFBJ": 3.0,
-              "PHEKCCMLINJ": 100,
-              "pingInterval": 100,
-              "DCKHJJCELGC": "SGV_FilmFestBallGame_Start",
-              "MIPOKFONAMD": 300
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "FilmfestBallGame_Preload": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "FireEffect",
-              "effectTempleteID": -1,
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_FilmfestBallGame_SealBall_01_Appear"
-            },
-            {
-              "$type": "FireEffect",
-              "effectTempleteID": -1,
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_FilmfestBallGame_SealBall_01_Die"
-            },
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_SceneObj_FilmfestBallGame_SealBall_01_Loop"
-            },
-            {
-              "$type": "FireEffect",
-              "effectTempleteID": -1,
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_FilmfestBallGame_SealBall_02_Appear"
-            },
-            {
-              "$type": "FireEffect",
-              "effectTempleteID": -1,
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_FilmfestBallGame_SealBall_02_Die"
-            },
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_SceneObj_FilmfestBallGame_SealBall_02_Loop"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_FilmFestBallGame_01"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "FireEffect",
-          "effectTempleteID": -1,
-          "scale": 2.3,
-          "effectPattern": "Eff_SceneObj_FilmfestSniper_01_Appear"
-        },
+      "onAbilityStart": [
         {
           "$type": "ApplyModifier",
           "modifierName": "Taunting"
-        },
-        {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "Is_Filmfest_Balloon",
-          "value": 1,
-          "maxValue": 0
-        },
-        {
-          "$type": "ChangeTag",
-          "tag": "SniperEscort",
-          "isAdd": true
         }
+      ],
+      "abilityMixins": [
+        {
+          "$type": "AttachToGadgetStateMixin",
+          "modifierName": "Finish",
+          "gadgetState": 204
+        }
+      ],
+      "BMHLNEGPMCM": [
+        "GV_FilmfestBalloon_HP_PERCENT"
       ],
       "modifiers": {
         "BalloonCart_Normal": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         },
         "BalloonCart_Hited": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ExecuteGadgetLua",
               "param1": 202
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "BalloonCart_Borken": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ExecuteGadgetLua",
               "param1": 203
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Finish": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "HideUIBillBoard",
@@ -1791,31 +1920,12 @@
               "modifierName": "Taunting"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Taunting": {
           "$type": "ConfigAbilityModifier",
-          "onThinkInterval": [
-            {
-              "$type": "TriggerTaunt",
-              "otherTargets": {
-                "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR25",
-                "campTargetType": "Enemy",
-                "sizeRatio": 1
-              },
-              "predicates": [
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Monster"
-                  ]
-                }
-              ],
-              "careValue": 10.0
-            }
-          ],
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onBeingHit": [
             {
               "$type": "ServerLuaCall",
@@ -1825,33 +1935,65 @@
                   "damage": 0
                 }
               ],
-              "funcName": "SLC_Filmfest_Sniper_BalloonHPDown",
-              "param2": 0,
-              "luaCallType": "CurGalleryControlGroup",
               "param1": 0,
+              "param2": 0,
+              "funcName": "SLC_Filmfest_Sniper_BalloonHPDown",
+              "luaCallType": "CurGalleryControlGroup",
               "param3": 0
             }
           ],
-          "thinkInterval": 2,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "onThinkInterval": [
+            {
+              "$type": "TriggerTaunt",
+              "predicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                }
+              ],
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "Enemy",
+                "sizeRatio": 1,
+                "shapeName": "CircleR25"
+              },
+              "careValue": 10.0
+            }
+          ],
+          "thinkInterval": 2
         }
       },
-      "onAbilityStart": [
+      "abilityName": "SceneObj_Level_Fd_Property_Ani_Prop_FilmfestSniper_BalloonCart_01",
+      "onAdded": [
+        {
+          "$type": "FireEffect",
+          "scale": 2.3,
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_SceneObj_FilmfestSniper_01_Appear"
+          }
+        },
         {
           "$type": "ApplyModifier",
           "modifierName": "Taunting"
-        }
-      ],
-      "CELKHCPEMFI": [
-        "GV_FilmfestBalloon_HP_PERCENT"
-      ],
-      "abilityName": "SceneObj_Level_Fd_Property_Ani_Prop_FilmfestSniper_BalloonCart_01",
-      "abilityMixins": [
+        },
         {
-          "$type": "AttachToGadgetStateMixin",
-          "modifierName": "Finish",
-          "gadgetState": 204
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 1,
+          "maxValue": 0,
+          "key": "Is_Filmfest_Balloon"
+        },
+        {
+          "$type": "ChangeTag",
+          "isAdd": true,
+          "tag": "SniperEscort"
         }
       ]
     }
@@ -1859,72 +2001,156 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "Cart_Brk1_Effect": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Balloon_Broken_FanBase_01"
-            },
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Balloon_Broken_Base_01"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "ApplyModifier",
           "modifierName": "Cart_Brk1_Effect"
         }
       ],
+      "modifiers": {
+        "Cart_Brk1_Effect": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Balloon_Broken_FanBase_01"
+              }
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Balloon_Broken_Base_01"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
       "abilityName": "SceneObj_Level_Fd_Property_Ani_Prop_FilmfestSniper_BalloonCart_Brk1"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "Cart_Brk2_Effect": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Balloon_Broken_Fan_01"
-            },
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Balloon_Broken_Balloon_01"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "ApplyModifier",
           "modifierName": "Cart_Brk2_Effect"
         }
       ],
+      "modifiers": {
+        "Cart_Brk2_Effect": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Balloon_Broken_Fan_01"
+              }
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Balloon_Broken_Balloon_01"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
       "abilityName": "SceneObj_Level_Fd_Property_Ani_Prop_FilmfestSniper_BalloonCart_Brk2"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "modifiers": {
+        "UNIQUE_FilmFestBallGameGate_MonsterKillSelf": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "RefreshUniqueDurability",
+          "onAdded": [
+            {
+              "$type": "KillSelf"
+            },
+            {
+              "$type": "HideUIBillBoard",
+              "hide": true
+            },
+            {
+              "$type": "FireEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Fire_Die"
+              }
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "DiePatternSwitchMixin",
+              "PPEAMICEPOL": true,
+              "dieDisappearEffect": "",
+              "LHFKKHMPNGE": true,
+              "dieForceDisappearTime": 2.0
+            },
+            {
+              "$type": "ReplaceEventPatternMixin",
+              "oldPatterns": [
+                "Monster_Slime_Electric_02_Die",
+                "Monster_Slime_Electric_03_Die",
+                "Monster_Slime_Fire_Die_02",
+                "Monster_Slime_Fire_Die_03"
+              ],
+              "newPatterns": [
+                "Monster_Slime_Fire_Die_03_WithFire",
+                "Monster_Slime_Fire_Die_03_WithFire",
+                "Monster_Slime_Fire_Die_03_WithFire",
+                "Monster_Slime_Fire_Die_03_WithFire"
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
+          "stackingOption": {
+            "$type": "ConfigModifierStackingOption",
+            "enableMixedUnique": true
+          }
+        }
+      },
       "onFieldEnter": [
         {
           "$type": "Predicated",
@@ -1955,140 +2181,61 @@
           ]
         }
       ],
-      "modifiers": {
-        "UNIQUE_FilmFestBallGameGate_MonsterKillSelf": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "onAdded": [
-            {
-              "$type": "KillSelf"
-            },
-            {
-              "$type": "HideUIBillBoard",
-              "hide": true
-            },
-            {
-              "$type": "FireEffect",
-              "effectTempleteID": -1,
-              "scale": 1,
-              "effectPattern": "Eff_Monster_Slime_Fire_Die"
-            }
-          ],
-          "modifierMixins": [
-            {
-              "$type": "DiePatternSwitchMixin",
-              "FJCEAJDIAGN": true,
-              "EFJNKKEAOFH": true,
-              "dieForceDisappearTime": 2.0
-            },
-            {
-              "$type": "ReplaceEventPatternMixin",
-              "newPatterns": [
-                "Monster_Slime_Fire_Die_03_WithFire",
-                "Monster_Slime_Fire_Die_03_WithFire",
-                "Monster_Slime_Fire_Die_03_WithFire",
-                "Monster_Slime_Fire_Die_03_WithFire"
-              ],
-              "oldPatterns": [
-                "Monster_Slime_Electric_02_Die",
-                "Monster_Slime_Electric_03_Die",
-                "Monster_Slime_Fire_Die_02",
-                "Monster_Slime_Fire_Die_03"
-              ]
-            }
-          ],
-          "stackingOption": {
-            "$type": "ConfigModifierStackingOption",
-            "enableMixedUnique": true
-          },
-          "stacking": "RefreshUniqueDurability",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_FilmFestBallGameGate_01"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "FireEffect",
-          "effectTempleteID": -1,
-          "scale": 0.9,
-          "effectPattern": "Eff_SceneObj_FilmfestSniper_01_Appear"
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "WoodMaterial"
-        },
-        {
-          "$type": "AddGlobalValue",
-          "value": 0,
-          "minValue": 0,
-          "maxValue": 0,
-          "key": "_WoodenObject_DeathType"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "Is_FilmfestSniper_Breakable",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 1
-        },
-        {
-          "$type": "AddGlobalValue",
-          "value": 1,
-          "useLimitRange": true,
-          "minValue": 1,
-          "maxValue": 1,
-          "key": "_ABILITY_BURNING_IGNITE_ONLY"
-        }
-      ],
       "onKill": [
         {
           "$type": "FireEffect",
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 0,
               "compareType": "NoneOrEqual",
-              "key": "_WoodenObject_DeathType"
+              "key": "_WoodenObject_DeathType",
+              "value": 0
             }
           ],
-          "effectTempleteID": -1,
           "scale": 1,
-          "effectPattern": "Eff_SceneObj_WoodenObject_Broken"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_SceneObj_WoodenObject_Broken"
+          }
         }
       ],
       "modifiers": {
         "WoodMaterial": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 30,
           "onRemoved": [
             {
               "$type": "AddGlobalValue",
-              "value": 1,
-              "minValue": 0,
               "maxValue": 0,
-              "key": "_WoodenObject_DeathType"
+              "value": 1,
+              "key": "_WoodenObject_DeathType",
+              "minValue": 0
             }
           ],
-          "onAdded": [
-            {
-              "$type": "AttachModifier",
-              "modifierName": "Die_Effect"
-            }
-          ],
+          "NELPEKALHIA": "",
           "onBeingHit": [
             {
               "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "FireEffect",
-                  "effectTempleteID": -1,
                   "scale": 1,
-                  "effectPattern": "Eff_SceneObj_WoodenObject_Broken"
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_SceneObj_WoodenObject_Broken"
+                  }
                 },
                 {
                   "$type": "KillSelf"
@@ -2125,9 +2272,14 @@
               "successActions": [
                 {
                   "$type": "FireEffect",
-                  "effectTempleteID": -1,
                   "scale": 1,
-                  "effectPattern": "Eff_SceneObj_WoodenObject_Broken"
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_SceneObj_WoodenObject_Broken"
+                  }
                 },
                 {
                   "$type": "KillSelf"
@@ -2151,90 +2303,126 @@
               ]
             }
           ],
-          "elementType": "Wood",
           "state": "Limbo",
-          "elementDurability": 30,
-          "IAKNCBDLFKJ": 0
+          "onAdded": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Die_Effect"
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "elementType": "Wood"
         },
         "Die_Effect": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "FireEffect",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "MoreThan",
-                  "key": "_WoodenObject_DeathType"
+                  "key": "_WoodenObject_DeathType",
+                  "value": 0
                 }
               ],
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_HiliWoodenBox_01_BurnOut"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_HiliWoodenBox_01_BurnOut"
+              }
             },
             {
               "$type": "KillSelf",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "MoreThan",
-                  "key": "_WoodenObject_DeathType"
+                  "key": "_WoodenObject_DeathType",
+                  "value": 0
                 }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_FilmFestWoodenObject_01"
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
+      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_FilmFestWoodenObject_01",
       "onAdded": [
         {
           "$type": "FireEffect",
+          "scale": 0.9,
           "effectTempleteID": -1,
-          "scale": 0.45,
-          "effectPattern": "Eff_SceneObj_FilmfestSniper_01_Appear"
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_SceneObj_FilmfestSniper_01_Appear"
+          }
         },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "Is_FilmfestSniper_Breakable",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 1
-        }
-      ],
-      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_FilmFestQQTarget_01"
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
-      "onAdded": [
         {
           "$type": "ApplyModifier",
-          "modifierName": "BombBoxLoop"
+          "modifierName": "WoodMaterial"
+        },
+        {
+          "$type": "AddGlobalValue",
+          "maxValue": 0,
+          "value": 0,
+          "key": "_WoodenObject_DeathType",
+          "minValue": 0
         },
         {
           "$type": "SetGlobalValueV2",
-          "key": "Is_FilmfestSniper_Breakable",
-          "maxValue": 0,
           "minValue": 0,
-          "value": 1
+          "key": "Is_FilmfestSniper_Breakable",
+          "value": 1,
+          "maxValue": 0
         },
         {
-          "$type": "FireEffect",
-          "effectTempleteID": -1,
-          "scale": 0.45,
-          "effectPattern": "Eff_SceneObj_FilmfestSniper_01_Appear"
+          "$type": "AddGlobalValue",
+          "maxValue": 1,
+          "value": 1,
+          "key": "_ABILITY_BURNING_IGNITE_ONLY",
+          "useLimitRange": true,
+          "minValue": 1
         }
-      ],
+      ]
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_FilmFestQQTarget_01",
+      "onAdded": [
+        {
+          "$type": "FireEffect",
+          "scale": 0.45,
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_SceneObj_FilmfestSniper_01_Appear"
+          }
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "Is_FilmfestSniper_Breakable",
+          "value": 1,
+          "maxValue": 0
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
       "onKill": [
         {
           "$type": "FireEffect",
@@ -2244,14 +2432,20 @@
               "modifierName": "BombBoxLoop"
             }
           ],
-          "effectTempleteID": -1,
           "scale": 0.45,
-          "effectPattern": "Eff_SceneObj_FilmfestSniper_01_Appear"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_SceneObj_FilmfestSniper_01_Appear"
+          }
         }
       ],
       "modifiers": {
         "BombBoxLoop": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 1,
           "onCrash": [
             {
               "$type": "RemoveModifier",
@@ -2261,54 +2455,61 @@
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_BombBarrel_03_Explode"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_BombBarrel_03_Explode"
+              }
             },
             {
               "$type": "TriggerAttackEvent",
               "attackEvent": {
                 "$type": "ConfigAttackEvent",
+                "attackInfo": {
+                  "$type": "ConfigAttackInfo",
+                  "attenuationTag": "",
+                  "cameraShake": {
+                    "$type": "ConfigCameraShake",
+                    "CPJLIDMLMCA": "",
+                    "shakeTime": 0.36000001430511475,
+                    "shakeRange": 0.36000001430511475
+                  },
+                  "forceCameraShake": true,
+                  "hitPattern": {
+                    "$type": "ConfigHitPattern",
+                    "hitHaltTimeScale": 0.05000000074505806,
+                    "onHitEffectName": "default",
+                    "hitImpulseType": "LV6"
+                  },
+                  "attackTag": "FilmfestSniper_Bomb",
+                  "attenuationGroup": "default",
+                  "attackProperty": {
+                    "$type": "ConfigAttackProperty",
+                    "elementDurability": 50,
+                    "arkheGrade": 0,
+                    "enBreak": 9999999.0,
+                    "damagePercentage": 9999999,
+                    "strikeType": "Blunt",
+                    "damagePercentageRatio": 0
+                  }
+                },
                 "attackPattern": {
                   "$type": "ConfigAttackSphere",
-                  "ignoreMassive": true,
                   "triggerType": "TriggerNoRepeat",
+                  "ignoreMassive": true,
                   "born": {
                     "$type": "ConfigBornByTarget",
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "z": 0,
                       "y": 0.5,
+                      "z": 0,
                       "x": 0
                     }
                   },
                   "radius": 6
-                },
-                "attackInfo": {
-                  "$type": "ConfigAttackInfo",
-                  "cameraShake": {
-                    "$type": "ConfigCameraShake",
-                    "shakeRange": 0.36000001430511475,
-                    "shakeTime": 0.36000001430511475
-                  },
-                  "attenuationGroup": "default",
-                  "hitPattern": {
-                    "$type": "ConfigHitPattern",
-                    "hitImpulseType": "LV6",
-                    "onHitEffectName": "default",
-                    "hitHaltTimeScale": 0.05000000074505806
-                  },
-                  "forceCameraShake": true,
-                  "attackTag": "FilmfestSniper_Bomb",
-                  "attackProperty": {
-                    "$type": "ConfigAttackProperty",
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Blunt",
-                    "damagePercentage": 9999999,
-                    "enBreak": 9999999.0,
-                    "arkheGrade": 0,
-                    "elementDurability": 50
-                  }
                 }
               },
               "targetType": "Enemy"
@@ -2317,6 +2518,21 @@
               "$type": "TriggerAttackEvent",
               "attackEvent": {
                 "$type": "ConfigAttackEvent",
+                "attackInfo": {
+                  "$type": "ConfigAttackInfo",
+                  "attenuationTag": "",
+                  "attackTag": "",
+                  "attenuationGroup": "default",
+                  "attackProperty": {
+                    "$type": "ConfigAttackProperty",
+                    "elementDurability": 50,
+                    "arkheGrade": 0,
+                    "enBreak": 0.0,
+                    "damagePercentage": 1,
+                    "strikeType": "Blunt",
+                    "damagePercentageRatio": 0
+                  }
+                },
                 "attackPattern": {
                   "$type": "ConfigAttackSphere",
                   "triggerType": "TriggerNoRepeat",
@@ -2324,19 +2540,6 @@
                     "$type": "ConfigBornByTarget"
                   },
                   "radius": 2
-                },
-                "attackInfo": {
-                  "$type": "ConfigAttackInfo",
-                  "attenuationGroup": "default",
-                  "attackProperty": {
-                    "$type": "ConfigAttackProperty",
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Blunt",
-                    "damagePercentage": 1,
-                    "enBreak": 0.0,
-                    "arkheGrade": 0,
-                    "elementDurability": 50
-                  }
                 }
               },
               "targetType": "All"
@@ -2347,6 +2550,7 @@
               "duration": 1.0
             }
           ],
+          "NELPEKALHIA": "",
           "onBeingHit": [
             {
               "$type": "RemoveModifier",
@@ -2365,30 +2569,167 @@
               "modifierName": "BombBoxLoop"
             }
           ],
-          "elementType": "Wood",
-          "elementDurability": 1,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "elementType": "Wood"
         }
       },
-      "abilityName": "SceneObj_Level_Fd_Property_Ani_Prop_FilmfestSniper_BombBox_01"
+      "abilityName": "SceneObj_Level_Fd_Property_Ani_Prop_FilmfestSniper_BombBox_01",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "BombBoxLoop"
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "Is_FilmfestSniper_Breakable",
+          "value": 1,
+          "maxValue": 0
+        },
+        {
+          "$type": "FireEffect",
+          "scale": 0.45,
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_SceneObj_FilmfestSniper_01_Appear"
+          }
+        }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_FilmFestBallGameCam_01",
       "onAdded": [
         {
           "$type": "EnableGadgetSpecialCamera",
           "canBeHandledOnRecover": true,
           "enable": true
         }
-      ],
-      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_FilmFestBallGameCam_01"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+          "modifierNameSteps": [
+            "Mute",
+            "Interactable"
+          ],
+          "valueSteps": [
+            -1.5,
+            0.5,
+            1.5
+          ],
+          "globalValueKey": "CharAmusement_JumpUp"
+        }
+      ],
+      "modifiers": {
+        "Filmfest_BallGame_BuffPicked": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 0.1,
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "param1": 0,
+              "param2": 0,
+              "funcName": "SLC_Filmfest_BallGame_BuffPicked",
+              "luaCallType": "CurGalleryControlGroup",
+              "param3": 0
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "UNIQUE_JumpUpuff_Filmfest_BallGame": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "target": "Team",
+              "minValue": 0,
+              "useLimitRange": true,
+              "value": 0,
+              "maxValue": 1,
+              "key": "GV_JumpUpBuff"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "stacking": "RefreshUniqueDurability",
+          "duration": 10,
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "target": "Team",
+              "minValue": 0,
+              "useLimitRange": true,
+              "value": 1,
+              "maxValue": 1,
+              "key": "GV_JumpUpBuff"
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
+        },
+        "Interactable": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_JumpUp_01_Dis"
+              }
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_JumpUp_01"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "Mute": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "minValue": 0,
+              "value": 1,
+              "maxValue": 0,
+              "key": "CharAmusement_JumpUp"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "duration": 1,
+          "GIJKMFOJHFA": 0
+        }
+      },
       "onFieldEnter": [
         {
           "$type": "Predicated",
@@ -2407,128 +2748,29 @@
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "CharAmusement_JumpUp",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "CharAmusement_JumpUp"
             }
           ],
           "targetPredicates": [
             {
               "$type": "ByTargetGlobalValue",
               "target": "Self",
-              "value": 1,
-              "key": "CharAmusement_JumpUp"
+              "key": "CharAmusement_JumpUp",
+              "value": 1
             }
           ]
         }
       ],
+      "abilityName": "SceneObj_Gear_Common_Property_Prop_JumpUp_03",
       "onAdded": [
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "CharAmusement_JumpUp",
           "value": 1,
-          "maxValue": 0
-        }
-      ],
-      "modifiers": {
-        "Filmfest_BallGame_BuffPicked": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 0.1,
-          "onAdded": [
-            {
-              "$type": "ServerLuaCall",
-              "funcName": "SLC_Filmfest_BallGame_BuffPicked",
-              "param2": 0,
-              "luaCallType": "CurGalleryControlGroup",
-              "param1": 0,
-              "param3": 0
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_JumpUpuff_Filmfest_BallGame": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "duration": 10,
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValue",
-              "target": "Team",
-              "minValue": 0,
-              "key": "GV_JumpUpBuff",
-              "value": 0,
-              "maxValue": 1,
-              "useLimitRange": true
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "target": "Team",
-              "minValue": 0,
-              "key": "GV_JumpUpBuff",
-              "value": 1,
-              "maxValue": 1,
-              "useLimitRange": true
-            }
-          ],
-          "stacking": "RefreshUniqueDurability",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "Interactable": {
-          "$type": "ConfigAbilityModifier",
-          "onRemoved": [
-            {
-              "$type": "FireEffect",
-              "effectTempleteID": -1,
-              "scale": 1,
-              "effectPattern": "Eff_SceneObj_JumpUp_01_Dis"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_SceneObj_JumpUp_01"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "Mute": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 1,
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValue",
-              "minValue": 0,
-              "key": "CharAmusement_JumpUp",
-              "value": 1,
-              "maxValue": 0
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "SceneObj_Gear_Common_Property_Prop_JumpUp_03",
-      "abilityMixins": [
-        {
-          "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-          "valueSteps": [
-            -1.5,
-            0.5,
-            1.5
-          ],
-          "modifierNameSteps": [
-            "Mute",
-            "Interactable"
-          ],
-          "globalValueKey": "CharAmusement_JumpUp"
+          "maxValue": 0,
+          "key": "CharAmusement_JumpUp"
         }
       ]
     }
@@ -2536,37 +2778,36 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "LightManager"
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "StateManager"
-        }
-      ],
       "modifiers": {
         "LightManager": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "LightAttachPoint"
               },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_SceneObj_GoalFollowSpot"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_GoalFollowSpot"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "StateManager": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "AttachToGadgetStateMixin",
@@ -2578,11 +2819,12 @@
               "gadgetState": 201
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "CloseState": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
@@ -2592,22 +2834,30 @@
             },
             {
               "$type": "SendEffectTrigger",
-              "effectPattern": "Eff_SceneObj_GoalFollowSpot",
-              "type": "Int",
-              "parameter": "State"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_GoalFollowSpot"
+              },
+              "attachPoint": "",
+              "parameter": "State",
+              "type": "Int"
             }
           ],
           "modifierMixins": [
             {
               "$type": "ShaderStateMachineSwitchMixin",
-              "HBFPEJOBJGJ": true
+              "CKNPPDNDCNG": true,
+              "IDOEIIEGEIP": ""
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "LightOn": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
@@ -2618,53 +2868,63 @@
             },
             {
               "$type": "SendEffectTrigger",
-              "effectPattern": "Eff_SceneObj_GoalFollowSpot",
-              "value": 201,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_GoalFollowSpot"
+              },
+              "attachPoint": "",
+              "parameter": "State",
               "type": "Int",
-              "parameter": "State"
+              "value": 201
             }
           ],
           "modifierMixins": [
             {
               "$type": "ShaderStateMachineSwitchMixin",
-              "HBFPEJOBJGJ": true,
-              "BGOJEEJGDLD": 1
+              "CKNPPDNDCNG": true,
+              "IDOEIIEGEIP": "",
+              "GBNJGIDPFPK": 1
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "SceneObj_Level_Common_Property_Ani_Light_GoalFollowSpot_01"
+      "abilityName": "SceneObj_Level_Common_Property_Ani_Light_GoalFollowSpot_01",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "LightManager"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "StateManager"
+        }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Default_0"
-        }
-      ],
       "modifiers": {
         "Default_0": {
           "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_SceneObj_GroundDirty_02"
-            }
-          ],
+          "elementDurability": 100,
           "onKill": [
             {
               "$type": "SendEffectTrigger",
-              "effectPattern": "Eff_SceneObj_GroundDirty_02",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_GroundDirty_02"
+              },
+              "attachPoint": "",
               "parameter": "NoDirty"
             }
           ],
+          "NELPEKALHIA": "",
           "onBeingHit": [
             {
               "$type": "AddGlobalValue",
@@ -2674,22 +2934,28 @@
                   "element": "Wind"
                 }
               ],
-              "value": 1,
-              "useLimitRange": true,
-              "minValue": 0,
               "maxValue": 2,
-              "key": "_WIND_HIT_COUNT"
+              "value": 1,
+              "key": "_WIND_HIT_COUNT",
+              "useLimitRange": true,
+              "minValue": 0
             },
             {
               "$type": "SendEffectTrigger",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_WIND_HIT_COUNT"
+                  "key": "_WIND_HIT_COUNT",
+                  "value": 1
                 }
               ],
-              "effectPattern": "Eff_SceneObj_GroundDirty_02",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_GroundDirty_02"
+              },
+              "attachPoint": "",
               "parameter": "HalfDirty"
             },
             {
@@ -2700,19 +2966,24 @@
                   "element": "Wind"
                 }
               ],
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_GroundDirty_Blow"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_GroundDirty_Blow"
+              }
             },
             {
               "$type": "ApplyModifier",
-              "target": "Team",
               "predicates": [
                 {
                   "$type": "ByHitElement",
                   "element": "Wind"
                 }
               ],
+              "target": "Team",
               "modifierName": "CameraFog"
             },
             {
@@ -2723,9 +2994,14 @@
                   "element": "Water"
                 }
               ],
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_GroundDirty_Wash"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_GroundDirty_Wash"
+              }
             },
             {
               "$type": "KillSelf",
@@ -2741,30 +3017,50 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 2,
-                  "key": "_WIND_HIT_COUNT"
+                  "key": "_WIND_HIT_COUNT",
+                  "value": 2
                 }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_GroundDirty_02"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
         },
         "CameraFog": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 1.5,
           "modifierMixins": [
             {
               "$type": "TriggerPostProcessEffectMixin",
-              "duration": 1.5,
-              "postEffectAssetName": "PostEffect_Scene_Dust"
+              "postEffectAssetName": "PostEffect_Scene_Dust",
+              "duration": 1.5
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "SceneObj_Area_Common_Property_Ani_Decal_Quest_Stain_01"
+      "abilityName": "SceneObj_Area_Common_Property_Ani_Decal_Quest_Stain_01",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Default_0"
+        }
+      ]
     }
   }
 ]

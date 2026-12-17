@@ -2,53 +2,97 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "isDynamicAbility": true,
-      "onAdded": [
+      "onAbilityStart": [
         {
-          "$type": "SetGlobalValueV2",
-          "key": "IS_REMUS_T_ACTIVE_COPY",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 0
-        },
-        {
-          "$type": "AttachModifier",
-          "predicates": [
+          "$type": "Predicated",
+          "failActions": [
             {
-              "$type": "ByHostOrGuest",
-              "isHost": true
+              "$type": "SetExtraAbilityState"
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "IS_REMUS_T_ACTIVE",
+              "value": 1,
+              "maxValue": 0
             }
           ],
-          "modifierName": "CheckOpenState"
+          "successActions": [
+            {
+              "$type": "SetExtraAbilityState"
+            },
+            {
+              "$type": "Predicated",
+              "target": "CurLocalAvatar",
+              "failActions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "minValue": 0,
+                  "key": "IS_REMUS_T_ACTIVE",
+                  "value": 1,
+                  "maxValue": 0
+                },
+                {
+                  "$type": "ShowReminder",
+                  "id": 404434
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "target": "Team",
+                  "minValue": 0,
+                  "key": "IS_REMUS_T_ACTIVE",
+                  "value": 2,
+                  "maxValue": 0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "BIDFFDMLNJI",
+                  "MDKIPDPIBFE": 200,
+                  "priority": "Playmode",
+                  "GILKMBDEJHI": 1
+                }
+              ]
+            }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByHasModifier",
+              "modifierName": "T_Button_Active"
+            }
+          ]
         }
       ],
+      "abilityMixins": [
+        {
+          "$type": "CurLocalAvatarMixinV2",
+          "modifierName": "AvatarHaloHandler"
+        }
+      ],
+      "onRemoved": [
+        {
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "IS_REMUS_T_ACTIVE",
+          "value": 0,
+          "maxValue": 0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "IS_REMUS_E_ACTIVE",
+          "value": 0,
+          "maxValue": 0
+        }
+      ],
+      "isDynamicAbility": true,
       "modifiers": {
         "AvatarHaloHandler": {
           "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 0
-            }
-          ],
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "valueSteps": [
-                0.5,
-                2.5
-              ],
-              "modifierNameSteps": [
-                "UNIQUE_RemusMusic_HoldEff"
-              ],
-              "EECIIMBIDGB": true,
-              "globalValueKey": "_4_6_RemusMusic_Avatar_HasHoldEffect"
-            }
-          ],
           "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onReconnect": [
             {
               "$type": "SetGlobalValueV2",
@@ -57,10 +101,10 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
+              "value": 0,
+              "maxValue": 0
             },
             {
               "$type": "SetGlobalValueV2",
@@ -69,91 +113,131 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "key": "IS_REMUS_T_ACTIVE",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 1
+              "key": "IS_REMUS_T_ACTIVE",
+              "value": 1,
+              "maxValue": 0
             }
           ],
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_RemusMusic_HoldEff": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_SceneObj_RemusMagic_Atk_01_Loop"
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "CheckOpenState": {
-          "$type": "ConfigAbilityModifier",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "key": "IS_REMUS_E_ACTIVE",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
-            }
-          ],
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToOpenStateMixin",
-              "KNMOPDDLJBH": "OPEN_STATE_SCENEREMUS_MUSICMECH",
-              "MGHAPMMBKGG": [
-                "UNIQUE_TEAM_TBUTTON_MANAGER"
-              ],
-              "OAEOLLBNGPM": [
-                "Blank"
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "Blank": {
-          "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_TEAM_TBUTTON_MANAGER": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "IS_REMUS_T_ACTIVE",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 1
+              "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
+              "value": 0,
+              "maxValue": 0
             }
           ],
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "UNIQUE_RemusMusic_HoldEff"
+              ],
+              "DMMGGANFIBI": true,
+              "valueSteps": [
+                0.5,
+                2.5
+              ],
+              "globalValueKey": "_4_6_RemusMusic_Avatar_HasHoldEffect"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "UNIQUE_RemusMusic_HoldEff": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_RemusMagic_Atk_01_Loop"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
+        },
+        "CheckOpenState": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "IS_REMUS_E_ACTIVE",
+              "value": 0,
+              "maxValue": 0
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToOpenStateMixin",
+              "ECMCLKAFLPE": "OPEN_STATE_SCENEREMUS_MUSICMECH",
+              "FBCCIAMDFBD": [
+                "UNIQUE_TEAM_TBUTTON_MANAGER"
+              ],
+              "HEKOOMEEBDM": [
+                "Blank"
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "Blank": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
+        },
+        "UNIQUE_TEAM_TBUTTON_MANAGER": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "IS_REMUS_T_ACTIVE",
+              "value": 1,
+              "maxValue": 0
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "T_Button_NONE",
+                "T_Button_Active",
+                "T_Button_Deactive"
+              ],
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5,
                 2.5
               ],
-              "modifierNameSteps": [
-                "T_Button_NONE",
-                "T_Button_Active",
-                "T_Button_Deactive"
-              ],
-              "EECIIMBIDGB": true,
               "globalValueKey": "IS_REMUS_T_ACTIVE"
             },
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "T_Button_Default",
+                "T_Button_HIDE",
+                "T_Button_ACTIVE",
+                "T_Button_HIGHLIGHT"
+              ],
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 -0.5,
                 0.5,
@@ -161,30 +245,32 @@
                 2.5,
                 3.5
               ],
-              "modifierNameSteps": [
-                "T_Button_Default",
-                "T_Button_HIDE",
-                "T_Button_ACTIVE",
-                "T_Button_HIGHLIGHT"
-              ],
-              "EECIIMBIDGB": true,
               "globalValueKey": "IS_REMUS_T_HILIGHT"
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "globalValueTarget": "Team",
-              "EECIIMBIDGB": true,
+              "modifierNameSteps": [
+                "UNIQUE_Team_ESkill_Handler"
+              ],
+              "globalValueKey": "IS_REMUS_E_ACTIVE",
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 0.5,
                 1.5
               ],
-              "globalValueKey": "IS_REMUS_E_ACTIVE",
-              "modifierNameSteps": [
-                "UNIQUE_Team_ESkill_Handler"
-              ]
+              "globalValueTarget": "Team"
             },
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "T_Button_Blank",
+                "T_Button_ToActive",
+                "T_Button_ToActive",
+                "T_Button_ToActive",
+                "T_Button_ToActive",
+                "T_Button_ToActive"
+              ],
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 -0.5,
                 0.5,
@@ -194,15 +280,6 @@
                 4.5,
                 5.5
               ],
-              "modifierNameSteps": [
-                "T_Button_Blank",
-                "T_Button_ToActive",
-                "T_Button_ToActive",
-                "T_Button_ToActive",
-                "T_Button_ToActive",
-                "T_Button_ToActive"
-              ],
-              "EECIIMBIDGB": true,
               "globalValueKey": "_ABILITY_WhiteBox_Dive_Team"
             },
             {
@@ -220,59 +297,62 @@
               "onEnterCombat": [
                 {
                   "$type": "SetGlobalValueV2",
-                  "key": "IS_REMUS_T_ACTIVE",
-                  "maxValue": 0,
                   "minValue": 0,
-                  "value": 0
+                  "key": "IS_REMUS_T_ACTIVE",
+                  "value": 0,
+                  "maxValue": 0
                 }
               ],
               "onExitCombat": [
                 {
                   "$type": "SetGlobalValueV2",
-                  "key": "IS_REMUS_T_ACTIVE",
-                  "maxValue": 0,
                   "minValue": 0,
-                  "value": 1
+                  "key": "IS_REMUS_T_ACTIVE",
+                  "value": 1,
+                  "maxValue": 0
                 }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "Refresh_ESkill_ForDivingStateChange": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.1,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "CopyGlobalValue",
-              "dstKey": "IS_REMUS_T_ACTIVE",
+              "dstTarget": "Self",
               "srcKey": "IS_REMUS_T_ACTIVE_COPY",
-              "srcTarget": "Self",
-              "dstTarget": "Self"
+              "dstKey": "IS_REMUS_T_ACTIVE",
+              "srcTarget": "Self"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 0.1,
           "onAdded": [
             {
               "$type": "CopyGlobalValue",
-              "dstKey": "IS_REMUS_T_ACTIVE_COPY",
+              "dstTarget": "Self",
               "srcKey": "IS_REMUS_T_ACTIVE",
-              "srcTarget": "Self",
-              "dstTarget": "Self"
+              "dstKey": "IS_REMUS_T_ACTIVE_COPY",
+              "srcTarget": "Self"
             },
             {
               "$type": "SetGlobalValueV2",
-              "key": "IS_REMUS_T_ACTIVE",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "IS_REMUS_T_ACTIVE",
+              "value": 0,
+              "maxValue": 0
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "REMUS_EB_HIGH_TEAM": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachUIEffect",
@@ -289,16 +369,18 @@
               }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "T_Button_Blank": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         },
         "T_Button_ToActive": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
@@ -312,139 +394,146 @@
                   ]
                 }
               ],
-              "key": "IS_REMUS_T_ACTIVE",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 1
+              "key": "IS_REMUS_T_ACTIVE",
+              "value": 1,
+              "maxValue": 0
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "T_Button_NONE": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "target": "Team",
-              "key": "IS_REMUS_E_ACTIVE",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "IS_REMUS_E_ACTIVE",
+              "value": 0,
+              "maxValue": 0
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "T_Button_Active": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "target": "Team",
-              "key": "IS_REMUS_E_ACTIVE",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "IS_REMUS_E_ACTIVE",
+              "value": 0,
+              "maxValue": 0
             },
             {
               "$type": "SetGlobalValueV2",
               "target": "Team",
-              "key": "IS_REMUS_T_HILIGHT",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 2
+              "key": "IS_REMUS_T_HILIGHT",
+              "value": 2,
+              "maxValue": 0
             }
           ],
           "modifierMixins": [
             {
               "$type": "ActivitySkillMixin",
-              "priority": "Auto",
-              "LDKCCEHPOME": 20089
+              "LEHNJIFHLOH": 20089,
+              "priority": "Auto"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "T_Button_Deactive": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "target": "Team",
-              "key": "IS_REMUS_E_ACTIVE",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 1
+              "key": "IS_REMUS_E_ACTIVE",
+              "value": 1,
+              "maxValue": 0
             },
             {
               "$type": "SetGlobalValueV2",
               "target": "Team",
-              "key": "IS_REMUS_T_HILIGHT",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 1
+              "key": "IS_REMUS_T_HILIGHT",
+              "value": 1,
+              "maxValue": 0
             }
           ],
           "modifierMixins": [
             {
               "$type": "WidgetDisableMixin",
-              "HJGHNBCIBIP": true,
-              "MFCHONIKBEH": true
+              "ICOECEJNPOA": true,
+              "MPIGFKIFCMH": true
             },
             {
               "$type": "ActivitySkillMixin",
-              "priority": "Auto",
-              "LDKCCEHPOME": 20090
+              "LEHNJIFHLOH": 20090,
+              "priority": "Auto"
             },
             {
               "$type": "CurLocalAvatarMixinV2",
               "modifierName": "4_6_Music_Eff"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "T_Button_Default": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         },
         "T_Button_HIDE": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "ActionPanelControllerMixin",
-              "FENDDPPKIPH": {
-                "$type": "DKKAMNFHNHL",
+              "BHFCLIIAKJO": {
+                "$type": "OOFFLMABDBG",
+                "BABJNIGNIBC": false,
+                "PJFKGAILKAH": false,
                 "skillId": 20090,
-                "KMDHCICKDIJ": false,
-                "GGFCONGEGMI": false,
-                "CMDJLOFJFKH": false
+                "NOKNNCAIFNI": false
               }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "T_Button_ACTIVE": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "ActionPanelControllerMixin",
-              "FENDDPPKIPH": {
-                "$type": "DKKAMNFHNHL",
+              "BHFCLIIAKJO": {
+                "$type": "OOFFLMABDBG",
+                "BABJNIGNIBC": false,
                 "skillId": 20089,
-                "KMDHCICKDIJ": false,
-                "CMDJLOFJFKH": false
+                "NOKNNCAIFNI": false
               }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "T_Button_HIGHLIGHT": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "TriggerAudio",
@@ -460,43 +549,51 @@
           "modifierMixins": [
             {
               "$type": "ActionPanelControllerMixin",
-              "FENDDPPKIPH": {
-                "$type": "DKKAMNFHNHL",
+              "BHFCLIIAKJO": {
+                "$type": "OOFFLMABDBG",
                 "skillId": 20089
               }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "4_6_Music_Eff": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_SceneObj_RemusMagic_Idle_Symbol"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_RemusMagic_Idle_Symbol"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_Team_ESkill_Handler": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixinV2",
               "modifierName": "UNIQUE_Avatar_ESkill_Switch"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_Team_ESkill_Recover": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "DoActionOnGlobalValueChangeMixin",
@@ -505,20 +602,21 @@
                 {
                   "$type": "SetGlobalValueV2",
                   "target": "Team",
-                  "key": "IS_REMUS_E_ACTIVE",
-                  "maxValue": 0,
                   "minValue": 0,
-                  "value": 1
+                  "key": "IS_REMUS_E_ACTIVE",
+                  "value": 1,
+                  "maxValue": 0
                 }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_Avatar_ESkill_Switch": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
@@ -528,55 +626,58 @@
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "globalValueTarget": "Team",
-              "EECIIMBIDGB": true,
+              "modifierNameSteps": [
+                "UNIQUE_4_6_SwitchSkill",
+                "UNIQUE_4_6_SwitchSkill_UW"
+              ],
+              "globalValueKey": "_ABILITY_Diving_InDive_Mark",
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5
               ],
-              "globalValueKey": "_ABILITY_Diving_InDive_Mark",
-              "modifierNameSteps": [
-                "UNIQUE_4_6_SwitchSkill",
-                "UNIQUE_4_6_SwitchSkill_UW"
-              ]
+              "globalValueTarget": "Team"
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "globalValueTarget": "Team",
-              "EECIIMBIDGB": true,
+              "modifierNameSteps": [
+                "REMUS_EB_HIGH_TEAM"
+              ],
+              "globalValueKey": "IS_REMUS_E_HIGH",
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 0.5,
                 99.5
               ],
-              "globalValueKey": "IS_REMUS_E_HIGH",
-              "modifierNameSteps": [
-                "REMUS_EB_HIGH_TEAM"
-              ]
+              "globalValueTarget": "Team"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_4_6_SwitchSkill_UW": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "SwitchSkillIDMixin",
-              "MPJEFGJLMKO": true,
-              "skillIndex": 1,
-              "ICKBBNOIHCA": true,
+              "MDKIPDPIBFE": 200,
+              "LOICKPHGNCK": true,
               "priority": "Playmode",
-              "skillID": 20086,
-              "FNFBMHFIGBP": 200
+              "PNKJBANHMLO": true,
+              "skillIndex": 1,
+              "skillID": 20086
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "ResetTButton": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 0.1,
           "onAdded": [
             {
@@ -584,238 +685,177 @@
               "abilityName": "SceneAbility_4_6_RemusMusic"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_4_6_SwitchSkill": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "SwitchSkillIDMixin",
-              "MPJEFGJLMKO": true,
-              "skillIndex": 1,
+              "MDKIPDPIBFE": 200,
+              "LOICKPHGNCK": true,
               "priority": "Playmode",
-              "skillID": 20081,
-              "FNFBMHFIGBP": 200
+              "skillIndex": 1,
+              "skillID": 20081
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "CheckForRemusMusicGadget": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "CheckOnceRemusMusicGadget"
+            }
+          ],
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "ApplyModifier",
               "modifierName": "CheckOnceRemusMusicGadget"
             }
           ],
-          "onAdded": [
-            {
-              "$type": "ApplyModifier",
-              "modifierName": "CheckOnceRemusMusicGadget"
-            }
-          ],
-          "thinkInterval": 0.2,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 0.2
         },
         "CheckOnceRemusMusicGadget": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Multiple",
           "duration": 0.1,
           "onAdded": [
             {
               "$type": "SetTargetNumToGlobalValue",
               "maxValue": 0,
-              "dstTarget": "Self",
+              "COHJKPCILGH": 0,
               "srcOtherTargets": {
                 "$type": "SelectTargetsByTag",
                 "tag": "WB46"
               },
-              "minValue": 0,
-              "key": "_ABILITY_RemusMusic_GadgetCount",
+              "dstTarget": "Self",
               "srcPredicates": [
                 {
                   "$type": "ByTargetPositionToSelfPosition",
                   "logic": "LesserOrEqual",
-                  "GCDNHEEGIPE": "Top",
-                  "compareType": "XYZ",
-                  "value": 10
+                  "CIHKOBPDEJF": "Top",
+                  "LMEABIEHPJG": "",
+                  "value": 10,
+                  "compareType": "XYZ"
                 }
-              ]
+              ],
+              "key": "_ABILITY_RemusMusic_GadgetCount"
             },
             {
               "$type": "Predicated",
-              "successActions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "target": "Team",
-                  "key": "IS_REMUS_E_HIGH",
-                  "maxValue": 0,
-                  "minValue": 0,
-                  "value": 0
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Self",
-                  "value": 0,
-                  "compareType": "NoneOrEqual",
-                  "key": "_ABILITY_RemusMusic_GadgetCount"
-                }
-              ],
               "failActions": [
                 {
                   "$type": "Predicated",
                   "otherTargets": {
                     "$type": "SelectTargetsByTag",
-                    "topLimit": 1,
                     "sortType": "Nearest",
+                    "topLimit": 1,
                     "tag": "WB46"
                   },
-                  "successActions": [
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "target": "Team",
-                      "key": "IS_REMUS_E_HIGH",
-                      "maxValue": 0,
-                      "minValue": 0,
-                      "value": 0
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetPositionToSelfPosition",
-                      "GCDNHEEGIPE": "Top",
-                      "compareType": "XYZ",
-                      "value": 8
-                    }
-                  ],
                   "failActions": [
                     {
                       "$type": "Predicated",
                       "otherTargets": {
                         "$type": "SelectTargetsByTag",
-                        "topLimit": 1,
                         "sortType": "Nearest",
+                        "topLimit": 1,
                         "tag": "WB46"
                       },
                       "successActions": [
                         {
                           "$type": "SetGlobalValueV2",
                           "target": "Team",
-                          "key": "IS_REMUS_E_HIGH",
-                          "maxValue": 0,
                           "minValue": 0,
-                          "value": 1
+                          "key": "IS_REMUS_E_HIGH",
+                          "value": 1,
+                          "maxValue": 0
                         }
                       ],
                       "targetPredicates": [
                         {
                           "$type": "ByTargetPositionToSelfPosition",
                           "logic": "LesserOrEqual",
-                          "GCDNHEEGIPE": "Top",
-                          "compareType": "XYZ",
-                          "value": 6
+                          "CIHKOBPDEJF": "Top",
+                          "LMEABIEHPJG": "",
+                          "value": 6,
+                          "compareType": "XYZ"
                         }
                       ]
                     }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "target": "Team",
+                      "minValue": 0,
+                      "key": "IS_REMUS_E_HIGH",
+                      "value": 0,
+                      "maxValue": 0
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetPositionToSelfPosition",
+                      "CIHKOBPDEJF": "Top",
+                      "LMEABIEHPJG": "",
+                      "value": 8,
+                      "compareType": "XYZ"
+                    }
                   ]
                 }
-              ]
-            }
-          ],
-          "stacking": "Multiple",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "onAbilityStart": [
-        {
-          "$type": "Predicated",
-          "successActions": [
-            {
-              "$type": "SetExtraAbilityState"
-            },
-            {
-              "$type": "Predicated",
-              "target": "CurLocalAvatar",
+              ],
               "successActions": [
                 {
                   "$type": "SetGlobalValueV2",
                   "target": "Team",
-                  "key": "IS_REMUS_T_ACTIVE",
-                  "maxValue": 0,
                   "minValue": 0,
-                  "value": 2
+                  "key": "IS_REMUS_E_HIGH",
+                  "value": 0,
+                  "maxValue": 0
                 }
               ],
               "targetPredicates": [
                 {
-                  "$type": "LKBEMPGBDIG",
-                  "skillIndex": 1,
-                  "priority": "Playmode",
-                  "FNFBMHFIGBP": 200
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "key": "IS_REMUS_T_ACTIVE",
-                  "maxValue": 0,
-                  "minValue": 0,
-                  "value": 1
-                },
-                {
-                  "$type": "ShowReminder",
-                  "id": 404434
+                  "$type": "ByTargetGlobalValue",
+                  "target": "Self",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ABILITY_RemusMusic_GadgetCount",
+                  "value": 0
                 }
               ]
             }
           ],
-          "targetPredicates": [
-            {
-              "$type": "ByHasModifier",
-              "modifierName": "T_Button_Active"
-            }
-          ],
-          "failActions": [
-            {
-              "$type": "SetExtraAbilityState"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "IS_REMUS_T_ACTIVE",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 1
-            }
-          ]
+          "GIJKMFOJHFA": 0
         }
-      ],
+      },
       "abilityName": "SceneAbility_4_6_RemusMusic",
-      "onRemoved": [
+      "onAdded": [
         {
           "$type": "SetGlobalValueV2",
-          "key": "IS_REMUS_T_ACTIVE",
-          "maxValue": 0,
           "minValue": 0,
-          "value": 0
+          "key": "IS_REMUS_T_ACTIVE_COPY",
+          "value": 0,
+          "maxValue": 0
         },
         {
-          "$type": "SetGlobalValueV2",
-          "key": "IS_REMUS_E_ACTIVE",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 0
-        }
-      ],
-      "abilityMixins": [
-        {
-          "$type": "CurLocalAvatarMixinV2",
-          "modifierName": "AvatarHaloHandler"
+          "$type": "AttachModifier",
+          "predicates": [
+            {
+              "$type": "ByHostOrGuest",
+              "isHost": true
+            }
+          ],
+          "modifierName": "CheckOpenState"
         }
       ]
     }
@@ -824,52 +864,36 @@
     "Default": {
       "$type": "ConfigAbility",
       "isDynamicAbility": true,
-      "onAdded": [
-        {
-          "$type": "SetGlobalValueV2",
-          "doOffStage": {
-            "$type": "ConfigStateCameraParam",
-            "value": true
-          },
-          "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 0
-        },
-        {
-          "$type": "AttachModifier",
-          "modifierName": "RemusMusic_AvatarManager"
-        }
-      ],
       "modifiers": {
         "RemusMusic_AvatarManager": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "AvatarDiveMixin",
-              "MNNKNGMPFIH": "_ABILITY_RemusMusic_isInFondanieWater",
-              "FOAJIJNEPHO": "_ABILITY_RemusMusic_DiveMark"
+              "IBEALCIJGHC": "_ABILITY_RemusMusic_DiveMark",
+              "DCPJKBDLPEB": "_ABILITY_RemusMusic_isInFondanieWater"
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
+              "modifierNameSteps": [
+                "UNIQUE_RemusMusic_Avatar",
+                "UNIQUE_RemusMusic_UnderAvatar"
+              ],
+              "globalValueKey": "_ABILITY_RemusMusic_DiveMark",
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5
-              ],
-              "globalValueKey": "_ABILITY_RemusMusic_DiveMark",
-              "modifierNameSteps": [
-                "UNIQUE_RemusMusic_Avatar",
-                "UNIQUE_RemusMusic_UnderAvatar"
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_RemusMusic_Avatar": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "RemoveAvatarSkillInfo",
@@ -877,9 +901,21 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "EJJJIABJNDI": true,
-              "skillID": 20081
+              "skillID": 20081,
+              "GHNALFNFEFE": true
             },
+            {
+              "$type": "RemoveModifier",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "modifierName": "HoldEffect"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "onReconnect": [
             {
               "$type": "RemoveModifier",
               "doOffStage": {
@@ -902,7 +938,36 @@
           "modifierMixins": [
             {
               "$type": "ButtonHoldChargeMixin",
-              "BOBOEBFLIGA": true,
+              "CBKANACMONH": true,
+              "chargeTime": 0.25,
+              "skillID": 20081,
+              "secondChargeTime": 999999,
+              "NLONBPGHOPE": [
+                {
+                  "$type": "RemoveModifier",
+                  "doOffStage": {
+                    "$type": "ConfigStateCameraParam",
+                    "value": true
+                  },
+                  "modifierName": "HoldEffect"
+                }
+              ],
+              "OnReleaseCharged": [
+                {
+                  "$type": "RemoveModifier",
+                  "doOffStage": {
+                    "$type": "ConfigStateCameraParam",
+                    "value": true
+                  },
+                  "modifierName": "HoldEffect"
+                }
+              ],
+              "OnBeginCharged": [
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "HoldEffect"
+                }
+              ],
               "OnReleaseUncharged": [
                 {
                   "$type": "ApplyModifier",
@@ -912,55 +977,15 @@
                   "$type": "AvatarShareCDSkillStart",
                   "skillID": 20081
                 }
-              ],
-              "secondChargeTime": 999999,
-              "JNKHFEGKFGL": [
-                {
-                  "$type": "RemoveModifier",
-                  "doOffStage": {
-                    "$type": "ConfigStateCameraParam",
-                    "value": true
-                  },
-                  "modifierName": "HoldEffect"
-                }
-              ],
-              "chargeTime": 0.25,
-              "OnReleaseCharged": [
-                {
-                  "$type": "RemoveModifier",
-                  "doOffStage": {
-                    "$type": "ConfigStateCameraParam",
-                    "value": true
-                  },
-                  "modifierName": "HoldEffect"
-                }
-              ],
-              "OnBeginCharged": [
-                {
-                  "$type": "ApplyModifier",
-                  "modifierName": "HoldEffect"
-                }
-              ],
-              "skillID": 20081
+              ]
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "onReconnect": [
-            {
-              "$type": "RemoveModifier",
-              "doOffStage": {
-                "$type": "ConfigStateCameraParam",
-                "value": true
-              },
-              "modifierName": "HoldEffect"
-            }
-          ],
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_RemusMusic_UnderAvatar": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "RemoveAvatarSkillInfo",
@@ -968,9 +993,21 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "EJJJIABJNDI": true,
-              "skillID": 20086
+              "skillID": 20086,
+              "GHNALFNFEFE": true
             },
+            {
+              "$type": "RemoveModifier",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "modifierName": "HoldEffect_UnderWater"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "onReconnect": [
             {
               "$type": "RemoveModifier",
               "doOffStage": {
@@ -993,19 +1030,11 @@
           "modifierMixins": [
             {
               "$type": "ButtonHoldChargeMixin",
-              "BOBOEBFLIGA": true,
-              "OnReleaseUncharged": [
-                {
-                  "$type": "ApplyModifier",
-                  "modifierName": "TapEffect_UnderWater"
-                },
-                {
-                  "$type": "AvatarShareCDSkillStart",
-                  "skillID": 20086
-                }
-              ],
+              "CBKANACMONH": true,
+              "chargeTime": 0.25,
+              "skillID": 20086,
               "secondChargeTime": 999999,
-              "JNKHFEGKFGL": [
+              "NLONBPGHOPE": [
                 {
                   "$type": "RemoveModifier",
                   "doOffStage": {
@@ -1015,7 +1044,6 @@
                   "modifierName": "HoldEffect_UnderWater"
                 }
               ],
-              "chargeTime": 0.25,
               "OnReleaseCharged": [
                 {
                   "$type": "RemoveModifier",
@@ -1032,25 +1060,25 @@
                   "modifierName": "HoldEffect_UnderWater"
                 }
               ],
-              "skillID": 20086
+              "OnReleaseUncharged": [
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "TapEffect_UnderWater"
+                },
+                {
+                  "$type": "AvatarShareCDSkillStart",
+                  "skillID": 20086
+                }
+              ]
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "onReconnect": [
-            {
-              "$type": "RemoveModifier",
-              "doOffStage": {
-                "$type": "ConfigStateCameraParam",
-                "value": true
-              },
-              "modifierName": "HoldEffect_UnderWater"
-            }
-          ],
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "HoldEffect": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
@@ -1064,19 +1092,19 @@
           "modifierMixins": [
             {
               "$type": "LocalTeamTriggerMixin",
-              "IAHBEFAOKEM": {
-                "$type": "FPOKLCNJHBN",
-                "triggerType": "TriggerAlways",
-                "BEMILDPEOOH": "InterTarget",
-                "triggerCD": 0.05000000074505806,
+              "HIAKKDJNKLA": "RootNode",
+              "GLNFNGPJMJN": {
+                "$type": "IPODJGGEKHE",
                 "shapeName": "SphereR6",
-                "campTargetType": "AllExceptSelf"
+                "JCKPEEKPPGN": "InterTarget",
+                "campTargetType": "AllExceptSelf",
+                "triggerCD": 0.05000000074505806,
+                "triggerType": "TriggerAlways"
               },
-              "PGAGEMLADPA": "RootNode",
-              "JKMJMNAEAEI": [
+              "triggerName": "Scene46_AB_HoldEffect",
+              "GGAPKAKNPGC": [
                 {
                   "$type": "AttachModifier",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByHasTag",
@@ -1084,22 +1112,23 @@
                     },
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 0,
                       "compareType": "NoneOrEqual",
-                      "key": "GV_Immune_Ability_4_6"
+                      "key": "GV_Immune_Ability_4_6",
+                      "value": 0
                     }
                   ],
+                  "target": "Target",
                   "modifierName": "UNIQUE_SetTargetMoving_Refresh"
                 }
-              ],
-              "triggerName": "Scene46_AB_HoldEffect"
+              ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "HoldEffect_UnderWater": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
@@ -1113,19 +1142,19 @@
           "modifierMixins": [
             {
               "$type": "LocalTeamTriggerMixin",
-              "IAHBEFAOKEM": {
-                "$type": "FPOKLCNJHBN",
-                "triggerType": "TriggerAlways",
-                "BEMILDPEOOH": "InterTarget",
-                "triggerCD": 0.05000000074505806,
+              "HIAKKDJNKLA": "RootNode",
+              "GLNFNGPJMJN": {
+                "$type": "IPODJGGEKHE",
                 "shapeName": "SphereR8",
-                "campTargetType": "AllExceptSelf"
+                "JCKPEEKPPGN": "InterTarget",
+                "campTargetType": "AllExceptSelf",
+                "triggerCD": 0.05000000074505806,
+                "triggerType": "TriggerAlways"
               },
-              "PGAGEMLADPA": "RootNode",
-              "JKMJMNAEAEI": [
+              "triggerName": "Scene46_AB_HoldEffect",
+              "GGAPKAKNPGC": [
                 {
                   "$type": "AttachModifier",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByHasTag",
@@ -1133,166 +1162,188 @@
                     },
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 0,
                       "compareType": "NoneOrEqual",
-                      "key": "GV_Immune_Ability_4_6"
+                      "key": "GV_Immune_Ability_4_6",
+                      "value": 0
                     }
                   ],
+                  "target": "Target",
                   "modifierName": "UNIQUE_SetTargetMoving_Refresh"
                 }
-              ],
-              "triggerName": "Scene46_AB_HoldEffect"
+              ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "TapEffect": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Multiple",
           "duration": 0.1,
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "RootNode"
               },
-              "effectPattern": "Eff_SceneObj_RemusMagic_Atk_01_Stop"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_RemusMagic_Atk_01_Stop"
+              }
             },
             {
               "$type": "ApplyModifier",
-              "otherTargets": {
-                "$type": "SelectTargetsByTag",
-                "tag": "WB46"
-              },
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "GV_Immune_Ability_4_6"
+                  "key": "GV_Immune_Ability_4_6",
+                  "value": 0
                 },
                 {
                   "$type": "ByTargetPositionToSelfPosition",
                   "logic": "LesserOrEqual",
-                  "GCDNHEEGIPE": "Top",
-                  "compareType": "XYZ",
-                  "value": 6
+                  "CIHKOBPDEJF": "Top",
+                  "LMEABIEHPJG": "",
+                  "value": 6,
+                  "compareType": "XYZ"
                 }
               ],
+              "otherTargets": {
+                "$type": "SelectTargetsByTag",
+                "tag": "WB46"
+              },
               "modifierName": "SetTargetStill_Once"
             }
           ],
-          "stacking": "Multiple",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "TapEffect_UnderWater": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Multiple",
           "duration": 0.1,
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "RootNode"
               },
-              "effectPattern": "Eff_SceneObj_RemusMagic_Atk_01_Stop"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_RemusMagic_Atk_01_Stop"
+              }
             },
             {
               "$type": "ApplyModifier",
-              "otherTargets": {
-                "$type": "SelectTargetsByTag",
-                "tag": "WB46"
-              },
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "GV_Immune_Ability_4_6"
+                  "key": "GV_Immune_Ability_4_6",
+                  "value": 0
                 },
                 {
                   "$type": "ByTargetPositionToSelfPosition",
                   "logic": "LesserOrEqual",
-                  "GCDNHEEGIPE": "Top",
-                  "compareType": "XYZ",
-                  "value": 8
+                  "CIHKOBPDEJF": "Top",
+                  "LMEABIEHPJG": "",
+                  "value": 8,
+                  "compareType": "XYZ"
                 }
               ],
+              "otherTargets": {
+                "$type": "SelectTargetsByTag",
+                "tag": "WB46"
+              },
               "modifierName": "SetTargetStill_Once"
             }
           ],
-          "stacking": "Multiple",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_SetTargetMoving_Refresh": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "duration": 0.5,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "key": "GV_GadToMove",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "GV_GadToMove",
+              "value": 0,
+              "maxValue": 0
             }
           ],
+          "NELPEKALHIA": "",
+          "stacking": "MultipleRefreshNoRemove",
+          "duration": 0.5,
           "onAdded": [
             {
               "$type": "FireEffect",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "GV_MUSICMECH_Hold"
+                  "key": "GV_MUSICMECH_Hold",
+                  "value": 1
                 }
               ],
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "MusicHit"
               },
-              "effectPattern": "Eff_SceneObj_RemusMagic_Hit_01_Loop"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_RemusMagic_Hit_01_Loop"
+              }
             },
             {
               "$type": "SetGlobalValueV2",
-              "key": "GV_GadToMove",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 1
+              "key": "GV_GadToMove",
+              "value": 1,
+              "maxValue": 0
             }
           ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
           "stackingOption": {
             "$type": "ConfigModifierStackingOption",
             "maxModifierNumForMultipleType": 1
-          },
-          "stacking": "MultipleRefreshNoRemove",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "SetTargetStill_Once": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.1,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "key": "GV_GadToStill",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "GV_GadToStill",
+              "value": 0,
+              "maxValue": 0
             }
           ],
+          "NELPEKALHIA": "",
+          "stacking": "Multiple",
+          "duration": 0.1,
           "onAdded": [
             {
               "$type": "FireEffect",
@@ -1302,47 +1353,51 @@
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "InternalState_4_6"
+                      "key": "InternalState_4_6",
+                      "value": 1
                     }
                   ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "GV_MUSICMECH_Tap"
+                  "key": "GV_MUSICMECH_Tap",
+                  "value": 1
                 }
               ],
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "MusicHit"
               },
-              "effectPattern": "Eff_SceneObj_RemusMagic_Hit_01_Stop"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_RemusMagic_Hit_01_Stop"
+              }
             },
             {
               "$type": "SetGlobalValueV2",
-              "key": "GV_GadToStill",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 1
+              "key": "GV_GadToStill",
+              "value": 1,
+              "maxValue": 0
             }
           ],
-          "stacking": "Multiple",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "NotifyAvatar_HoldEffect": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 1
+              "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
+              "value": 1,
+              "maxValue": 0
             },
             {
               "$type": "Predicated",
@@ -1350,6 +1405,19 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
+              "failActions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "doOffStage": {
+                    "$type": "ConfigStateCameraParam",
+                    "value": true
+                  },
+                  "minValue": 0,
+                  "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
+                  "value": 0,
+                  "maxValue": 0
+                }
+              ],
               "successActions": [
                 {
                   "$type": "ApplyModifier",
@@ -1361,22 +1429,10 @@
                   "$type": "ByIsLocalAvatar",
                   "target": "Self"
                 }
-              ],
-              "failActions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "doOffStage": {
-                    "$type": "ConfigStateCameraParam",
-                    "value": true
-                  },
-                  "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
-                  "maxValue": 0,
-                  "minValue": 0,
-                  "value": 0
-                }
               ]
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
@@ -1384,45 +1440,46 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
+              "value": 0,
+              "maxValue": 0
             },
             {
               "$type": "SetGlobalValueV2",
-              "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 2
+              "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
+              "value": 2,
+              "maxValue": 0
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "NotifyAvatar_CancelEffect": {
           "$type": "ConfigAbilityModifier",
-          "duration": 1,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
+                  "value": 1
+                }
+              ],
               "doOffStage": {
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_4_6_RemusMusic_Avatar_HasHoldEffect"
-                }
-              ],
-              "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
+              "value": 0,
+              "maxValue": 0
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 1,
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
@@ -1431,71 +1488,99 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "effectPattern": "Eff_SceneObj_RemusMagic_Atk_01_Loop",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_RemusMagic_Atk_01_Loop"
+              },
+              "attachPoint": "",
               "parameter": "Die"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "SceneAbility_4_6_RemusMusic_AvatarAbility"
+      "abilityName": "SceneAbility_4_6_RemusMusic_AvatarAbility",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "doOffStage": {
+            "$type": "ConfigStateCameraParam",
+            "value": true
+          },
+          "minValue": 0,
+          "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
+          "value": 0,
+          "maxValue": 0
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "RemusMusic_AvatarManager"
+        }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "ApplyModifier",
-          "modifierName": "TypeController"
-        },
-        {
-          "$type": "AttachModifier",
-          "modifierName": "RemusMusicGadget_Recover"
+          "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+          "modifierNameSteps": [
+            "TopIcon"
+          ],
+          "DMMGGANFIBI": true,
+          "valueSteps": [
+            0.5,
+            3.5
+          ],
+          "globalValueKey": "InternalState_4_6"
         }
       ],
       "modifiers": {
         "TypeController": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "key": "InternalState_4_6",
-              "maxValue": 3,
               "minValue": 2,
-              "value": 2
+              "key": "InternalState_4_6",
+              "value": 2,
+              "maxValue": 3
             },
             {
               "$type": "ChangeTag",
-              "tag": "WB46",
-              "isAdd": true
+              "isAdd": true,
+              "tag": "WB46"
             }
           ],
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "Blank",
+                "OnStandBy",
+                "OnMove"
+              ],
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 -0.5,
                 1.5,
                 2.5,
                 3.5
               ],
-              "modifierNameSteps": [
-                "Blank",
-                "OnStandBy",
-                "OnMove"
-              ],
-              "EECIIMBIDGB": true,
               "globalValueKey": "InternalState_4_6"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "RemusMusicGadget_Recover": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onReconnect": [
             {
               "$type": "SetGlobalValueV2",
@@ -1503,33 +1588,42 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Self",
-                  "value": 3,
-                  "key": "InternalState_4_6"
+                  "key": "InternalState_4_6",
+                  "value": 3
                 }
               ],
-              "key": "InternalState_4_6",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 2
+              "key": "InternalState_4_6",
+              "value": 2,
+              "maxValue": 0
             }
           ],
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Blank": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         },
         "OnStandBy": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
               "canBeHandledOnRecover": true,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol",
-              "value": 1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              },
+              "attachPoint": "",
+              "parameter": "Int",
               "type": "Int",
-              "parameter": "Int"
+              "value": 1
             }
           ],
           "modifierMixins": [
@@ -1543,31 +1637,38 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 1,
-                      "key": "GV_GadToMove"
+                      "key": "GV_GadToMove",
+                      "value": 1
                     }
                   ],
-                  "key": "InternalState_4_6",
-                  "maxValue": 0,
                   "minValue": 0,
-                  "value": 3
+                  "key": "InternalState_4_6",
+                  "value": 3,
+                  "maxValue": 0
                 }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "OnMove": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
               "canBeHandledOnRecover": true,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol",
-              "value": 2,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              },
+              "attachPoint": "",
+              "parameter": "Int",
               "type": "Int",
-              "parameter": "Int"
+              "value": 2
             }
           ],
           "modifierMixins": [
@@ -1581,26 +1682,29 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 0,
-                      "key": "GV_GadToMove"
+                      "key": "GV_GadToMove",
+                      "value": 0
                     }
                   ],
-                  "key": "InternalState_4_6",
-                  "maxValue": 0,
                   "minValue": 0,
-                  "value": 2
+                  "key": "InternalState_4_6",
+                  "value": 2,
+                  "maxValue": 0
                 }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "TopIcon": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
+              "globalValueKey": "SymbolScale",
+              "DMMGGANFIBI": true,
               "modifierNameSteps": [
                 "TopIconSizeDefault",
                 "TopIconSizeSmall"
@@ -1610,16 +1714,15 @@
                 0.25,
                 0.75
               ],
-              "defaultGlobalValueOnCreate": 0,
-              "EECIIMBIDGB": true,
-              "globalValueKey": "SymbolScale"
+              "defaultGlobalValueOnCreate": 0
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "TopIconSizeDefault": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
@@ -1628,20 +1731,27 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "Top"
               },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "TopIconSizeSmall": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
@@ -1650,82 +1760,98 @@
             {
               "$type": "AttachEffect",
               "scale": 0.5,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "Top"
               },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "IconController": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "HideIcon",
+                "ShowIcon"
+              ],
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5
               ],
-              "modifierNameSteps": [
-                "HideIcon",
-                "ShowIcon"
-              ],
-              "EECIIMBIDGB": true,
               "globalValueKey": "GV_RemusMusic_ShowIcon"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "ShowIcon": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
               "canBeHandledOnRecover": true,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol",
-              "type": "Bool",
-              "parameter": "Disappear"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              },
+              "attachPoint": "",
+              "parameter": "Disappear",
+              "type": "Bool"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "HideIcon": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
               "canBeHandledOnRecover": true,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol",
-              "value": 1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              },
+              "attachPoint": "",
+              "parameter": "Disappear",
               "type": "Bool",
-              "parameter": "Disappear"
+              "value": 1
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
       "abilityName": "SceneObj_World_4_6_OriStill_01",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-          "valueSteps": [
-            0.5,
-            3.5
-          ],
-          "modifierNameSteps": [
-            "TopIcon"
-          ],
-          "EECIIMBIDGB": true,
-          "globalValueKey": "InternalState_4_6"
+          "$type": "ApplyModifier",
+          "modifierName": "TypeController"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "RemusMusicGadget_Recover"
         }
       ]
     }
@@ -1733,6 +1859,380 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "modifiers": {
+        "RemusMusicGadget_Manager": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "globalValueKey": "InternalState_4_6",
+              "DMMGGANFIBI": true,
+              "modifierNameSteps": [
+                "TopIcon"
+              ],
+              "valueSteps": [
+                0.5,
+                3.5
+              ],
+              "defaultGlobalValueOnCreate": 0
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "RemusMusicGadget_Mute",
+                "RemusMusicGadget_TypeController"
+              ],
+              "DMMGGANFIBI": true,
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ],
+              "globalValueKey": "SGV_MUSICMECH_ACTIVE"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "RemusMusicGadget_Mute",
+                "RemusMusicGadget_TypeController"
+              ],
+              "DMMGGANFIBI": true,
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ],
+              "globalValueKey": "GV_MUSICMECH_ACTIVE"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "RemusMusicGadget_Recover": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onReconnect": [
+            {
+              "$type": "SetGlobalValueV2",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "target": "Self",
+                  "key": "InternalState_4_6",
+                  "value": 3
+                }
+              ],
+              "minValue": 0,
+              "key": "InternalState_4_6",
+              "value": 2,
+              "maxValue": 0
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "RemusMusicGadget_Mute": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "InternalState_4_6",
+              "value": 0,
+              "maxValue": 0
+            },
+            {
+              "$type": "ChangeTag",
+              "tag": "WB46"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "RemusMusicGadget_TypeController": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "InternalState_4_6",
+              "value": 2,
+              "maxValue": 0
+            },
+            {
+              "$type": "ChangeTag",
+              "isAdd": true,
+              "tag": "WB46"
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "Blank",
+                "OnStandBy",
+                "OnMove"
+              ],
+              "DMMGGANFIBI": true,
+              "valueSteps": [
+                -0.5,
+                0.5,
+                2.5,
+                3.5
+              ],
+              "globalValueKey": "InternalState_4_6"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "Blank": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
+        },
+        "OnStandBy": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SendEffectTrigger",
+              "canBeHandledOnRecover": true,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              },
+              "attachPoint": "",
+              "parameter": "Int",
+              "type": "Int",
+              "value": 1
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "DoActionOnGlobalValueChangeMixin",
+              "globalValueKey": "GV_GadToMove",
+              "actions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "target": "Self",
+                      "key": "GV_GadToMove",
+                      "value": 1
+                    }
+                  ],
+                  "minValue": 0,
+                  "key": "InternalState_4_6",
+                  "value": 3,
+                  "maxValue": 0
+                }
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "OnMove": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SendEffectTrigger",
+              "canBeHandledOnRecover": true,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              },
+              "attachPoint": "",
+              "parameter": "Int",
+              "type": "Int",
+              "value": 2
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "DoActionOnGlobalValueChangeMixin",
+              "globalValueKey": "GV_GadToMove",
+              "actions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "target": "Self",
+                      "key": "GV_GadToMove",
+                      "value": 0
+                    }
+                  ],
+                  "minValue": 0,
+                  "key": "InternalState_4_6",
+                  "value": 2,
+                  "maxValue": 0
+                }
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "TopIcon": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "globalValueKey": "SymbolScale",
+              "DMMGGANFIBI": true,
+              "modifierNameSteps": [
+                "TopIconSizeDefault",
+                "TopIconSizeSmall"
+              ],
+              "valueSteps": [
+                -0.5,
+                0.25,
+                0.75
+              ],
+              "defaultGlobalValueOnCreate": 0
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "TopIconSizeDefault": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "IconController"
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Top"
+              },
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "TopIconSizeSmall": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "IconController"
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 0.5,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "Top"
+              },
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "IconController": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "HideIcon",
+                "ShowIcon"
+              ],
+              "DMMGGANFIBI": true,
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ],
+              "globalValueKey": "GV_RemusMusic_ShowIcon"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "ShowIcon": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SendEffectTrigger",
+              "canBeHandledOnRecover": true,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              },
+              "attachPoint": "",
+              "parameter": "Disappear",
+              "type": "Bool"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "HideIcon": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SendEffectTrigger",
+              "canBeHandledOnRecover": true,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              },
+              "attachPoint": "",
+              "parameter": "Disappear",
+              "type": "Bool",
+              "value": 1
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "SceneObj_World_4_6_OriStill_02",
       "onAdded": [
         {
           "$type": "ApplyModifier",
@@ -1742,351 +2242,17 @@
           "$type": "AttachModifier",
           "modifierName": "RemusMusicGadget_Recover"
         }
-      ],
-      "modifiers": {
-        "RemusMusicGadget_Manager": {
-          "$type": "ConfigAbilityModifier",
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "TopIcon"
-              ],
-              "valueSteps": [
-                0.5,
-                3.5
-              ],
-              "defaultGlobalValueOnCreate": 0,
-              "EECIIMBIDGB": true,
-              "globalValueKey": "InternalState_4_6"
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "modifierNameSteps": [
-                "RemusMusicGadget_Mute",
-                "RemusMusicGadget_TypeController"
-              ],
-              "EECIIMBIDGB": true,
-              "globalValueKey": "SGV_MUSICMECH_ACTIVE"
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "modifierNameSteps": [
-                "RemusMusicGadget_Mute",
-                "RemusMusicGadget_TypeController"
-              ],
-              "EECIIMBIDGB": true,
-              "globalValueKey": "GV_MUSICMECH_ACTIVE"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "RemusMusicGadget_Recover": {
-          "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
-          "onReconnect": [
-            {
-              "$type": "SetGlobalValueV2",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Self",
-                  "value": 3,
-                  "key": "InternalState_4_6"
-                }
-              ],
-              "key": "InternalState_4_6",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 2
-            }
-          ],
-          "IAKNCBDLFKJ": 0
-        },
-        "RemusMusicGadget_Mute": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "InternalState_4_6",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 0
-            },
-            {
-              "$type": "ChangeTag",
-              "tag": "WB46"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "RemusMusicGadget_TypeController": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "InternalState_4_6",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 2
-            },
-            {
-              "$type": "ChangeTag",
-              "tag": "WB46",
-              "isAdd": true
-            }
-          ],
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                2.5,
-                3.5
-              ],
-              "modifierNameSteps": [
-                "Blank",
-                "OnStandBy",
-                "OnMove"
-              ],
-              "EECIIMBIDGB": true,
-              "globalValueKey": "InternalState_4_6"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "Blank": {
-          "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "OnStandBy": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SendEffectTrigger",
-              "canBeHandledOnRecover": true,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol",
-              "value": 1,
-              "type": "Int",
-              "parameter": "Int"
-            }
-          ],
-          "modifierMixins": [
-            {
-              "$type": "DoActionOnGlobalValueChangeMixin",
-              "globalValueKey": "GV_GadToMove",
-              "actions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Self",
-                      "value": 1,
-                      "key": "GV_GadToMove"
-                    }
-                  ],
-                  "key": "InternalState_4_6",
-                  "maxValue": 0,
-                  "minValue": 0,
-                  "value": 3
-                }
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "OnMove": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SendEffectTrigger",
-              "canBeHandledOnRecover": true,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol",
-              "value": 2,
-              "type": "Int",
-              "parameter": "Int"
-            }
-          ],
-          "modifierMixins": [
-            {
-              "$type": "DoActionOnGlobalValueChangeMixin",
-              "globalValueKey": "GV_GadToMove",
-              "actions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Self",
-                      "value": 0,
-                      "key": "GV_GadToMove"
-                    }
-                  ],
-                  "key": "InternalState_4_6",
-                  "maxValue": 0,
-                  "minValue": 0,
-                  "value": 2
-                }
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "TopIcon": {
-          "$type": "ConfigAbilityModifier",
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "TopIconSizeDefault",
-                "TopIconSizeSmall"
-              ],
-              "valueSteps": [
-                -0.5,
-                0.25,
-                0.75
-              ],
-              "defaultGlobalValueOnCreate": 0,
-              "EECIIMBIDGB": true,
-              "globalValueKey": "SymbolScale"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "TopIconSizeDefault": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachModifier",
-              "modifierName": "IconController"
-            },
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Top"
-              },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "TopIconSizeSmall": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachModifier",
-              "modifierName": "IconController"
-            },
-            {
-              "$type": "AttachEffect",
-              "scale": 0.5,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "Top"
-              },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "IconController": {
-          "$type": "ConfigAbilityModifier",
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "modifierNameSteps": [
-                "HideIcon",
-                "ShowIcon"
-              ],
-              "EECIIMBIDGB": true,
-              "globalValueKey": "GV_RemusMusic_ShowIcon"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "ShowIcon": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SendEffectTrigger",
-              "canBeHandledOnRecover": true,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol",
-              "type": "Bool",
-              "parameter": "Disappear"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "HideIcon": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SendEffectTrigger",
-              "canBeHandledOnRecover": true,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol",
-              "value": 1,
-              "type": "Bool",
-              "parameter": "Disappear"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "SceneObj_World_4_6_OriStill_02"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "TypeController"
-        },
-        {
-          "$type": "AttachModifier",
-          "modifierName": "RemusMusicGadget_Recover"
-        }
-      ],
       "modifiers": {
         "RemusMusicGadget_Recover": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onReconnect": [
             {
               "$type": "SetGlobalValueV2",
@@ -2094,62 +2260,66 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Self",
-                  "value": 3,
-                  "key": "InternalState_4_6"
+                  "key": "InternalState_4_6",
+                  "value": 3
                 }
               ],
-              "key": "InternalState_4_6",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 2
+              "key": "InternalState_4_6",
+              "value": 2,
+              "maxValue": 0
             }
           ],
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "TypeController": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "key": "InternalState_4_6",
-              "maxValue": 2,
               "minValue": 1,
-              "value": 2
+              "key": "InternalState_4_6",
+              "value": 2,
+              "maxValue": 2
             },
             {
               "$type": "ChangeTag",
-              "tag": "WB46",
-              "isAdd": true
+              "isAdd": true,
+              "tag": "WB46"
             }
           ],
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "Blank",
+                "OnStill",
+                "OnStandBy"
+              ],
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5,
                 2.5
               ],
-              "modifierNameSteps": [
-                "Blank",
-                "OnStill",
-                "OnStandBy"
-              ],
-              "EECIIMBIDGB": true,
               "globalValueKey": "InternalState_4_6"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Blank": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         },
         "OnStill": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "DoActionOnGlobalValueChangeMixin",
@@ -2161,23 +2331,24 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 1,
-                      "key": "GV_GadToMove"
+                      "key": "GV_GadToMove",
+                      "value": 1
                     }
                   ],
-                  "key": "InternalState_4_6",
-                  "maxValue": 0,
                   "minValue": 0,
-                  "value": 2
+                  "key": "InternalState_4_6",
+                  "value": 2,
+                  "maxValue": 0
                 }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "OnStandBy": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "DebugLog",
@@ -2195,44 +2366,47 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 1,
-                      "key": "GV_GadToStill"
+                      "key": "GV_GadToStill",
+                      "value": 1
                     }
                   ],
-                  "key": "InternalState_4_6",
-                  "maxValue": 0,
                   "minValue": 0,
-                  "value": 1
+                  "key": "InternalState_4_6",
+                  "value": 1,
+                  "maxValue": 0
                 }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "SceneObj_World_4_6_OriMove_01"
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
+      "abilityName": "SceneObj_World_4_6_OriMove_01",
       "onAdded": [
         {
-          "$type": "AttachModifier",
-          "modifierName": "RemusMusicGadget_Manager"
+          "$type": "ApplyModifier",
+          "modifierName": "TypeController"
         },
         {
           "$type": "AttachModifier",
           "modifierName": "RemusMusicGadget_Recover"
         }
-      ],
+      ]
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
       "modifiers": {
         "RemusMusicGadget_Manager": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
+              "globalValueKey": "InternalState_4_6",
+              "DMMGGANFIBI": true,
               "modifierNameSteps": [
                 "TopIcon"
               ],
@@ -2240,45 +2414,43 @@
                 0.5,
                 3.5
               ],
-              "defaultGlobalValueOnCreate": 0,
-              "EECIIMBIDGB": true,
-              "globalValueKey": "InternalState_4_6"
+              "defaultGlobalValueOnCreate": 0
             },
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "RemusMusicGadget_Mute",
+                "RemusMusicGadget_TypeController"
+              ],
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5
               ],
-              "modifierNameSteps": [
-                "RemusMusicGadget_Mute",
-                "RemusMusicGadget_TypeController"
-              ],
-              "EECIIMBIDGB": true,
               "globalValueKey": "SGV_MUSICMECH_ACTIVE"
             },
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "RemusMusicGadget_Mute",
+                "RemusMusicGadget_TypeController"
+              ],
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5
               ],
-              "modifierNameSteps": [
-                "RemusMusicGadget_Mute",
-                "RemusMusicGadget_TypeController"
-              ],
-              "EECIIMBIDGB": true,
               "globalValueKey": "GV_MUSICMECH_ACTIVE"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "RemusMusicGadget_Recover": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onReconnect": [
             {
               "$type": "SetGlobalValueV2",
@@ -2286,88 +2458,99 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Self",
-                  "value": 3,
-                  "key": "InternalState_4_6"
+                  "key": "InternalState_4_6",
+                  "value": 3
                 }
               ],
-              "key": "InternalState_4_6",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 2
+              "key": "InternalState_4_6",
+              "value": 2,
+              "maxValue": 0
             }
           ],
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "RemusMusicGadget_Mute": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "key": "InternalState_4_6",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "InternalState_4_6",
+              "value": 0,
+              "maxValue": 0
             },
             {
               "$type": "ChangeTag",
               "tag": "WB46"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "RemusMusicGadget_TypeController": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "key": "InternalState_4_6",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 2
+              "key": "InternalState_4_6",
+              "value": 2,
+              "maxValue": 0
             },
             {
               "$type": "ChangeTag",
-              "tag": "WB46",
-              "isAdd": true
+              "isAdd": true,
+              "tag": "WB46"
             }
           ],
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "Blank",
+                "OnStill",
+                "OnStandBy"
+              ],
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5,
                 2.5
               ],
-              "modifierNameSteps": [
-                "Blank",
-                "OnStill",
-                "OnStandBy"
-              ],
-              "EECIIMBIDGB": true,
               "globalValueKey": "InternalState_4_6"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Blank": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         },
         "OnStill": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
               "canBeHandledOnRecover": true,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol",
-              "value": 3,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              },
+              "attachPoint": "",
+              "parameter": "Int",
               "type": "Int",
-              "parameter": "Int"
+              "value": 3
             }
           ],
           "modifierMixins": [
@@ -2381,31 +2564,38 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 1,
-                      "key": "GV_GadToMove"
+                      "key": "GV_GadToMove",
+                      "value": 1
                     }
                   ],
-                  "key": "InternalState_4_6",
-                  "maxValue": 0,
                   "minValue": 0,
-                  "value": 2
+                  "key": "InternalState_4_6",
+                  "value": 2,
+                  "maxValue": 0
                 }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "OnStandBy": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
               "canBeHandledOnRecover": true,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol",
-              "value": 1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              },
+              "attachPoint": "",
+              "parameter": "Int",
               "type": "Int",
-              "parameter": "Int"
+              "value": 1
             }
           ],
           "modifierMixins": [
@@ -2419,26 +2609,29 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 1,
-                      "key": "GV_GadToStill"
+                      "key": "GV_GadToStill",
+                      "value": 1
                     }
                   ],
-                  "key": "InternalState_4_6",
-                  "maxValue": 0,
                   "minValue": 0,
-                  "value": 1
+                  "key": "InternalState_4_6",
+                  "value": 1,
+                  "maxValue": 0
                 }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "TopIcon": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
+              "globalValueKey": "SymbolScale",
+              "DMMGGANFIBI": true,
               "modifierNameSteps": [
                 "TopIconSizeDefault",
                 "TopIconSizeSmall"
@@ -2448,16 +2641,15 @@
                 0.25,
                 0.75
               ],
-              "defaultGlobalValueOnCreate": 0,
-              "EECIIMBIDGB": true,
-              "globalValueKey": "SymbolScale"
+              "defaultGlobalValueOnCreate": 0
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "TopIconSizeDefault": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
@@ -2466,13 +2658,19 @@
             {
               "$type": "AttachEffect",
               "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "Top"
               },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              }
             },
             {
               "$type": "SendEffectTrigger",
@@ -2480,21 +2678,28 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Self",
-                  "value": 1,
-                  "key": "InternalState_4_6"
+                  "key": "InternalState_4_6",
+                  "value": 1
                 }
               ],
-              "effectPattern": "Eff_SceneObj_Remus_Symbol",
-              "value": 3,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              },
+              "attachPoint": "",
+              "parameter": "Int",
               "type": "Int",
-              "parameter": "Int"
+              "value": 3
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "TopIconSizeSmall": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
@@ -2503,13 +2708,19 @@
             {
               "$type": "AttachEffect",
               "scale": 0.5,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "Top"
               },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              }
             },
             {
               "$type": "SendEffectTrigger",
@@ -2517,76 +2728,91 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Self",
-                  "value": 1,
-                  "key": "InternalState_4_6"
+                  "key": "InternalState_4_6",
+                  "value": 1
                 }
               ],
-              "effectPattern": "Eff_SceneObj_Remus_Symbol",
-              "value": 3,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              },
+              "attachPoint": "",
+              "parameter": "Int",
               "type": "Int",
-              "parameter": "Int"
+              "value": 3
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "IconController": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "HideIcon",
+                "ShowIcon"
+              ],
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5
               ],
-              "modifierNameSteps": [
-                "HideIcon",
-                "ShowIcon"
-              ],
-              "EECIIMBIDGB": true,
               "globalValueKey": "GV_RemusMusic_ShowIcon"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "ShowIcon": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
               "canBeHandledOnRecover": true,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol",
-              "type": "Bool",
-              "parameter": "Disappear"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              },
+              "attachPoint": "",
+              "parameter": "Disappear",
+              "type": "Bool"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "HideIcon": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
               "canBeHandledOnRecover": true,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol",
-              "value": 1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              },
+              "attachPoint": "",
+              "parameter": "Disappear",
               "type": "Bool",
-              "parameter": "Disappear"
+              "value": 1
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "SceneObj_World_4_6_OriMove_02"
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
+      "abilityName": "SceneObj_World_4_6_OriMove_02",
       "onAdded": [
         {
           "$type": "AttachModifier",
@@ -2596,13 +2822,22 @@
           "$type": "AttachModifier",
           "modifierName": "RemusMusicGadget_Recover"
         }
-      ],
+      ]
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
       "modifiers": {
         "RemusMusicGadget_Manager": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
+              "globalValueKey": "InternalState_4_6",
+              "DMMGGANFIBI": true,
               "modifierNameSteps": [
                 "TopIcon"
               ],
@@ -2610,45 +2845,43 @@
                 0.5,
                 3.5
               ],
-              "defaultGlobalValueOnCreate": 0,
-              "EECIIMBIDGB": true,
-              "globalValueKey": "InternalState_4_6"
+              "defaultGlobalValueOnCreate": 0
             },
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "RemusMusicGadget_Mute",
+                "RemusMusicGadget_TypeController"
+              ],
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5
               ],
-              "modifierNameSteps": [
-                "RemusMusicGadget_Mute",
-                "RemusMusicGadget_TypeController"
-              ],
-              "EECIIMBIDGB": true,
               "globalValueKey": "SGV_MUSICMECH_ACTIVE"
             },
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "RemusMusicGadget_Mute",
+                "RemusMusicGadget_TypeController"
+              ],
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5
               ],
-              "modifierNameSteps": [
-                "RemusMusicGadget_Mute",
-                "RemusMusicGadget_TypeController"
-              ],
-              "EECIIMBIDGB": true,
               "globalValueKey": "GV_MUSICMECH_ACTIVE"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "RemusMusicGadget_Recover": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onReconnect": [
             {
               "$type": "SetGlobalValueV2",
@@ -2656,31 +2889,39 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Self",
-                  "value": 3,
-                  "key": "InternalState_4_6"
+                  "key": "InternalState_4_6",
+                  "value": 3
                 }
               ],
-              "key": "InternalState_4_6",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 2
+              "key": "InternalState_4_6",
+              "value": 2,
+              "maxValue": 0
             }
           ],
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "TopIcon": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "Top"
               },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              }
             },
             {
               "$type": "SendEffectTrigger",
@@ -2688,44 +2929,53 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Self",
-                  "value": 1,
-                  "key": "InternalState_4_6"
+                  "key": "InternalState_4_6",
+                  "value": 1
                 }
               ],
-              "effectPattern": "Eff_SceneObj_Remus_Symbol",
-              "value": 3,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              },
+              "attachPoint": "",
+              "parameter": "Int",
               "type": "Int",
-              "parameter": "Int"
+              "value": 3
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "RemusMusicGadget_TypeController": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ChangeTag",
               "tag": "WB46"
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "key": "InternalState_4_6",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 2
+              "key": "InternalState_4_6",
+              "value": 2,
+              "maxValue": 0
             },
             {
               "$type": "ChangeTag",
-              "tag": "WB46",
-              "isAdd": true
+              "isAdd": true,
+              "tag": "WB46"
             }
           ],
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
+              "globalValueKey": "InternalState_4_6",
+              "DMMGGANFIBI": true,
               "modifierNameSteps": [
                 "Blank",
                 "OnStill",
@@ -2739,245 +2989,223 @@
                 2.5,
                 3.5
               ],
-              "defaultGlobalValueOnCreate": 0,
-              "EECIIMBIDGB": true,
-              "globalValueKey": "InternalState_4_6"
+              "defaultGlobalValueOnCreate": 0
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "RemusMusicGadget_Mute": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "key": "InternalState_4_6",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "InternalState_4_6",
+              "value": 0,
+              "maxValue": 0
             },
             {
               "$type": "ChangeTag",
               "tag": "WB46"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Blank": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         },
         "OnStandBy": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
               "canBeHandledOnRecover": true,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol",
-              "value": 1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              },
+              "attachPoint": "",
+              "parameter": "Int",
               "type": "Int",
-              "parameter": "Int"
-            }
-          ],
-          "modifierMixins": [
-            {
-              "$type": "DoActionOnGlobalValueChangeMixin",
-              "globalValueKey": "GV_GadToMove",
-              "actions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Self",
-                      "value": 1,
-                      "key": "GV_GadToMove"
-                    }
-                  ],
-                  "key": "InternalState_4_6",
-                  "maxValue": 0,
-                  "minValue": 0,
-                  "value": 3
-                }
-              ]
-            },
-            {
-              "$type": "DoActionOnGlobalValueChangeMixin",
-              "globalValueKey": "GV_GadToStill",
-              "actions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Self",
-                      "value": 1,
-                      "key": "GV_GadToStill"
-                    }
-                  ],
-                  "key": "InternalState_4_6",
-                  "maxValue": 0,
-                  "minValue": 0,
-                  "value": 1
-                }
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "OnStill": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SendEffectTrigger",
-              "canBeHandledOnRecover": true,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol",
-              "value": 3,
-              "type": "Int",
-              "parameter": "Int"
-            }
-          ],
-          "modifierMixins": [
-            {
-              "$type": "DoActionOnGlobalValueChangeMixin",
-              "globalValueKey": "GV_GadToMove",
-              "actions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Self",
-                      "value": 1,
-                      "key": "GV_GadToMove"
-                    }
-                  ],
-                  "key": "InternalState_4_6",
-                  "maxValue": 0,
-                  "minValue": 0,
-                  "value": 3
-                }
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "OnMove": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SendEffectTrigger",
-              "canBeHandledOnRecover": true,
-              "effectPattern": "Eff_SceneObj_Remus_Symbol",
-              "value": 2,
-              "type": "Int",
-              "parameter": "Int"
-            }
-          ],
-          "modifierMixins": [
-            {
-              "$type": "DoActionOnGlobalValueChangeMixin",
-              "globalValueKey": "GV_GadToMove",
-              "actions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Self",
-                      "value": 0,
-                      "key": "GV_GadToMove"
-                    }
-                  ],
-                  "key": "InternalState_4_6",
-                  "maxValue": 0,
-                  "minValue": 0,
-                  "value": 2
-                }
-              ]
-            },
-            {
-              "$type": "DoActionOnGlobalValueChangeMixin",
-              "globalValueKey": "GV_GadToStill",
-              "actions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Self",
-                      "value": 1,
-                      "key": "GV_GadToStill"
-                    }
-                  ],
-                  "key": "InternalState_4_6",
-                  "maxValue": 0,
-                  "minValue": 0,
-                  "value": 1
-                }
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "SceneObj_World_4_6_Mixer_02"
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
-      "modifiers": {
-        "OnNormal": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "GV_Immune_Ability_4_6",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 0
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "OnBan": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "GV_Immune_Ability_4_6",
-              "maxValue": 0,
-              "minValue": 0,
               "value": 1
             }
           ],
+          "modifierMixins": [
+            {
+              "$type": "DoActionOnGlobalValueChangeMixin",
+              "globalValueKey": "GV_GadToMove",
+              "actions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "target": "Self",
+                      "key": "GV_GadToMove",
+                      "value": 1
+                    }
+                  ],
+                  "minValue": 0,
+                  "key": "InternalState_4_6",
+                  "value": 3,
+                  "maxValue": 0
+                }
+              ]
+            },
+            {
+              "$type": "DoActionOnGlobalValueChangeMixin",
+              "globalValueKey": "GV_GadToStill",
+              "actions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "target": "Self",
+                      "key": "GV_GadToStill",
+                      "value": 1
+                    }
+                  ],
+                  "minValue": 0,
+                  "key": "InternalState_4_6",
+                  "value": 1,
+                  "maxValue": 0
+                }
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "OnStill": {
+          "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SendEffectTrigger",
+              "canBeHandledOnRecover": true,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              },
+              "attachPoint": "",
+              "parameter": "Int",
+              "type": "Int",
+              "value": 3
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "DoActionOnGlobalValueChangeMixin",
+              "globalValueKey": "GV_GadToMove",
+              "actions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "target": "Self",
+                      "key": "GV_GadToMove",
+                      "value": 1
+                    }
+                  ],
+                  "minValue": 0,
+                  "key": "InternalState_4_6",
+                  "value": 3,
+                  "maxValue": 0
+                }
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "OnMove": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SendEffectTrigger",
+              "canBeHandledOnRecover": true,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Remus_Symbol"
+              },
+              "attachPoint": "",
+              "parameter": "Int",
+              "type": "Int",
+              "value": 2
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "DoActionOnGlobalValueChangeMixin",
+              "globalValueKey": "GV_GadToMove",
+              "actions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "target": "Self",
+                      "key": "GV_GadToMove",
+                      "value": 0
+                    }
+                  ],
+                  "minValue": 0,
+                  "key": "InternalState_4_6",
+                  "value": 2,
+                  "maxValue": 0
+                }
+              ]
+            },
+            {
+              "$type": "DoActionOnGlobalValueChangeMixin",
+              "globalValueKey": "GV_GadToStill",
+              "actions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "target": "Self",
+                      "key": "GV_GadToStill",
+                      "value": 1
+                    }
+                  ],
+                  "minValue": 0,
+                  "key": "InternalState_4_6",
+                  "value": 1,
+                  "maxValue": 0
+                }
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "SceneObj_World_4_6_BanControl_01",
-      "abilityMixins": [
+      "abilityName": "SceneObj_World_4_6_Mixer_02",
+      "onAdded": [
         {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "EECIIMBIDGB": true,
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "globalValueKey": "SGV_MUSICMECH_IS_BAN",
-          "modifierNameSteps": [
-            "OnNormal",
-            "OnBan"
-          ]
+          "$type": "AttachModifier",
+          "modifierName": "RemusMusicGadget_Manager"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "RemusMusicGadget_Recover"
         }
       ]
     }
@@ -2985,28 +3213,90 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "modifierNameSteps": [
+            "OnNormal",
+            "OnBan"
+          ],
+          "globalValueKey": "SGV_MUSICMECH_IS_BAN",
+          "DMMGGANFIBI": true,
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
+        }
+      ],
+      "modifiers": {
+        "OnNormal": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "GV_Immune_Ability_4_6",
+              "value": 0,
+              "maxValue": 0
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "OnBan": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "GV_Immune_Ability_4_6",
+              "value": 1,
+              "maxValue": 0
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "SceneObj_World_4_6_BanControl_01"
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "CurLocalAvatarMixinV2",
+          "modifierName": "OnBan"
+        }
+      ],
       "isDynamicAbility": true,
       "modifiers": {
         "OnBan": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
               "target": "Team",
-              "key": "IS_REMUS_T_ACTIVE",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 1
+              "key": "IS_REMUS_T_ACTIVE",
+              "value": 1,
+              "maxValue": 0
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "target": "Team",
-              "key": "IS_REMUS_T_ACTIVE",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "IS_REMUS_T_ACTIVE",
+              "value": 0,
+              "maxValue": 0
             }
           ],
           "modifierMixins": [
@@ -3015,53 +3305,26 @@
               "slotType": "SlotCharge"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "SceneAbility_World_4_6_BanT_TeamAbility",
-      "abilityMixins": [
-        {
-          "$type": "CurLocalAvatarMixinV2",
-          "modifierName": "OnBan"
-        }
-      ]
+      "abilityName": "SceneAbility_World_4_6_BanT_TeamAbility"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "isDynamicAbility": true,
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "AttachModifier",
-          "modifierName": "SetTBHighLight"
+          "$type": "CurLocalAvatarMixinV2",
+          "modifierName": "CheckIsHost"
         }
       ],
+      "isDynamicAbility": true,
       "modifiers": {
         "SetTBHighLight": {
           "$type": "ConfigAbilityModifier",
-          "onThinkInterval": [
-            {
-              "$type": "Predicated",
-              "successActions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "target": "Team",
-                  "key": "IS_REMUS_T_HILIGHT",
-                  "maxValue": 0,
-                  "minValue": 0,
-                  "value": 3
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByHasModifier",
-                  "modifierName": "T_Button_Active"
-                }
-              ]
-            }
-          ],
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "Predicated",
@@ -3069,10 +3332,10 @@
                 {
                   "$type": "SetGlobalValueV2",
                   "target": "Team",
-                  "key": "IS_REMUS_T_HILIGHT",
-                  "maxValue": 0,
                   "minValue": 0,
-                  "value": 2
+                  "key": "IS_REMUS_T_HILIGHT",
+                  "value": 2,
+                  "maxValue": 0
                 }
               ],
               "targetPredicates": [
@@ -3083,6 +3346,7 @@
               ]
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "Predicated",
@@ -3090,10 +3354,10 @@
                 {
                   "$type": "SetGlobalValueV2",
                   "target": "Team",
-                  "key": "IS_REMUS_T_HILIGHT",
-                  "maxValue": 0,
                   "minValue": 0,
-                  "value": 3
+                  "key": "IS_REMUS_T_HILIGHT",
+                  "value": 3,
+                  "maxValue": 0
                 }
               ],
               "targetPredicates": [
@@ -3104,21 +3368,42 @@
               ]
             }
           ],
-          "thinkInterval": 0.2,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "target": "Team",
+                  "minValue": 0,
+                  "key": "IS_REMUS_T_HILIGHT",
+                  "value": 3,
+                  "maxValue": 0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "T_Button_Active"
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 0.2
         },
         "CheckIsHost": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         }
       },
       "abilityName": "SceneAbility_World_4_6_HightTSlot_TeamAbility",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "CurLocalAvatarMixinV2",
-          "modifierName": "CheckIsHost"
+          "$type": "AttachModifier",
+          "modifierName": "SetTBHighLight"
         }
       ]
     }

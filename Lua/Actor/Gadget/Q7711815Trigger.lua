@@ -18,7 +18,7 @@ end
 
 function Q7711815Trigger:OnPostComponentPrepare()
     print("Q7711815Trigger - OnPostComponentPrepare")
-    this:AddComponentTrigger(5, DistType.EULER, {x = 0, y = 0, z = 0}, self.TriggerIn, self.TriggerOut, nil, self.PreTriggerIn, self.LightUpTriggerIn, 77118)
+    this:AddComponentTrigger(8, DistType.EULER, {x = 0, y = 0, z = 0}, self.TriggerIn, self.TriggerOut, nil, self.PreTriggerIn, self.LightUpTriggerIn, 77118)
 end
 
 function Q7711815Trigger:TriggerIn()

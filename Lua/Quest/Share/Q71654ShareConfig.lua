@@ -25,6 +25,9 @@ local n21 = 7165423
 local n22 = 7165424
 local n23 = 7165425
 local n24 = 7165426
+local n25 = 7165427
+local n26 = 7165428
+local n27 = 7165429
 tbl[1] = 7165404
 tbl[2] = n
 tbl[3] = v
@@ -51,6 +54,9 @@ tbl[23] = n21
 tbl[24] = n22
 tbl[25] = n23
 tbl[26] = n24
+tbl[27] = n25
+tbl[28] = n26
+tbl[29] = n27
 sub_ids = tbl
 finish_action = {CLIENT = {}, SERVER = {}}
 fail_action = {CLIENT = {}, SERVER = {}}
@@ -66,7 +72,8 @@ rewind_data = {
     ["7165417"] = {},
     ["7165420"] = {},
     ["7165423"] = {},
-    ["7165426"] = {}
+    ["7165426"] = {},
+    ["7165429"] = {}
 }
 
 quest_data = {
@@ -199,5 +206,21 @@ quest_data = {
         },
         transmit_points = {{point_id = 1, scene_id = 2008, pos = "[2008_1:539.475,442.965,263.823,0.000,208.698,0.000]"}}
     },
-    ["7165426"] = {}
+    ["7165426"] = {},
+    ["7165427"] = {},
+    ["7165428"] = {
+        npcs = {
+            {
+                id = 1005,
+                alias = "Paimon",
+                script = "Actor/Quest/Q352/Paimon",
+                pos = "[2009_5:678.859,358.039,145.901,0.000,65.100,0.000]",
+                scene_id = 2009,
+                room_id = 0,
+                data_index = 1
+            }
+        },
+        transmit_points = {{point_id = 1, scene_id = 2009, pos = "[2009_4:679.999,358.027,146.477,0.000,247.511,0.000]"}}
+    },
+    ["7165429"] = {}
 }

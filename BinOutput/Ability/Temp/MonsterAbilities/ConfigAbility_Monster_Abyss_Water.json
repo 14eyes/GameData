@@ -2,7 +2,6 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "abilityName": "Monster_Abyss_Water_SpecialsState",
       "abilityMixins": [
         {
           "$type": "DoActionByStateIDMixin",
@@ -21,6 +20,7 @@
               "abilityName": "Abyss_Water_ElementShield_Effect"
             }
           ],
+          "LPBKMDAAMFD": "",
           "enterActions": [
             {
               "$type": "TriggerAbility",
@@ -30,25 +30,26 @@
           "exitPredicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 0,
               "forceByCaster": true,
-              "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD"
+              "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD",
+              "value": 0
+            }
+          ],
+          "enterPredicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "forceByCaster": true,
+              "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD",
+              "value": 1
             }
           ],
           "stateIDs": [
             "Sacrifice",
             "TurnToSacrifice"
-          ],
-          "enterPredicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "value": 1,
-              "forceByCaster": true,
-              "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD"
-            }
           ]
         }
-      ]
+      ],
+      "abilityName": "Monster_Abyss_Water_SpecialsState"
     }
   },
   {
@@ -96,58 +97,517 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "WeaponEffect",
+          "poseIDs": [
+            201,
+            300,
+            301
+          ]
+        }
+      ],
       "modifiers": {
         "WeaponEffect": {
           "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Water_WeaponElement"
-            }
-          ],
+          "elementDurability": 100,
           "onKill": [
             {
               "$type": "RemoveModifier",
               "modifierName": "WeaponEffect"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_WeaponElement"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Abyss_Water_WeaponElement",
-      "abilityMixins": [
-        {
-          "$type": "AttachToPoseIDMixin",
-          "poseIDs": [
-            201,
-            300,
-            301
-          ],
-          "modifierName": "WeaponEffect"
-        }
-      ]
+      "abilityName": "Abyss_Water_WeaponElement"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAbilityStart": [
+        {
+          "$type": "SetPoseInt",
+          "value": 2,
+          "intID": "ElementState"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_Abyss_Water_ElementShield"
+        }
+      ],
+      "abilityMixins": [
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Abyss_Water_ElementShield_RecoverHandler",
+          "poseIDs": [
+            300,
+            301,
+            302
+          ]
+        }
+      ],
+      "modifiers": {
+        "Abyss_Water_ElementShield_RecoverHandler": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onReconnect": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_Abyss_Water_ElementShield"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "UNIQUE_MonsterEliteAffix_DefaultState": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "UseSkillEliteSet",
+              "skillEliteSetID": 1
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
+        },
+        "UNIQUE_Abyss_Water_ElementShield": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": [
+            300,
+            "ElementShield_DurabilityImprove",
+            "MUL",
+            300,
+            "ADD"
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "INJAALDLKBE": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "ShiledBrokenTrigger"
+              }
+            },
+            {
+              "$type": "SetPoseInt",
+              "intID": "ElementState"
+            },
+            {
+              "$type": "AddGlobalValue",
+              "maxValue": 1,
+              "value": -1,
+              "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD",
+              "useLimitRange": true,
+              "minValue": 0
+            },
+            {
+              "$type": "ServerLuaCall",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "target": "Self",
+                  "compareType": "MoreThan",
+                  "key": "ShieldActivity",
+                  "value": 0
+                }
+              ],
+              "param1": 0,
+              "param2": 0,
+              "funcName": "SLC_BuffDungeon_50_Add_Counter",
+              "luaCallType": "FromGroup",
+              "param3": 0
+            },
+            {
+              "$type": "RemoveUniqueModifier",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_RETURNTOBORN_TAG_",
+                  "value": 0
+                }
+              ],
+              "modifierName": "UNIQUE_Abyss_Water_MoveOnWaterHandler"
+            },
+            {
+              "$type": "RemoveUniqueModifier",
+              "modifierName": "UNIQUE_Abyss_Water_ElementShield_Effect"
+            }
+          ],
+          "onKill": [
+            {
+              "$type": "RemoveUniqueModifier",
+              "modifierName": "UNIQUE_Abyss_Water_ElementShield"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onBeingHit": [
+            {
+              "$type": "DamageByAttackValue",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "forceByCaster": true,
+                  "key": "_ELITEAFFIX_DEFENCE_ENHANCE",
+                  "value": 1
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Avatar",
+                    "Vehicle",
+                    "Partner"
+                  ]
+                },
+                {
+                  "$type": "ByAnimatorFloat",
+                  "target": "Caster",
+                  "logic": "GreaterOrEqual",
+                  "value": 301,
+                  "parameter": "PoseID"
+                }
+              ],
+              "target": "Target",
+              "attackInfo": {
+                "$type": "ConfigAttackInfo",
+                "attenuationTag": "",
+                "hitPattern": {
+                  "$type": "ConfigHitPattern",
+                  "onHitEffectName": "none",
+                  "muteHitText": true,
+                  "hitImpulseType": "LV0"
+                },
+                "attackTag": "",
+                "attenuationGroup": "default",
+                "attackProperty": {
+                  "$type": "ConfigAttackProperty",
+                  "elementDurability": 25,
+                  "arkheGrade": 0,
+                  "enBreak": 0.0,
+                  "damagePercentage": 0,
+                  "elementType": "Water",
+                  "damagePercentageRatio": 0
+                }
+              }
+            },
+            {
+              "$type": "DamageByAttackValue",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "forceByCaster": true,
+                  "key": "_ELITEAFFIX_DEFENCE_ENHANCE",
+                  "value": 1
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Avatar",
+                    "Vehicle",
+                    "Partner"
+                  ]
+                },
+                {
+                  "$type": "ByAnimatorFloat",
+                  "target": "Caster",
+                  "logic": "GreaterOrEqual",
+                  "value": 301,
+                  "parameter": "PoseID"
+                }
+              ],
+              "target": "TargetOwner",
+              "attackInfo": {
+                "$type": "ConfigAttackInfo",
+                "attenuationTag": "",
+                "hitPattern": {
+                  "$type": "ConfigHitPattern",
+                  "onHitEffectName": "none",
+                  "muteHitText": true,
+                  "hitImpulseType": "LV0"
+                },
+                "attackTag": "",
+                "attenuationGroup": "default",
+                "attackProperty": {
+                  "$type": "ConfigAttackProperty",
+                  "elementDurability": 25,
+                  "arkheGrade": 0,
+                  "enBreak": 0.0,
+                  "damagePercentage": 0,
+                  "elementType": "Water",
+                  "damagePercentageRatio": 0
+                }
+              }
+            }
+          ],
+          "stacking": "Unique",
+          "onAdded": [
+            {
+              "$type": "AddGlobalValue",
+              "maxValue": 1,
+              "value": 1,
+              "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD",
+              "useLimitRange": true,
+              "minValue": 0
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_Abyss_Water_MoveOnWaterHandler"
+            },
+            {
+              "$type": "AttachAbilityStateResistance",
+              "resistanceListID": 14001
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "ElementShieldMixin",
+              "damageRatio": 0.2,
+              "showDamageText": "",
+              "onShieldSuccess": [
+                {
+                  "$type": "Predicated",
+                  "target": "Target",
+                  "failActions": [
+                    {
+                      "$type": "SetGlobalDir",
+                      "target": "TargetOriginOwner",
+                      "BCBAHMDPEFI": false,
+                      "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT",
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "direction": {
+                          "$type": "ConfigDirectionByLookAtEntity"
+                        }
+                      }
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetGlobalDir",
+                      "target": "Target",
+                      "BCBAHMDPEFI": false,
+                      "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT",
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "direction": {
+                          "$type": "ConfigDirectionByLookAtEntity"
+                        }
+                      }
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByEntityTypes",
+                      "entityTypes": [
+                        "Avatar",
+                        "Partner",
+                        "Vehicle"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "$type": "FireEffect",
+                  "scale": 1,
+                  "born": {
+                    "$type": "ConfigBornByTarget",
+                    "direction": {
+                      "$type": "ConfigDirectionByGlobalValue",
+                      "directionKey": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT"
+                    }
+                  },
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_ElementShield_Hit_Invalid"
+                  }
+                },
+                {
+                  "$type": "SendEffectTrigger",
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_ElementShield_BS"
+                  },
+                  "attachPoint": "",
+                  "parameter": "BeHitInvalid"
+                }
+              ],
+              "CMCJMGAHLJE": true,
+              "elementType": "Water",
+              "useMutiPlayerFixData": true,
+              "HOIGMEPKEJE": true,
+              "shieldHPRatio": 1,
+              "onShieldFailed": [
+                {
+                  "$type": "Predicated",
+                  "target": "Target",
+                  "failActions": [
+                    {
+                      "$type": "SetGlobalDir",
+                      "target": "TargetOriginOwner",
+                      "BCBAHMDPEFI": false,
+                      "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT",
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "direction": {
+                          "$type": "ConfigDirectionByLookAtEntity"
+                        }
+                      }
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetGlobalDir",
+                      "target": "Target",
+                      "BCBAHMDPEFI": false,
+                      "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT",
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "direction": {
+                          "$type": "ConfigDirectionByLookAtEntity"
+                        }
+                      }
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByEntityTypes",
+                      "entityTypes": [
+                        "Avatar",
+                        "Partner",
+                        "Vehicle"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "$type": "FireEffect",
+                  "scale": 1,
+                  "born": {
+                    "$type": "ConfigBornByTarget",
+                    "direction": {
+                      "$type": "ConfigDirectionByGlobalValue",
+                      "directionKey": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT"
+                    }
+                  },
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_ElementShield_Hit"
+                  }
+                },
+                {
+                  "$type": "SendEffectTrigger",
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_ElementShield_BS"
+                  },
+                  "attachPoint": "",
+                  "parameter": "BeHit"
+                },
+                {
+                  "$type": "KillSelf",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_MONSTER_ForCharAmusement_Shield",
+                      "value": 1
+                    }
+                  ]
+                }
+              ],
+              "onShieldBroken": [
+                {
+                  "$type": "ServerLuaCall",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "target": "Self",
+                      "key": "_MONSTER_MonsterTag_ForNatlanArena_",
+                      "value": 1
+                    }
+                  ],
+                  "param1": 1,
+                  "paramNum": 1,
+                  "param2": 0,
+                  "funcName": "SLC_TriggerWatcher",
+                  "luaCallType": "FromGroup",
+                  "param3": 0
+                }
+              ],
+              "shieldAngle": 360
+            },
+            {
+              "$type": "VelocityForceMixin",
+              "excludeForces": [
+                "WindZoneType"
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "elementType": "Water",
+          "isUnique": true,
+          "properties": {
+            "Actor_EndureDelta": 0
+          }
+        },
+        "UNIQUE_Abyss_Water_MoveOnWaterHandler": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "modifierMixins": [
+            {
+              "$type": "EnableCharacterMoveOnWaterMixin"
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
+        }
+      },
+      "abilityName": "Abyss_Water_ElementShield",
       "onAdded": [
         {
           "$type": "SetGlobalValueToOverrideMap",
-          "globalValueKey": "_MONSTERAFFIX_ELEMENTSHIELD_DURABILITYIMPROVE",
-          "overrideMapKey": "ElementShield_DurabilityImprove"
+          "overrideMapKey": "ElementShield_DurabilityImprove",
+          "globalValueKey": "_MONSTERAFFIX_ELEMENTSHIELD_DURABILITYIMPROVE"
         },
         {
           "$type": "ApplyModifier",
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 0,
               "compareType": "NoneOrEqual",
-              "key": "_ELITEAFFIX_TAG"
+              "key": "_ELITEAFFIX_TAG",
+              "value": 0
             }
           ],
           "modifierName": "UNIQUE_MonsterEliteAffix_DefaultState"
@@ -164,527 +624,119 @@
       ],
       "abilitySpecials": {
         "ElementShield_DurabilityImprove": {
-          "$type": "FDECPOBJIBC",
+          "$type": "BDBLLPLECAG",
           "value": 0.0
         }
-      },
-      "modifiers": {
-        "Abyss_Water_ElementShield_RecoverHandler": {
-          "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
-          "onReconnect": [
-            {
-              "$type": "ApplyModifier",
-              "modifierName": "UNIQUE_Abyss_Water_ElementShield"
-            }
-          ],
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_MonsterEliteAffix_DefaultState": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "onAdded": [
-            {
-              "$type": "UseSkillEliteSet",
-              "skillEliteSetID": 1
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_Abyss_Water_ElementShield": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "onRemoved": [
-            {
-              "$type": "SetAnimatorTrigger",
-              "triggerID": "ShiledBrokenTrigger"
-            },
-            {
-              "$type": "SetPoseInt",
-              "intID": "ElementState"
-            },
-            {
-              "$type": "AddGlobalValue",
-              "value": -1,
-              "useLimitRange": true,
-              "minValue": 0,
-              "maxValue": 1,
-              "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD"
-            },
-            {
-              "$type": "ServerLuaCall",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Self",
-                  "value": 0,
-                  "compareType": "MoreThan",
-                  "key": "ShieldActivity"
-                }
-              ],
-              "funcName": "SLC_BuffDungeon_50_Add_Counter",
-              "param2": 0,
-              "luaCallType": "FromGroup",
-              "param1": 0,
-              "param3": 0
-            },
-            {
-              "$type": "RemoveUniqueModifier",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "compareType": "NoneOrEqual",
-                  "key": "_RETURNTOBORN_TAG_"
-                }
-              ],
-              "modifierName": "UNIQUE_Abyss_Water_MoveOnWaterHandler"
-            },
-            {
-              "$type": "RemoveUniqueModifier",
-              "modifierName": "UNIQUE_Abyss_Water_ElementShield_Effect"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "AddGlobalValue",
-              "value": 1,
-              "useLimitRange": true,
-              "minValue": 0,
-              "maxValue": 1,
-              "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD"
-            },
-            {
-              "$type": "ApplyModifier",
-              "modifierName": "UNIQUE_Abyss_Water_MoveOnWaterHandler"
-            },
-            {
-              "$type": "AttachAbilityStateResistance",
-              "resistanceListID": 14001
-            }
-          ],
-          "modifierMixins": [
-            {
-              "$type": "ElementShieldMixin",
-              "shieldHPRatio": 1,
-              "onShieldSuccess": [
-                {
-                  "$type": "Predicated",
-                  "target": "Target",
-                  "successActions": [
-                    {
-                      "$type": "SetGlobalDir",
-                      "target": "Target",
-                      "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT",
-                      "born": {
-                        "$type": "ConfigBornBySelf",
-                        "direction": {
-                          "$type": "ConfigDirectionByLookAtEntity"
-                        }
-                      },
-                      "KCPIGJLELMH": false
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByEntityTypes",
-                      "entityTypes": [
-                        "Avatar",
-                        "Partner",
-                        "Vehicle"
-                      ]
-                    }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "SetGlobalDir",
-                      "target": "TargetOriginOwner",
-                      "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT",
-                      "born": {
-                        "$type": "ConfigBornBySelf",
-                        "direction": {
-                          "$type": "ConfigDirectionByLookAtEntity"
-                        }
-                      },
-                      "KCPIGJLELMH": false
-                    }
-                  ]
-                },
-                {
-                  "$type": "FireEffect",
-                  "effectTempleteID": -1,
-                  "scale": 1,
-                  "born": {
-                    "$type": "ConfigBornByTarget",
-                    "direction": {
-                      "$type": "ConfigDirectionByGlobalValue",
-                      "directionKey": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT"
-                    }
-                  },
-                  "effectPattern": "Eff_Monster_Abyss_Water_ElementShield_Hit_Invalid"
-                },
-                {
-                  "$type": "SendEffectTrigger",
-                  "effectPattern": "Eff_Monster_Abyss_Water_ElementShield_BS",
-                  "parameter": "BeHitInvalid"
-                }
-              ],
-              "onShieldFailed": [
-                {
-                  "$type": "Predicated",
-                  "target": "Target",
-                  "successActions": [
-                    {
-                      "$type": "SetGlobalDir",
-                      "target": "Target",
-                      "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT",
-                      "born": {
-                        "$type": "ConfigBornBySelf",
-                        "direction": {
-                          "$type": "ConfigDirectionByLookAtEntity"
-                        }
-                      },
-                      "KCPIGJLELMH": false
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByEntityTypes",
-                      "entityTypes": [
-                        "Avatar",
-                        "Partner",
-                        "Vehicle"
-                      ]
-                    }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "SetGlobalDir",
-                      "target": "TargetOriginOwner",
-                      "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT",
-                      "born": {
-                        "$type": "ConfigBornBySelf",
-                        "direction": {
-                          "$type": "ConfigDirectionByLookAtEntity"
-                        }
-                      },
-                      "KCPIGJLELMH": false
-                    }
-                  ]
-                },
-                {
-                  "$type": "FireEffect",
-                  "effectTempleteID": -1,
-                  "scale": 1,
-                  "born": {
-                    "$type": "ConfigBornByTarget",
-                    "direction": {
-                      "$type": "ConfigDirectionByGlobalValue",
-                      "directionKey": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT"
-                    }
-                  },
-                  "effectPattern": "Eff_Monster_Abyss_Water_ElementShield_Hit"
-                },
-                {
-                  "$type": "SendEffectTrigger",
-                  "effectPattern": "Eff_Monster_Abyss_Water_ElementShield_BS",
-                  "parameter": "BeHit"
-                },
-                {
-                  "$type": "KillSelf",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_MONSTER_ForCharAmusement_Shield"
-                    }
-                  ]
-                }
-              ],
-              "AGDODNNPLFA": true,
-              "OECIGOFKOIL": true,
-              "damageRatio": 0.2,
-              "elementType": "Water",
-              "useMutiPlayerFixData": true,
-              "onShieldBroken": [
-                {
-                  "$type": "ServerLuaCall",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Self",
-                      "value": 1,
-                      "key": "_MONSTER_MonsterTag_ForNatlanArena_"
-                    }
-                  ],
-                  "paramNum": 1,
-                  "funcName": "SLC_TriggerWatcher",
-                  "param2": 0,
-                  "luaCallType": "FromGroup",
-                  "param1": 1,
-                  "param3": 0
-                }
-              ],
-              "shieldAngle": 360
-            },
-            {
-              "$type": "VelocityForceMixin",
-              "excludeForces": [
-                "WindZoneType"
-              ]
-            }
-          ],
-          "properties": {
-            "Actor_EndureDelta": 0
-          },
-          "onKill": [
-            {
-              "$type": "RemoveUniqueModifier",
-              "modifierName": "UNIQUE_Abyss_Water_ElementShield"
-            }
-          ],
-          "onBeingHit": [
-            {
-              "$type": "DamageByAttackValue",
-              "target": "Target",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "forceByCaster": true,
-                  "key": "_ELITEAFFIX_DEFENCE_ENHANCE"
-                },
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Avatar",
-                    "Vehicle",
-                    "Partner"
-                  ]
-                },
-                {
-                  "$type": "ByAnimatorFloat",
-                  "target": "Caster",
-                  "logic": "GreaterOrEqual",
-                  "value": 301,
-                  "parameter": "PoseID"
-                }
-              ],
-              "attackInfo": {
-                "$type": "ConfigAttackInfo",
-                "attenuationGroup": "default",
-                "hitPattern": {
-                  "$type": "ConfigHitPattern",
-                  "hitImpulseType": "LV0",
-                  "onHitEffectName": "none",
-                  "muteHitText": true
-                },
-                "attackProperty": {
-                  "$type": "ConfigAttackProperty",
-                  "damagePercentageRatio": 0,
-                  "elementType": "Water",
-                  "damagePercentage": 0,
-                  "enBreak": 0.0,
-                  "arkheGrade": 0,
-                  "elementDurability": 25
-                }
-              }
-            },
-            {
-              "$type": "DamageByAttackValue",
-              "target": "TargetOwner",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "forceByCaster": true,
-                  "key": "_ELITEAFFIX_DEFENCE_ENHANCE"
-                },
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Avatar",
-                    "Vehicle",
-                    "Partner"
-                  ]
-                },
-                {
-                  "$type": "ByAnimatorFloat",
-                  "target": "Caster",
-                  "logic": "GreaterOrEqual",
-                  "value": 301,
-                  "parameter": "PoseID"
-                }
-              ],
-              "attackInfo": {
-                "$type": "ConfigAttackInfo",
-                "attenuationGroup": "default",
-                "hitPattern": {
-                  "$type": "ConfigHitPattern",
-                  "hitImpulseType": "LV0",
-                  "onHitEffectName": "none",
-                  "muteHitText": true
-                },
-                "attackProperty": {
-                  "$type": "ConfigAttackProperty",
-                  "damagePercentageRatio": 0,
-                  "elementType": "Water",
-                  "damagePercentage": 0,
-                  "enBreak": 0.0,
-                  "arkheGrade": 0,
-                  "elementDurability": 25
-                }
-              }
-            }
-          ],
-          "elementType": "Water",
-          "stacking": "Unique",
-          "elementDurability": [
-            300,
-            "ElementShield_DurabilityImprove",
-            "MUL",
-            300,
-            "ADD"
-          ],
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_Abyss_Water_MoveOnWaterHandler": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "modifierMixins": [
-            {
-              "$type": "EnableCharacterMoveOnWaterMixin"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "onAbilityStart": [
-        {
-          "$type": "SetPoseInt",
-          "value": 2,
-          "intID": "ElementState"
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "UNIQUE_Abyss_Water_ElementShield"
-        }
-      ],
-      "abilityName": "Abyss_Water_ElementShield",
-      "abilityMixins": [
-        {
-          "$type": "AttachToPoseIDMixin",
-          "poseIDs": [
-            300,
-            301,
-            302
-          ],
-          "modifierName": "Abyss_Water_ElementShield_RecoverHandler"
-        }
-      ]
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "Abyss_Water_ElementShield_Effect_RecoverHandler": {
-          "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
-          "onReconnect": [
-            {
-              "$type": "ApplyModifier",
-              "modifierName": "UNIQUE_Abyss_Water_ElementShield_Effect"
-            }
-          ],
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_Abyss_Water_ElementShield_Effect": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "onRemoved": [
-            {
-              "$type": "EnableHitBoxByName",
-              "hitBoxNames": [
-                "HitBox_ElementShield"
-              ]
-            },
-            {
-              "$type": "EnableHitBoxByName",
-              "setEnable": true,
-              "hitBoxNames": [
-                "HitBox",
-                "HeadBox"
-              ]
-            },
-            {
-              "$type": "EnablePushColliderName",
-              "pushColliderNames": [
-                "PushCollider_ElementShield"
-              ]
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "EnableHitBoxByName",
-              "setEnable": true,
-              "hitBoxNames": [
-                "HitBox_ElementShield"
-              ]
-            },
-            {
-              "$type": "EnableHitBoxByName",
-              "hitBoxNames": [
-                "HitBox",
-                "HeadBox"
-              ]
-            },
-            {
-              "$type": "EnablePushColliderName",
-              "pushColliderNames": [
-                "PushCollider_ElementShield"
-              ],
-              "setEnable": true
-            },
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Water_ElementShield_BS"
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "ApplyModifier",
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 1,
-              "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD"
+              "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD",
+              "value": 1
             }
           ],
           "modifierName": "UNIQUE_Abyss_Water_ElementShield_Effect"
         }
       ],
-      "abilityName": "Abyss_Water_ElementShield_Effect",
       "abilityMixins": [
         {
           "$type": "AttachToPoseIDMixin",
+          "modifierName": "Abyss_Water_ElementShield_Effect_RecoverHandler",
           "poseIDs": [
             300,
             301,
             302
-          ],
-          "modifierName": "Abyss_Water_ElementShield_Effect_RecoverHandler"
+          ]
         }
-      ]
+      ],
+      "modifiers": {
+        "Abyss_Water_ElementShield_Effect_RecoverHandler": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onReconnect": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_Abyss_Water_ElementShield_Effect"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "UNIQUE_Abyss_Water_ElementShield_Effect": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "EnableHitBoxByName",
+              "hitBoxNames": [
+                "HitBox_ElementShield"
+              ]
+            },
+            {
+              "$type": "EnableHitBoxByName",
+              "hitBoxNames": [
+                "HitBox",
+                "HeadBox"
+              ],
+              "setEnable": true
+            },
+            {
+              "$type": "EnablePushColliderName",
+              "pushColliderNames": [
+                "PushCollider_ElementShield"
+              ]
+            }
+          ],
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "onAdded": [
+            {
+              "$type": "EnableHitBoxByName",
+              "hitBoxNames": [
+                "HitBox_ElementShield"
+              ],
+              "setEnable": true
+            },
+            {
+              "$type": "EnableHitBoxByName",
+              "hitBoxNames": [
+                "HitBox",
+                "HeadBox"
+              ]
+            },
+            {
+              "$type": "EnablePushColliderName",
+              "setEnable": true,
+              "pushColliderNames": [
+                "PushCollider_ElementShield"
+              ]
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_ElementShield_BS"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
+        }
+      },
+      "abilityName": "Abyss_Water_ElementShield_Effect"
     }
   },
   {
@@ -702,40 +754,55 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValueToOverrideMap",
-          "globalValueKey": "_MONSTERAFFIX_ELEMENTSHIELD_GAPREDUCE",
-          "overrideMapKey": "ElementShield_GapReduce"
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Abyss_Water_DizzyTimer_Handler",
+          "poseIDs": [
+            100,
+            101
+          ]
         }
       ],
-      "abilitySpecials": {
-        "ElementShield_GapReduce": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        }
-      },
       "modifiers": {
         "Abyss_Water_DizzyTimer_Handler": {
           "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "ApplyModifier",
-              "modifierName": "UNIQUE_Abyss_Water_DizzyTimer"
-            }
-          ],
           "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onReconnect": [
             {
               "$type": "ApplyModifier",
               "modifierName": "UNIQUE_Abyss_Water_DizzyTimer"
             }
           ],
-          "IAKNCBDLFKJ": 0
+          "onAdded": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_Abyss_Water_DizzyTimer"
+            }
+          ],
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_Abyss_Water_DizzyTimer": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "SetPoseInt",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD",
+                  "value": 0
+                }
+              ],
+              "value": 1,
+              "intID": "ElementState"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "duration": [
             12,
             "ElementShield_GapReduce",
@@ -743,65 +810,73 @@
             12,
             "ADD"
           ],
-          "onRemoved": [
-            {
-              "$type": "SetPoseInt",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "compareType": "NoneOrEqual",
-                  "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD"
-                }
-              ],
-              "value": 1,
-              "intID": "ElementState"
-            }
-          ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
           "properties": {
             "Actor_EndureDelta": 3
-          },
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          }
         }
       },
       "abilityName": "Abyss_Water_DizzyTimer",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToPoseIDMixin",
-          "poseIDs": [
-            100,
-            101
-          ],
-          "modifierName": "Abyss_Water_DizzyTimer_Handler"
+          "$type": "SetGlobalValueToOverrideMap",
+          "overrideMapKey": "ElementShield_GapReduce",
+          "globalValueKey": "_MONSTERAFFIX_ELEMENTSHIELD_GAPREDUCE"
         }
-      ]
+      ],
+      "abilitySpecials": {
+        "ElementShield_GapReduce": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        }
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "GatherStart",
+            "GatherLoop",
+            "GatherSuccess_Alert"
+          ],
+          "modifierName": "GatherState"
+        },
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "GatherEndure",
+          "poseIDs": [
+            201
+          ]
+        }
+      ],
       "modifiers": {
         "GatherEndure": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
           "properties": {
             "Actor_EndureDelta": 0.4
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "GatherState": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetPoseInt",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD"
+                  "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD",
+                  "value": 0
                 }
               ],
               "intID": "ElementState"
@@ -823,77 +898,102 @@
               "abilityName": "Abyss_Water_Bubble_Explode"
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
-              "value": 1,
-              "useLimitRange": true,
-              "minValue": 0,
               "maxValue": 1,
-              "key": "_ABILITY_ABYSS_WATER_GATHER"
+              "value": 1,
+              "key": "_ABILITY_ABYSS_WATER_GATHER",
+              "useLimitRange": true,
+              "minValue": 0
             },
             {
               "$type": "AddGlobalValue",
-              "value": 1,
-              "useLimitRange": true,
-              "minValue": 1,
               "maxValue": 1,
-              "key": "_GATHERFAILEDSTATE_"
+              "value": 1,
+              "key": "_GATHERFAILEDSTATE_",
+              "useLimitRange": true,
+              "minValue": 1
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Abyss_Water_GatherStart",
-      "abilityMixins": [
-        {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "GatherState",
-          "stateIDs": [
-            "GatherStart",
-            "GatherLoop",
-            "GatherSuccess_Alert"
-          ]
-        },
-        {
-          "$type": "AttachToPoseIDMixin",
-          "poseIDs": [
-            201
-          ],
-          "modifierName": "GatherEndure"
-        }
-      ]
+      "abilityName": "Abyss_Water_GatherStart"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "GatherLoop"
+          ],
+          "modifierName": "GatherLoop_Effect"
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "GatherLoop"
+          ],
+          "modifierName": "Gather_CreateBall"
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "GatherLoop"
+          ],
+          "modifierName": "Gather_CreateBubble"
+        }
+      ],
       "modifiers": {
         "GatherLoop_Effect": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Water_Gather"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Gather"
+              }
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Water_WeaponElement"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_WeaponElement"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Gather_CreateBall": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "SetGlobalPos",
+              "key": "Gather_BallPos",
               "born": {
                 "$type": "ConfigBornByTarget",
                 "bornRandom": {
@@ -901,8 +1001,7 @@
                   "maxRandomRange": 7,
                   "minRandomRange": 1
                 }
-              },
-              "key": "Gather_BallPos"
+              }
             },
             {
               "$type": "TriggerBullet",
@@ -911,24 +1010,27 @@
                 "direction": {
                   "$type": "ConfigDirectionByWorld",
                   "eularAngles": {
-                    "$type": "MFDCPCDMCNP",
+                    "$type": "NNDNANICNEA",
                     "x": -90.0
                   }
                 },
+                "directionKey": "",
                 "positionKey": "Gather_BallPos"
               },
               "bulletID": 42201004
             }
           ],
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 0.5
         },
         "Gather_CreateBubble": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "SetGlobalPos",
+              "key": "Gather_BubblePos",
               "born": {
                 "$type": "ConfigBornByTarget",
                 "bornRandom": {
@@ -936,8 +1038,7 @@
                   "maxRandomRange": 6,
                   "minRandomRange": 2
                 }
-              },
-              "key": "Gather_BubblePos"
+              }
             },
             {
               "$type": "TriggerBullet",
@@ -946,94 +1047,63 @@
                 "direction": {
                   "$type": "ConfigDirectionByWorld",
                   "eularAngles": {
-                    "$type": "MFDCPCDMCNP",
+                    "$type": "NNDNANICNEA",
                     "x": -90.0
                   }
                 },
+                "directionKey": "",
                 "positionKey": "Gather_BubblePos"
               },
               "bulletID": 42201005
             }
           ],
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 1
         }
       },
-      "abilityName": "Abyss_Water_GatherLoop",
-      "abilityMixins": [
-        {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "GatherLoop_Effect",
-          "stateIDs": [
-            "GatherLoop"
-          ]
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "Gather_CreateBall",
-          "stateIDs": [
-            "GatherLoop"
-          ]
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "Gather_CreateBubble",
-          "stateIDs": [
-            "GatherLoop"
-          ]
-        }
-      ]
+      "abilityName": "Abyss_Water_GatherLoop"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "GatherSuccess_Alert"
+          ],
+          "modifierName": "GatherAlert"
+        }
+      ],
       "modifiers": {
         "GatherAlert": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Water_Gather_Alert"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Gather_Alert"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Abyss_Water_GatherAlert",
-      "abilityMixins": [
-        {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "GatherAlert",
-          "stateIDs": [
-            "GatherSuccess_Alert"
-          ]
-        }
-      ]
+      "abilityName": "Abyss_Water_GatherAlert"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onKill": [
-        {
-          "$type": "DoWatcherSystemAction",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 1,
-              "key": "_GATHERFAILEDSTATE_"
-            }
-          ],
-          "watcherId": 82006,
-          "inThreatListOnly": true
-        }
-      ],
       "onAbilityStart": [
         {
           "$type": "RemoveUniqueModifier",
@@ -1041,23 +1111,50 @@
         },
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornByTarget",
             "offset": {
               "$type": "DynamicFloatVector",
-              "z": 0,
               "y": 1,
+              "z": 0,
               "x": 0
             }
           },
-          "effectPattern": "Eff_Monster_Abyss_Water_Gather_AS_Hor"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Gather_AS_Hor"
+          }
         },
         {
           "$type": "TriggerAttackEvent",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationTag": "",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitHaltTimeScale": 0.05000000074505806,
+                "onHitEffectName": "default",
+                "hitImpulseType": "LV5"
+              },
+              "attackTag": "",
+              "attenuationGroup": "default",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "elementDurability": 50,
+                "arkheGrade": 0,
+                "enBreak": 200.0,
+                "damagePercentage": 2,
+                "elementType": "Water",
+                "strikeType": "Default",
+                "damagePercentageRatio": 0
+              }
+            },
             "attackPattern": {
               "$type": "ConfigAttackCircle",
               "triggerType": "TriggerNoRepeat",
@@ -1065,55 +1162,62 @@
                 "$type": "ConfigBornBySelf",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": 0,
                   "y": 0.75,
+                  "z": 0,
                   "x": 0
                 }
               },
               "radius": 5
-            },
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attenuationGroup": "default",
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "hitImpulseType": "LV5",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.05000000074505806
-              },
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "damagePercentageRatio": 0,
-                "strikeType": "Default",
-                "elementType": "Water",
-                "damagePercentage": 2,
-                "enBreak": 200.0,
-                "arkheGrade": 0,
-                "elementDurability": 50
-              }
             }
           },
           "targetType": "Enemy"
         },
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornByTarget",
             "offset": {
               "$type": "DynamicFloatVector",
-              "z": 0,
               "y": 0,
+              "z": 0,
               "x": 0
             }
           },
-          "effectPattern": "Eff_Monster_Abyss_Water_Gather_AS_Ver"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Gather_AS_Ver"
+          }
         },
         {
           "$type": "TriggerAttackEvent",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationTag": "",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitHaltTimeScale": 0.05000000074505806,
+                "onHitEffectName": "default",
+                "hitImpulseType": "LV5"
+              },
+              "attackTag": "",
+              "attenuationGroup": "default",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "elementDurability": 50,
+                "arkheGrade": 0,
+                "enBreak": 200.0,
+                "damagePercentage": 2,
+                "elementType": "Water",
+                "strikeType": "Default",
+                "damagePercentageRatio": 0
+              }
+            },
             "attackPattern": {
               "$type": "ConfigAttackBox",
               "triggerType": "TriggerNoRepeat",
@@ -1121,36 +1225,16 @@
                 "$type": "ConfigBornBySelf",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": -0.5,
                   "y": 5,
+                  "z": -0.5,
                   "x": 0
                 }
               },
               "size": {
                 "$type": "DynamicFloatVector",
-                "z": 1,
                 "y": 10,
+                "z": 1,
                 "x": 1
-              }
-            },
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attenuationGroup": "default",
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "hitImpulseType": "LV5",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.05000000074505806
-              },
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "damagePercentageRatio": 0,
-                "strikeType": "Default",
-                "elementType": "Water",
-                "damagePercentage": 2,
-                "enBreak": 200.0,
-                "arkheGrade": 0,
-                "elementDurability": 50
               }
             }
           },
@@ -1160,27 +1244,43 @@
           "$type": "ActCameraShake",
           "cameraShake": {
             "$type": "ConfigCameraShake",
+            "shakeType": "CustomVector",
+            "CPJLIDMLMCA": "",
+            "shakeDir": {
+              "$type": "NNDNANICNEA",
+              "y": 1.0
+            },
+            "shakeTime": 0.30000001192092896,
+            "shakeDistance": 25.0,
             "extension": {
               "$type": "ConfigCameraShakeExt",
               "rangeAttenuation": 0.8999999761581421
             },
-            "shakeRange": 0.1599999964237213,
-            "shakeDistance": 25.0,
-            "shakeDir": {
-              "$type": "MFDCPCDMCNP",
-              "y": 1.0
-            },
-            "shakeType": "CustomVector",
-            "shakeTime": 0.30000001192092896
+            "shakeRange": 0.1599999964237213
           }
         },
         {
           "$type": "AddGlobalValue",
-          "value": 0,
-          "useLimitRange": true,
-          "minValue": 0,
           "maxValue": 0,
-          "key": "_GATHERFAILEDSTATE_"
+          "value": 0,
+          "key": "_GATHERFAILEDSTATE_",
+          "useLimitRange": true,
+          "minValue": 0
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "DoWatcherSystemAction",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "key": "_GATHERFAILEDSTATE_",
+              "value": 1
+            }
+          ],
+          "inThreatListOnly": true,
+          "watcherId": 82006
         }
       ],
       "abilityName": "Abyss_Water_GatherSuccess"
@@ -1189,9 +1289,45 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAbilityStart": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_Blink_Shield"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_Blink_Actions"
+        },
+        {
+          "$type": "FireEffect",
+          "scale": 1,
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Blink_BS"
+          }
+        },
+        {
+          "$type": "ClearLockTarget",
+          "target": "CurLocalAvatar"
+        }
+      ],
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Blink"
+          ],
+          "modifierName": "Blink_State"
+        }
+      ],
       "modifiers": {
         "Blink_State": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "RemoveUniqueModifier",
@@ -1202,52 +1338,53 @@
               "modifierName": "UNIQUE_Blink_Actions"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_Blink_Shield": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "TriggerAbility",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD"
+                  "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD",
+                  "value": 1
                 }
               ],
               "abilityName": "Abyss_Water_ElementShield_Effect"
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "RemoveUniqueModifier",
               "modifierName": "UNIQUE_Abyss_Water_ElementShield_Effect"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_Blink_Actions": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "EnableHitBoxByName",
-              "setEnable": true,
               "hitBoxNames": [
                 "HitBox",
                 "HeadBox"
-              ]
+              ],
+              "setEnable": true
             },
             {
               "$type": "EnablePushColliderName",
+              "setEnable": true,
               "pushColliderNames": [
                 "PushCollider"
-              ],
-              "setEnable": true
+              ]
             },
             {
               "$type": "TriggerSetVisible",
@@ -1255,45 +1392,51 @@
             },
             {
               "$type": "TriggerHideWeapon",
+              "visible": true,
               "partNames": [
                 "equip01"
-              ],
-              "visible": true
+              ]
             },
             {
               "$type": "HideUIBillBoard"
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "FireEffect",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_ELITEAFFIX_AGILITY_ENHANCE"
+                  "key": "_ELITEAFFIX_AGILITY_ENHANCE",
+                  "value": 1
                 }
               ],
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByTarget",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": 0,
                   "y": 0.65,
+                  "z": 0,
                   "x": 0
                 }
               },
-              "effectPattern": "Eff_Monster_Abyss_Water_Blink_AS"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Blink_AS"
+              }
             },
             {
               "$type": "TriggerAbility",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_ELITEAFFIX_AGILITY_ENHANCE"
+                  "key": "_ELITEAFFIX_AGILITY_ENHANCE",
+                  "value": 1
                 }
               ],
               "abilityName": "Abyss_Water_DoBlink_Damage"
@@ -1333,52 +1476,25 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "Blink_Invincible": {
           "$type": "ConfigAbilityModifier",
-          "state": "Invincible",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "state": "Invincible",
+          "GIJKMFOJHFA": 0
         },
         "Blink_DenyLockOn": {
           "$type": "ConfigAbilityModifier",
-          "state": "DenyLockOn",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "state": "DenyLockOn",
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "UNIQUE_Blink_Shield"
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "UNIQUE_Blink_Actions"
-        },
-        {
-          "$type": "FireEffect",
-          "effectTempleteID": -1,
-          "scale": 1,
-          "effectPattern": "Eff_Monster_Abyss_Water_Blink_BS"
-        },
-        {
-          "$type": "ClearLockTarget",
-          "target": "CurLocalAvatar"
-        }
-      ],
-      "abilityName": "Abyss_Water_BlinkEffect",
-      "abilityMixins": [
-        {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "Blink_State",
-          "stateIDs": [
-            "Blink"
-          ]
-        }
-      ]
+      "abilityName": "Abyss_Water_BlinkEffect"
     }
   },
   {
@@ -1389,17 +1505,22 @@
           "$type": "TryFindBlinkPoint",
           "target": "SelfAttackTarget",
           "maxRange": 7.0,
-          "minRange": 5.0,
-          "forwardAngle": 30.0
+          "forwardAngle": 30.0,
+          "minRange": 5.0
         },
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornByTeleportToPoint"
           },
-          "effectPattern": "Eff_Monster_Abyss_Water_Blink"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Blink"
+          }
         }
       ],
       "abilityName": "Abyss_Water_BlinkPoint"
@@ -1422,18 +1543,23 @@
       "onAbilityStart": [
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornByTarget",
             "offset": {
               "$type": "DynamicFloatVector",
-              "z": 0,
               "y": 0.65,
+              "z": 0,
               "x": 0
             }
           },
-          "effectPattern": "Eff_Monster_Abyss_Water_Blink_AS"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Blink_AS"
+          }
         },
         {
           "$type": "RemoveUniqueModifier",
@@ -1451,6 +1577,28 @@
           "$type": "TriggerAttackEvent",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationTag": "",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitHaltTimeScale": 0.05000000074505806,
+                "onHitEffectName": "default",
+                "hitImpulseType": "LV2"
+              },
+              "attackTag": "",
+              "attenuationGroup": "default",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "elementDurability": 50,
+                "arkheGrade": 0,
+                "enBreak": 50.0,
+                "damagePercentage": 1,
+                "elementType": "Water",
+                "strikeType": "Default",
+                "damagePercentageRatio": 0
+              }
+            },
             "attackPattern": {
               "$type": "ConfigAttackCircle",
               "triggerType": "TriggerNoRepeat",
@@ -1458,33 +1606,13 @@
                 "$type": "ConfigBornBySelf",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": 0,
                   "y": 0,
+                  "z": 0,
                   "x": 0
                 }
               },
               "height": 2.0,
               "radius": 2.5
-            },
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attenuationGroup": "default",
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "hitImpulseType": "LV2",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.05000000074505806
-              },
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "damagePercentageRatio": 0,
-                "strikeType": "Default",
-                "elementType": "Water",
-                "damagePercentage": 1,
-                "enBreak": 50.0,
-                "arkheGrade": 0,
-                "elementDurability": 50
-              }
             }
           },
           "targetType": "Enemy"
@@ -1508,22 +1636,40 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "ForceDefend",
+          "poseIDs": [
+            101
+          ]
+        }
+      ],
       "modifiers": {
         "ForceDefend": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "MonsterDefendMixin",
-              "AEFOJAHHBJG": false,
-              "MBGDAIJDPBK": 0,
-              "defendProbabilityDelta": 0,
               "defendTimeInterval": 8,
-              "defendTriggerID": "DefendTrigger",
+              "NODFIHCKGJI": {
+                "$type": "ABLHBNEKAMF",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "ANBCFHKJIPO": 0
+              },
               "defendProbability": 0.2,
               "stateIDs": [
                 "BeHit",
                 "BeHitThrow"
               ],
+              "defendTriggerID": "DefendTrigger",
+              "BLEGNEPMMNP": false,
+              "LPBKMDAAMFD": "",
+              "defendProbabilityDelta": 0,
+              "KNONBHGDFHJ": "",
               "onDefendSucceded": [
                 {
                   "$type": "TriggerAbility",
@@ -1536,55 +1682,84 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Abyss_Water_ForceDefend",
-      "abilityMixins": [
-        {
-          "$type": "AttachToPoseIDMixin",
-          "poseIDs": [
-            101
-          ],
-          "modifierName": "ForceDefend"
-        }
-      ]
+      "abilityName": "Abyss_Water_ForceDefend"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAbilityStart": [
+        {
+          "$type": "RemoveUniqueModifier",
+          "modifierName": "UNIQUE_Abyss_Water_DizzyTimer"
+        },
+        {
+          "$type": "TryFindBlinkPoint",
+          "target": "SelfAttackTarget",
+          "maxRange": 12.0,
+          "forwardAngle": 30.0,
+          "minRange": 9.0
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_ForceBlink_Actions"
+        },
+        {
+          "$type": "FireEffect",
+          "scale": 1,
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Blink_BS"
+          }
+        }
+      ],
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "ForceBlink"
+          ],
+          "modifierName": "ForceBlink_State"
+        }
+      ],
       "modifiers": {
         "ForceBlink_State": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "RemoveUniqueModifier",
               "modifierName": "UNIQUE_ForceBlink_Actions"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_ForceBlink_Actions": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "EnableHitBoxByName",
-              "setEnable": true,
               "hitBoxNames": [
                 "HitBox",
                 "HeadBox"
-              ]
+              ],
+              "setEnable": true
             },
             {
               "$type": "EnablePushColliderName",
+              "setEnable": true,
               "pushColliderNames": [
                 "PushCollider"
-              ],
-              "setEnable": true
+              ]
             },
             {
               "$type": "TriggerSetVisible",
@@ -1592,15 +1767,16 @@
             },
             {
               "$type": "TriggerHideWeapon",
+              "visible": true,
               "partNames": [
                 "equip01"
-              ],
-              "visible": true
+              ]
             },
             {
               "$type": "HideUIBillBoard"
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
@@ -1637,55 +1813,25 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "ForceBlink_Invincible": {
           "$type": "ConfigAbilityModifier",
-          "state": "Invincible",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "state": "Invincible",
+          "GIJKMFOJHFA": 0
         },
         "ForceBlink_DenyLockOn": {
           "$type": "ConfigAbilityModifier",
-          "state": "DenyLockOn",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "state": "DenyLockOn",
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
-        {
-          "$type": "RemoveUniqueModifier",
-          "modifierName": "UNIQUE_Abyss_Water_DizzyTimer"
-        },
-        {
-          "$type": "TryFindBlinkPoint",
-          "target": "SelfAttackTarget",
-          "maxRange": 12.0,
-          "minRange": 9.0,
-          "forwardAngle": 30.0
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "UNIQUE_ForceBlink_Actions"
-        },
-        {
-          "$type": "FireEffect",
-          "effectTempleteID": -1,
-          "scale": 1,
-          "effectPattern": "Eff_Monster_Abyss_Water_Blink_BS"
-        }
-      ],
-      "abilityName": "Abyss_Water_ForceBlink",
-      "abilityMixins": [
-        {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "ForceBlink_State",
-          "stateIDs": [
-            "ForceBlink"
-          ]
-        }
-      ]
+      "abilityName": "Abyss_Water_ForceBlink"
     }
   },
   {
@@ -1697,13 +1843,18 @@
         },
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornByAttachPoint",
             "attachPointName": "RootNode"
           },
-          "effectPattern": "Eff_Monster_Abyss_Water_Blink_AS"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Blink_AS"
+          }
         }
       ],
       "abilityName": "Abyss_Water_ForceBlink_DoBlink"
@@ -1737,34 +1888,37 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "_RETURNTOBORN_TAG_",
-          "value": 0,
-          "maxValue": 0
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "ReturnToBorn"
+          ],
+          "modifierName": "ReturnToBorn_Disappear"
         }
       ],
       "modifiers": {
         "ReturnToBorn_Disappear": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_RETURNTOBORN_TAG_",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_RETURNTOBORN_TAG_"
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_RETURNTOBORN_TAG_",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_RETURNTOBORN_TAG_"
             },
             {
               "$type": "AttachModifier",
@@ -1780,17 +1934,21 @@
             },
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_Monster_Abyss_Water_Blink_BS"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Blink_BS"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_ReturnToBorn_Shield": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetPoseInt",
@@ -1802,6 +1960,7 @@
               "abilityName": "Abyss_Water_ElementShield_Effect"
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "RemoveUniqueModifier",
@@ -1820,12 +1979,12 @@
               "modifierName": "ReturnToBorn_DenyLockOn"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_ReturnToBorn_Dizzy": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "RemoveUniqueModifier",
@@ -1845,12 +2004,13 @@
               "abilityName": "Abyss_Water_ElementShield_Effect"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_ReturnToBorn_Actions": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "TriggerSetVisible",
@@ -1858,30 +2018,31 @@
             },
             {
               "$type": "TriggerHideWeapon",
+              "visible": true,
               "partNames": [
                 "equip01"
-              ],
-              "visible": true
+              ]
             },
             {
               "$type": "HideUIBillBoard"
             },
             {
               "$type": "EnableHitBoxByName",
-              "setEnable": true,
               "hitBoxNames": [
                 "HitBox",
                 "HeadBox"
-              ]
+              ],
+              "setEnable": true
             },
             {
               "$type": "EnablePushColliderName",
+              "setEnable": true,
               "pushColliderNames": [
                 "PushCollider"
-              ],
-              "setEnable": true
+              ]
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "TriggerSetVisible"
@@ -1912,30 +2073,32 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "ReturnToBorn_Invincible": {
           "$type": "ConfigAbilityModifier",
-          "state": "Invincible",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "state": "Invincible",
+          "GIJKMFOJHFA": 0
         },
         "ReturnToBorn_DenyLockOn": {
           "$type": "ConfigAbilityModifier",
-          "state": "DenyLockOn",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "state": "DenyLockOn",
+          "GIJKMFOJHFA": 0
         }
       },
       "abilityName": "Abyss_Water_ReturnToBorn",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "ReturnToBorn_Disappear",
-          "stateIDs": [
-            "ReturnToBorn"
-          ]
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 0,
+          "maxValue": 0,
+          "key": "_RETURNTOBORN_TAG_"
         }
       ]
     }
@@ -1946,18 +2109,23 @@
       "onAbilityStart": [
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornByTarget",
             "offset": {
               "$type": "DynamicFloatVector",
-              "z": 0,
               "y": 0.65,
+              "z": 0,
               "x": 0
             }
           },
-          "effectPattern": "Eff_Monster_Abyss_Water_Blink_AS"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Blink_AS"
+          }
         },
         {
           "$type": "RemoveUniqueModifier",
@@ -1994,27 +2162,6 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "Normal_WeaponEffect": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Water_Normal_WeaponElement"
-            },
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Water_WeaponElement"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "RemoveModifier",
@@ -2030,15 +2177,15 @@
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 0,
               "compareType": "NoneOrEqual",
-              "key": "_ELITEAFFIX_AGILITY_ENHANCE"
+              "key": "_ELITEAFFIX_AGILITY_ENHANCE",
+              "value": 0
             },
             {
               "$type": "ByTargetGlobalValue",
-              "value": 0,
               "compareType": "NoneOrEqual",
-              "key": "_ELITEAFFIX_ATTACK_ENHANCE"
+              "key": "_ELITEAFFIX_ATTACK_ENHANCE",
+              "value": 0
             }
           ],
           "intID": "RandomFlag",
@@ -2048,63 +2195,106 @@
           "$type": "TriggerBullet",
           "born": {
             "$type": "ConfigBornByTarget",
+            "direction": {
+              "$type": "ConfigDirectionByAttackTarget",
+              "startPoint": ""
+            },
             "offset": {
               "$type": "DynamicFloatVector",
-              "z": 1,
               "y": 1.5,
+              "z": 1,
               "x": 0
-            },
-            "direction": {
-              "$type": "ConfigDirectionByAttackTarget"
             }
           },
           "bulletID": 42201001
         }
       ],
-      "abilityName": "Abyss_Water_WaterBall",
       "abilityMixins": [
         {
           "$type": "AttachToAnimatorStateIDMixin",
-          "modifierName": "Normal_WeaponEffect",
+          "LPBKMDAAMFD": "",
           "stateIDs": [
             "NormalAtk"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "modifierName": "UNIQUE_WaterBall_Loop"
+          ],
+          "modifierName": "Normal_WeaponEffect"
         }
       ],
       "modifiers": {
-        "UNIQUE_WaterBall_Loop": {
+        "Normal_WeaponEffect": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "onRemoved": [
-            {
-              "$type": "KillSelf"
-            }
-          ],
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Water_Bullet"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Normal_WeaponElement"
+              }
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_WeaponElement"
+              }
             }
           ],
-          "elementType": "Water",
-          "elementDurability": 50,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Abyss_Water_WaterBall_Loop"
+      "abilityName": "Abyss_Water_WaterBall"
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "modifiers": {
+        "UNIQUE_WaterBall_Loop": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 50,
+          "onRemoved": [
+            {
+              "$type": "KillSelf"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Bullet"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "elementType": "Water",
+          "isUnique": true
+        }
+      },
+      "abilityName": "Abyss_Water_WaterBall_Loop",
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_WaterBall_Loop"
+        }
+      ]
     }
   },
   {
@@ -2121,14 +2311,43 @@
         },
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
-          "effectPattern": "Eff_Monster_Abyss_Water_Bullet_AS"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Bullet_AS"
+          }
         },
         {
           "$type": "TriggerAttackEvent",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationTag": "",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitHaltTimeScale": 0.05000000074505806,
+                "onHitEffectName": "default",
+                "hitImpulseType": "LV2"
+              },
+              "canBeModifiedBy": "OriginOwner",
+              "attackTag": "",
+              "attenuationGroup": "default",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "elementDurability": 50,
+                "arkheGrade": 0,
+                "enBreak": 80.0,
+                "damagePercentage": 1,
+                "elementType": "Water",
+                "attackType": "Range",
+                "strikeType": "Default",
+                "damagePercentageRatio": 0
+              }
+            },
             "attackPattern": {
               "$type": "ConfigAttackSphere",
               "triggerType": "TriggerNoRepeat",
@@ -2136,34 +2355,12 @@
                 "$type": "ConfigBornBySelf",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": 0,
                   "y": 0.25,
+                  "z": 0,
                   "x": 0
                 }
               },
               "radius": 1
-            },
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attenuationGroup": "default",
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "hitImpulseType": "LV2",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.05000000074505806
-              },
-              "canBeModifiedBy": "OriginOwner",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "damagePercentageRatio": 0,
-                "strikeType": "Default",
-                "elementType": "Water",
-                "attackType": "Range",
-                "damagePercentage": 1,
-                "enBreak": 80.0,
-                "arkheGrade": 0,
-                "elementDurability": 50
-              }
             }
           },
           "targetType": "Enemy"
@@ -2175,63 +2372,57 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "modifiers": {
+        "UNIQUE_Gather_WaterBall_Loop": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 50,
+          "onRemoved": [
+            {
+              "$type": "KillSelf"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_BulletFloat"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "elementType": "Water",
+          "isUnique": true
+        }
+      },
+      "abilityName": "Abyss_Water_Gather_WaterBall_Loop",
       "onAdded": [
         {
           "$type": "AttachModifier",
           "modifierName": "UNIQUE_Gather_WaterBall_Loop"
         }
-      ],
-      "modifiers": {
-        "UNIQUE_Gather_WaterBall_Loop": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "onRemoved": [
-            {
-              "$type": "KillSelf"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Water_BulletFloat"
-            }
-          ],
-          "elementType": "Water",
-          "elementDurability": 50,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "Abyss_Water_Gather_WaterBall_Loop"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "modifierName": "UNIQUE_Gather_Bubble_Loop"
-        }
-      ],
       "modifiers": {
         "UNIQUE_Gather_Bubble_Loop": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "KillSelf"
             }
           ],
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Water_Bubble_Missle_Float"
-            }
-          ],
+          "NELPEKALHIA": "",
           "onBeingHit": [
             {
               "$type": "TriggerAbility",
@@ -2244,12 +2435,32 @@
               "abilityName": "Abyss_Water_Bubble_Explode"
             }
           ],
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Bubble_Missle_Float"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0,
           "elementType": "Water",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "isUnique": true
         }
       },
-      "abilityName": "Abyss_Water_Gather_Bubble_Loop"
+      "abilityName": "Abyss_Water_Gather_Bubble_Loop",
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_Gather_Bubble_Loop"
+        }
+      ]
     }
   },
   {
@@ -2258,9 +2469,14 @@
       "onAbilityStart": [
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
-          "effectPattern": "Eff_Monster_Abyss_Water_Bubble_Missle_BS"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Bubble_Missle_BS"
+          }
         },
         {
           "$type": "SetAnimatorInt",
@@ -2272,15 +2488,15 @@
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 0,
               "compareType": "NoneOrEqual",
-              "key": "_ELITEAFFIX_AGILITY_ENHANCE"
+              "key": "_ELITEAFFIX_AGILITY_ENHANCE",
+              "value": 0
             },
             {
               "$type": "ByTargetGlobalValue",
-              "value": 0,
               "compareType": "NoneOrEqual",
-              "key": "_ELITEAFFIX_ATTACK_ENHANCE"
+              "key": "_ELITEAFFIX_ATTACK_ENHANCE",
+              "value": 0
             }
           ],
           "intID": "RandomFlag",
@@ -2293,35 +2509,6 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "Special_WeaponEffect": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Water_Special_WeaponElement"
-            },
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Water_WeaponElement"
-            },
-            {
-              "$type": "AddGlobalValue",
-              "value": -1,
-              "useLimitRange": true,
-              "minValue": 0,
-              "maxValue": 1,
-              "key": "_ABILITY_ABYSS_WATER_GATHER"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "RemoveModifier",
@@ -2331,57 +2518,88 @@
           "$type": "TriggerBullet",
           "born": {
             "$type": "ConfigBornByTarget",
+            "direction": {
+              "$type": "ConfigDirectionByAttackTarget",
+              "startPoint": ""
+            },
             "offset": {
               "$type": "DynamicFloatVector",
-              "z": 2,
               "y": 1.5,
+              "z": 2,
               "x": 0
-            },
-            "direction": {
-              "$type": "ConfigDirectionByAttackTarget"
             }
           },
           "bulletID": 42201002
         }
       ],
-      "abilityName": "Abyss_Water_Bubble",
       "abilityMixins": [
         {
           "$type": "AttachToAnimatorStateIDMixin",
-          "modifierName": "Special_WeaponEffect",
+          "LPBKMDAAMFD": "",
           "stateIDs": [
             "SpecialAtk"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "modifierName": "UNIQUE_Bubble_Loop"
+          ],
+          "modifierName": "Special_WeaponEffect"
         }
       ],
       "modifiers": {
-        "UNIQUE_Bubble_Loop": {
+        "Special_WeaponEffect": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "onRemoved": [
-            {
-              "$type": "KillSelf"
-            }
-          ],
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Water_Bubble_Missle"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Special_WeaponElement"
+              }
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_WeaponElement"
+              }
+            },
+            {
+              "$type": "AddGlobalValue",
+              "maxValue": 1,
+              "value": -1,
+              "key": "_ABILITY_ABYSS_WATER_GATHER",
+              "useLimitRange": true,
+              "minValue": 0
             }
           ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "Abyss_Water_Bubble"
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "modifiers": {
+        "UNIQUE_Bubble_Loop": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "KillSelf"
+            }
+          ],
+          "NELPEKALHIA": "",
           "onBeingHit": [
             {
               "$type": "TriggerAbility",
@@ -2394,12 +2612,32 @@
               "abilityName": "Abyss_Water_Bubble_Explode"
             }
           ],
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Bubble_Missle"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0,
           "elementType": "Water",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "isUnique": true
         }
       },
-      "abilityName": "Abyss_Water_Bubble_Loop"
+      "abilityName": "Abyss_Water_Bubble_Loop",
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_Bubble_Loop"
+        }
+      ]
     }
   },
   {
@@ -2417,35 +2655,45 @@
         {
           "$type": "Predicated",
           "target": "Owner",
-          "successActions": [
+          "failActions": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "attachPointName": "RootNode"
               },
-              "effectPattern": "Eff_Monster_Abyss_Water_Bubble_Missle_Float_AS"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Bubble_Missle_AS"
+              }
+            }
+          ],
+          "successActions": [
+            {
+              "$type": "FireEffect",
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "RootNode"
+              },
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Bubble_Missle_Float_AS"
+              }
             }
           ],
           "targetPredicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 1,
-              "key": "_ABILITY_ABYSS_WATER_GATHER"
-            }
-          ],
-          "failActions": [
-            {
-              "$type": "FireEffect",
-              "effectTempleteID": -1,
-              "scale": 1,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "attachPointName": "RootNode"
-              },
-              "effectPattern": "Eff_Monster_Abyss_Water_Bubble_Missle_AS"
+              "key": "_ABILITY_ABYSS_WATER_GATHER",
+              "value": 1
             }
           ]
         },
@@ -2455,14 +2703,14 @@
             {
               "$type": "ByTargetGlobalValue",
               "target": "OriginOwner",
-              "value": 1,
-              "key": "_ELITEAFFIX_ATTACK_ENHANCE"
+              "key": "_ELITEAFFIX_ATTACK_ENHANCE",
+              "value": 1
             },
             {
               "$type": "ByTargetGlobalValue",
-              "value": 0,
               "compareType": "NoneOrEqual",
-              "key": "_BUBBLE_TRIGGER_TAG"
+              "key": "_BUBBLE_TRIGGER_TAG",
+              "value": 0
             }
           ],
           "born": {
@@ -2476,14 +2724,38 @@
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_BUBBLE_EXPLODE_BEINGHIT_",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_BUBBLE_EXPLODE_BEINGHIT_"
             },
             {
               "$type": "TriggerAttackEvent",
               "attackEvent": {
                 "$type": "ConfigAttackEvent",
+                "attackInfo": {
+                  "$type": "ConfigAttackInfo",
+                  "attenuationTag": "",
+                  "hitPattern": {
+                    "$type": "ConfigHitPattern",
+                    "hitHaltTimeScale": 0.05000000074505806,
+                    "onHitEffectName": "default",
+                    "hitImpulseType": "LV2"
+                  },
+                  "canBeModifiedBy": "OriginOwner",
+                  "attackTag": "",
+                  "attenuationGroup": "default",
+                  "attackProperty": {
+                    "$type": "ConfigAttackProperty",
+                    "elementDurability": 100,
+                    "arkheGrade": 0,
+                    "enBreak": 100.0,
+                    "damagePercentage": 1,
+                    "elementType": "Water",
+                    "attackType": "Range",
+                    "strikeType": "Default",
+                    "damagePercentageRatio": 0
+                  }
+                },
                 "attackPattern": {
                   "$type": "ConfigAttackSphere",
                   "triggerType": "TriggerNoRepeat",
@@ -2491,34 +2763,12 @@
                     "$type": "ConfigBornBySelf",
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "z": 0,
                       "y": 0,
+                      "z": 0,
                       "x": 0
                     }
                   },
                   "radius": 1.5
-                },
-                "attackInfo": {
-                  "$type": "ConfigAttackInfo",
-                  "attenuationGroup": "default",
-                  "hitPattern": {
-                    "$type": "ConfigHitPattern",
-                    "hitImpulseType": "LV2",
-                    "onHitEffectName": "default",
-                    "hitHaltTimeScale": 0.05000000074505806
-                  },
-                  "canBeModifiedBy": "OriginOwner",
-                  "attackProperty": {
-                    "$type": "ConfigAttackProperty",
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Default",
-                    "elementType": "Water",
-                    "attackType": "Range",
-                    "damagePercentage": 1,
-                    "enBreak": 100.0,
-                    "arkheGrade": 0,
-                    "elementDurability": 100
-                  }
                 }
               },
               "targetType": "Enemy"
@@ -2527,9 +2777,9 @@
           "targetPredicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 0,
               "compareType": "NoneOrEqual",
-              "key": "_BUBBLE_EXPLODE_BEINGHIT_"
+              "key": "_BUBBLE_EXPLODE_BEINGHIT_",
+              "value": 0
             }
           ]
         }
@@ -2540,97 +2790,45 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "Bubble_Surround_Reject": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 0.1,
-          "onAdded": [
-            {
-              "$type": "ApplyModifier",
-              "target": "Owner",
-              "modifierName": "Bubble_Surround"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "Bubble_AntiGravity": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 0.3,
-          "properties": {
-            "Actor_AddGravityScale": -7.5
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "Bubble_Surround": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 5,
-          "onRemoved": [
-            {
-              "$type": "FireEffect",
-              "effectTempleteID": -1,
-              "scale": 1,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "attachPointName": "RootNode"
-              },
-              "effectPattern": "Eff_Monster_Abyss_Water_Bubble_AS"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "AttachModifier",
-              "modifierName": "Bubble_AntiGravity"
-            },
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Abyss_Water_Bubble"
-            }
-          ],
-          "properties": {
-            "Actor_AddGravityScale": -2
-          },
-          "onKill": [
-            {
-              "$type": "RemoveModifier",
-              "modifierName": "Bubble_Surround"
-            }
-          ],
-          "onBeingHit": [
-            {
-              "$type": "Predicated",
-              "target": "Target",
-              "successActions": [
-                {
-                  "$type": "RemoveModifier",
-                  "modifierName": "Bubble_Surround"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetType",
-                  "isTarget": false
-                },
-                {
-                  "$type": "ByHitImpulse",
-                  "hitImpulse": 0.0
-                }
-              ]
-            }
-          ],
-          "elementType": "Water",
-          "state": "Struggle",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "Predicated",
           "target": "Target",
+          "failActions": [
+            {
+              "$type": "TriggerAbility",
+              "abilityName": "Abyss_Water_Bubble_Explode"
+            },
+            {
+              "$type": "ApplyModifier",
+              "predicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Equip",
+                    "MonsterEquip"
+                  ]
+                }
+              ],
+              "target": "Target",
+              "modifierName": "Bubble_Surround_Reject"
+            },
+            {
+              "$type": "ApplyModifier",
+              "predicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Avatar",
+                    "Monster",
+                    "Partner"
+                  ]
+                }
+              ],
+              "target": "Target",
+              "modifierName": "Bubble_Surround"
+            }
+          ],
           "successActions": [
             {
               "$type": "TriggerAbility",
@@ -2653,93 +2851,165 @@
                 }
               ]
             }
-          ],
-          "failActions": [
-            {
-              "$type": "TriggerAbility",
-              "abilityName": "Abyss_Water_Bubble_Explode"
-            },
-            {
-              "$type": "ApplyModifier",
-              "target": "Target",
-              "predicates": [
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Equip",
-                    "MonsterEquip"
-                  ]
-                }
-              ],
-              "modifierName": "Bubble_Surround_Reject"
-            },
-            {
-              "$type": "ApplyModifier",
-              "target": "Target",
-              "predicates": [
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Avatar",
-                    "Monster",
-                    "Partner"
-                  ]
-                }
-              ],
-              "modifierName": "Bubble_Surround"
-            }
           ]
         }
       ],
+      "modifiers": {
+        "Bubble_Surround_Reject": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 0.1,
+          "onAdded": [
+            {
+              "$type": "ApplyModifier",
+              "target": "Owner",
+              "modifierName": "Bubble_Surround"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "Bubble_AntiGravity": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 0.3,
+          "GIJKMFOJHFA": 0,
+          "properties": {
+            "Actor_AddGravityScale": -7.5
+          }
+        },
+        "Bubble_Surround": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "RootNode"
+              },
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Bubble_AS"
+              }
+            }
+          ],
+          "onKill": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Bubble_Surround"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onBeingHit": [
+            {
+              "$type": "Predicated",
+              "target": "Target",
+              "successActions": [
+                {
+                  "$type": "RemoveModifier",
+                  "modifierName": "Bubble_Surround"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetType",
+                  "FNDDIPNHCOG": false
+                },
+                {
+                  "$type": "ByHitImpulse",
+                  "hitImpulse": 0.0
+                }
+              ]
+            }
+          ],
+          "state": "Struggle",
+          "duration": 5,
+          "onAdded": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Bubble_AntiGravity"
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_Bubble"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "elementType": "Water",
+          "properties": {
+            "Actor_AddGravityScale": -2
+          }
+        }
+      },
       "abilityName": "Abyss_Water_Bubble_Surround"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityName": "Abyss_Water_Bubble_Still",
       "onAdded": [
         {
           "$type": "AddGlobalValue",
-          "value": 1,
-          "useLimitRange": true,
-          "minValue": 0,
           "maxValue": 1,
-          "key": "_BUBBLE_TRIGGER_TAG"
+          "value": 1,
+          "key": "_BUBBLE_TRIGGER_TAG",
+          "useLimitRange": true,
+          "minValue": 0
         }
-      ],
-      "abilityName": "Abyss_Water_Bubble_Still"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "abilityName": "Abyss_Water_AnimationSteer",
       "abilityMixins": [
         {
           "$type": "SteerAttackMixin",
+          "attackDistance": 12.0,
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "angularSpeed": 360.0,
           "steerStateIDs": [
             "NormalAtk"
-          ],
-          "angularSpeed": 360.0,
-          "attackDistance": 12.0
+          ]
         },
         {
           "$type": "SteerAttackMixin",
+          "attackDistance": 12.0,
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "angularSpeed": 180.0,
           "steerStateIDs": [
             "SpecialAtk"
-          ],
-          "angularSpeed": 180.0,
-          "attackDistance": 12.0
+          ]
         },
         {
           "$type": "SteerAttackMixin",
+          "attackDistance": 12.0,
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "angularSpeed": 180.0,
           "steerStateIDs": [
             "RandomAction"
-          ],
-          "angularSpeed": 180.0,
-          "attackDistance": 12.0
+          ]
         }
-      ]
+      ],
+      "abilityName": "Abyss_Water_AnimationSteer"
     }
   }
 ]

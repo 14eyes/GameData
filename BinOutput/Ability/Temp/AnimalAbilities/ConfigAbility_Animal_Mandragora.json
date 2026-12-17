@@ -2,54 +2,385 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "onAbilityStart": [
         {
-          "$type": "ChangeTag",
-          "tag": "Is_Mandragora",
-          "isAdd": true
-        },
+          "$type": "SetLunarisLevel",
+          "IINIHLBKECH": 1
+        }
+      ],
+      "abilityMixins": [
         {
-          "$type": "AttachAbilityStateResistance",
-          "doOffStage": {
-            "$type": "ConfigStateCameraParam",
-            "value": true
-          },
-          "resistanceBuffDebuffs": [
-            "ElementFreeze",
-            "ElementIce",
-            "ElementPetrifaction"
+          "$type": "AttachModifierToGlobalValueMixin",
+          "modifierNameSteps": [
+            "NoMagControl",
+            "Mag_Absorb",
+            "Mag_Attach",
+            "Mag_Throw"
+          ],
+          "globalValueKey": "_GV_CODE_AbsorbThrow_Phase",
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5,
+            2.5,
+            3.5
           ]
         },
         {
-          "$type": "SetGlobalValueListV2",
-          "JNBAOPKJKFM": [
+          "$type": "AttachModifierToGlobalValueMixin",
+          "modifierNameSteps": [
+            "AI_Weak",
+            "AI_Normal",
+            "AI_Full"
+          ],
+          "globalValueKey": "SGV_CODE_Lunaris_Level",
+          "DMMGGANFIBI": true,
+          "valueSteps": [
+            -2.5,
+            -0.5,
+            0.5,
+            2.5
+          ]
+        },
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "modifierNameSteps": [
+            "Linked_Off",
+            "Linked_On"
+          ],
+          "globalValueKey": "SGV_LunarisLink_LastLinkTarget_0",
+          "DMMGGANFIBI": true,
+          "valueSteps": [
+            -0.5,
+            0.5,
+            99999
+          ]
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "_Mandragora_IdlePose",
+          "modifierNameSteps": [
+            "IdlePoseControl_Normal",
+            "IdlePoseControl_Lying",
+            "IdlePoseControl_Rest",
+            "IdlePoseControl_Scared"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5,
+            2.5,
+            3.5
+          ],
+          "defaultGlobalValueOnCreate": 0
+        },
+        {
+          "$type": "AttachModifierByNeuronMixin",
+          "neuronNameList": [
+            "ABYSS_APPEAR"
+          ],
+          "modifierName": "AbyssAppearState"
+        },
+        {
+          "$type": "AttachToAIAlertnessMixin",
+          "modifierName": "AbyssCombatState",
+          "alertness": [
+            2
+          ]
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "_Mandragora_AbyssAppear",
+          "modifierNameSteps": [
+            "Abyss_Nil",
+            "Abyss_Appear"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            2.5
+          ],
+          "defaultGlobalValueOnCreate": 0
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "_Mandragora_Disable_Neuron",
+          "modifierNameSteps": [
+            "Neuron_Enable",
+            "Neuron_Disable"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ],
+          "defaultGlobalValueOnCreate": 0
+        },
+        {
+          "$type": "DoActionByStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "enterActions": [
             {
-              "$type": "PCGLFOGAFEM",
-              "maxValue": 0,
-              "key": "_Mandragora_DisableRoute",
-              "value": 0,
-              "minValue": 0
-            },
-            {
-              "$type": "PCGLFOGAFEM",
-              "maxValue": 0,
-              "key": "_Mandragora_DisableWander",
-              "value": 0,
-              "minValue": 0
-            },
-            {
-              "$type": "PCGLFOGAFEM",
-              "maxValue": 0,
-              "key": "_Attract_Type",
-              "value": 0,
-              "minValue": 0
+              "$type": "ApplyModifier",
+              "modifierName": "DisableNeuronTimer"
             }
+          ],
+          "stateIDs": [
+            "HitThrowToGround",
+            "BeHit"
+          ]
+        },
+        {
+          "$type": "DoActionByStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "enterActions": [
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "_Mandragora_IdlePose",
+              "value": 1,
+              "maxValue": 0
+            },
+            {
+              "$type": "SetPoseInt",
+              "intID": "FreePoseMark"
+            }
+          ],
+          "stateIDs": [
+            "HitThrowToGround"
+          ]
+        },
+        {
+          "$type": "DoActionByAnimatorStateIDMixin",
+          "enterActions": [
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "_Mandragora_IdlePose",
+              "value": 0,
+              "maxValue": 0
+            },
+            {
+              "$type": "SetPoseInt",
+              "intID": "FreePoseMark"
+            }
+          ],
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "WakeUp",
+            "Hit_L",
+            "Hit_H",
+            "Scare_AS",
+            "Rest_AS"
+          ]
+        },
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "ResetPoseAfterFollowServerRoute",
+          "poseIDs": [
+            9000,
+            9001,
+            9002,
+            9003
+          ]
+        },
+        {
+          "$type": "DoActionByStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "enterActions": [
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "_Mandragora_IdlePose",
+              "value": 2,
+              "maxValue": 0
+            }
+          ],
+          "stateIDs": [
+            "Rest_BS"
+          ]
+        },
+        {
+          "$type": "DoActionByStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "enterActions": [
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "_Mandragora_IdlePose",
+              "value": 3,
+              "maxValue": 0
+            }
+          ],
+          "stateIDs": [
+            "Scare_BS"
+          ]
+        },
+        {
+          "$type": "DoActionByAnimatorStateIDMixin",
+          "enterActions": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "BeThrown",
+              "value": true
+            }
+          ],
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Mag_Throw"
+          ]
+        },
+        {
+          "$type": "DoActionByAnimatorStateIDMixin",
+          "enterActions": [
+            {
+              "$type": "TurnDirectionToPos",
+              "toPos": {
+                "$type": "ConfigBornBySelf",
+                "useRotation": true,
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "z": -1
+                }
+              }
+            }
+          ],
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "ToLying"
+          ]
+        },
+        {
+          "$type": "DoActionByAnimatorStateIDMixin",
+          "enterActions": [
+            {
+              "$type": "ResetBornPoint",
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "useRotation": true
+              }
+            }
+          ],
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "HitThrowToGroundBeThrown",
+            "HitThrowToGround"
+          ]
+        },
+        {
+          "$type": "DoActionByAnimatorStateIDMixin",
+          "exitActions": [
+            {
+              "$type": "TurnDirectionToPos",
+              "toPos": {
+                "$type": "ConfigBornBySelf",
+                "useRotation": true,
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "z": -1
+                }
+              }
+            }
+          ],
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Mag_Throw"
+          ]
+        },
+        {
+          "$type": "DoActionByAnimatorStateIDMixin",
+          "enterActions": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "BeThrown"
+            }
+          ],
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "HitThrow"
+          ]
+        },
+        {
+          "$type": "DoActionByAnimatorStateIDMixin",
+          "enterActions": [
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "_Mandragora_DisableWander",
+              "value": 1,
+              "maxValue": 0
+            },
+            {
+              "$type": "TurnDirectionToPos",
+              "predicates": [
+                {
+                  "$type": "ByAnimatorInt",
+                  "logic": "Equal",
+                  "ONACPNFMBFG": {
+                    "$type": "ABLHBNEKAMF",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "ANBCFHKJIPO": 20082
+                  },
+                  "parameter": "SkillID"
+                }
+              ],
+              "toPos": {
+                "$type": "ConfigBornByActionPoint",
+                "selectType": {
+                  "$type": "LMALCENJPMK"
+                },
+                "actionPointType": "DancingPoint"
+              }
+            }
+          ],
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Aware",
+            "Happy01",
+            "Happy02"
+          ]
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "_Mandragora_DisableWander",
+          "modifierNameSteps": [
+            "Wander_Off"
+          ],
+          "valueSteps": [
+            0.5,
+            1.5
+          ],
+          "defaultGlobalValueOnCreate": 0
+        },
+        {
+          "$type": "DoActionByAnimatorStateIDMixin",
+          "enterActions": [
+            {
+              "$type": "TurnDirectionToPos",
+              "toPos": {
+                "$type": "ConfigBornByActionPoint",
+                "selectType": {
+                  "$type": "LMALCENJPMK"
+                },
+                "actionPointType": "NutcrackerPoint"
+              }
+            }
+          ],
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Forage01"
           ]
         }
+      ],
+      "BMHLNEGPMCM": [
+        "_Mandragora_IdlePose"
       ],
       "modifiers": {
         "Mandragora_Forage_TriggerTargetAbility": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 0.05,
           "onAdded": [
             {
@@ -57,11 +388,12 @@
               "abilityName": "V6_3_Pohjola_LunarisEntity_AI_Interact_Trigger"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "NoMagControl": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
@@ -73,11 +405,12 @@
               "boolID": "ScriptCache"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Mag_Absorb": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
@@ -86,34 +419,36 @@
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "ScriptCache",
-              "value": true
+              "value": true,
+              "boolID": "ScriptCache"
             },
             {
               "$type": "SetGlobalValueListV2",
-              "JNBAOPKJKFM": [
+              "PKNAMEHNBEK": [
                 {
-                  "$type": "PCGLFOGAFEM",
-                  "maxValue": 0,
-                  "key": "_Attract_Type",
+                  "$type": "CJJFNCCFNDG",
                   "value": 1,
-                  "minValue": 0
+                  "COHJKPCILGH": 0,
+                  "maxValue": 0,
+                  "key": "_Attract_Type"
                 }
               ]
             },
             {
               "$type": "BroadcastAttractNeuronStimulate",
-              "KGGNBADCIEP": [
+              "range": 30.0,
+              "KDBHCCGBLIF": [
                 "_Attract_Type"
-              ],
-              "range": 30.0
+              ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Mag_Attach": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "state": "IsGhostToEnemy",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
@@ -122,26 +457,27 @@
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "ScriptCache",
-              "value": true
+              "value": true,
+              "boolID": "ScriptCache"
             },
             {
               "$type": "AttachModifier",
               "modifierName": "DenyLockOn_State"
             }
           ],
-          "state": "IsGhostToEnemy",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "DenyLockOn_State": {
           "$type": "ConfigAbilityModifier",
-          "state": "DenyLockOn",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "state": "DenyLockOn",
+          "GIJKMFOJHFA": 0
         },
         "Mag_Throw": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
@@ -150,36 +486,37 @@
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "ScriptCache",
-              "value": true
+              "value": true,
+              "boolID": "ScriptCache"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "AI_Weak": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValueListV2",
-              "JNBAOPKJKFM": [
+              "PKNAMEHNBEK": [
                 {
-                  "$type": "PCGLFOGAFEM",
-                  "maxValue": 0,
-                  "key": "_Attract_Type",
+                  "$type": "CJJFNCCFNDG",
                   "value": 2,
-                  "minValue": 0
+                  "COHJKPCILGH": 0,
+                  "maxValue": 0,
+                  "key": "_Attract_Type"
                 }
               ]
             },
             {
               "$type": "BroadcastAttractNeuronStimulate",
-              "KGGNBADCIEP": [
+              "range": 10.0,
+              "KDBHCCGBLIF": [
                 "_Attract_Type"
-              ],
-              "range": 10.0
+              ]
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetPoseInt",
@@ -189,26 +526,27 @@
             },
             {
               "$type": "SetGlobalValueV2",
-              "key": "_Mandragora_IdlePose",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 1
+              "key": "_Mandragora_IdlePose",
+              "value": 1,
+              "maxValue": 0
             },
             {
               "$type": "SetAnimatorBool",
               "boolID": "Charged"
             }
           ],
+          "GIJKMFOJHFA": 0,
           "properties": {
             "Entity_MassRatio": 10000,
             "Entity_WeightRatio": 10000,
             "Actor_EndureDelta": 1E-05
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "AI_Normal": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetPoseInt",
@@ -220,11 +558,12 @@
               "boolID": "Charged"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "AI_Full": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetPoseInt",
@@ -234,21 +573,27 @@
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "Charged"
+              "boolID": "Charged",
+              "value": true
             },
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_Mandragora_Charge"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_Mandragora_Charge"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "IdlePoseControl_Normal": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
@@ -275,24 +620,25 @@
             },
             {
               "$type": "UseSkillEliteSet",
-              "skillEliteSetID": 185
+              "skillEliteSetID": 133
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "IdlePoseControl_Lying": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueListV2",
-              "JNBAOPKJKFM": [
+              "PKNAMEHNBEK": [
                 {
-                  "$type": "PCGLFOGAFEM",
-                  "maxValue": 0,
-                  "key": "_Mandragora_DisableRoute",
+                  "$type": "CJJFNCCFNDG",
                   "value": 1,
-                  "minValue": 0
+                  "COHJKPCILGH": 0,
+                  "maxValue": 0,
+                  "key": "_Mandragora_DisableRoute"
                 }
               ]
             },
@@ -303,34 +649,35 @@
             },
             {
               "$type": "SetNeuronMute",
-              "enable": true,
-              "neuronName": "HUNGRY"
+              "neuronName": "HUNGRY",
+              "enable": true
             },
             {
               "$type": "SetNeuronMute",
-              "enable": true,
-              "neuronName": "DANCE"
+              "neuronName": "DANCE",
+              "enable": true
             },
             {
               "$type": "SetNeuronMute",
-              "enable": true,
-              "neuronName": "SIT"
+              "neuronName": "SIT",
+              "enable": true
             },
             {
               "$type": "SetNeuronMute",
-              "enable": true,
-              "neuronName": "SEARCH"
+              "neuronName": "SEARCH",
+              "enable": true
             },
             {
               "$type": "UseSkillEliteSet",
               "skillEliteSetID": 1
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "IdlePoseControl_Rest": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
@@ -347,8 +694,8 @@
             },
             {
               "$type": "SetNeuronMute",
-              "enable": true,
-              "neuronName": "SIT"
+              "neuronName": "SIT",
+              "enable": true
             },
             {
               "$type": "SetNeuronMute",
@@ -356,17 +703,18 @@
             },
             {
               "$type": "UseSkillEliteSet",
-              "skillEliteSetID": 185
+              "skillEliteSetID": 133
             }
           ],
+          "GIJKMFOJHFA": 0,
           "properties": {
             "Entity_MassRatio": 10000
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "IdlePoseControl_Scared": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
@@ -375,60 +723,62 @@
             },
             {
               "$type": "SetNeuronMute",
-              "enable": true,
-              "neuronName": "HUNGRY"
+              "neuronName": "HUNGRY",
+              "enable": true
             },
             {
               "$type": "SetNeuronMute",
-              "enable": true,
-              "neuronName": "DANCE"
+              "neuronName": "DANCE",
+              "enable": true
             },
             {
               "$type": "SetNeuronMute",
-              "enable": true,
-              "neuronName": "SIT"
+              "neuronName": "SIT",
+              "enable": true
             },
             {
               "$type": "SetNeuronMute",
-              "enable": true,
-              "neuronName": "SEARCH"
+              "neuronName": "SEARCH",
+              "enable": true
             },
             {
               "$type": "UseSkillEliteSet",
               "skillEliteSetID": 2
             }
           ],
+          "GIJKMFOJHFA": 0,
           "properties": {
             "Entity_MassRatio": 10000
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "Linked_Off": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
               "boolID": "Linked"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Linked_On": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "boolID": "Linked",
-              "value": true
+              "value": true,
+              "boolID": "Linked"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "AbyssCombatState": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "AddGlobalValueV2",
@@ -436,13 +786,14 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "useLimitRange": true,
+              "minValue": 0,
               "maxValue": 2,
-              "value": -1,
+              "useLimitRange": true,
               "key": "_Mandragora_AbyssAppear",
-              "minValue": 0
+              "value": -1
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AddGlobalValueV2",
@@ -450,18 +801,18 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "useLimitRange": true,
+              "minValue": 0,
               "maxValue": 2,
-              "value": 1,
+              "useLimitRange": true,
               "key": "_Mandragora_AbyssAppear",
-              "minValue": 0
+              "value": 1
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "AbyssAppearState": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "AddGlobalValueV2",
@@ -469,13 +820,15 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "useLimitRange": true,
+              "minValue": 0,
               "maxValue": 2,
-              "value": -1,
+              "useLimitRange": true,
               "key": "_Mandragora_AbyssAppear",
-              "minValue": 0
+              "value": -1
             }
           ],
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "onAdded": [
             {
               "$type": "AddGlobalValueV2",
@@ -483,24 +836,25 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "useLimitRange": true,
+              "minValue": 0,
               "maxValue": 2,
-              "value": 1,
+              "useLimitRange": true,
               "key": "_Mandragora_AbyssAppear",
-              "minValue": 0
+              "value": 1
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Abyss_Nil": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "onAdded": [
             {
               "$type": "SetNeuronMute",
-              "enable": true,
-              "neuronName": "SURROUND"
+              "neuronName": "SURROUND",
+              "enable": true
             },
             {
               "$type": "SetNeuronMute",
@@ -519,12 +873,13 @@
               "intID": "AbyssState"
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Abyss_Appear": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "onAdded": [
             {
               "$type": "ReTriggerAISkillInitialCD",
@@ -540,13 +895,13 @@
             },
             {
               "$type": "SetNeuronMute",
-              "enable": true,
-              "neuronName": "DANCE"
+              "neuronName": "DANCE",
+              "enable": true
             },
             {
               "$type": "SetNeuronMute",
-              "enable": true,
-              "neuronName": "SIT"
+              "neuronName": "SIT",
+              "enable": true
             },
             {
               "$type": "SetNeuronEnable",
@@ -559,60 +914,62 @@
               "intID": "AbyssState"
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Wander_Off": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "SetGlobalValueV2",
-              "key": "_Mandragora_DisableWander",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "_Mandragora_DisableWander",
+              "value": 0,
+              "maxValue": 0
             }
           ],
-          "thinkInterval": 3,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 3
         },
         "DisableNeuronTimer": {
           "$type": "ConfigAbilityModifier",
-          "duration": 8,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "key": "_Mandragora_Disable_Neuron",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "_Mandragora_Disable_Neuron",
+              "value": 0,
+              "maxValue": 0
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 8,
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "key": "_Mandragora_Disable_Neuron",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 1
+              "key": "_Mandragora_Disable_Neuron",
+              "value": 1,
+              "maxValue": 0
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Neuron_Enable": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetNeuronMute",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "_Mandragora_IdlePose"
+                  "key": "_Mandragora_IdlePose",
+                  "value": 0
                 }
               ],
               "neuronName": "SIT"
@@ -622,401 +979,90 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "_Mandragora_IdlePose"
+                  "key": "_Mandragora_IdlePose",
+                  "value": 0
                 }
               ],
               "neuronName": "DANCE"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Neuron_Disable": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetNeuronMute",
-              "enable": true,
-              "neuronName": "SIT"
+              "neuronName": "SIT",
+              "enable": true
             },
             {
               "$type": "SetNeuronMute",
-              "enable": true,
-              "neuronName": "DANCE"
+              "neuronName": "DANCE",
+              "enable": true
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "ResetPoseAfterFollowServerRoute": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetPoseInt",
               "intID": "FreePoseMark"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
-        {
-          "$type": "SetLunarisLevel",
-          "EFJJHAAPEPH": 1
-        }
-      ],
-      "CELKHCPEMFI": [
-        "_Mandragora_IdlePose"
-      ],
       "abilityName": "V6_3_AIGadget_Mandragora_AbsorbController",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5,
-            2.5,
-            3.5
-          ],
-          "globalValueKey": "_GV_CODE_AbsorbThrow_Phase",
-          "modifierNameSteps": [
-            "NoMagControl",
-            "Mag_Absorb",
-            "Mag_Attach",
-            "Mag_Throw"
+          "$type": "ChangeTag",
+          "isAdd": true,
+          "tag": "Is_Mandragora"
+        },
+        {
+          "$type": "AttachAbilityStateResistance",
+          "doOffStage": {
+            "$type": "ConfigStateCameraParam",
+            "value": true
+          },
+          "resistanceBuffDebuffs": [
+            "ElementFreeze",
+            "ElementIce",
+            "ElementPetrifaction"
           ]
         },
         {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "EECIIMBIDGB": true,
-          "valueSteps": [
-            -2.5,
-            -0.5,
-            0.5,
-            2.5
-          ],
-          "globalValueKey": "SGV_CODE_Lunaris_Level",
-          "modifierNameSteps": [
-            "AI_Weak",
-            "AI_Normal",
-            "AI_Full"
-          ]
-        },
-        {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "EECIIMBIDGB": true,
-          "valueSteps": [
-            -0.5,
-            0.5,
-            99999
-          ],
-          "globalValueKey": "SGV_LunarisLink_LastLinkTarget_0",
-          "modifierNameSteps": [
-            "Linked_Off",
-            "Linked_On"
-          ]
-        },
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "IdlePoseControl_Normal",
-            "IdlePoseControl_Lying",
-            "IdlePoseControl_Rest",
-            "IdlePoseControl_Scared"
-          ],
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5,
-            2.5,
-            3.5
-          ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "_Mandragora_IdlePose"
-        },
-        {
-          "$type": "AttachModifierByNeuronMixin",
-          "modifierName": "AbyssAppearState",
-          "neuronNameList": [
-            "ABYSS_APPEAR"
-          ]
-        },
-        {
-          "$type": "AttachToAIAlertnessMixin",
-          "alertness": [
-            2
-          ],
-          "modifierName": "AbyssCombatState"
-        },
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "Abyss_Nil",
-            "Abyss_Appear"
-          ],
-          "valueSteps": [
-            -0.5,
-            0.5,
-            2.5
-          ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "_Mandragora_AbyssAppear"
-        },
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "Neuron_Enable",
-            "Neuron_Disable"
-          ],
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "_Mandragora_Disable_Neuron"
-        },
-        {
-          "$type": "DoActionByStateIDMixin",
-          "enterActions": [
+          "$type": "SetGlobalValueListV2",
+          "PKNAMEHNBEK": [
             {
-              "$type": "ApplyModifier",
-              "modifierName": "DisableNeuronTimer"
-            }
-          ],
-          "stateIDs": [
-            "HitThrowToGround",
-            "BeHit"
-          ]
-        },
-        {
-          "$type": "DoActionByStateIDMixin",
-          "enterActions": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_Mandragora_IdlePose",
+              "$type": "CJJFNCCFNDG",
+              "value": 0,
+              "COHJKPCILGH": 0,
               "maxValue": 0,
-              "minValue": 0,
-              "value": 1
+              "key": "_Mandragora_DisableRoute"
             },
             {
-              "$type": "SetPoseInt",
-              "intID": "FreePoseMark"
-            }
-          ],
-          "stateIDs": [
-            "HitThrowToGround"
-          ]
-        },
-        {
-          "$type": "DoActionByAnimatorStateIDMixin",
-          "enterActions": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_Mandragora_IdlePose",
+              "$type": "CJJFNCCFNDG",
+              "value": 0,
+              "COHJKPCILGH": 0,
               "maxValue": 0,
-              "minValue": 0,
-              "value": 0
+              "key": "_Mandragora_DisableWander"
             },
             {
-              "$type": "SetPoseInt",
-              "intID": "FreePoseMark"
-            }
-          ],
-          "stateIDs": [
-            "WakeUp",
-            "Hit_L",
-            "Hit_H",
-            "Scare_AS",
-            "Rest_AS"
-          ]
-        },
-        {
-          "$type": "AttachToPoseIDMixin",
-          "poseIDs": [
-            9000,
-            9001,
-            9002,
-            9003
-          ],
-          "modifierName": "ResetPoseAfterFollowServerRoute"
-        },
-        {
-          "$type": "DoActionByStateIDMixin",
-          "enterActions": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_Mandragora_IdlePose",
+              "$type": "CJJFNCCFNDG",
+              "value": 0,
+              "COHJKPCILGH": 0,
               "maxValue": 0,
-              "minValue": 0,
-              "value": 2
+              "key": "_Attract_Type"
             }
-          ],
-          "stateIDs": [
-            "Rest_BS"
-          ]
-        },
-        {
-          "$type": "DoActionByStateIDMixin",
-          "enterActions": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_Mandragora_IdlePose",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 3
-            }
-          ],
-          "stateIDs": [
-            "Scare_BS"
-          ]
-        },
-        {
-          "$type": "DoActionByAnimatorStateIDMixin",
-          "enterActions": [
-            {
-              "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "BeThrown"
-            }
-          ],
-          "stateIDs": [
-            "Mag_Throw"
-          ]
-        },
-        {
-          "$type": "DoActionByAnimatorStateIDMixin",
-          "enterActions": [
-            {
-              "$type": "TurnDirectionToPos",
-              "toPos": {
-                "$type": "ConfigBornBySelf",
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": -1
-                },
-                "useRotation": true
-              }
-            }
-          ],
-          "stateIDs": [
-            "ToLying"
-          ]
-        },
-        {
-          "$type": "DoActionByAnimatorStateIDMixin",
-          "enterActions": [
-            {
-              "$type": "ResetBornPoint",
-              "born": {
-                "$type": "ConfigBornBySelf",
-                "useRotation": true
-              }
-            }
-          ],
-          "stateIDs": [
-            "HitThrowToGroundBeThrown",
-            "HitThrowToGround"
-          ]
-        },
-        {
-          "$type": "DoActionByAnimatorStateIDMixin",
-          "stateIDs": [
-            "Mag_Throw"
-          ],
-          "exitActions": [
-            {
-              "$type": "TurnDirectionToPos",
-              "toPos": {
-                "$type": "ConfigBornBySelf",
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": -1
-                },
-                "useRotation": true
-              }
-            }
-          ]
-        },
-        {
-          "$type": "DoActionByAnimatorStateIDMixin",
-          "enterActions": [
-            {
-              "$type": "SetAnimatorBool",
-              "boolID": "BeThrown"
-            }
-          ],
-          "stateIDs": [
-            "HitThrow"
-          ]
-        },
-        {
-          "$type": "DoActionByAnimatorStateIDMixin",
-          "enterActions": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_Mandragora_DisableWander",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 1
-            },
-            {
-              "$type": "TurnDirectionToPos",
-              "predicates": [
-                {
-                  "$type": "ByAnimatorInt",
-                  "logic": "Equal",
-                  "value": 10041,
-                  "parameter": "SkillID"
-                }
-              ],
-              "toPos": {
-                "$type": "ConfigBornByActionPoint",
-                "selectType": {
-                  "$type": "FJKNHMNNOFO"
-                },
-                "actionPointType": "DancingPoint"
-              }
-            }
-          ],
-          "stateIDs": [
-            "Aware",
-            "Happy01",
-            "Happy02"
-          ]
-        },
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "Wander_Off"
-          ],
-          "valueSteps": [
-            0.5,
-            1.5
-          ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "_Mandragora_DisableWander"
-        },
-        {
-          "$type": "DoActionByAnimatorStateIDMixin",
-          "enterActions": [
-            {
-              "$type": "TurnDirectionToPos",
-              "toPos": {
-                "$type": "ConfigBornByActionPoint",
-                "selectType": {
-                  "$type": "FJKNHMNNOFO"
-                },
-                "actionPointType": "NutcrackerPoint"
-              }
-            }
-          ],
-          "stateIDs": [
-            "Forage01"
           ]
         }
       ]
@@ -1028,53 +1074,59 @@
       "onAbilityStart": [
         {
           "$type": "Predicated",
-          "otherTargets": {
-            "$type": "SelectTargetsByTag",
-            "topLimit": 1,
-            "sortType": "Nearest",
-            "tag": "Is_LunarisShieldFlower"
-          },
           "predicates": [
             {
               "$type": "ByTargetPositionToSelfPosition",
               "logic": "LesserOrEqual",
+              "CIHKOBPDEJF": "",
+              "LMEABIEHPJG": "",
               "value": 6
             },
             {
               "$type": "ByTargetPositionToSelfPosition",
               "logic": "LesserOrEqual",
-              "compareType": "Y",
-              "value": 6
+              "CIHKOBPDEJF": "",
+              "LMEABIEHPJG": "",
+              "value": 6,
+              "compareType": "Y"
             },
             {
               "$type": "ByTargetGlobalValue",
-              "value": -1.5,
-              "maxValue": 0.5,
               "compareType": "Between",
-              "key": "SGV_CODE_Lunaris_Level"
+              "maxValue": 0.5,
+              "key": "SGV_CODE_Lunaris_Level",
+              "value": -1.5
             }
           ],
+          "otherTargets": {
+            "$type": "SelectTargetsByTag",
+            "sortType": "Nearest",
+            "topLimit": 1,
+            "tag": "Is_LunarisShieldFlower"
+          },
           "successActions": [
             {
               "$type": "DamageByAttackValue",
               "target": "Target",
               "attackInfo": {
                 "$type": "ConfigAttackInfo",
-                "attenuationGroup": "default",
+                "attenuationTag": "",
                 "hitPattern": {
                   "$type": "ConfigHitPattern",
+                  "onHitEffectName": "",
                   "hitImpulseType": "LV0"
                 },
                 "attackTag": "Lunaris_Damage_LV1",
+                "attenuationGroup": "default",
                 "attackProperty": {
                   "$type": "ConfigAttackProperty",
-                  "damagePercentageRatio": 0,
-                  "attackType": "None",
-                  "damagePercentage": 0,
-                  "enBreak": 0.0,
-                  "arkheGrade": 0,
+                  "elementDurability": 0,
                   "ignoreAttackerProperty": true,
-                  "elementDurability": 0
+                  "arkheGrade": 0,
+                  "enBreak": 0.0,
+                  "damagePercentage": 0,
+                  "attackType": "None",
+                  "damagePercentageRatio": 0
                 }
               }
             }

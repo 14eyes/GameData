@@ -2,6 +2,50 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+          "modifierNameSteps": [
+            "HPState_Low",
+            "HPState_High"
+          ],
+          "DMMGGANFIBI": true,
+          "valueSteps": [
+            -0.5,
+            80,
+            100.5
+          ],
+          "globalValueKey": "SGV_HP_Percent"
+        }
+      ],
+      "modifiers": {
+        "HPState_Low": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetPoseInt",
+              "value": 1,
+              "intID": "Phase"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "HPState_High": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetPoseInt",
+              "intID": "Phase"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "Monster_Brute_Rock_ElectricHercules_StateManager",
       "onAdded": [
         {
           "$type": "SetPoseInt",
@@ -10,58 +54,16 @@
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "IS_FIRST_POWERUP",
           "value": 1,
-          "maxValue": 0
+          "maxValue": 0,
+          "key": "IS_FIRST_POWERUP"
         },
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "_ONIKABUTOBATTLE_MONSTER_ELECTROHERCULES_ENDURESTATE",
           "value": 1,
-          "maxValue": 0
-        }
-      ],
-      "modifiers": {
-        "HPState_Low": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SetPoseInt",
-              "value": 1,
-              "intID": "Phase"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "HPState_High": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SetPoseInt",
-              "intID": "Phase"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "Monster_Brute_Rock_ElectricHercules_StateManager",
-      "abilityMixins": [
-        {
-          "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-          "valueSteps": [
-            -0.5,
-            80,
-            100.5
-          ],
-          "modifierNameSteps": [
-            "HPState_Low",
-            "HPState_High"
-          ],
-          "EECIIMBIDGB": true,
-          "globalValueKey": "SGV_HP_Percent"
+          "maxValue": 0,
+          "key": "_ONIKABUTOBATTLE_MONSTER_ELECTROHERCULES_ENDURESTATE"
         }
       ]
     }
@@ -69,26 +71,32 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "onAbilityStart": [
         {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "_MONSTER_BRUTE_ROCK_POWER_STATE",
-          "value": 0,
-          "maxValue": 0
-        },
+          "$type": "ApplyModifier",
+          "modifierName": "Monster_Brute_Rock_CoreOn_Handler"
+        }
+      ],
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "ELECTRICHERCULES_ISBRUTEROCK",
-          "value": 1,
-          "maxValue": 0
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "_MONSTER_BRUTE_ROCK_POWER_STATE",
+          "modifierNameSteps": [
+            "Monster_Brute_Rock_PowerStateOff",
+            "Monster_Brute_Rock_PowerStateOn"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ],
+          "defaultGlobalValueOnCreate": 0
         }
       ],
       "modifiers": {
         "UNIQUE_Brute_Rock_ElectricHercules_PowerUp": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 500,
           "onRemoved": [
             {
               "$type": "SetPoseInt",
@@ -98,11 +106,19 @@
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_ONIKABUTOBATTLE_MONSTER_ELECTROHERCULES_ENDURESTATE",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_ONIKABUTOBATTLE_MONSTER_ELECTROHERCULES_ENDURESTATE"
             }
           ],
+          "onKill": [
+            {
+              "$type": "DoWatcherSystemAction",
+              "inThreatListOnly": true,
+              "watcherId": 82017
+            }
+          ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetPoseInt",
@@ -117,11 +133,11 @@
             },
             {
               "$type": "AddGlobalValue",
-              "value": 1,
-              "useLimitRange": true,
-              "minValue": 0,
               "maxValue": 2,
-              "key": "_MONSTER_BRUTE_ROCK_POSE"
+              "value": 1,
+              "key": "_MONSTER_BRUTE_ROCK_POSE",
+              "useLimitRange": true,
+              "minValue": 0
             },
             {
               "$type": "AttachModifier",
@@ -130,9 +146,9 @@
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_MONSTER_BRUTE_ROCK_POWER_STATE",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_MONSTER_BRUTE_ROCK_POWER_STATE"
             },
             {
               "$type": "ServerMonsterLog",
@@ -145,59 +161,60 @@
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "IS_FIRST_POWERUP",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "IS_FIRST_POWERUP"
             },
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_ONIKABUTOBATTLE_MONSTER_ELECTROHERCULES_ENDURESTATE",
               "value": 2,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_ONIKABUTOBATTLE_MONSTER_ELECTROHERCULES_ENDURESTATE"
             }
           ],
           "modifierMixins": [
             {
-              "$type": "ShieldBarMixin"
+              "$type": "ShieldBarMixin",
+              "OPECIJKGGBF": ""
             }
           ],
+          "GIJKMFOJHFA": 0,
+          "elementType": "Rock",
+          "isUnique": true,
           "properties": {
             "Actor_EndureDelta": 0
-          },
-          "onKill": [
-            {
-              "$type": "DoWatcherSystemAction",
-              "watcherId": 82017,
-              "inThreatListOnly": true
-            }
-          ],
-          "elementType": "Rock",
-          "elementDurability": 500,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "UNIQUE_Monster_Brute_Rock_ElectricHercules_SoundEffect": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "RootNode"
               },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Brute_Rock_PowerSound"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Brute_Rock_PowerSound"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "Monster_Brute_Rock_CoreOn_Handler": {
           "$type": "ConfigAbilityModifier",
-          "duration": 1.28,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
@@ -207,8 +224,8 @@
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_MONSTER_BRUTE_ROCK_POWER_STATE"
+                      "key": "_MONSTER_BRUTE_ROCK_POWER_STATE",
+                      "value": 1
                     }
                   ]
                 }
@@ -217,53 +234,36 @@
             },
             {
               "$type": "ActCameraShake",
-              "cameraShake": {
-                "$type": "ConfigCameraShake",
-                "extension": {
-                  "$type": "ConfigCameraShakeExt"
-                },
-                "shakeRange": 1.0,
-                "shakeDistance": 40.0,
-                "shakeTime": 0.4000000059604645
-              },
               "born": {
                 "$type": "ConfigBornBySelf",
                 "useRotation": true
+              },
+              "cameraShake": {
+                "$type": "ConfigCameraShake",
+                "CPJLIDMLMCA": "",
+                "shakeTime": 0.4000000059604645,
+                "shakeDistance": 40.0,
+                "extension": {
+                  "$type": "ConfigCameraShakeExt"
+                },
+                "shakeRange": 1.0
               }
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 1.28,
           "onAdded": [
             {
               "$type": "ApplyModifier",
               "modifierName": "Monster_Brute_Rock_CoreOn_ForSure"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Brute_Rock_CoreOn_ForSure": {
           "$type": "ConfigAbilityModifier",
-          "duration": 5,
           "elementDurability": 100,
-          "onReconnect": [
-            {
-              "$type": "ApplyModifier",
-              "predicates": [
-                {
-                  "$type": "ByNot",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_MONSTER_BRUTE_ROCK_POWER_STATE"
-                    }
-                  ]
-                }
-              ],
-              "modifierName": "UNIQUE_Brute_Rock_ElectricHercules_PowerUp"
-            }
-          ],
-          "IAKNCBDLFKJ": 0,
+          "NELPEKALHIA": "",
           "onChangeAuthority": [
             {
               "$type": "ApplyModifier",
@@ -273,116 +273,144 @@
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_MONSTER_BRUTE_ROCK_POWER_STATE"
+                      "key": "_MONSTER_BRUTE_ROCK_POWER_STATE",
+                      "value": 1
                     }
                   ]
                 }
               ],
               "modifierName": "UNIQUE_Brute_Rock_ElectricHercules_PowerUp"
             }
-          ]
+          ],
+          "duration": 5,
+          "onReconnect": [
+            {
+              "$type": "ApplyModifier",
+              "predicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_MONSTER_BRUTE_ROCK_POWER_STATE",
+                      "value": 1
+                    }
+                  ]
+                }
+              ],
+              "modifierName": "UNIQUE_Brute_Rock_ElectricHercules_PowerUp"
+            }
+          ],
+          "GIJKMFOJHFA": 0
         },
         "Monster_Brute_Rock_PowerStateOff": {
           "$type": "ConfigAbilityModifier",
-          "onAdded": [
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onChangeAuthority": [
             {
               "$type": "SetAnimatorBool",
               "boolID": "PowerState"
             }
           ],
-          "elementDurability": 100,
           "onReconnect": [
             {
               "$type": "SetAnimatorBool",
               "boolID": "PowerState"
             }
           ],
-          "IAKNCBDLFKJ": 0,
-          "onChangeAuthority": [
+          "onAdded": [
             {
               "$type": "SetAnimatorBool",
               "boolID": "PowerState"
             }
-          ]
+          ],
+          "GIJKMFOJHFA": 0
         },
         "Monster_Brute_Rock_PowerStateOn": {
           "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "PowerState"
-            }
-          ],
           "elementDurability": 100,
-          "onReconnect": [
-            {
-              "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "PowerState"
-            }
-          ],
-          "IAKNCBDLFKJ": 0,
+          "NELPEKALHIA": "",
           "onChangeAuthority": [
             {
               "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "PowerState"
+              "boolID": "PowerState",
+              "value": true
             }
-          ]
+          ],
+          "onReconnect": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "PowerState",
+              "value": true
+            }
+          ],
+          "onAdded": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "PowerState",
+              "value": true
+            }
+          ],
+          "GIJKMFOJHFA": 0
         },
         "PlayCommonReminder_Play": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 5,
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "WeakPoint"
               },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Animal_Electrohercules_LockTarget"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Animal_Electrohercules_LockTarget"
+              }
             },
             {
               "$type": "SetEffectFollowPath",
-              "effectPattern": "Eff_Animal_Electrohercules_LockTarget",
-              "attachPoint": "WeakPoint",
-              "OCNMNHHOBPD": "WeakPoint"
+              "LMDKILEPGCN": "WeakPoint",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Animal_Electrohercules_LockTarget"
+              },
+              "attachPoint": "WeakPoint"
             },
             {
               "$type": "ShowReminder",
               "id": 400224
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Monster_Brute_Rock_CoreOn_Handler"
-        }
-      ],
       "abilityName": "Monster_Brute_Rock_ElectricHercules_PowerUPManager",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "Monster_Brute_Rock_PowerStateOff",
-            "Monster_Brute_Rock_PowerStateOn"
-          ],
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "_MONSTER_BRUTE_ROCK_POWER_STATE"
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 0,
+          "maxValue": 0,
+          "key": "_MONSTER_BRUTE_ROCK_POWER_STATE"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 1,
+          "maxValue": 0,
+          "key": "ELECTRICHERCULES_ISBRUTEROCK"
         }
       ]
     }
@@ -390,45 +418,55 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAbilityStart": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Monster_Brute_Rock_ExitPower_Handler"
+        }
+      ],
       "modifiers": {
         "Monster_Brute_Rock_ExitPower_Handler": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.8,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
               "modifierName": "Monster_Brute_Rock_ExitPower"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 0.8,
           "onAdded": [
             {
               "$type": "ApplyModifier",
               "modifierName": "Monster_Brute_Rock_ExitPower_ForSure"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Brute_Rock_ExitPower_ForSure": {
           "$type": "ConfigAbilityModifier",
-          "duration": 5,
           "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onChangeAuthority": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Monster_Brute_Rock_ExitPower"
+            }
+          ],
+          "duration": 5,
           "onReconnect": [
             {
               "$type": "ApplyModifier",
               "modifierName": "Monster_Brute_Rock_ExitPower"
             }
           ],
-          "IAKNCBDLFKJ": 0,
-          "onChangeAuthority": [
-            {
-              "$type": "ApplyModifier",
-              "modifierName": "Monster_Brute_Rock_ExitPower"
-            }
-          ]
+          "GIJKMFOJHFA": 0
         },
         "Monster_Brute_Rock_ExitPower": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 1,
           "onAdded": [
             {
@@ -438,21 +476,14 @@
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_MONSTER_BRUTE_ROCK_POWER_STATE",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_MONSTER_BRUTE_ROCK_POWER_STATE"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Monster_Brute_Rock_ExitPower_Handler"
-        }
-      ],
       "abilityName": "Monster_Brute_Rock_ElectricHercules_ExitPower"
     }
   },
@@ -471,160 +502,15 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "SetOverrideMapValue",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 3,
-              "key": "SGV_Difficulty"
-            }
-          ],
-          "minValue": 0,
-          "value": 34,
-          "maxValue": 0,
-          "overrideMapKey": "MeleeAttack01_Damage"
-        },
-        {
-          "$type": "SetOverrideMapValue",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 2,
-              "key": "SGV_Difficulty"
-            }
-          ],
-          "minValue": 0,
-          "value": 10,
-          "maxValue": 0,
-          "overrideMapKey": "MeleeAttack01_Damage"
-        },
-        {
-          "$type": "SetOverrideMapValue",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 1,
-              "key": "SGV_Difficulty"
-            }
-          ],
-          "minValue": 0,
-          "value": 5,
-          "maxValue": 0,
-          "overrideMapKey": "MeleeAttack01_Damage"
-        },
-        {
-          "$type": "SetOverrideMapValue",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 0,
-              "key": "SGV_Difficulty"
-            }
-          ],
-          "minValue": 0,
-          "value": 1,
-          "maxValue": 0,
-          "overrideMapKey": "MeleeAttack01_Damage"
-        },
-        {
-          "$type": "SetOverrideMapValue",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 3,
-              "key": "SGV_Difficulty"
-            }
-          ],
-          "minValue": 0,
-          "value": 10,
-          "maxValue": 0,
-          "overrideMapKey": "RangedAttack01_Damage"
-        },
-        {
-          "$type": "SetOverrideMapValue",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 2,
-              "key": "SGV_Difficulty"
-            }
-          ],
-          "minValue": 0,
-          "value": 6,
-          "maxValue": 0,
-          "overrideMapKey": "RangedAttack01_Damage"
-        },
-        {
-          "$type": "SetOverrideMapValue",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 1,
-              "key": "SGV_Difficulty"
-            }
-          ],
-          "minValue": 0,
-          "value": 3,
-          "maxValue": 0,
-          "overrideMapKey": "RangedAttack01_Damage"
-        },
-        {
-          "$type": "SetOverrideMapValue",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 0,
-              "key": "SGV_Difficulty"
-            }
-          ],
-          "minValue": 0,
-          "value": 1,
-          "maxValue": 0,
-          "overrideMapKey": "RangedAttack01_Damage"
-        },
-        {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "GV_Tag",
-          "value": 0,
-          "maxValue": 0
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Animal_Electrohercules_AttackLandedPredicate"
-        }
+      "BMHLNEGPMCM": [
+        "GV_Tag"
       ],
-      "abilitySpecials": {
-        "MeleeAttack01_Damage": {
-          "$type": "FDECPOBJIBC",
-          "value": 1.0
-        },
-        "RangedAttack01_Damage": {
-          "$type": "FDECPOBJIBC",
-          "value": 1.0
-        },
-        "RangeAttack02_Damage": {
-          "$type": "FDECPOBJIBC",
-          "value": 1.0
-        },
-        "RangeAttack03_Damage": {
-          "$type": "FDECPOBJIBC",
-          "value": 1.0
-        }
-      },
       "modifiers": {
         "Animal_Electrohercules_AttackLandedPredicate": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
           "onAttackLanded": [
             {
               "$type": "Predicated",
@@ -637,16 +523,16 @@
                     {
                       "$type": "SetGlobalValue",
                       "minValue": 0,
-                      "key": "GV_Tag",
                       "value": 1,
-                      "maxValue": 0
+                      "maxValue": 0,
+                      "key": "GV_Tag"
                     }
                   ],
                   "targetPredicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "SGV_Tag"
+                      "key": "SGV_Tag",
+                      "value": 1
                     }
                   ]
                 },
@@ -657,16 +543,16 @@
                     {
                       "$type": "SetGlobalValue",
                       "minValue": 0,
-                      "key": "GV_Tag",
                       "value": 2,
-                      "maxValue": 0
+                      "maxValue": 0,
+                      "key": "GV_Tag"
                     }
                   ],
                   "targetPredicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 2,
-                      "key": "SGV_Tag"
+                      "key": "SGV_Tag",
+                      "value": 2
                     }
                   ]
                 },
@@ -676,40 +562,41 @@
                     "$type": "ConfigStateCameraParam",
                     "value": true
                   },
+                  "param1": "GV_Tag",
+                  "luaCallType": "CurGalleryControlGroup",
+                  "sourceName": "ChangeHP",
+                  "param3": 0,
+                  "paramNum": 2,
                   "param2": [
                     0,
                     1,
                     "RangedAttack01_Damage",
                     "MUL",
                     "SUB"
-                  ],
-                  "paramNum": 2,
-                  "param3": 0,
-                  "sourceName": "ChangeHP",
-                  "luaCallType": "CurGalleryControlGroup",
-                  "param1": "GV_Tag"
+                  ]
                 },
                 {
                   "$type": "ShowDamageText",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_ONIKABUTOBATTLE_ISHERCULES"
+                      "key": "_ONIKABUTOBATTLE_ISHERCULES",
+                      "value": 1
                     }
                   ],
+                  "target": "Target",
+                  "HDPPJECBFBA": "",
                   "elementType": "Electric",
-                  "damage": "RangedAttack01_Damage",
                   "born": {
                     "$type": "ConfigBornByTarget",
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "z": 0,
                       "y": 0,
+                      "z": 0,
                       "x": 0
                     }
-                  }
+                  },
+                  "damage": "RangedAttack01_Damage"
                 },
                 {
                   "$type": "SetAnimatorInt",
@@ -720,15 +607,20 @@
                 {
                   "$type": "SetAnimatorTrigger",
                   "target": "Target",
-                  "triggerID": "BeHit"
+                  "INJAALDLKBE": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "BeHit"
+                  }
                 },
                 {
                   "$type": "ServerMonsterLog",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_ONIKABUTOBATTLE_ISHERCULES"
+                      "key": "_ONIKABUTOBATTLE_ISHERCULES",
+                      "value": 1
                     }
                   ],
                   "paramList": [
@@ -747,20 +639,195 @@
                 }
               ]
             }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          ]
         }
       },
-      "CELKHCPEMFI": [
-        "GV_Tag"
+      "abilityName": "Monster_Brute_Rock_ElectricHercules_AttackLandedHandler",
+      "onAdded": [
+        {
+          "$type": "SetOverrideMapValue",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "key": "SGV_Difficulty",
+              "value": 3
+            }
+          ],
+          "COHJKPCILGH": 0,
+          "abilityName": "",
+          "maxValue": 0,
+          "overrideMapKey": "MeleeAttack01_Damage",
+          "value": 34
+        },
+        {
+          "$type": "SetOverrideMapValue",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "key": "SGV_Difficulty",
+              "value": 2
+            }
+          ],
+          "COHJKPCILGH": 0,
+          "abilityName": "",
+          "maxValue": 0,
+          "overrideMapKey": "MeleeAttack01_Damage",
+          "value": 10
+        },
+        {
+          "$type": "SetOverrideMapValue",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "key": "SGV_Difficulty",
+              "value": 1
+            }
+          ],
+          "COHJKPCILGH": 0,
+          "abilityName": "",
+          "maxValue": 0,
+          "overrideMapKey": "MeleeAttack01_Damage",
+          "value": 5
+        },
+        {
+          "$type": "SetOverrideMapValue",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "key": "SGV_Difficulty",
+              "value": 0
+            }
+          ],
+          "COHJKPCILGH": 0,
+          "abilityName": "",
+          "maxValue": 0,
+          "overrideMapKey": "MeleeAttack01_Damage",
+          "value": 1
+        },
+        {
+          "$type": "SetOverrideMapValue",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "key": "SGV_Difficulty",
+              "value": 3
+            }
+          ],
+          "COHJKPCILGH": 0,
+          "abilityName": "",
+          "maxValue": 0,
+          "overrideMapKey": "RangedAttack01_Damage",
+          "value": 10
+        },
+        {
+          "$type": "SetOverrideMapValue",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "key": "SGV_Difficulty",
+              "value": 2
+            }
+          ],
+          "COHJKPCILGH": 0,
+          "abilityName": "",
+          "maxValue": 0,
+          "overrideMapKey": "RangedAttack01_Damage",
+          "value": 6
+        },
+        {
+          "$type": "SetOverrideMapValue",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "key": "SGV_Difficulty",
+              "value": 1
+            }
+          ],
+          "COHJKPCILGH": 0,
+          "abilityName": "",
+          "maxValue": 0,
+          "overrideMapKey": "RangedAttack01_Damage",
+          "value": 3
+        },
+        {
+          "$type": "SetOverrideMapValue",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "key": "SGV_Difficulty",
+              "value": 0
+            }
+          ],
+          "COHJKPCILGH": 0,
+          "abilityName": "",
+          "maxValue": 0,
+          "overrideMapKey": "RangedAttack01_Damage",
+          "value": 1
+        },
+        {
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 0,
+          "maxValue": 0,
+          "key": "GV_Tag"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Animal_Electrohercules_AttackLandedPredicate"
+        }
       ],
-      "abilityName": "Monster_Brute_Rock_ElectricHercules_AttackLandedHandler"
+      "abilitySpecials": {
+        "MeleeAttack01_Damage": {
+          "$type": "BDBLLPLECAG",
+          "value": 1.0
+        },
+        "RangedAttack01_Damage": {
+          "$type": "BDBLLPLECAG",
+          "value": 1.0
+        },
+        "RangeAttack02_Damage": {
+          "$type": "BDBLLPLECAG",
+          "value": 1.0
+        },
+        "RangeAttack03_Damage": {
+          "$type": "BDBLLPLECAG",
+          "value": 1.0
+        }
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAbilityStart": [
+        {
+          "$type": "ActCameraShake",
+          "cameraShake": {
+            "$type": "ConfigCameraShake",
+            "shakeType": "CustomVector",
+            "CPJLIDMLMCA": "",
+            "shakeDir": {
+              "$type": "NNDNANICNEA",
+              "y": 2.0
+            },
+            "shakeTime": 0.20000000298023224,
+            "shakeDistance": 25.0,
+            "shakeRange": 1.0
+          }
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_ThumpEarth_AttackPattern01"
+        }
+      ],
       "onKill": [
         {
           "$type": "RemoveUniqueModifier",
@@ -778,6 +845,61 @@
       "modifiers": {
         "UNIQUE_ThumpEarth_AttackPattern01": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 1.8,
+          "onAdded": [
+            {
+              "$type": "SetGlobalPos",
+              "key": "BRUTE_ROCK_UPPERBULLET_ATTACKTARGET_POS",
+              "born": {
+                "$type": "ConfigBornByTarget",
+                "onGround": true,
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "y": 0,
+                  "z": 1.5,
+                  "x": 0
+                }
+              }
+            },
+            {
+              "$type": "TriggerBullet",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SGV_Difficulty",
+                  "value": 3
+                }
+              ],
+              "born": {
+                "$type": "ConfigBornByGlobalValue",
+                "directionKey": "",
+                "positionKey": "BRUTE_ROCK_UPPERBULLET_ATTACKTARGET_POS"
+              },
+              "GADGBCEJPMA": true,
+              "bulletID": 42102028
+            },
+            {
+              "$type": "TriggerBullet",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
+                  "key": "SGV_Difficulty",
+                  "value": 2
+                }
+              ],
+              "born": {
+                "$type": "ConfigBornByGlobalValue",
+                "directionKey": "",
+                "positionKey": "BRUTE_ROCK_UPPERBULLET_ATTACKTARGET_POS"
+              },
+              "GADGBCEJPMA": true,
+              "bulletID": 42102032
+            }
+          ],
+          "GIJKMFOJHFA": 0,
           "isUnique": true,
           "onThinkInterval": [
             {
@@ -785,36 +907,33 @@
               "modifierName": "UNIQUE_ThumpEarth_AttackPattern02"
             }
           ],
+          "thinkInterval": 1.2
+        },
+        "UNIQUE_ThumpEarth_AttackPattern02": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 1.8,
           "onAdded": [
-            {
-              "$type": "SetGlobalPos",
-              "born": {
-                "$type": "ConfigBornByTarget",
-                "onGround": true,
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": 1.5,
-                  "y": 0,
-                  "x": 0
-                }
-              },
-              "key": "BRUTE_ROCK_UPPERBULLET_ATTACKTARGET_POS"
-            },
             {
               "$type": "TriggerBullet",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 3,
-                  "key": "SGV_Difficulty"
+                  "key": "SGV_Difficulty",
+                  "value": 3
                 }
               ],
-              "ADADIMJGCNE": true,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "z": 2.5
+                },
+                "directionKey": "",
                 "positionKey": "BRUTE_ROCK_UPPERBULLET_ATTACKTARGET_POS"
               },
+              "GADGBCEJPMA": true,
               "bulletID": 42102028
             },
             {
@@ -822,25 +941,25 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 2,
                   "compareType": "LessAndEqual",
-                  "key": "SGV_Difficulty"
+                  "key": "SGV_Difficulty",
+                  "value": 2
                 }
               ],
-              "ADADIMJGCNE": true,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "z": 2.5
+                },
+                "directionKey": "",
                 "positionKey": "BRUTE_ROCK_UPPERBULLET_ATTACKTARGET_POS"
               },
+              "GADGBCEJPMA": true,
               "bulletID": 42102032
             }
           ],
-          "thinkInterval": 1.2,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_ThumpEarth_AttackPattern02": {
-          "$type": "ConfigAbilityModifier",
+          "GIJKMFOJHFA": 0,
           "isUnique": true,
           "onThinkInterval": [
             {
@@ -848,13 +967,19 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 3,
-                  "key": "SGV_Difficulty"
+                  "key": "SGV_Difficulty",
+                  "value": 3
                 }
               ],
               "modifierName": "UNIQUE_ThumpEarth_AttackPattern03"
             }
           ],
+          "thinkInterval": 1.2
+        },
+        "UNIQUE_ThumpEarth_AttackPattern03": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 1.8,
           "onAdded": [
             {
@@ -862,19 +987,20 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 3,
-                  "key": "SGV_Difficulty"
+                  "key": "SGV_Difficulty",
+                  "value": 3
                 }
               ],
-              "ADADIMJGCNE": true,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": 2.5
+                  "z": 5
                 },
+                "directionKey": "",
                 "positionKey": "BRUTE_ROCK_UPPERBULLET_ATTACKTARGET_POS"
               },
+              "GADGBCEJPMA": true,
               "bulletID": 42102028
             },
             {
@@ -882,29 +1008,25 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 2,
                   "compareType": "LessAndEqual",
-                  "key": "SGV_Difficulty"
+                  "key": "SGV_Difficulty",
+                  "value": 2
                 }
               ],
-              "ADADIMJGCNE": true,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": 2.5
+                  "z": 5
                 },
+                "directionKey": "",
                 "positionKey": "BRUTE_ROCK_UPPERBULLET_ATTACKTARGET_POS"
               },
+              "GADGBCEJPMA": true,
               "bulletID": 42102032
             }
           ],
-          "thinkInterval": 1.2,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_ThumpEarth_AttackPattern03": {
-          "$type": "ConfigAbilityModifier",
+          "GIJKMFOJHFA": 0,
           "isUnique": true,
           "onThinkInterval": [
             {
@@ -912,57 +1034,12 @@
               "modifierName": "UNIQUE_ThumpEarth_AttackPattern04"
             }
           ],
-          "duration": 1.8,
-          "onAdded": [
-            {
-              "$type": "TriggerBullet",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 3,
-                  "key": "SGV_Difficulty"
-                }
-              ],
-              "ADADIMJGCNE": true,
-              "born": {
-                "$type": "ConfigBornByGlobalValue",
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": 5
-                },
-                "positionKey": "BRUTE_ROCK_UPPERBULLET_ATTACKTARGET_POS"
-              },
-              "bulletID": 42102028
-            },
-            {
-              "$type": "TriggerBullet",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 2,
-                  "compareType": "LessAndEqual",
-                  "key": "SGV_Difficulty"
-                }
-              ],
-              "ADADIMJGCNE": true,
-              "born": {
-                "$type": "ConfigBornByGlobalValue",
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": 5
-                },
-                "positionKey": "BRUTE_ROCK_UPPERBULLET_ATTACKTARGET_POS"
-              },
-              "bulletID": 42102032
-            }
-          ],
-          "thinkInterval": 1.2,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 1.2
         },
         "UNIQUE_ThumpEarth_AttackPattern04": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 1.8,
           "onAdded": [
             {
@@ -970,19 +1047,20 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 3,
-                  "key": "SGV_Difficulty"
+                  "key": "SGV_Difficulty",
+                  "value": 3
                 }
               ],
-              "ADADIMJGCNE": true,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
                 "offset": {
                   "$type": "DynamicFloatVector",
                   "z": 7.5
                 },
+                "directionKey": "",
                 "positionKey": "BRUTE_ROCK_UPPERBULLET_ATTACKTARGET_POS"
               },
+              "GADGBCEJPMA": true,
               "bulletID": 42102028
             },
             {
@@ -990,48 +1068,29 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 2,
                   "compareType": "LessAndEqual",
-                  "key": "SGV_Difficulty"
+                  "key": "SGV_Difficulty",
+                  "value": 2
                 }
               ],
-              "ADADIMJGCNE": true,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
                 "offset": {
                   "$type": "DynamicFloatVector",
                   "z": 7.5
                 },
+                "directionKey": "",
                 "positionKey": "BRUTE_ROCK_UPPERBULLET_ATTACKTARGET_POS"
               },
+              "GADGBCEJPMA": true,
               "bulletID": 42102032
             }
           ],
-          "thinkInterval": 1.2,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
+          "thinkInterval": 1.2
         }
       },
-      "onAbilityStart": [
-        {
-          "$type": "ActCameraShake",
-          "cameraShake": {
-            "$type": "ConfigCameraShake",
-            "shakeRange": 1.0,
-            "shakeDistance": 25.0,
-            "shakeDir": {
-              "$type": "MFDCPCDMCNP",
-              "y": 2.0
-            },
-            "shakeType": "CustomVector",
-            "shakeTime": 0.20000000298023224
-          }
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "UNIQUE_ThumpEarth_AttackPattern01"
-        }
-      ],
       "abilityName": "Monster_Brute_Rock_ElectricHercules_ThumpEarth_Attack"
     }
   },
@@ -1044,28 +1103,28 @@
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 3,
-              "key": "SGV_Difficulty"
+              "key": "SGV_Difficulty",
+              "value": 3
             }
           ],
-          "ADADIMJGCNE": true,
           "born": {
             "$type": "ConfigBornByTarget",
-            "onGround": true,
-            "offset": {
-              "$type": "DynamicFloatVector",
-              "z": 4.5,
-              "y": 0,
-              "x": 0
-            },
             "direction": {
               "$type": "ConfigDirectionByWorld",
               "eularAngles": {
-                "$type": "MFDCPCDMCNP",
+                "$type": "NNDNANICNEA",
                 "y": 1.0
               }
+            },
+            "onGround": true,
+            "offset": {
+              "$type": "DynamicFloatVector",
+              "y": 0,
+              "z": 4.5,
+              "x": 0
             }
           },
+          "GADGBCEJPMA": true,
           "bulletID": 42102028
         },
         {
@@ -1073,29 +1132,29 @@
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 2,
               "compareType": "LessAndEqual",
-              "key": "SGV_Difficulty"
+              "key": "SGV_Difficulty",
+              "value": 2
             }
           ],
-          "ADADIMJGCNE": true,
           "born": {
             "$type": "ConfigBornByTarget",
-            "onGround": true,
-            "offset": {
-              "$type": "DynamicFloatVector",
-              "z": 4.5,
-              "y": 0,
-              "x": 0
-            },
             "direction": {
               "$type": "ConfigDirectionByWorld",
               "eularAngles": {
-                "$type": "MFDCPCDMCNP",
+                "$type": "NNDNANICNEA",
                 "y": 1.0
               }
+            },
+            "onGround": true,
+            "offset": {
+              "$type": "DynamicFloatVector",
+              "y": 0,
+              "z": 4.5,
+              "x": 0
             }
           },
+          "GADGBCEJPMA": true,
           "bulletID": 42102032
         }
       ],
@@ -1105,216 +1164,268 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Damage_Timer"
-        }
-      ],
       "modifiers": {
         "Damage_Timer": {
           "$type": "ConfigAbilityModifier",
-          "duration": 1.4,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
               "modifierName": "SingleDamage"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 1.4,
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornBySelf",
                 "useRotation": true
               },
-              "effectPattern": "Eff_Monster_Brute_Rock_None_ElectricHercules_RockWave_Alert"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Brute_Rock_None_ElectricHercules_RockWave_Alert"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "SingleDamage": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 0.5,
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornBySelf",
+                "useRotation": true,
                 "direction": {
                   "$type": "ConfigDirectionByWorld",
                   "eularAngles": {
-                    "$type": "MFDCPCDMCNP",
+                    "$type": "NNDNANICNEA",
                     "y": 1.0
                   }
-                },
-                "useRotation": true
+                }
               },
-              "effectPattern": "Eff_Monster_Brute_Rock_None_ElectricHercules_RockWave"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Brute_Rock_None_ElectricHercules_RockWave"
+              }
             },
             {
               "$type": "TriggerAttackEvent",
               "attackEvent": {
                 "$type": "ConfigAttackEvent",
+                "attackInfo": {
+                  "$type": "ConfigAttackInfo",
+                  "attenuationTag": "",
+                  "attackTag": "Brute_Rock_Electrichercules_UpperBullet",
+                  "attenuationGroup": "default",
+                  "attackProperty": {
+                    "$type": "ConfigAttackProperty",
+                    "elementDurability": 100,
+                    "arkheGrade": 0,
+                    "enBreak": 0.0,
+                    "damagePercentage": 0,
+                    "attackType": "Melee",
+                    "strikeType": "Blunt",
+                    "damagePercentageRatio": 0
+                  }
+                },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
                   "triggerType": "TriggerNoRepeat",
                   "born": {
                     "$type": "ConfigBornBySelf",
+                    "useRotation": true,
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "z": 0,
                       "y": -0.4,
+                      "z": 0,
                       "x": 0
-                    },
-                    "useRotation": true
+                    }
                   },
                   "height": 3.5,
                   "radius": 0.9
-                },
-                "attackInfo": {
-                  "$type": "ConfigAttackInfo",
-                  "attenuationGroup": "default",
-                  "attackTag": "Brute_Rock_Electrichercules_UpperBullet",
-                  "attackProperty": {
-                    "$type": "ConfigAttackProperty",
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Blunt",
-                    "attackType": "Melee",
-                    "damagePercentage": 0,
-                    "enBreak": 0.0,
-                    "arkheGrade": 0,
-                    "elementDurability": 100
-                  }
                 }
               },
               "targetType": "Enemy"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Brute_Rock_ElectricHercules_RockWave"
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
+      "abilityName": "Brute_Rock_ElectricHercules_RockWave",
       "onAdded": [
         {
           "$type": "ApplyModifier",
           "modifierName": "Damage_Timer"
         }
-      ],
+      ]
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
       "modifiers": {
         "Damage_Timer": {
           "$type": "ConfigAbilityModifier",
-          "duration": 1.4,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
               "modifierName": "SingleDamage"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 1.4,
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornBySelf",
                 "useRotation": true
               },
-              "effectPattern": "Eff_Monster_Brute_Rock_None_ElectricHercules_RockWave_Alert_Small"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Brute_Rock_None_ElectricHercules_RockWave_Alert_Small"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "SingleDamage": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 0.5,
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornBySelf",
+                "useRotation": true,
                 "direction": {
                   "$type": "ConfigDirectionByWorld",
                   "eularAngles": {
-                    "$type": "MFDCPCDMCNP",
+                    "$type": "NNDNANICNEA",
                     "y": 1.0
                   }
-                },
-                "useRotation": true
+                }
               },
-              "effectPattern": "Eff_Monster_Brute_Rock_None_ElectricHercules_RockWave_Small"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Brute_Rock_None_ElectricHercules_RockWave_Small"
+              }
             },
             {
               "$type": "TriggerAttackEvent",
               "attackEvent": {
                 "$type": "ConfigAttackEvent",
+                "attackInfo": {
+                  "$type": "ConfigAttackInfo",
+                  "attenuationTag": "",
+                  "attackTag": "Brute_Rock_Electrichercules_UpperBullet",
+                  "attenuationGroup": "default",
+                  "attackProperty": {
+                    "$type": "ConfigAttackProperty",
+                    "elementDurability": 100,
+                    "arkheGrade": 0,
+                    "enBreak": 0.0,
+                    "damagePercentage": 0,
+                    "attackType": "Melee",
+                    "strikeType": "Blunt",
+                    "damagePercentageRatio": 0
+                  }
+                },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
                   "triggerType": "TriggerNoRepeat",
                   "born": {
                     "$type": "ConfigBornBySelf",
+                    "useRotation": true,
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "z": 0,
                       "y": -0.4,
+                      "z": 0,
                       "x": 0
-                    },
-                    "useRotation": true
+                    }
                   },
                   "height": 3.5,
                   "radius": 0.35
-                },
-                "attackInfo": {
-                  "$type": "ConfigAttackInfo",
-                  "attenuationGroup": "default",
-                  "attackTag": "Brute_Rock_Electrichercules_UpperBullet",
-                  "attackProperty": {
-                    "$type": "ConfigAttackProperty",
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Blunt",
-                    "attackType": "Melee",
-                    "damagePercentage": 0,
-                    "enBreak": 0.0,
-                    "arkheGrade": 0,
-                    "elementDurability": 100
-                  }
                 }
               },
               "targetType": "Enemy"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Brute_Rock_ElectricHercules_RockWave_Small"
+      "abilityName": "Brute_Rock_ElectricHercules_RockWave_Small",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Damage_Timer"
+        }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAbilityStart": [
+        {
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 1,
+          "maxValue": 0,
+          "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_ONGROUND"
+        }
+      ],
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+          "modifierNameSteps": [
+            "Empty",
+            "SlimeOnGround"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ],
+          "globalValueKey": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_ONGROUND"
+        }
+      ],
       "modifiers": {
         "Empty": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         },
         "SlimeOnGround": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "KillGadgetV2",
@@ -1324,70 +1435,73 @@
               }
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "CreateGadget",
-              "ADADIMJGCNE": true,
               "born": {
                 "$type": "ConfigBornBySelf",
+                "useRotation": true,
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": 1.5,
                   "y": 0,
+                  "z": 1.5,
                   "x": 0
-                },
-                "useRotation": true
+                }
               },
+              "GADGBCEJPMA": true,
               "gadgetID": 42102029
             },
             {
               "$type": "ActCameraShake",
               "cameraShake": {
                 "$type": "ConfigCameraShake",
-                "shakeRange": 1.0,
-                "shakeTime": 0.30000001192092896
+                "CPJLIDMLMCA": "",
+                "shakeTime": 0.30000001192092896,
+                "shakeRange": 1.0
               }
             },
             {
               "$type": "TriggerAttackEvent",
               "attackEvent": {
                 "$type": "ConfigAttackEvent",
+                "attackInfo": {
+                  "$type": "ConfigAttackInfo",
+                  "attenuationTag": "",
+                  "hitPattern": {
+                    "$type": "ConfigHitPattern",
+                    "retreatType": "ByHitDirection",
+                    "hitHaltTimeScale": 0.009999999776482582,
+                    "onHitEffectName": "default",
+                    "hitImpulseType": "LV0"
+                  },
+                  "attackTag": "Electrohercules_HitBack",
+                  "attenuationGroup": "default",
+                  "attackProperty": {
+                    "$type": "ConfigAttackProperty",
+                    "elementDurability": 0,
+                    "arkheGrade": 0,
+                    "enBreak": 0.0,
+                    "damagePercentage": 0,
+                    "strikeType": "Blunt",
+                    "damagePercentageRatio": 0
+                  }
+                },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
                   "triggerType": "TriggerNoRepeat",
                   "born": {
                     "$type": "ConfigBornBySelf",
+                    "useRotation": true,
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "z": 1.5,
                       "y": -0.1,
+                      "z": 1.5,
                       "x": 0
-                    },
-                    "useRotation": true
+                    }
                   },
                   "height": 6.099999904632568,
                   "radius": 1
-                },
-                "attackInfo": {
-                  "$type": "ConfigAttackInfo",
-                  "attenuationGroup": "default",
-                  "hitPattern": {
-                    "$type": "ConfigHitPattern",
-                    "hitImpulseType": "LV0",
-                    "onHitEffectName": "default",
-                    "retreatType": "ByHitDirection",
-                    "hitHaltTimeScale": 0.009999999776482582
-                  },
-                  "attackTag": "Electrohercules_HitBack",
-                  "attackProperty": {
-                    "$type": "ConfigAttackProperty",
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Blunt",
-                    "damagePercentage": 0,
-                    "enBreak": 0.0,
-                    "arkheGrade": 0,
-                    "elementDurability": 0
-                  }
                 }
               },
               "targetType": "Enemy"
@@ -1401,35 +1515,10 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
-        {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_ONGROUND",
-          "value": 1,
-          "maxValue": 0
-        }
-      ],
-      "abilityName": "Monster_Brute_Rock_ElectricHercules_CreateSlime",
-      "abilityMixins": [
-        {
-          "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "modifierNameSteps": [
-            "Empty",
-            "SlimeOnGround"
-          ],
-          "globalValueKey": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_ONGROUND"
-        }
-      ]
+      "abilityName": "Monster_Brute_Rock_ElectricHercules_CreateSlime"
     }
   },
   {
@@ -1439,9 +1528,9 @@
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_ONGROUND",
           "value": 0,
-          "maxValue": 0
+          "maxValue": 0,
+          "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_ONGROUND"
         }
       ],
       "abilityName": "Monster_Brute_Rock_ElectricHercules_ThrowSlime"
@@ -1450,37 +1539,41 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "onAbilityStart": [
         {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_KICKED",
-          "value": 0,
-          "maxValue": 0
-        },
-        {
-          "$type": "AttachModifier",
+          "$type": "RemoveUniqueModifier",
           "modifierName": "UNIQUE_Brute_Rock_ElectricHercules_BigSlime_OnGround"
         },
         {
-          "$type": "ApplyModifier",
-          "modifierName": "PlayCommonReminder_Play"
+          "$type": "DamageByAttackValue",
+          "target": "Owner",
+          "attackInfo": {
+            "$type": "ConfigAttackInfo",
+            "attenuationTag": "",
+            "attackTag": "SlimeKicked",
+            "attenuationGroup": "default",
+            "attackProperty": {
+              "$type": "ConfigAttackProperty",
+              "elementDurability": 100,
+              "arkheGrade": 0,
+              "enBreak": 0.0,
+              "damagePercentage": 0,
+              "attackType": "Melee",
+              "strikeType": "Blunt",
+              "damagePercentageRatio": 0
+            }
+          }
         },
         {
-          "$type": "ApplyModifier",
-          "modifierName": "OpenPushCollider"
+          "$type": "KillSelf",
+          "configIdArray": [
+            70000000
+          ]
         }
       ],
       "onKill": [
         {
           "$type": "Predicated",
-          "targetPredicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "value": 1,
-              "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_KICKED"
-            }
-          ],
           "failActions": [
             {
               "$type": "TriggerBullet",
@@ -1490,26 +1583,33 @@
                   "target": "Owner",
                   "predicates": [
                     {
-                      "$type": "JECPIKFHIKM"
+                      "$type": "KDIDDAEFLJK"
                     }
                   ]
                 }
               ],
-              "ADADIMJGCNE": true,
-              "ownerIs": "Owner",
               "born": {
                 "$type": "ConfigBornByTarget",
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": 0,
-                  "y": 0,
-                  "x": 0
-                },
                 "direction": {
                   "$type": "ConfigDirectionByEntity"
+                },
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "y": 0,
+                  "z": 0,
+                  "x": 0
                 }
               },
-              "bulletID": 42102031
+              "GADGBCEJPMA": true,
+              "bulletID": 42102031,
+              "ownerIs": "Owner"
+            }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_KICKED",
+              "value": 1
             }
           ]
         },
@@ -1529,141 +1629,12 @@
       "modifiers": {
         "UNIQUE_Brute_Rock_ElectricHercules_BigSlime_OnGround": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onBeingHit": [
             {
               "$type": "Predicated",
               "target": "Target",
-              "successActions": [
-                {
-                  "$type": "TriggerAttackEvent",
-                  "attackEvent": {
-                    "$type": "ConfigAttackEvent",
-                    "attackPattern": {
-                      "$type": "ConfigAttackBox",
-                      "ignoreMassive": true,
-                      "triggerType": "TriggerNoRepeat",
-                      "born": {
-                        "$type": "ConfigBornBySelf",
-                        "useRotation": true
-                      },
-                      "size": {
-                        "$type": "DynamicFloatVector",
-                        "z": 0.1,
-                        "y": 0.1,
-                        "x": 0.1
-                      }
-                    },
-                    "attackInfo": {
-                      "$type": "ConfigAttackInfo",
-                      "cameraShake": {
-                        "$type": "ConfigCameraShake",
-                        "extension": {
-                          "$type": "ConfigCameraShakeExt",
-                          "baseOnCamera": true
-                        },
-                        "shakeRange": 1.0,
-                        "shakeDistance": 10.0,
-                        "shakeDir": {
-                          "$type": "MFDCPCDMCNP",
-                          "z": 2.0
-                        },
-                        "shakeType": "CustomVector",
-                        "shakeTime": 0.20000000298023224
-                      },
-                      "attenuationGroup": "default",
-                      "hitPattern": {
-                        "$type": "ConfigHitPattern",
-                        "hitImpulseType": "LV0",
-                        "onHitEffectName": "none",
-                        "hitHaltTimeScale": 0.05000000074505806
-                      },
-                      "forceCameraShake": true,
-                      "attackProperty": {
-                        "$type": "ConfigAttackProperty",
-                        "damagePercentageRatio": 0,
-                        "damagePercentage": 0,
-                        "arkheGrade": 0,
-                        "elementDurability": 100
-                      }
-                    }
-                  }
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "target": "Target",
-                  "modifierName": "Bullet_Animal_Electrohercules_ElectricBall_OnGround_KickerModifier"
-                },
-                {
-                  "$type": "Predicated",
-                  "target": "Target",
-                  "successActions": [
-                    {
-                      "$type": "SetGlobalValue",
-                      "minValue": 0,
-                      "key": "_ONIKABUTOBATTLE_BULLET_ELECTRICBALL_KICKERISPARTNER",
-                      "value": 1,
-                      "maxValue": 0
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_ONIKABUTOBATTLE_ISPARTNER"
-                    }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "SetGlobalValue",
-                      "minValue": 0,
-                      "key": "_ONIKABUTOBATTLE_BULLET_ELECTRICBALL_KICKERISPARTNER",
-                      "value": 0,
-                      "maxValue": 0
-                    }
-                  ]
-                },
-                {
-                  "$type": "FireEffect",
-                  "effectTempleteID": -1,
-                  "scale": 1,
-                  "effectPattern": "Eff_Monster_Slime_Rock_RockBullet_Large_01"
-                },
-                {
-                  "$type": "ServerMonsterLog",
-                  "target": "Owner",
-                  "paramList": [
-                    2,
-                    2,
-                    5
-                  ]
-                },
-                {
-                  "$type": "SetGlobalValue",
-                  "minValue": 0,
-                  "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_KICKED",
-                  "value": 1,
-                  "maxValue": 0
-                },
-                {
-                  "$type": "TriggerAbility",
-                  "abilityName": "Brute_Rock_ElectricHercules_BigSlime_OnGround"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Self",
-                  "value": 0,
-                  "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_KICKED"
-                },
-                {
-                  "$type": "ByAttackTags",
-                  "attackTags": [
-                    "Electrohercules_JumpForward_CriticalTrigger"
-                  ]
-                }
-              ],
               "failActions": [
                 {
                   "$type": "ServerMonsterLog",
@@ -1681,9 +1652,9 @@
                     {
                       "$type": "SetGlobalValue",
                       "minValue": 0,
-                      "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_KICKED",
                       "value": 1,
-                      "maxValue": 0
+                      "maxValue": 0,
+                      "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_KICKED"
                     },
                     {
                       "$type": "TriggerAbility",
@@ -1694,69 +1665,221 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Owner",
-                      "value": 2,
                       "compareType": "LessAndEqual",
-                      "key": "SGV_Difficulty"
+                      "key": "SGV_Difficulty",
+                      "value": 2
                     },
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 0,
                       "compareType": "NoneOrEqual",
-                      "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_KICKED"
+                      "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_KICKED",
+                      "value": 0
                     }
+                  ]
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "TriggerAttackEvent",
+                  "attackEvent": {
+                    "$type": "ConfigAttackEvent",
+                    "attackInfo": {
+                      "$type": "ConfigAttackInfo",
+                      "attenuationTag": "",
+                      "cameraShake": {
+                        "$type": "ConfigCameraShake",
+                        "shakeType": "CustomVector",
+                        "CPJLIDMLMCA": "",
+                        "shakeDir": {
+                          "$type": "NNDNANICNEA",
+                          "z": 2.0
+                        },
+                        "shakeTime": 0.20000000298023224,
+                        "shakeDistance": 10.0,
+                        "extension": {
+                          "$type": "ConfigCameraShakeExt",
+                          "baseOnCamera": true
+                        },
+                        "shakeRange": 1.0
+                      },
+                      "forceCameraShake": true,
+                      "hitPattern": {
+                        "$type": "ConfigHitPattern",
+                        "hitHaltTimeScale": 0.05000000074505806,
+                        "onHitEffectName": "none",
+                        "hitImpulseType": "LV0"
+                      },
+                      "attackTag": "",
+                      "attenuationGroup": "default",
+                      "attackProperty": {
+                        "$type": "ConfigAttackProperty",
+                        "elementDurability": 100,
+                        "arkheGrade": 0,
+                        "damagePercentage": 0,
+                        "damagePercentageRatio": 0
+                      }
+                    },
+                    "attackPattern": {
+                      "$type": "ConfigAttackBox",
+                      "triggerType": "TriggerNoRepeat",
+                      "ignoreMassive": true,
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "useRotation": true
+                      },
+                      "size": {
+                        "$type": "DynamicFloatVector",
+                        "y": 0.1,
+                        "z": 0.1,
+                        "x": 0.1
+                      }
+                    }
+                  }
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "target": "Target",
+                  "modifierName": "Bullet_Animal_Electrohercules_ElectricBall_OnGround_KickerModifier"
+                },
+                {
+                  "$type": "Predicated",
+                  "target": "Target",
+                  "failActions": [
+                    {
+                      "$type": "SetGlobalValue",
+                      "minValue": 0,
+                      "value": 0,
+                      "maxValue": 0,
+                      "key": "_ONIKABUTOBATTLE_BULLET_ELECTRICBALL_KICKERISPARTNER"
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetGlobalValue",
+                      "minValue": 0,
+                      "value": 1,
+                      "maxValue": 0,
+                      "key": "_ONIKABUTOBATTLE_BULLET_ELECTRICBALL_KICKERISPARTNER"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_ONIKABUTOBATTLE_ISPARTNER",
+                      "value": 1
+                    }
+                  ]
+                },
+                {
+                  "$type": "FireEffect",
+                  "scale": 1,
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Slime_Rock_RockBullet_Large_01"
+                  }
+                },
+                {
+                  "$type": "ServerMonsterLog",
+                  "target": "Owner",
+                  "paramList": [
+                    2,
+                    2,
+                    5
+                  ]
+                },
+                {
+                  "$type": "SetGlobalValue",
+                  "minValue": 0,
+                  "value": 1,
+                  "maxValue": 0,
+                  "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_KICKED"
+                },
+                {
+                  "$type": "TriggerAbility",
+                  "abilityName": "Brute_Rock_ElectricHercules_BigSlime_OnGround"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "target": "Self",
+                  "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_KICKED",
+                  "value": 0
+                },
+                {
+                  "$type": "ByAttackTags",
+                  "attackTags": [
+                    "Electrohercules_JumpForward_CriticalTrigger"
                   ]
                 }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "Bullet_Animal_Electrohercules_ElectricBall_OnGround_KickerModifier": {
           "$type": "ConfigAbilityModifier",
-          "duration": 1,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_ONIKABUTOBATTLE_BULLET_ELECTRICBALL_KICKER_",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_ONIKABUTOBATTLE_BULLET_ELECTRICBALL_KICKER_"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 1,
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_ONIKABUTOBATTLE_BULLET_ELECTRICBALL_KICKER_",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_ONIKABUTOBATTLE_BULLET_ELECTRICBALL_KICKER_"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "PlayCommonReminder_Play": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 5,
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "WeakPoint"
               },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Animal_Electrohercules_LockTarget"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Animal_Electrohercules_LockTarget"
+              }
             },
             {
               "$type": "SetEffectFollowPath",
-              "effectPattern": "Eff_Animal_Electrohercules_LockTarget",
-              "attachPoint": "WeakPoint",
-              "OCNMNHHOBPD": "WeakPoint"
+              "LMDKILEPGCN": "WeakPoint",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Animal_Electrohercules_LockTarget"
+              },
+              "attachPoint": "WeakPoint"
             },
             {
               "$type": "ShowReminder",
@@ -1764,8 +1887,8 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Owner",
-                  "value": 3,
-                  "key": "SGV_Difficulty"
+                  "key": "SGV_Difficulty",
+                  "value": 3
                 }
               ],
               "id": 400227
@@ -1776,89 +1899,79 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Owner",
-                  "value": 2,
                   "compareType": "LessAndEqual",
-                  "key": "SGV_Difficulty"
+                  "key": "SGV_Difficulty",
+                  "value": 2
                 }
               ],
               "id": 400230
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "OpenPushCollider": {
           "$type": "ConfigAbilityModifier",
-          "onThinkInterval": [
-            {
-              "$type": "EnablePushColliderName",
-              "pushColliderNames": [
-                "PushCollider"
-              ],
-              "setEnable": true
-            },
-            {
-              "$type": "EnablePushColliderName",
-              "pushColliderNames": [
-                "PushCollider_Cap"
-              ],
-              "setEnable": true
-            }
-          ],
-          "duration": 0.5,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "EnablePushColliderName",
+              "setEnable": true,
               "pushColliderNames": [
                 "PushCollider"
-              ],
-              "setEnable": true
+              ]
             },
             {
               "$type": "EnablePushColliderName",
+              "setEnable": true,
               "pushColliderNames": [
                 "PushCollider_Cap"
-              ],
-              "setEnable": true
+              ]
             }
           ],
-          "thinkInterval": 0.4,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 0.5,
+          "GIJKMFOJHFA": 0,
+          "onThinkInterval": [
+            {
+              "$type": "EnablePushColliderName",
+              "setEnable": true,
+              "pushColliderNames": [
+                "PushCollider"
+              ]
+            },
+            {
+              "$type": "EnablePushColliderName",
+              "setEnable": true,
+              "pushColliderNames": [
+                "PushCollider_Cap"
+              ]
+            }
+          ],
+          "thinkInterval": 0.4
         }
       },
-      "onAbilityStart": [
+      "abilityName": "Brute_Rock_ElectricHercules_BigSlime_OnGround",
+      "onAdded": [
         {
-          "$type": "RemoveUniqueModifier",
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 0,
+          "maxValue": 0,
+          "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_KICKED"
+        },
+        {
+          "$type": "AttachModifier",
           "modifierName": "UNIQUE_Brute_Rock_ElectricHercules_BigSlime_OnGround"
         },
         {
-          "$type": "DamageByAttackValue",
-          "target": "Owner",
-          "attackInfo": {
-            "$type": "ConfigAttackInfo",
-            "attenuationGroup": "default",
-            "attackTag": "SlimeKicked",
-            "attackProperty": {
-              "$type": "ConfigAttackProperty",
-              "damagePercentageRatio": 0,
-              "strikeType": "Blunt",
-              "attackType": "Melee",
-              "damagePercentage": 0,
-              "enBreak": 0.0,
-              "arkheGrade": 0,
-              "elementDurability": 100
-            }
-          }
+          "$type": "ApplyModifier",
+          "modifierName": "PlayCommonReminder_Play"
         },
         {
-          "$type": "KillSelf",
-          "configIdArray": [
-            70000000
-          ]
+          "$type": "ApplyModifier",
+          "modifierName": "OpenPushCollider"
         }
-      ],
-      "abilityName": "Brute_Rock_ElectricHercules_BigSlime_OnGround"
+      ]
     }
   },
   {
@@ -1872,15 +1985,20 @@
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_KICKED",
           "value": 1,
-          "maxValue": 0
+          "maxValue": 0,
+          "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_KICKED"
         },
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
-          "effectPattern": "Eff_Monster_Slime_Rock_SelfExplosion_Middle"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Slime_Rock_SelfExplosion_Middle"
+          }
         },
         {
           "$type": "KillSelf",
@@ -1895,9 +2013,41 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "normalizedStateIDList": [
+            {
+              "$type": "GANDEKIEMJM",
+              "stateID": "Hit_L"
+            },
+            {
+              "$type": "GANDEKIEMJM",
+              "stateID": "Hit_H"
+            },
+            {
+              "$type": "GANDEKIEMJM",
+              "stateID": "Die"
+            },
+            {
+              "$type": "GANDEKIEMJM",
+              "stateID": "Standby"
+            }
+          ],
+          "modifierName": "BeHitWhenHoldingSlime"
+        }
+      ],
       "modifiers": {
         "BeHitWhenHoldingSlime": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "TriggerAbility",
@@ -1910,57 +2060,20 @@
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_ONGROUND",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_ONIKABUTOBATTLE_BULLET_BRUTEBIGSLIME_ONGROUND"
             }
           ],
-          "onAdded": [
-            {
-              "$type": "TriggerThinkInterval"
-            }
-          ],
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 0.5
         }
       },
-      "abilityName": "Brute_Rock_ElectricHercules_BeHitManager",
-      "abilityMixins": [
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "$type": "PDIEMPNKPKA",
-              "stateID": "Hit_L"
-            },
-            {
-              "$type": "PDIEMPNKPKA",
-              "stateID": "Hit_H"
-            },
-            {
-              "$type": "PDIEMPNKPKA",
-              "stateID": "Die"
-            },
-            {
-              "$type": "PDIEMPNKPKA",
-              "stateID": "Standby"
-            }
-          ],
-          "modifierName": "BeHitWhenHoldingSlime"
-        }
-      ]
+      "abilityName": "Brute_Rock_ElectricHercules_BeHitManager"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Trail"
-        }
-      ],
       "onKill": [
         {
           "$type": "TriggerAbility",
@@ -1971,6 +2084,8 @@
       "modifiers": {
         "Trail": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
@@ -1980,34 +2095,109 @@
                   "target": "Owner",
                   "predicates": [
                     {
-                      "$type": "JECPIKFHIKM"
+                      "$type": "KDIDDAEFLJK"
                     }
                   ]
                 }
               ],
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Brute_Rock_ThrowBig_Bullet"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Brute_Rock_ThrowBig_Bullet"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Brute_Rock_ElectricHercules_BigSlime_Rising"
+      "abilityName": "Brute_Rock_ElectricHercules_BigSlime_Rising",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Trail"
+        }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "onAbilityStart": [
         {
           "$type": "SetGlobalValue",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "key": "SGV_Difficulty",
+              "value": 3
+            }
+          ],
           "minValue": 0,
-          "key": "FallingSlime_Pos_Z",
-          "value": 0,
-          "maxValue": 0
+          "value": 1.3,
+          "maxValue": 0,
+          "key": "FallingSlime_PatternDuration"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "key": "SGV_Difficulty",
+              "value": 3
+            }
+          ],
+          "minValue": 0,
+          "value": 0.4,
+          "maxValue": 0,
+          "key": "FallingSlime_PatternTick"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "compareType": "LessAndEqual",
+              "key": "SGV_Difficulty",
+              "value": 2
+            }
+          ],
+          "minValue": 0,
+          "value": 1.3,
+          "maxValue": 0,
+          "key": "FallingSlime_PatternDuration"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "compareType": "LessAndEqual",
+              "key": "SGV_Difficulty",
+              "value": 2
+            }
+          ],
+          "minValue": 0,
+          "value": 1,
+          "maxValue": 0,
+          "key": "FallingSlime_PatternTick"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "FallingSlime_AttackPattern01"
         }
+      ],
+      "BMHLNEGPMCM": [
+        "FallingSlime_Pos_Z",
+        "FallingSlime_PatternTick",
+        "FallingSlime_PatternDuration"
       ],
       "onKill": [
         {
@@ -2026,56 +2216,7 @@
       "modifiers": {
         "FallingSlime_AttackPattern01": {
           "$type": "ConfigAbilityModifier",
-          "onThinkInterval": [
-            {
-              "$type": "AddGlobalValue",
-              "value": 2.5,
-              "minValue": 0,
-              "maxValue": 0,
-              "key": "FallingSlime_Pos_Z"
-            },
-            {
-              "$type": "SetGlobalPos",
-              "born": {
-                "$type": "ConfigBornByTarget",
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": "FallingSlime_Pos_Z",
-                  "y": 8,
-                  "x": 0
-                }
-              },
-              "key": "BRUTE_ROCK_FALLINGSLIME_ATTACKTARGET_POS"
-            },
-            {
-              "$type": "FireEffect",
-              "effectTempleteID": -1,
-              "scale": 1,
-              "born": {
-                "$type": "ConfigBornByGlobalValue",
-                "onGround": true,
-                "positionKey": "BRUTE_ROCK_FALLINGSLIME_ATTACKTARGET_POS"
-              },
-              "effectPattern": "Eff_Monster_Brute_Rock_None_ElectricHercules_FallingSlime_Alert"
-            },
-            {
-              "$type": "TriggerBullet",
-              "ADADIMJGCNE": true,
-              "born": {
-                "$type": "ConfigBornByGlobalValue",
-                "direction": {
-                  "$type": "ConfigDirectionByGroundNormal",
-                  "angleOffsetCorrect": {
-                    "$type": "DynamicFloatVector",
-                    "x": 90
-                  }
-                },
-                "positionKey": "BRUTE_ROCK_FALLINGSLIME_ATTACKTARGET_POS"
-              },
-              "bulletID": 42102030
-            }
-          ],
-          "duration": "FallingSlime_PatternDuration",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
@@ -2083,67 +2224,69 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Self",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "SGV_IsDead"
+                  "key": "SGV_IsDead",
+                  "value": 0
                 }
               ],
               "modifierName": "FallingSlime_AttackPattern02"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": "FallingSlime_PatternDuration",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "FallingSlime_Pos_Z",
               "value": -0.5,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "FallingSlime_Pos_Z"
             },
             {
               "$type": "TriggerThinkInterval"
             }
           ],
-          "thinkInterval": "FallingSlime_PatternTick",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "FallingSlime_AttackPattern02": {
-          "$type": "ConfigAbilityModifier",
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "AddGlobalValue",
-              "value": 2.5,
-              "minValue": 0,
               "maxValue": 0,
-              "key": "FallingSlime_Pos_Z"
+              "value": 2.5,
+              "key": "FallingSlime_Pos_Z",
+              "minValue": 0
             },
             {
               "$type": "SetGlobalPos",
+              "key": "BRUTE_ROCK_FALLINGSLIME_ATTACKTARGET_POS",
               "born": {
                 "$type": "ConfigBornByTarget",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": "FallingSlime_Pos_Z",
                   "y": 8,
+                  "z": "FallingSlime_Pos_Z",
                   "x": 0
                 }
-              },
-              "key": "BRUTE_ROCK_FALLINGSLIME_ATTACKTARGET_POS"
+              }
             },
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
                 "onGround": true,
+                "directionKey": "",
                 "positionKey": "BRUTE_ROCK_FALLINGSLIME_ATTACKTARGET_POS"
               },
-              "effectPattern": "Eff_Monster_Brute_Rock_None_ElectricHercules_FallingSlime_Alert"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Brute_Rock_None_ElectricHercules_FallingSlime_Alert"
+              }
             },
             {
               "$type": "TriggerBullet",
-              "ADADIMJGCNE": true,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
                 "direction": {
@@ -2153,12 +2296,18 @@
                     "x": 90
                   }
                 },
+                "directionKey": "",
                 "positionKey": "BRUTE_ROCK_FALLINGSLIME_ATTACKTARGET_POS"
               },
+              "GADGBCEJPMA": true,
               "bulletID": 42102030
             }
           ],
-          "duration": "FallingSlime_PatternDuration",
+          "thinkInterval": "FallingSlime_PatternTick"
+        },
+        "FallingSlime_AttackPattern02": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
@@ -2166,72 +2315,74 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Self",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "SGV_IsDead"
+                  "key": "SGV_IsDead",
+                  "value": 0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 3,
-                  "key": "SGV_Difficulty"
+                  "key": "SGV_Difficulty",
+                  "value": 3
                 }
               ],
               "modifierName": "FallingSlime_AttackPattern03"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": "FallingSlime_PatternDuration",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "FallingSlime_Pos_Z",
               "value": 0.75,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "FallingSlime_Pos_Z"
             },
             {
               "$type": "TriggerThinkInterval"
             }
           ],
-          "thinkInterval": 0.4,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "FallingSlime_AttackPattern03": {
-          "$type": "ConfigAbilityModifier",
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "AddGlobalValue",
-              "value": 2.5,
-              "minValue": 0,
               "maxValue": 0,
-              "key": "FallingSlime_Pos_Z"
+              "value": 2.5,
+              "key": "FallingSlime_Pos_Z",
+              "minValue": 0
             },
             {
               "$type": "SetGlobalPos",
+              "key": "BRUTE_ROCK_FALLINGSLIME_ATTACKTARGET_POS",
               "born": {
                 "$type": "ConfigBornByTarget",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": "FallingSlime_Pos_Z",
                   "y": 8,
+                  "z": "FallingSlime_Pos_Z",
                   "x": 0
                 }
-              },
-              "key": "BRUTE_ROCK_FALLINGSLIME_ATTACKTARGET_POS"
+              }
             },
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
                 "onGround": true,
+                "directionKey": "",
                 "positionKey": "BRUTE_ROCK_FALLINGSLIME_ATTACKTARGET_POS"
               },
-              "effectPattern": "Eff_Monster_Brute_Rock_None_ElectricHercules_FallingSlime_Alert"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Brute_Rock_None_ElectricHercules_FallingSlime_Alert"
+              }
             },
             {
               "$type": "TriggerBullet",
-              "ADADIMJGCNE": true,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
                 "direction": {
@@ -2241,138 +2392,211 @@
                     "x": 90
                   }
                 },
+                "directionKey": "",
                 "positionKey": "BRUTE_ROCK_FALLINGSLIME_ATTACKTARGET_POS"
               },
+              "GADGBCEJPMA": true,
               "bulletID": 42102030
             }
           ],
+          "thinkInterval": 0.4
+        },
+        "FallingSlime_AttackPattern03": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": "FallingSlime_PatternDuration",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "FallingSlime_Pos_Z",
               "value": -0.5,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "FallingSlime_Pos_Z"
             },
             {
               "$type": "TriggerThinkInterval"
             }
           ],
-          "thinkInterval": 0.4,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "onThinkInterval": [
+            {
+              "$type": "AddGlobalValue",
+              "maxValue": 0,
+              "value": 2.5,
+              "key": "FallingSlime_Pos_Z",
+              "minValue": 0
+            },
+            {
+              "$type": "SetGlobalPos",
+              "key": "BRUTE_ROCK_FALLINGSLIME_ATTACKTARGET_POS",
+              "born": {
+                "$type": "ConfigBornByTarget",
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "y": 8,
+                  "z": "FallingSlime_Pos_Z",
+                  "x": 0
+                }
+              }
+            },
+            {
+              "$type": "FireEffect",
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByGlobalValue",
+                "onGround": true,
+                "directionKey": "",
+                "positionKey": "BRUTE_ROCK_FALLINGSLIME_ATTACKTARGET_POS"
+              },
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Brute_Rock_None_ElectricHercules_FallingSlime_Alert"
+              }
+            },
+            {
+              "$type": "TriggerBullet",
+              "born": {
+                "$type": "ConfigBornByGlobalValue",
+                "direction": {
+                  "$type": "ConfigDirectionByGroundNormal",
+                  "angleOffsetCorrect": {
+                    "$type": "DynamicFloatVector",
+                    "x": 90
+                  }
+                },
+                "directionKey": "",
+                "positionKey": "BRUTE_ROCK_FALLINGSLIME_ATTACKTARGET_POS"
+              },
+              "GADGBCEJPMA": true,
+              "bulletID": 42102030
+            }
+          ],
+          "thinkInterval": 0.4
         }
       },
-      "onAbilityStart": [
+      "abilityName": "Monster_Brute_Rock_ElectricHercules_FallingSlimeAttack",
+      "onAdded": [
         {
           "$type": "SetGlobalValue",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 3,
-              "key": "SGV_Difficulty"
-            }
-          ],
           "minValue": 0,
-          "key": "FallingSlime_PatternDuration",
-          "value": 1.3,
-          "maxValue": 0
-        },
-        {
-          "$type": "SetGlobalValue",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 3,
-              "key": "SGV_Difficulty"
-            }
-          ],
-          "minValue": 0,
-          "key": "FallingSlime_PatternTick",
-          "value": 0.4,
-          "maxValue": 0
-        },
-        {
-          "$type": "SetGlobalValue",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 2,
-              "compareType": "LessAndEqual",
-              "key": "SGV_Difficulty"
-            }
-          ],
-          "minValue": 0,
-          "key": "FallingSlime_PatternDuration",
-          "value": 1.3,
-          "maxValue": 0
-        },
-        {
-          "$type": "SetGlobalValue",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 2,
-              "compareType": "LessAndEqual",
-              "key": "SGV_Difficulty"
-            }
-          ],
-          "minValue": 0,
-          "key": "FallingSlime_PatternTick",
-          "value": 1,
-          "maxValue": 0
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "FallingSlime_AttackPattern01"
+          "value": 0,
+          "maxValue": 0,
+          "key": "FallingSlime_Pos_Z"
         }
-      ],
-      "CELKHCPEMFI": [
-        "FallingSlime_Pos_Z",
-        "FallingSlime_PatternTick",
-        "FallingSlime_PatternDuration"
-      ],
-      "abilityName": "Monster_Brute_Rock_ElectricHercules_FallingSlimeAttack"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Trail"
-        }
-      ],
-      "modifiers": {
-        "Trail": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Brute_Rock_None_ElectricHercules_FallingSlime_Trail"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "Predicated",
           "target": "Target",
+          "failActions": [
+            {
+              "$type": "FireEffect",
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByTarget",
+                "direction": {
+                  "$type": "ConfigDirectionByWorld",
+                  "eularAngles": {
+                    "$type": "NNDNANICNEA",
+                    "y": 1.0
+                  }
+                },
+                "onGround": true
+              },
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Brute_Rock_None_ElectricHercules_FallingSlime_Explode"
+              }
+            },
+            {
+              "$type": "TriggerAttackEvent",
+              "attackEvent": {
+                "$type": "ConfigAttackEvent",
+                "attackInfo": {
+                  "$type": "ConfigAttackInfo",
+                  "attenuationTag": "",
+                  "hitPattern": {
+                    "$type": "ConfigHitPattern",
+                    "retreatType": "ByHitDirection",
+                    "hitHaltTimeScale": 0.009999999776482582,
+                    "onHitEffectName": "default",
+                    "hitImpulseType": "LV0"
+                  },
+                  "canBeModifiedBy": "OriginOwner",
+                  "attackTag": "Brute_Rock_Electrichercules_Slime",
+                  "attenuationGroup": "default",
+                  "attackProperty": {
+                    "$type": "ConfigAttackProperty",
+                    "elementDurability": 0,
+                    "arkheGrade": 0,
+                    "enBreak": 0.0,
+                    "damagePercentage": 0,
+                    "strikeType": "Blunt",
+                    "damagePercentageRatio": 0
+                  }
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackSphere",
+                  "triggerType": "TriggerNoRepeat",
+                  "born": {
+                    "$type": "ConfigBornByCollisionPoint",
+                    "offset": {
+                      "$type": "DynamicFloatVector",
+                      "y": 0,
+                      "z": 0,
+                      "x": 0
+                    }
+                  },
+                  "radius": 0.4
+                }
+              },
+              "targetType": "Enemy"
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Trail"
+            }
+          ],
           "successActions": [
             {
               "$type": "TriggerAttackEvent",
               "attackEvent": {
                 "$type": "ConfigAttackEvent",
+                "attackInfo": {
+                  "$type": "ConfigAttackInfo",
+                  "attenuationTag": "",
+                  "hitPattern": {
+                    "$type": "ConfigHitPattern",
+                    "retreatType": "ByHitDirection",
+                    "hitHaltTimeScale": 0.009999999776482582,
+                    "onHitEffectName": "default",
+                    "hitImpulseType": "LV0"
+                  },
+                  "canBeModifiedBy": "OriginOwner",
+                  "attackTag": "Brute_Rock_Electrichercules_Slime",
+                  "attenuationGroup": "default",
+                  "attackProperty": {
+                    "$type": "ConfigAttackProperty",
+                    "elementDurability": 0,
+                    "arkheGrade": 0,
+                    "enBreak": 0.0,
+                    "damagePercentage": 0,
+                    "strikeType": "Blunt",
+                    "damagePercentageRatio": 0
+                  }
+                },
                 "attackPattern": {
                   "$type": "ConfigAttackSphere",
                   "triggerType": "TriggerNoRepeat",
@@ -2380,28 +2604,6 @@
                     "$type": "ConfigBornByCollisionPoint"
                   },
                   "radius": 0.05
-                },
-                "attackInfo": {
-                  "$type": "ConfigAttackInfo",
-                  "attenuationGroup": "default",
-                  "hitPattern": {
-                    "$type": "ConfigHitPattern",
-                    "hitImpulseType": "LV0",
-                    "onHitEffectName": "default",
-                    "retreatType": "ByHitDirection",
-                    "hitHaltTimeScale": 0.009999999776482582
-                  },
-                  "canBeModifiedBy": "OriginOwner",
-                  "attackTag": "Brute_Rock_Electrichercules_Slime",
-                  "attackProperty": {
-                    "$type": "ConfigAttackProperty",
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Blunt",
-                    "damagePercentage": 0,
-                    "enBreak": 0.0,
-                    "arkheGrade": 0,
-                    "elementDurability": 0
-                  }
                 }
               },
               "targetType": "Enemy"
@@ -2419,76 +2621,38 @@
                 "Vehicle"
               ]
             }
-          ],
-          "failActions": [
-            {
-              "$type": "FireEffect",
-              "effectTempleteID": -1,
-              "scale": 1,
-              "born": {
-                "$type": "ConfigBornByTarget",
-                "onGround": true,
-                "direction": {
-                  "$type": "ConfigDirectionByWorld",
-                  "eularAngles": {
-                    "$type": "MFDCPCDMCNP",
-                    "y": 1.0
-                  }
-                }
-              },
-              "effectPattern": "Eff_Monster_Brute_Rock_None_ElectricHercules_FallingSlime_Explode"
-            },
-            {
-              "$type": "TriggerAttackEvent",
-              "attackEvent": {
-                "$type": "ConfigAttackEvent",
-                "attackPattern": {
-                  "$type": "ConfigAttackSphere",
-                  "triggerType": "TriggerNoRepeat",
-                  "born": {
-                    "$type": "ConfigBornByCollisionPoint",
-                    "offset": {
-                      "$type": "DynamicFloatVector",
-                      "z": 0,
-                      "y": 0,
-                      "x": 0
-                    }
-                  },
-                  "radius": 0.4
-                },
-                "attackInfo": {
-                  "$type": "ConfigAttackInfo",
-                  "attenuationGroup": "default",
-                  "hitPattern": {
-                    "$type": "ConfigHitPattern",
-                    "hitImpulseType": "LV0",
-                    "onHitEffectName": "default",
-                    "retreatType": "ByHitDirection",
-                    "hitHaltTimeScale": 0.009999999776482582
-                  },
-                  "canBeModifiedBy": "OriginOwner",
-                  "attackTag": "Brute_Rock_Electrichercules_Slime",
-                  "attackProperty": {
-                    "$type": "ConfigAttackProperty",
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Blunt",
-                    "damagePercentage": 0,
-                    "enBreak": 0.0,
-                    "arkheGrade": 0,
-                    "elementDurability": 0
-                  }
-                }
-              },
-              "targetType": "Enemy"
-            },
-            {
-              "$type": "RemoveModifier",
-              "modifierName": "Trail"
-            }
           ]
         }
       ],
-      "abilityName": "Brute_Rock_ElectricHercules_BigSlime_Bullet"
+      "modifiers": {
+        "Trail": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Brute_Rock_None_ElectricHercules_FallingSlime_Trail"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "Brute_Rock_ElectricHercules_BigSlime_Bullet",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Trail"
+        }
+      ]
     }
   },
   {
@@ -2497,12 +2661,17 @@
       "onAbilityStart": [
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornByTarget"
           },
-          "effectPattern": "Eff_Monster_Brute_Rock_None_ElectricHercules_FallingSlime_Explode"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Brute_Rock_None_ElectricHercules_FallingSlime_Explode"
+          }
         }
       ],
       "abilityName": "Brute_Rock_ElectricHercules_BigSlime_Bullet_End"
@@ -2511,86 +2680,6 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Damage_Timer"
-        }
-      ],
-      "modifiers": {
-        "Damage_Timer": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 2,
-          "onRemoved": [
-            {
-              "$type": "ApplyModifier",
-              "modifierName": "SingleDamage"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "FireEffect",
-              "effectTempleteID": -1,
-              "scale": 1,
-              "effectPattern": "Eff_Monster_Abyss_Fire_ElectricHercules_Impulse"
-            },
-            {
-              "$type": "FireEffect",
-              "effectTempleteID": -1,
-              "scale": 1,
-              "effectPattern": "Eff_Monster_Abyss_Fire_ElectricHercules_Impulse_Alert"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "SingleDamage": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 0.5,
-          "onAdded": [
-            {
-              "$type": "TriggerAttackEvent",
-              "attackEvent": {
-                "$type": "ConfigAttackEvent",
-                "attackPattern": {
-                  "$type": "ConfigAttackCircle",
-                  "triggerType": "TriggerNoRepeat",
-                  "born": {
-                    "$type": "ConfigBornBySelf",
-                    "offset": {
-                      "$type": "DynamicFloatVector",
-                      "z": 0,
-                      "y": -0.4,
-                      "x": 0
-                    },
-                    "useRotation": true
-                  },
-                  "height": 3.5,
-                  "radius": 0.75
-                },
-                "attackInfo": {
-                  "$type": "ConfigAttackInfo",
-                  "attenuationGroup": "default",
-                  "attackTag": "Brute_Rock_Electrichercules_QuakeAttack",
-                  "attackProperty": {
-                    "$type": "ConfigAttackProperty",
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Blunt",
-                    "attackType": "Melee",
-                    "damagePercentage": 0,
-                    "enBreak": 0.0,
-                    "arkheGrade": 0,
-                    "elementDurability": 100
-                  }
-                }
-              },
-              "targetType": "Enemy"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "KillSelf",
@@ -2605,92 +2694,105 @@
           ]
         }
       ],
-      "abilityName": "Brute_Rock_Electrohercules_RockWave_Bullet"
+      "modifiers": {
+        "Damage_Timer": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "SingleDamage"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "duration": 2,
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Fire_ElectricHercules_Impulse"
+              }
+            },
+            {
+              "$type": "FireEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Fire_ElectricHercules_Impulse_Alert"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "SingleDamage": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 0.5,
+          "onAdded": [
+            {
+              "$type": "TriggerAttackEvent",
+              "attackEvent": {
+                "$type": "ConfigAttackEvent",
+                "attackInfo": {
+                  "$type": "ConfigAttackInfo",
+                  "attenuationTag": "",
+                  "attackTag": "Brute_Rock_Electrichercules_QuakeAttack",
+                  "attenuationGroup": "default",
+                  "attackProperty": {
+                    "$type": "ConfigAttackProperty",
+                    "elementDurability": 100,
+                    "arkheGrade": 0,
+                    "enBreak": 0.0,
+                    "damagePercentage": 0,
+                    "attackType": "Melee",
+                    "strikeType": "Blunt",
+                    "damagePercentageRatio": 0
+                  }
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackCircle",
+                  "triggerType": "TriggerNoRepeat",
+                  "born": {
+                    "$type": "ConfigBornBySelf",
+                    "useRotation": true,
+                    "offset": {
+                      "$type": "DynamicFloatVector",
+                      "y": -0.4,
+                      "z": 0,
+                      "x": 0
+                    }
+                  },
+                  "height": 3.5,
+                  "radius": 0.75
+                }
+              },
+              "targetType": "Enemy"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "Brute_Rock_Electrohercules_RockWave_Bullet",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Damage_Timer"
+        }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Damage_Timer"
-        }
-      ],
-      "modifiers": {
-        "Damage_Timer": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 2,
-          "onRemoved": [
-            {
-              "$type": "ApplyModifier",
-              "modifierName": "SingleDamage"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "FireEffect",
-              "effectTempleteID": -1,
-              "scale": 1,
-              "effectPattern": "Eff_Monster_Abyss_Fire_ElectricHercules_Impulse"
-            },
-            {
-              "$type": "FireEffect",
-              "effectTempleteID": -1,
-              "scale": 1,
-              "effectPattern": "Eff_Monster_Abyss_Fire_ElectricHercules_Impulse_Alert"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "SingleDamage": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 0.5,
-          "onAdded": [
-            {
-              "$type": "TriggerAttackEvent",
-              "attackEvent": {
-                "$type": "ConfigAttackEvent",
-                "attackPattern": {
-                  "$type": "ConfigAttackCircle",
-                  "triggerType": "TriggerNoRepeat",
-                  "born": {
-                    "$type": "ConfigBornBySelf",
-                    "offset": {
-                      "$type": "DynamicFloatVector",
-                      "z": 0,
-                      "y": -0.4,
-                      "x": 0
-                    },
-                    "useRotation": true
-                  },
-                  "height": 3.5,
-                  "radius": 0.75
-                },
-                "attackInfo": {
-                  "$type": "ConfigAttackInfo",
-                  "attenuationGroup": "default",
-                  "attackTag": "Brute_Rock_Electrichercules_UpperBullet",
-                  "attackProperty": {
-                    "$type": "ConfigAttackProperty",
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Blunt",
-                    "attackType": "Melee",
-                    "damagePercentage": 0,
-                    "enBreak": 0.0,
-                    "arkheGrade": 0,
-                    "elementDurability": 100
-                  }
-                }
-              },
-              "targetType": "Enemy"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "KillSelf",
@@ -2705,7 +2807,100 @@
           ]
         }
       ],
-      "abilityName": "Brute_Rock_Electrohercules_UpperBullet"
+      "modifiers": {
+        "Damage_Timer": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "SingleDamage"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "duration": 2,
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Fire_ElectricHercules_Impulse"
+              }
+            },
+            {
+              "$type": "FireEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Abyss_Fire_ElectricHercules_Impulse_Alert"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "SingleDamage": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 0.5,
+          "onAdded": [
+            {
+              "$type": "TriggerAttackEvent",
+              "attackEvent": {
+                "$type": "ConfigAttackEvent",
+                "attackInfo": {
+                  "$type": "ConfigAttackInfo",
+                  "attenuationTag": "",
+                  "attackTag": "Brute_Rock_Electrichercules_UpperBullet",
+                  "attenuationGroup": "default",
+                  "attackProperty": {
+                    "$type": "ConfigAttackProperty",
+                    "elementDurability": 100,
+                    "arkheGrade": 0,
+                    "enBreak": 0.0,
+                    "damagePercentage": 0,
+                    "attackType": "Melee",
+                    "strikeType": "Blunt",
+                    "damagePercentageRatio": 0
+                  }
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackCircle",
+                  "triggerType": "TriggerNoRepeat",
+                  "born": {
+                    "$type": "ConfigBornBySelf",
+                    "useRotation": true,
+                    "offset": {
+                      "$type": "DynamicFloatVector",
+                      "y": -0.4,
+                      "z": 0,
+                      "x": 0
+                    }
+                  },
+                  "height": 3.5,
+                  "radius": 0.75
+                }
+              },
+              "targetType": "Enemy"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "Brute_Rock_Electrohercules_UpperBullet",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Damage_Timer"
+        }
+      ]
     }
   }
 ]

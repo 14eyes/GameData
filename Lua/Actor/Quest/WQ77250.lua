@@ -53,6 +53,10 @@ function Quest77250:OnMainPaused(arg1)
     print("OnMainPaused")
 end
 
+function Quest77250:NpcDestroyImmediately(arg1, arg2)
+    this:DestroyQuestNpcActor(arg2, arg1)
+end
+
 function Quest77250:NpcCreateWithNpcTrigger(arg1, arg2, arg3, arg4)
     this:CreateQuestNpcWithTrigger("Q" .. arg4 .. "N" .. arg1 .. "Trigger", arg4, arg1, arg2, arg3, 2)
 end
@@ -64,6 +68,7 @@ end
 
 function Quest77250:OnSubFinish7725001(arg1)
     print("OnSubFinish7725001")
+    this:NpcDestroyImmediately(3, npcs.Npc22441.alias)
 end
 
 function Quest77250:OnSubStart7725002(arg1)
@@ -73,6 +78,7 @@ end
 
 function Quest77250:OnSubFinish7725002(arg1)
     print("OnSubFinish7725002")
+    this:NpcDestroyImmediately(3, npcs.Npc22442.alias)
 end
 
 return Quest77250

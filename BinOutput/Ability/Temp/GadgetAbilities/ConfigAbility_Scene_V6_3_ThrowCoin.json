@@ -2,12 +2,6 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "CELKHCPEMFI": [
-        "SGV_TTC_FixThrowDist",
-        "SGV_TTC_HoldBtnTime",
-        "SGV_TTC_MaxChargeCnt"
-      ],
-      "abilityName": "SceneObj_Area_Bhyl_TTC_CollectCoin",
       "abilityMixins": [
         {
           "$type": "WidgetMpSupportMixin",
@@ -19,30 +13,29 @@
             {
               "$type": "SetGlobalValueV2",
               "target": "Other",
+              "minValue": 0,
               "key": "GV_TTC_Throw_Team_FixedThrowDist",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": "SGV_TTC_FixThrowDist"
+              "value": "SGV_TTC_FixThrowDist",
+              "maxValue": 0
             },
             {
               "$type": "SetGlobalValueV2",
               "target": "Other",
+              "minValue": 0,
               "key": "GV_TTC_Throw_Team_HoldBtnTime",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": "SGV_TTC_HoldBtnTime"
+              "value": "SGV_TTC_HoldBtnTime",
+              "maxValue": 0
             },
             {
               "$type": "SetGlobalValueV2",
               "target": "Other",
-              "key": "TEAM_TTC_ThrowCoinSkill_MaxChargeCount",
-              "maxValue": 0,
               "minValue": 0,
-              "value": "SGV_TTC_MaxChargeCnt"
+              "key": "TEAM_TTC_ThrowCoinSkill_MaxChargeCount",
+              "value": "SGV_TTC_MaxChargeCnt",
+              "maxValue": 0
             },
             {
               "$type": "TriggerAbility",
-              "target": "Other",
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
@@ -52,54 +45,115 @@
                   ]
                 }
               ],
+              "target": "Other",
               "abilityName": "DynamicAbility_Area_Bhyl_TTC_ThrowCoin_Manager"
             }
           ]
         }
-      ]
+      ],
+      "BMHLNEGPMCM": [
+        "SGV_TTC_FixThrowDist",
+        "SGV_TTC_HoldBtnTime",
+        "SGV_TTC_MaxChargeCnt"
+      ],
+      "abilityName": "SceneObj_Area_Bhyl_TTC_CollectCoin"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "isDynamicAbility": true,
-      "onAdded": [
+      "onAbilityStart": [
         {
-          "$type": "AttachModifier",
-          "modifierName": "ThrowCoinCounterListener"
+          "$type": "DebugLog",
+          "content": "DynamicAbility_Area_Bhyl_TTC_ThrowCoin_Manager Started"
         },
         {
-          "$type": "AttachModifier",
-          "modifierName": "Team_AddSkillInfo"
+          "$type": "Predicated",
+          "target": "Team",
+          "failActions": [
+            {
+              "$type": "DebugLog",
+              "content": "Refresh skill charges -20620-"
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "target": "Team",
+              "minValue": 0,
+              "key": "TEAM_TTC_ThrowCoinSkill",
+              "value": "TEAM_TTC_ThrowCoinSkill_MaxChargeCount",
+              "maxValue": 0
+            }
+          ],
+          "successActions": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "UNIQUE_Team_SwitchSkillHandler"
+            }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByAny",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "target": "Team",
+                  "compareType": "NoneOrEqual",
+                  "key": "TEAM_TTC_ThrowCoinSkill",
+                  "value": 0
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "UNIQUE_Team_SwitchSkillHandler"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "$type": "ShowReminder",
+          "muteRemoteAction": true,
+          "id": 1003450055
         }
       ],
+      "BMHLNEGPMCM": [
+        "TEAM_TTC_ThrowCoinSkill",
+        "GV_TTC_Throw_Team_FixedThrowDist",
+        "GV_TTC_Throw_Team_HoldBtnTime",
+        "TEAM_TTC_ThrowCoinSkill_MaxChargeCount"
+      ],
+      "isDynamicAbility": true,
       "modifiers": {
         "ThrowCoinCounterListener": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "EECIIMBIDGB": true,
+              "modifierNameSteps": [
+                "BanWidgetHandler"
+              ],
+              "globalValueKey": "TEAM_TTC_ThrowCoinSkill",
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 0.5,
                 3.5
-              ],
-              "globalValueKey": "TEAM_TTC_ThrowCoinSkill",
-              "modifierNameSteps": [
-                "BanWidgetHandler"
               ]
             },
             {
               "$type": "DoActionOnGlobalValueChangeMixin",
               "globalValueKey": "TEAM_TTC_ThrowCoinSkill",
-              "DHKOKKHJMHC": true,
               "actions": [
                 {
                   "$type": "Predicated",
-                  "canBeHandledOnRecover": true,
                   "predicates": [
                     {
-                      "$type": "GOKFMNLGING",
+                      "$type": "BDLENGNKHEL",
                       "predicates": [
                         {
                           "$type": "ByHasModifier",
@@ -109,13 +163,14 @@
                         {
                           "$type": "ByTargetGlobalValue",
                           "target": "Team",
-                          "value": 0,
                           "compareType": "NoneOrEqual",
-                          "key": "TEAM_TTC_ThrowCoinSkill"
+                          "key": "TEAM_TTC_ThrowCoinSkill",
+                          "value": 0
                         }
                       ]
                     }
                   ],
+                  "canBeHandledOnRecover": true,
                   "successActions": [
                     {
                       "$type": "DebugLog",
@@ -132,36 +187,67 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "AIIHGIPLJNE": true
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "BanWidgetHandler": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "modifierMixins": [
             {
               "$type": "WidgetDisableMixin",
-              "HJGHNBCIBIP": true,
-              "MFCHONIKBEH": true
+              "ICOECEJNPOA": true,
+              "MPIGFKIFCMH": true
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_Team_SwitchSkillHandler": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
               "target": "Team",
-              "key": "TEAM_TTC_ThrowCoinSkill",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "TEAM_TTC_ThrowCoinSkill",
+              "value": 0,
+              "maxValue": 0
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Avatar_SwitchSkill"
+            }
+          ],
+          "onKill": [
+            {
+              "$type": "SetGlobalValueV2",
+              "target": "Team",
+              "minValue": 0,
+              "key": "TEAM_TTC_ThrowCoinSkill",
+              "value": 0,
+              "maxValue": 0
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Avatar_SwitchSkill"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "onReconnect": [
+            {
+              "$type": "SetGlobalValueV2",
+              "target": "Team",
+              "minValue": 0,
+              "key": "TEAM_TTC_ThrowCoinSkill",
+              "value": 0,
+              "maxValue": 0
             },
             {
               "$type": "RemoveModifier",
@@ -174,40 +260,13 @@
               "modifierName": "Avatar_SwitchSkill"
             }
           ],
-          "onKill": [
-            {
-              "$type": "SetGlobalValueV2",
-              "target": "Team",
-              "key": "TEAM_TTC_ThrowCoinSkill",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 0
-            },
-            {
-              "$type": "RemoveModifier",
-              "modifierName": "Avatar_SwitchSkill"
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "onReconnect": [
-            {
-              "$type": "SetGlobalValueV2",
-              "target": "Team",
-              "key": "TEAM_TTC_ThrowCoinSkill",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 0
-            },
-            {
-              "$type": "RemoveModifier",
-              "modifierName": "Avatar_SwitchSkill"
-            }
-          ],
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "Avatar_SwitchSkill": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "LHLDHHKPKJJ": true,
           "onRemoved": [
             {
               "$type": "DebugLog",
@@ -219,12 +278,13 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "key": "GV_TTC_ThrowCoin_IsActive",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "GV_TTC_ThrowCoin_IsActive",
+              "value": 0,
+              "maxValue": 0
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "DebugLog",
@@ -236,10 +296,10 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "key": "GV_TTC_ThrowCoin_IsActive",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 1
+              "key": "GV_TTC_ThrowCoin_IsActive",
+              "value": 1,
+              "maxValue": 0
             },
             {
               "$type": "AttachUIEffect",
@@ -247,60 +307,60 @@
             },
             {
               "$type": "SetGlobalValueV2",
-              "target": "Team",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "TEAM_TTC_ThrowCoinSkill"
+                  "key": "TEAM_TTC_ThrowCoinSkill",
+                  "value": 0
                 }
               ],
-              "key": "TEAM_TTC_ThrowCoinSkill",
-              "maxValue": 0,
+              "target": "Team",
               "minValue": 0,
-              "value": "TEAM_TTC_ThrowCoinSkill_MaxChargeCount"
+              "key": "TEAM_TTC_ThrowCoinSkill",
+              "value": "TEAM_TTC_ThrowCoinSkill_MaxChargeCount",
+              "maxValue": 0
             },
             {
               "$type": "CopyGlobalValue",
-              "dstKey": "_OBJECT_THROW_RANGE",
+              "dstTarget": "Self",
               "srcKey": "GV_TTC_Throw_Team_FixedThrowDist",
-              "srcTarget": "Team",
-              "dstTarget": "Self"
+              "dstKey": "_OBJECT_THROW_RANGE",
+              "srcTarget": "Team"
             },
             {
               "$type": "CopyGlobalValue",
-              "dstKey": "_GV_TTC_Throw_Ava_HoldBtnTime",
+              "dstTarget": "Self",
               "srcKey": "GV_TTC_Throw_Team_HoldBtnTime",
-              "srcTarget": "Team",
-              "dstTarget": "Self"
+              "dstKey": "_GV_TTC_Throw_Ava_HoldBtnTime",
+              "srcTarget": "Team"
             }
           ],
           "modifierMixins": [
             {
               "$type": "SwitchSkillIDMixin",
-              "skillIndex": 1,
               "priority": "Playmode",
+              "skillIndex": 1,
               "skillID": 20620
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0,
-          "AIGKGDJDDNN": true
+          "GIJKMFOJHFA": 0
         },
         "Team_AddSkillInfo": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixinV2",
               "modifierName": "Avatar_AddSkillInfo"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Avatar_AddSkillInfo": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "RemoveAvatarSkillInfo",
@@ -308,10 +368,11 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "EJJJIABJNDI": true,
-              "skillID": 20620
+              "skillID": 20620,
+              "GHNALFNFEFE": true
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "DebugLog",
@@ -326,190 +387,68 @@
               "skillID": 20620
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
+      "abilityName": "DynamicAbility_Area_Bhyl_TTC_ThrowCoin_Manager",
+      "onAdded": [
         {
-          "$type": "DebugLog",
-          "content": "DynamicAbility_Area_Bhyl_TTC_ThrowCoin_Manager Started"
+          "$type": "AttachModifier",
+          "modifierName": "ThrowCoinCounterListener"
         },
         {
-          "$type": "Predicated",
-          "target": "Team",
-          "successActions": [
-            {
-              "$type": "AttachModifier",
-              "modifierName": "UNIQUE_Team_SwitchSkillHandler"
-            }
-          ],
-          "targetPredicates": [
-            {
-              "$type": "ByAny",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Team",
-                  "value": 0,
-                  "compareType": "NoneOrEqual",
-                  "key": "TEAM_TTC_ThrowCoinSkill"
-                },
-                {
-                  "$type": "ByNot",
-                  "predicates": [
-                    {
-                      "$type": "ByHasModifier",
-                      "modifierName": "UNIQUE_Team_SwitchSkillHandler"
-                    }
-                  ]
-                }
-              ]
-            }
-          ],
-          "failActions": [
-            {
-              "$type": "DebugLog",
-              "content": "Refresh skill charges -20620-"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "target": "Team",
-              "key": "TEAM_TTC_ThrowCoinSkill",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": "TEAM_TTC_ThrowCoinSkill_MaxChargeCount"
-            }
-          ]
-        },
-        {
-          "$type": "ShowReminder",
-          "muteRemoteAction": true,
-          "id": 1003450055
+          "$type": "AttachModifier",
+          "modifierName": "Team_AddSkillInfo"
         }
-      ],
-      "CELKHCPEMFI": [
-        "TEAM_TTC_ThrowCoinSkill",
-        "GV_TTC_Throw_Team_FixedThrowDist",
-        "GV_TTC_Throw_Team_HoldBtnTime",
-        "TEAM_TTC_ThrowCoinSkill_MaxChargeCount"
-      ],
-      "abilityName": "DynamicAbility_Area_Bhyl_TTC_ThrowCoin_Manager"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "isDynamicAbility": true,
-      "onAdded": [
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "Conf_Cooldown",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 1
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_CurBtnPressedDuration",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 0
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_CurIndicatorEffScaleFactor",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 1
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_TempChargesRemains",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 0
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_IsInCD",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 0
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "GV_TTC_ThrowCoin_IsActive",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 0
-        },
-        {
-          "$type": "AttachModifier",
-          "modifierName": "SkillEnableHandler"
-        }
+      "BMHLNEGPMCM": [
+        "_GV_TTC_Throw_Ava_HoldBtnTime",
+        "GV_TTC_ThrowCoin_IsActive",
+        "Conf_Cooldown",
+        "_CurBtnPressedDuration",
+        "_CurIndicatorEffScaleFactor",
+        "_OBJECT_THROW_RANGE",
+        "_ThrowStartPos",
+        "_ThrowStartDir",
+        "_IsInCD",
+        "_TempChargesRemains"
       ],
+      "isDynamicAbility": true,
       "modifiers": {
         "SkillEnableHandler": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "EECIIMBIDGB": true,
+              "modifierNameSteps": [
+                "UNIQUE_ThrowCoin_InputHandler"
+              ],
+              "globalValueKey": "GV_TTC_ThrowCoin_IsActive",
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 0.5,
                 1.5
-              ],
-              "globalValueKey": "GV_TTC_ThrowCoin_IsActive",
-              "modifierNameSteps": [
-                "UNIQUE_ThrowCoin_InputHandler"
               ]
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_ThrowCoin_InputHandler": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "modifierMixins": [
             {
               "$type": "ButtonHoldChargeMixin",
-              "OnBeginSecondCharged": [
-                {
-                  "$type": "Predicated",
-                  "successActions": [
-                    {
-                      "$type": "SetAnimatorTrigger",
-                      "triggerID": "StartChannelTrigger"
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Self",
-                      "value": 0,
-                      "compareType": "NoneOrEqual",
-                      "key": "_IsInCD"
-                    }
-                  ]
-                }
-              ],
-              "chargeStateIDs": [
-                "Channel_Loop"
-              ],
-              "secondChargeTime": "_GV_TTC_Throw_Ava_HoldBtnTime",
-              "JNKHFEGKFGL": [
-                {
-                  "$type": "DebugLog",
-                  "content": "Throw coin - EndChannelTriggered!"
-                },
-                {
-                  "$type": "SetAnimatorTrigger",
-                  "triggerID": "EndChannelTrigger"
-                }
-              ],
               "OnReleaseSecondCharged": [
                 {
                   "$type": "Predicated",
@@ -525,50 +464,102 @@
                   ],
                   "targetPredicates": [
                     {
-                      "$type": "GOKFMNLGING",
+                      "$type": "BDLENGNKHEL",
                       "predicates": [
                         {
                           "$type": "ByTargetGlobalValue",
                           "target": "Self",
-                          "value": 0,
                           "compareType": "NoneOrEqual",
-                          "key": "_IsInCD"
+                          "key": "_IsInCD",
+                          "value": 0
                         }
                       ]
                     }
                   ]
                 }
               ],
-              "skillID": 20620
+              "skillID": 20620,
+              "secondChargeTime": "_GV_TTC_Throw_Ava_HoldBtnTime",
+              "NLONBPGHOPE": [
+                {
+                  "$type": "DebugLog",
+                  "content": "Throw coin - EndChannelTriggered!"
+                },
+                {
+                  "$type": "SetAnimatorTrigger",
+                  "INJAALDLKBE": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "EndChannelTrigger"
+                  }
+                }
+              ],
+              "OnBeginSecondCharged": [
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "SetAnimatorTrigger",
+                      "INJAALDLKBE": {
+                        "$type": "LKBLAPNCELL",
+                        "FBGELJKFPEG": "Fixed",
+                        "JHLBNAOFFDD": false,
+                        "OFNFDCLCHGH": "StartChannelTrigger"
+                      }
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "target": "Self",
+                      "compareType": "NoneOrEqual",
+                      "key": "_IsInCD",
+                      "value": 0
+                    }
+                  ]
+                }
+              ],
+              "chargeStateIDs": [
+                "Channel_Loop"
+              ]
             },
             {
               "$type": "AttachToStateIDMixin",
-              "modifierName": "AimMode",
+              "LPBKMDAAMFD": "",
               "stateIDs": [
                 "Channel_BS",
                 "Channel_Loop"
-              ]
+              ],
+              "modifierName": "AimMode"
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "AimPredictEffBinder": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_SceneObj_TTC_ThrowCoinAim"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_TTC_ThrowCoinAim"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "AimMode": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "AvatarExitFocus",
@@ -576,8 +567,8 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "exitCameraRadius": 4.800000190734863,
-              "keepRotation": true
+              "keepRotation": true,
+              "exitCameraRadius": 4.800000190734863
             },
             {
               "$type": "SetAnimatorBool",
@@ -590,15 +581,16 @@
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_ABILITY_Common_IsChannelState",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_ABILITY_Common_IsChannelState"
             },
             {
               "$type": "DebugLog",
               "content": "Exit throw coin aim mode"
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
@@ -606,61 +598,63 @@
             },
             {
               "$type": "AvatarEnterFocus",
+              "JIDEGNKKMLC": "",
+              "cameraFollowMaxDegree": 40.0,
+              "CMFJCHMBGCD": "",
               "assistance": {
                 "$type": "FocusAssistanceGroup",
-                "BOOGGICJOGE": {
+                "MDBCHPHMDCK": {
                   "$type": "FocusAssistance"
                 },
-                "JPDGCFHCLII": {
+                "AFEHHKOPKAF": {
+                  "$type": "FocusAssistance"
+                },
+                "GEOGANBNILL": {
+                  "$type": "FocusAssistance"
+                },
+                "EFGFAINPNOG": {
                   "$type": "FocusAssistance",
                   "useGyro": true
-                },
-                "GPFEHKCCEEK": {
-                  "$type": "FocusAssistance"
-                },
-                "OAGBHEMIPPJ": {
-                  "$type": "FocusAssistance"
                 }
               },
-              "vcam_fov": 40.0,
-              "NKOCAHOGONN": false,
-              "cameraFollowUpper": {
-                "$type": "MFDCPCDMCNP",
-                "z": -2.5,
-                "y": 0.6000000238418579,
-                "x": 0.800000011920929
-              },
-              "cameraFastFocusMode": true,
               "cameraFollowLower": {
-                "$type": "MFDCPCDMCNP",
-                "z": -3.5,
+                "$type": "NNDNANICNEA",
                 "y": 0.6000000238418579,
+                "z": -3.5,
                 "x": 1.0
               },
               "cameraFollowMinDegree": -35.0,
+              "CGFMDBOHHGK": "",
               "dragButtonName": "Skill2",
-              "cameraFollowMaxDegree": 40.0,
-              "FMLFJEPAHGC": false
+              "LHBDGBNCFIF": false,
+              "MFCMHBLLIEE": false,
+              "cameraFollowUpper": {
+                "$type": "NNDNANICNEA",
+                "y": 0.6000000238418579,
+                "z": -2.5,
+                "x": 0.800000011920929
+              },
+              "vcam_fov": 40.0,
+              "cameraFastFocusMode": true
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "LockMotionFlagExitChannel"
+              "boolID": "LockMotionFlagExitChannel",
+              "value": true
             },
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_ABILITY_Common_IsChannelState",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_ABILITY_Common_IsChannelState"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "DoThrowCoin": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.1,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetAnimatorTrigger",
@@ -668,9 +662,17 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "triggerID": "EndChannelTrigger"
+              "INJAALDLKBE": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "EndChannelTrigger"
+              }
             }
           ],
+          "NELPEKALHIA": "",
+          "stacking": "Multiple",
+          "duration": 0.1,
           "onAdded": [
             {
               "$type": "SetGlobalPos",
@@ -678,19 +680,19 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
+              "BCBAHMDPEFI": false,
+              "key": "_ThrowStartPos",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": 0,
                   "y": 0,
+                  "z": 0,
                   "x": 0
                 },
-                "useRotation": true,
                 "attachPointName": "WeaponR"
-              },
-              "key": "_ThrowStartPos",
-              "KCPIGJLELMH": false
+              }
             },
             {
               "$type": "SetGlobalDir",
@@ -698,29 +700,29 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
+              "BCBAHMDPEFI": false,
               "key": "_ThrowStartDir",
               "born": {
-                "$type": "GLLCMGMOPJI",
+                "$type": "LNHHBADBHGF",
+                "useRotation": true,
                 "direction": {
-                  "$type": "LEDMCCHBIGF",
+                  "$type": "DPDHMAJGPJN",
                   "useCorrectDir": true,
                   "angleOffset": {
                     "$type": "DynamicFloatVector",
-                    "z": 0,
                     "y": 5,
+                    "z": 0,
                     "x": -40
                   }
-                },
-                "useRotation": true
-              },
-              "KCPIGJLELMH": false
+                }
+              }
             },
             {
               "$type": "TriggerBullet",
               "born": {
                 "$type": "ConfigBornByGlobalValue",
-                "positionKey": "_ThrowStartPos",
-                "directionKey": "_ThrowStartDir"
+                "directionKey": "_ThrowStartDir",
+                "positionKey": "_ThrowStartPos"
               },
               "bulletID": 73074006
             },
@@ -730,10 +732,10 @@
             },
             {
               "$type": "CopyGlobalValue",
-              "dstKey": "_TempChargesRemains",
+              "dstTarget": "Self",
               "srcKey": "TEAM_TTC_ThrowCoinSkill",
-              "srcTarget": "Team",
-              "dstTarget": "Self"
+              "dstKey": "_TempChargesRemains",
+              "srcTarget": "Team"
             },
             {
               "$type": "Predicated",
@@ -747,33 +749,31 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Self",
-                  "value": 1,
                   "compareType": "MoreThan",
-                  "key": "_TempChargesRemains"
+                  "key": "_TempChargesRemains",
+                  "value": 1
                 }
               ]
             },
             {
               "$type": "SetGlobalValueV2",
               "target": "Team",
-              "useLimitRange": true,
-              "key": "TEAM_TTC_ThrowCoinSkill",
-              "maxValue": 3,
               "minValue": 0,
+              "key": "TEAM_TTC_ThrowCoinSkill",
+              "useLimitRange": true,
               "value": [
                 "_TempChargesRemains",
                 1,
                 "SUB"
-              ]
+              ],
+              "maxValue": 3
             }
           ],
-          "stacking": "Multiple",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "HandleCooldown": {
           "$type": "ConfigAbilityModifier",
-          "duration": "Conf_Cooldown",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "DebugLog",
@@ -781,12 +781,14 @@
             },
             {
               "$type": "SetGlobalValueV2",
-              "key": "_IsInCD",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "_IsInCD",
+              "value": 0,
+              "maxValue": 0
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": "Conf_Cooldown",
           "onAdded": [
             {
               "$type": "DebugLog",
@@ -794,54 +796,162 @@
             },
             {
               "$type": "SetGlobalValueV2",
-              "key": "_IsInCD",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 1
+              "key": "_IsInCD",
+              "value": 1,
+              "maxValue": 0
             },
             {
               "$type": "SetExtraAbilityState"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "CELKHCPEMFI": [
-        "_GV_TTC_Throw_Ava_HoldBtnTime",
-        "GV_TTC_ThrowCoin_IsActive",
-        "Conf_Cooldown",
-        "_CurBtnPressedDuration",
-        "_CurIndicatorEffScaleFactor",
-        "_OBJECT_THROW_RANGE",
-        "_ThrowStartPos",
-        "_ThrowStartDir",
-        "_IsInCD",
-        "_TempChargesRemains"
-      ],
-      "abilityName": "DynamicAbility_Area_Bhyl_TTC_ThrowCoin"
+      "abilityName": "DynamicAbility_Area_Bhyl_TTC_ThrowCoin",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "Conf_Cooldown",
+          "value": 1,
+          "maxValue": 0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "_CurBtnPressedDuration",
+          "value": 0,
+          "maxValue": 0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "_CurIndicatorEffScaleFactor",
+          "value": 1,
+          "maxValue": 0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "_TempChargesRemains",
+          "value": 0,
+          "maxValue": 0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "_IsInCD",
+          "value": 0,
+          "maxValue": 0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "GV_TTC_ThrowCoin_IsActive",
+          "value": 0,
+          "maxValue": 0
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "SkillEnableHandler"
+        }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "onAbilityStart": [
         {
-          "$type": "SetGlobalValueV2",
-          "key": "_BulletTriggered",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 0
+          "$type": "DebugLog",
+          "content": "Throw coin - Bullet TriggerAttackEvent"
         },
         {
-          "$type": "AttachModifier",
-          "modifierName": "HandleBulletEntEffect"
+          "$type": "TriggerAttackEvent",
+          "attackEvent": {
+            "$type": "ConfigAttackEvent",
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationTag": "",
+              "JELLLGLCFJF": [
+                "TTC_ThrowCoin"
+              ],
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "retreatType": "ByAttackerForward",
+                "onHitEffectName": "none",
+                "hitImpulseType": "LV1"
+              },
+              "attackTag": "",
+              "attenuationGroup": "default",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "elementDurability": 0,
+                "ignoreAttackerProperty": true,
+                "arkheGrade": 0,
+                "enBreak": 0.0,
+                "damagePercentage": 0,
+                "attackType": "None",
+                "damagePercentageRatio": 0
+              }
+            },
+            "attackPattern": {
+              "$type": "ConfigAttackSphere",
+              "triggerType": "TriggerNoRepeat",
+              "ignoreMassive": true,
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "useRotation": true,
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "y": 0,
+                  "z": 0,
+                  "x": 0
+                }
+              },
+              "radius": 2.5
+            }
+          },
+          "targetType": "AllExceptSelf"
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "_BulletTriggered",
+          "value": 1,
+          "maxValue": 0
         }
+      ],
+      "abilityMixins": [
+        {
+          "$type": "DoActionOnGlobalValueChangeMixin",
+          "globalValueKey": "_BulletTriggered",
+          "actions": [
+            {
+              "$type": "ApplyModifier",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "target": "Self",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "_BulletTriggered",
+                  "value": 1
+                }
+              ],
+              "modifierName": "DelayDestoryBullet"
+            }
+          ],
+          "AIIHGIPLJNE": true
+        }
+      ],
+      "BMHLNEGPMCM": [
+        "_BulletTriggered"
       ],
       "modifiers": {
         "DelayDestoryBullet": {
           "$type": "ConfigAbilityModifier",
-          "duration": 1,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "DebugLog",
@@ -854,6 +964,9 @@
               ]
             }
           ],
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "duration": 1,
           "onAdded": [
             {
               "$type": "RemoveModifier",
@@ -861,17 +974,22 @@
             },
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_SceneObj_IronCoinThrowingSkill01_Hit"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_IronCoinThrowingSkill01_Hit"
+              }
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "HandleBulletEntEffect": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
@@ -879,103 +997,37 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Self",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "_BulletTriggered"
+                  "key": "_BulletTriggered",
+                  "value": 0
                 }
               ],
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_SceneObj_DBTCoinSplash_Bullet"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "onAbilityStart": [
-        {
-          "$type": "DebugLog",
-          "content": "Throw coin - Bullet TriggerAttackEvent"
-        },
-        {
-          "$type": "TriggerAttackEvent",
-          "attackEvent": {
-            "$type": "ConfigAttackEvent",
-            "attackPattern": {
-              "$type": "ConfigAttackSphere",
-              "ignoreMassive": true,
-              "triggerType": "TriggerNoRepeat",
-              "born": {
-                "$type": "ConfigBornBySelf",
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": 0,
-                  "y": 0,
-                  "x": 0
-                },
-                "useRotation": true
-              },
-              "radius": 2.5
-            },
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attenuationGroup": "default",
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "hitImpulseType": "LV1",
-                "onHitEffectName": "none",
-                "retreatType": "ByAttackerForward"
-              },
-              "KCDMMFINAFG": [
-                "TTC_ThrowCoin"
-              ],
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "damagePercentageRatio": 0,
-                "attackType": "None",
-                "damagePercentage": 0,
-                "enBreak": 0.0,
-                "arkheGrade": 0,
-                "ignoreAttackerProperty": true,
-                "elementDurability": 0
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_DBTCoinSplash_Bullet"
               }
             }
-          },
-          "targetType": "AllExceptSelf"
-        },
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "SceneObj_Area_Phyl_TTC_Coin_Bullet",
+      "onAdded": [
         {
           "$type": "SetGlobalValueV2",
-          "key": "_BulletTriggered",
-          "maxValue": 0,
           "minValue": 0,
-          "value": 1
-        }
-      ],
-      "CELKHCPEMFI": [
-        "_BulletTriggered"
-      ],
-      "abilityName": "SceneObj_Area_Phyl_TTC_Coin_Bullet",
-      "abilityMixins": [
+          "key": "_BulletTriggered",
+          "value": 0,
+          "maxValue": 0
+        },
         {
-          "$type": "DoActionOnGlobalValueChangeMixin",
-          "globalValueKey": "_BulletTriggered",
-          "DHKOKKHJMHC": true,
-          "actions": [
-            {
-              "$type": "ApplyModifier",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Self",
-                  "value": 1,
-                  "compareType": "MoreThanAndEqual",
-                  "key": "_BulletTriggered"
-                }
-              ],
-              "modifierName": "DelayDestoryBullet"
-            }
-          ]
+          "$type": "AttachModifier",
+          "modifierName": "HandleBulletEntEffect"
         }
       ]
     }

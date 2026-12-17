@@ -2,10 +2,16 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAbilityStart": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "KillSelf_Delay"
+        }
+      ],
       "modifiers": {
         "KillSelf_Delay": {
           "$type": "ConfigAbilityModifier",
-          "duration": 1,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "DoBlinkByGlobalPos",
@@ -34,6 +40,8 @@
               ]
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 1,
           "onAdded": [
             {
               "$type": "StartDither",
@@ -54,73 +62,57 @@
             },
             {
               "$type": "SetGlobalPos",
+              "key": "Activity_V5_7_SlimeBallV2_SuicidePoint",
               "born": {
                 "$type": "ConfigBornBySelf",
+                "useRotation": true,
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": 30,
-                  "y": 30
-                },
-                "useRotation": true
-              },
-              "key": "Activity_V5_7_SlimeBallV2_SuicidePoint"
+                  "y": 30,
+                  "z": 30
+                }
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "KillSelf_Delay"
-        }
-      ],
       "abilityName": "Activity_V5_7_SlimeBallV2_BottomlineSuicide"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "GV_SlimeBallV2_DeathReason",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 0
-        }
-      ],
       "onAbilityStart": [
         {
           "$type": "ServerLuaCall",
-          "EONMDCDMHCI": "Start",
-          "funcName": "SLC_SlimeCannonV2_MonsterKilled",
-          "param2": 0,
-          "luaCallType": "CurGalleryControlGroup",
+          "AIKOHINAICH": "Start",
           "param1": 0,
+          "param2": 0,
+          "funcName": "SLC_SlimeCannonV2_MonsterKilled",
+          "luaCallType": "CurGalleryControlGroup",
           "param3": 0
         },
         {
           "$type": "AddGlobalValue",
-          "target": "Team",
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
               "target": "Self",
-              "value": 0,
               "compareType": "NoneOrEqual",
-              "key": "GV_SlimeBallV2_DeathReason"
+              "key": "GV_SlimeBallV2_DeathReason",
+              "value": 0
             }
           ],
-          "value": 1,
-          "minValue": 0,
+          "target": "Team",
           "maxValue": 0,
-          "key": "GV_SlimeBallV2_MultiKillNum"
+          "value": 1,
+          "key": "GV_SlimeBallV2_MultiKillNum",
+          "minValue": 0
         },
         {
           "$type": "KillSelf",
-          "EONMDCDMHCI": "End",
+          "AIKOHINAICH": "End",
           "configIdArray": [
             20010506,
             20010607,
@@ -141,158 +133,133 @@
           ]
         }
       ],
-      "abilityName": "Activity_V5_7_SlimeBallV2_NormalSuicide"
+      "abilityName": "Activity_V5_7_SlimeBallV2_NormalSuicide",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "GV_SlimeBallV2_DeathReason",
+          "value": 0,
+          "maxValue": 0
+        }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValue",
-          "predicates": [
+          "$type": "DoActionBySelfElementReactionMixin",
+          "actionQueue": [
             {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 1,
-              "key": "Activity_V5_7_Slime_Identification"
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "AddGlobalValue",
+                  "maxValue": 0,
+                  "value": -1,
+                  "key": "_BREAKOUT_BOSS_HP",
+                  "minValue": 0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByNot",
+                  "target": "Self",
+                  "predicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "NormalDefend"
+                    },
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "UNIQUE_Abyss_Water_ElementShield_SlimBallV2"
+                    },
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "UNIQUE_Abyss_Ice_ElementShield_SlimBallV2"
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "target": "Self",
+                      "compareType": "MoreThan",
+                      "key": "_Has_Shield_SlimBallV2",
+                      "value": 0
+                    }
+                  ]
+                }
+              ]
             }
           ],
-          "minValue": 0,
-          "key": "_BREAKOUT_BOSS_HP",
-          "value": "Slime_02_Hp",
-          "maxValue": 0
+          "reactionTypes": [
+            "Melt"
+          ]
         },
         {
-          "$type": "SetGlobalValue",
-          "predicates": [
+          "$type": "DoActionBySelfElementReactionMixin",
+          "actionQueue": [
             {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 2,
-              "key": "Activity_V5_7_Slime_Identification"
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "AddGlobalValue",
+                  "maxValue": 0,
+                  "value": -2,
+                  "key": "_BREAKOUT_BOSS_HP",
+                  "minValue": 0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByNot",
+                  "target": "Self",
+                  "predicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "NormalDefend"
+                    },
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "UNIQUE_Abyss_Water_ElementShield_SlimBallV2"
+                    },
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "UNIQUE_Abyss_Ice_ElementShield_SlimBallV2"
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "target": "Self",
+                      "compareType": "MoreThan",
+                      "key": "_Has_Shield_SlimBallV2",
+                      "value": 0
+                    }
+                  ]
+                }
+              ]
             }
           ],
-          "minValue": 0,
-          "key": "_BREAKOUT_BOSS_HP",
-          "value": "Slime_03_Hp",
-          "maxValue": 0
+          "reactionTypes": [
+            "FrozenBroken"
+          ]
         },
         {
-          "$type": "SetGlobalValue",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 1,
-              "key": "Activity_V5_7_Hili_Identification"
-            }
+          "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+          "modifierNameSteps": [
+            "ShieldOn"
           ],
-          "minValue": 0,
-          "key": "_BREAKOUT_BOSS_HP",
-          "value": "Hili_Hp",
-          "maxValue": 0
-        },
-        {
-          "$type": "SetGlobalValue",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 1,
-              "key": "Activity_V5_7_Brute_Identification"
-            }
+          "valueSteps": [
+            0.5,
+            1.5
           ],
-          "minValue": 0,
-          "key": "_BREAKOUT_BOSS_HP",
-          "value": "Brute_Hp",
-          "maxValue": 0
-        },
-        {
-          "$type": "SetGlobalValue",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 1,
-              "key": "Activity_V5_7_Shaman_Identification"
-            }
-          ],
-          "minValue": 0,
-          "key": "_BREAKOUT_BOSS_HP",
-          "value": "Shaman_Hp",
-          "maxValue": 0
-        },
-        {
-          "$type": "SetGlobalValue",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 1,
-              "key": "Activity_V5_7_Abyss_Identification"
-            }
-          ],
-          "minValue": 0,
-          "key": "_BREAKOUT_BOSS_HP",
-          "value": "Abyss_Hp",
-          "maxValue": 0
-        },
-        {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "_BREAKOUT_BOSS_HP_UI_CELL",
-          "value": 1,
-          "maxValue": 0
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "BeHit_Damage"
+          "globalValueKey": "_Has_Shield_SlimBallV2"
         }
       ],
-      "abilitySpecials": {
-        "Slime_02_Hp": {
-          "$type": "FDECPOBJIBC",
-          "value": 2.0
-        },
-        "Slime_03_Hp": {
-          "$type": "FDECPOBJIBC",
-          "value": 4.0
-        },
-        "Hili_Hp": {
-          "$type": "FDECPOBJIBC",
-          "value": 2.0
-        },
-        "Brute_Hp": {
-          "$type": "FDECPOBJIBC",
-          "value": 6.0
-        },
-        "Shaman_Hp": {
-          "$type": "FDECPOBJIBC",
-          "value": 3.0
-        },
-        "Abyss_Hp": {
-          "$type": "FDECPOBJIBC",
-          "value": 3.0
-        }
-      },
       "modifiers": {
         "BeHit_Damage": {
           "$type": "ConfigAbilityModifier",
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "modifierNameSteps": [
-                "Suicide"
-              ],
-              "valueSteps": [
-                -99.5,
-                0.5
-              ],
-              "defaultGlobalValueOnCreate": 0,
-              "globalValueKey": "_BREAKOUT_BOSS_HP"
-            }
-          ],
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onBeingHit": [
             {
               "$type": "Predicated",
@@ -304,15 +271,15 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 0,
                       "compareType": "NoneOrEqual",
-                      "key": "SlimeBallV2_FireMuteHurt"
+                      "key": "SlimeBallV2_FireMuteHurt",
+                      "value": 0
                     }
                   ],
-                  "value": -1,
-                  "minValue": 0,
                   "maxValue": 0,
-                  "key": "_BREAKOUT_BOSS_HP"
+                  "value": -1,
+                  "key": "_BREAKOUT_BOSS_HP",
+                  "minValue": 0
                 }
               ],
               "targetPredicates": [
@@ -341,9 +308,9 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 0,
                       "compareType": "MoreThan",
-                      "key": "_Has_Shield_SlimBallV2"
+                      "key": "_Has_Shield_SlimBallV2",
+                      "value": 0
                     }
                   ]
                 }
@@ -359,15 +326,15 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 0,
                       "compareType": "NoneOrEqual",
-                      "key": "SlimeBallV2_IceMuteHurt"
+                      "key": "SlimeBallV2_IceMuteHurt",
+                      "value": 0
                     }
                   ],
-                  "value": -1,
-                  "minValue": 0,
                   "maxValue": 0,
-                  "key": "_BREAKOUT_BOSS_HP"
+                  "value": -1,
+                  "key": "_BREAKOUT_BOSS_HP",
+                  "minValue": 0
                 }
               ],
               "targetPredicates": [
@@ -396,9 +363,9 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 0,
                       "compareType": "MoreThan",
-                      "key": "_Has_Shield_SlimBallV2"
+                      "key": "_Has_Shield_SlimBallV2",
+                      "value": 0
                     }
                   ]
                 }
@@ -410,10 +377,10 @@
               "successActions": [
                 {
                   "$type": "AddGlobalValue",
-                  "value": -1,
-                  "minValue": 0,
                   "maxValue": 0,
-                  "key": "_BREAKOUT_BOSS_HP"
+                  "value": -1,
+                  "key": "_BREAKOUT_BOSS_HP",
+                  "minValue": 0
                 }
               ],
               "targetPredicates": [
@@ -443,9 +410,9 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 0,
                       "compareType": "MoreThan",
-                      "key": "_Has_Shield_SlimBallV2"
+                      "key": "_Has_Shield_SlimBallV2",
+                      "value": 0
                     }
                   ]
                 }
@@ -465,44 +432,44 @@
                         {
                           "$type": "ByTargetGlobalValue",
                           "target": "Caster",
-                          "value": 1,
-                          "key": "_BREAKOUT_BOSS_HP"
+                          "key": "_BREAKOUT_BOSS_HP",
+                          "value": 1
                         }
                       ],
-                      "key": "GV_SlimeBallV2_DeathReason",
-                      "maxValue": 0,
                       "minValue": 0,
-                      "value": 2
+                      "key": "GV_SlimeBallV2_DeathReason",
+                      "value": 2,
+                      "maxValue": 0
                     },
                     {
                       "$type": "ApplyModifier",
-                      "target": "Target",
                       "predicates": [
                         {
                           "$type": "ByTargetGlobalValue",
                           "target": "Caster",
-                          "value": 1,
-                          "key": "_BREAKOUT_BOSS_HP"
+                          "key": "_BREAKOUT_BOSS_HP",
+                          "value": 1
                         }
                       ],
+                      "target": "Target",
                       "modifierName": "Add_APKillNum"
                     }
                   ],
                   "targetPredicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 0,
                       "compareType": "MoreThanAndEqual",
-                      "key": "GV_SlimeBallV2_APKillNum"
+                      "key": "GV_SlimeBallV2_APKillNum",
+                      "value": 0
                     }
                   ]
                 },
                 {
                   "$type": "AddGlobalValue",
-                  "value": -1,
-                  "minValue": 0,
                   "maxValue": 0,
-                  "key": "_BREAKOUT_BOSS_HP"
+                  "value": -1,
+                  "key": "_BREAKOUT_BOSS_HP",
+                  "minValue": 0
                 }
               ],
               "targetPredicates": [
@@ -531,9 +498,9 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 0,
                       "compareType": "MoreThan",
-                      "key": "_Has_Shield_SlimBallV2"
+                      "key": "_Has_Shield_SlimBallV2",
+                      "value": 0
                     }
                   ]
                 }
@@ -549,9 +516,9 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 0,
                       "compareType": "NoneOrEqual",
-                      "key": "SlimeBallV2_FireMuteHurt"
+                      "key": "SlimeBallV2_FireMuteHurt",
+                      "value": 0
                     },
                     {
                       "$type": "ByHasElement",
@@ -559,10 +526,10 @@
                       "element": "Water"
                     }
                   ],
-                  "value": -2,
-                  "minValue": 0,
                   "maxValue": 0,
-                  "key": "_BREAKOUT_BOSS_HP"
+                  "value": -2,
+                  "key": "_BREAKOUT_BOSS_HP",
+                  "minValue": 0
                 },
                 {
                   "$type": "AddGlobalValue",
@@ -570,9 +537,9 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 0,
                       "compareType": "NoneOrEqual",
-                      "key": "SlimeBallV2_FireMuteHurt"
+                      "key": "SlimeBallV2_FireMuteHurt",
+                      "value": 0
                     },
                     {
                       "$type": "ByNot",
@@ -585,10 +552,10 @@
                       ]
                     }
                   ],
-                  "value": -1,
-                  "minValue": 0,
                   "maxValue": 0,
-                  "key": "_BREAKOUT_BOSS_HP"
+                  "value": -1,
+                  "key": "_BREAKOUT_BOSS_HP",
+                  "minValue": 0
                 }
               ],
               "targetPredicates": [
@@ -617,9 +584,9 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 0,
                       "compareType": "MoreThan",
-                      "key": "_Has_Shield_SlimBallV2"
+                      "key": "_Has_Shield_SlimBallV2",
+                      "value": 0
                     }
                   ]
                 }
@@ -635,9 +602,9 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 0,
                       "compareType": "NoneOrEqual",
-                      "key": "SlimeBallV2_FireMuteHurt"
+                      "key": "SlimeBallV2_FireMuteHurt",
+                      "value": 0
                     },
                     {
                       "$type": "ByHasElement",
@@ -645,10 +612,10 @@
                       "element": "Water"
                     }
                   ],
-                  "value": -4,
-                  "minValue": 0,
                   "maxValue": 0,
-                  "key": "_BREAKOUT_BOSS_HP"
+                  "value": -4,
+                  "key": "_BREAKOUT_BOSS_HP",
+                  "minValue": 0
                 },
                 {
                   "$type": "AddGlobalValue",
@@ -656,9 +623,9 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 0,
                       "compareType": "NoneOrEqual",
-                      "key": "SlimeBallV2_FireMuteHurt"
+                      "key": "SlimeBallV2_FireMuteHurt",
+                      "value": 0
                     },
                     {
                       "$type": "ByNot",
@@ -671,10 +638,10 @@
                       ]
                     }
                   ],
-                  "value": -2,
-                  "minValue": 0,
                   "maxValue": 0,
-                  "key": "_BREAKOUT_BOSS_HP"
+                  "value": -2,
+                  "key": "_BREAKOUT_BOSS_HP",
+                  "minValue": 0
                 }
               ],
               "targetPredicates": [
@@ -703,9 +670,9 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 0,
                       "compareType": "MoreThan",
-                      "key": "_Has_Shield_SlimBallV2"
+                      "key": "_Has_Shield_SlimBallV2",
+                      "value": 0
                     }
                   ]
                 }
@@ -721,15 +688,15 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 0,
                       "compareType": "NoneOrEqual",
-                      "key": "SlimeBallV2_IceMuteHurt"
+                      "key": "SlimeBallV2_IceMuteHurt",
+                      "value": 0
                     }
                   ],
-                  "value": -1,
-                  "minValue": 0,
                   "maxValue": 0,
-                  "key": "_BREAKOUT_BOSS_HP"
+                  "value": -1,
+                  "key": "_BREAKOUT_BOSS_HP",
+                  "minValue": 0
                 }
               ],
               "targetPredicates": [
@@ -758,9 +725,9 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 0,
                       "compareType": "MoreThan",
-                      "key": "_Has_Shield_SlimBallV2"
+                      "key": "_Has_Shield_SlimBallV2",
+                      "value": 0
                     }
                   ]
                 }
@@ -773,9 +740,9 @@
                 {
                   "$type": "SetGlobalValue",
                   "minValue": 0,
-                  "key": "_Has_Shield_SlimBallV2",
                   "value": 0,
-                  "maxValue": 0
+                  "maxValue": 0,
+                  "key": "_Has_Shield_SlimBallV2"
                 }
               ],
               "targetPredicates": [
@@ -812,170 +779,234 @@
             }
           ],
           "state": "DenyLockOn",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "globalValueKey": "_BREAKOUT_BOSS_HP",
+              "modifierNameSteps": [
+                "Suicide"
+              ],
+              "valueSteps": [
+                -99.5,
+                0.5
+              ],
+              "defaultGlobalValueOnCreate": 0
+            }
+          ],
+          "GIJKMFOJHFA": 0
         },
         "Suicide": {
           "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "TriggerAbility",
-              "abilityName": "Activity_V5_7_SlimeBallV2_NormalSuicide"
-            }
-          ],
           "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onReconnect": [
             {
               "$type": "TriggerAbility",
               "abilityName": "Activity_V5_7_SlimeBallV2_NormalSuicide"
             }
           ],
-          "IAKNCBDLFKJ": 0
+          "onAdded": [
+            {
+              "$type": "TriggerAbility",
+              "abilityName": "Activity_V5_7_SlimeBallV2_NormalSuicide"
+            }
+          ],
+          "GIJKMFOJHFA": 0
         },
         "ShieldOn": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_Monster_Shaman_Rock_ShieldDestroyed_SlimeCannonV2"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Shaman_Rock_ShieldDestroyed_SlimeCannonV2"
+              }
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Shaman_Rock_Shield_SlimeCannonV2"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Shaman_Rock_Shield_SlimeCannonV2"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Add_APKillNum": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Multiple",
           "duration": 0.1,
           "onAdded": [
             {
               "$type": "AddGlobalValue",
-              "value": 1,
-              "minValue": 0,
               "maxValue": 0,
-              "key": "GV_SlimeBallV2_APKillNum"
+              "value": 1,
+              "key": "GV_SlimeBallV2_APKillNum",
+              "minValue": 0
             }
           ],
-          "stacking": "Multiple",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
       "abilityName": "Activity_V5_7_SlimeBallV2_HPManager",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "DoActionBySelfElementReactionMixin",
-          "reactionTypes": [
-            "Melt"
-          ],
-          "actionQueue": [
+          "$type": "SetGlobalValue",
+          "predicates": [
             {
-              "$type": "Predicated",
-              "successActions": [
-                {
-                  "$type": "AddGlobalValue",
-                  "value": -1,
-                  "minValue": 0,
-                  "maxValue": 0,
-                  "key": "_BREAKOUT_BOSS_HP"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByNot",
-                  "target": "Self",
-                  "predicates": [
-                    {
-                      "$type": "ByHasModifier",
-                      "modifierName": "NormalDefend"
-                    },
-                    {
-                      "$type": "ByHasModifier",
-                      "modifierName": "UNIQUE_Abyss_Water_ElementShield_SlimBallV2"
-                    },
-                    {
-                      "$type": "ByHasModifier",
-                      "modifierName": "UNIQUE_Abyss_Ice_ElementShield_SlimBallV2"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Self",
-                      "value": 0,
-                      "compareType": "MoreThan",
-                      "key": "_Has_Shield_SlimBallV2"
-                    }
-                  ]
-                }
-              ]
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "key": "Activity_V5_7_Slime_Identification",
+              "value": 1
             }
-          ]
+          ],
+          "minValue": 0,
+          "value": "Slime_02_Hp",
+          "maxValue": 0,
+          "key": "_BREAKOUT_BOSS_HP"
         },
         {
-          "$type": "DoActionBySelfElementReactionMixin",
-          "reactionTypes": [
-            "FrozenBroken"
-          ],
-          "actionQueue": [
+          "$type": "SetGlobalValue",
+          "predicates": [
             {
-              "$type": "Predicated",
-              "successActions": [
-                {
-                  "$type": "AddGlobalValue",
-                  "value": -2,
-                  "minValue": 0,
-                  "maxValue": 0,
-                  "key": "_BREAKOUT_BOSS_HP"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByNot",
-                  "target": "Self",
-                  "predicates": [
-                    {
-                      "$type": "ByHasModifier",
-                      "modifierName": "NormalDefend"
-                    },
-                    {
-                      "$type": "ByHasModifier",
-                      "modifierName": "UNIQUE_Abyss_Water_ElementShield_SlimBallV2"
-                    },
-                    {
-                      "$type": "ByHasModifier",
-                      "modifierName": "UNIQUE_Abyss_Ice_ElementShield_SlimBallV2"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Self",
-                      "value": 0,
-                      "compareType": "MoreThan",
-                      "key": "_Has_Shield_SlimBallV2"
-                    }
-                  ]
-                }
-              ]
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "key": "Activity_V5_7_Slime_Identification",
+              "value": 2
             }
-          ]
+          ],
+          "minValue": 0,
+          "value": "Slime_03_Hp",
+          "maxValue": 0,
+          "key": "_BREAKOUT_BOSS_HP"
         },
         {
-          "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-          "valueSteps": [
-            0.5,
-            1.5
+          "$type": "SetGlobalValue",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "key": "Activity_V5_7_Hili_Identification",
+              "value": 1
+            }
           ],
-          "modifierNameSteps": [
-            "ShieldOn"
+          "minValue": 0,
+          "value": "Hili_Hp",
+          "maxValue": 0,
+          "key": "_BREAKOUT_BOSS_HP"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "key": "Activity_V5_7_Brute_Identification",
+              "value": 1
+            }
           ],
-          "globalValueKey": "_Has_Shield_SlimBallV2"
+          "minValue": 0,
+          "value": "Brute_Hp",
+          "maxValue": 0,
+          "key": "_BREAKOUT_BOSS_HP"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "key": "Activity_V5_7_Shaman_Identification",
+              "value": 1
+            }
+          ],
+          "minValue": 0,
+          "value": "Shaman_Hp",
+          "maxValue": 0,
+          "key": "_BREAKOUT_BOSS_HP"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "key": "Activity_V5_7_Abyss_Identification",
+              "value": 1
+            }
+          ],
+          "minValue": 0,
+          "value": "Abyss_Hp",
+          "maxValue": 0,
+          "key": "_BREAKOUT_BOSS_HP"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 1,
+          "maxValue": 0,
+          "key": "_BREAKOUT_BOSS_HP_UI_CELL"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "BeHit_Damage"
+        }
+      ],
+      "abilitySpecials": {
+        "Slime_02_Hp": {
+          "$type": "BDBLLPLECAG",
+          "value": 2.0
+        },
+        "Slime_03_Hp": {
+          "$type": "BDBLLPLECAG",
+          "value": 4.0
+        },
+        "Hili_Hp": {
+          "$type": "BDBLLPLECAG",
+          "value": 2.0
+        },
+        "Brute_Hp": {
+          "$type": "BDBLLPLECAG",
+          "value": 6.0
+        },
+        "Shaman_Hp": {
+          "$type": "BDBLLPLECAG",
+          "value": 3.0
+        },
+        "Abyss_Hp": {
+          "$type": "BDBLLPLECAG",
+          "value": 3.0
+        }
+      }
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "abilityName": "Activity_V5_7_SlimeBallV2_FireMuteHurt",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 1,
+          "maxValue": 0,
+          "key": "SlimeBallV2_FireMuteHurt"
         }
       ]
     }
@@ -983,50 +1014,36 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityName": "Activity_V5_7_SlimeBallV2_IceMuteHurt",
       "onAdded": [
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "SlimeBallV2_FireMuteHurt",
           "value": 1,
-          "maxValue": 0
+          "maxValue": 0,
+          "key": "SlimeBallV2_IceMuteHurt"
         }
-      ],
-      "abilityName": "Activity_V5_7_SlimeBallV2_FireMuteHurt"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityName": "Activity_V5_7_Slime_02_Identification",
       "onAdded": [
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "SlimeBallV2_IceMuteHurt",
           "value": 1,
-          "maxValue": 0
-        }
-      ],
-      "abilityName": "Activity_V5_7_SlimeBallV2_IceMuteHurt"
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "Activity_V5_7_Slime_Identification",
-          "value": 1,
-          "maxValue": 0
+          "maxValue": 0,
+          "key": "Activity_V5_7_Slime_Identification"
         },
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "_MONSTER_Slime_SimpleStick",
           "value": 1,
-          "maxValue": 0
+          "maxValue": 0,
+          "key": "_MONSTER_Slime_SimpleStick"
         },
         {
           "$type": "KillServerGadget",
@@ -1037,130 +1054,181 @@
         },
         {
           "$type": "CreateGadget",
-          "MLPCPJKNALC": true,
-          "ADADIMJGCNE": true,
+          "DPNGEBNOEJG": true,
+          "GADGBCEJPMA": true,
           "gadgetID": 42001040,
           "byServer": true
         }
-      ],
-      "abilityName": "Activity_V5_7_Slime_02_Identification"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityName": "Activity_V5_7_Slime_03_Identification",
       "onAdded": [
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "Activity_V5_7_Slime_Identification",
           "value": 2,
-          "maxValue": 0
+          "maxValue": 0,
+          "key": "Activity_V5_7_Slime_Identification"
         },
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "_MONSTER_Slime_SimpleStick",
           "value": 1,
-          "maxValue": 0
+          "maxValue": 0,
+          "key": "_MONSTER_Slime_SimpleStick"
         }
-      ],
-      "abilityName": "Activity_V5_7_Slime_03_Identification"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityName": "Activity_V5_7_Hili_Identification",
       "onAdded": [
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "Activity_V5_7_Hili_Identification",
           "value": 1,
-          "maxValue": 0
+          "maxValue": 0,
+          "key": "Activity_V5_7_Hili_Identification"
         },
         {
           "$type": "SetAnimatorBool",
-          "value": true,
-          "boolID": "Affix_Defend"
+          "boolID": "Affix_Defend",
+          "value": true
         }
-      ],
-      "abilityName": "Activity_V5_7_Hili_Identification"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityName": "Activity_V5_7_Brute_Identification",
       "onAdded": [
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "Activity_V5_7_Brute_Identification",
           "value": 1,
-          "maxValue": 0
+          "maxValue": 0,
+          "key": "Activity_V5_7_Brute_Identification"
         }
-      ],
-      "abilityName": "Activity_V5_7_Brute_Identification"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "Activity_V5_7_Shaman_Identification",
-          "value": 1,
-          "maxValue": 0
-        },
-        {
-          "$type": "AttachModifier",
-          "modifierName": "FootCircle"
-        }
-      ],
       "modifiers": {
         "FootCircle": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_5_2_MVM_EnemyBottom_Lv2"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_5_2_MVM_EnemyBottom_Lv2"
+              }
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_UI_BillBoard_FixedMark_HighAlert"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_UI_BillBoard_FixedMark_HighAlert"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Activity_V5_7_Shaman_Identification"
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
+      "abilityName": "Activity_V5_7_Shaman_Identification",
       "onAdded": [
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "Activity_V5_7_Abyss_Identification",
           "value": 1,
-          "maxValue": 0
+          "maxValue": 0,
+          "key": "Activity_V5_7_Shaman_Identification"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "FootCircle"
         }
-      ],
-      "abilityName": "Activity_V5_7_Abyss_Identification"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityName": "Activity_V5_7_Abyss_Identification",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 1,
+          "maxValue": 0,
+          "key": "Activity_V5_7_Abyss_Identification"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "modifiers": {
+        "SlowDown_Hili": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
+          "properties": {
+            "Animator_MoveSpeedRatio": -0.9
+          }
+        },
+        "SlowDown_Brute": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
+          "properties": {
+            "Animator_MoveSpeedRatio": -0.9
+          }
+        },
+        "SlowDown_Shaman": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
+          "properties": {
+            "Animator_MoveSpeedRatio": 0
+          }
+        },
+        "SlowDown_Abyss": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
+          "properties": {
+            "Animator_MoveSpeedRatio": -0.7
+          }
+        }
+      },
+      "abilityName": "Activity_V5_7_SlimeBallV2_MoveSpeedRatioDown",
       "onAdded": [
         {
           "$type": "ApplyModifier",
@@ -1168,8 +1236,8 @@
             {
               "$type": "ByTargetGlobalValue",
               "target": "Self",
-              "value": 1,
-              "key": "Activity_V5_7_Hili_Identification"
+              "key": "Activity_V5_7_Hili_Identification",
+              "value": 1
             }
           ],
           "modifierName": "SlowDown_Hili"
@@ -1180,8 +1248,8 @@
             {
               "$type": "ByTargetGlobalValue",
               "target": "Self",
-              "value": 1,
-              "key": "Activity_V5_7_Brute_Identification"
+              "key": "Activity_V5_7_Brute_Identification",
+              "value": 1
             }
           ],
           "modifierName": "SlowDown_Brute"
@@ -1192,8 +1260,8 @@
             {
               "$type": "ByTargetGlobalValue",
               "target": "Self",
-              "value": 1,
-              "key": "Activity_V5_7_Shaman_Identification"
+              "key": "Activity_V5_7_Shaman_Identification",
+              "value": 1
             }
           ],
           "modifierName": "SlowDown_Shaman"
@@ -1204,81 +1272,29 @@
             {
               "$type": "ByTargetGlobalValue",
               "target": "Self",
-              "value": 1,
-              "key": "Activity_V5_7_Abyss_Identification"
+              "key": "Activity_V5_7_Abyss_Identification",
+              "value": 1
             }
           ],
           "modifierName": "SlowDown_Abyss"
         }
-      ],
-      "modifiers": {
-        "SlowDown_Hili": {
-          "$type": "ConfigAbilityModifier",
-          "properties": {
-            "Animator_MoveSpeedRatio": -0.9
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "SlowDown_Brute": {
-          "$type": "ConfigAbilityModifier",
-          "properties": {
-            "Animator_MoveSpeedRatio": -0.9
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "SlowDown_Shaman": {
-          "$type": "ConfigAbilityModifier",
-          "properties": {
-            "Animator_MoveSpeedRatio": 0
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "SlowDown_Abyss": {
-          "$type": "ConfigAbilityModifier",
-          "properties": {
-            "Animator_MoveSpeedRatio": -0.7
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "Activity_V5_7_SlimeBallV2_MoveSpeedRatioDown"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "ElementState"
-        }
-      ],
       "modifiers": {
         "ElementState": {
           "$type": "ConfigAbilityModifier",
-          "PPKOPMBNPJH": false,
+          "elementDurability": 712.5,
+          "NELPEKALHIA": "",
           "onBeingHit": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByHasAbilityState",
-                  "abilityState": "ElementFreeze"
-                }
-              ],
               "failActions": [
                 {
                   "$type": "ApplyModifier",
-                  "otherTargets": {
-                    "$type": "SelectTargetsByShape",
-                    "shapeName": "CircleR1H2",
-                    "campTargetType": "AllExceptSelf",
-                    "sizeRatio": 1
-                  },
                   "predicates": [
                     {
                       "$type": "ByEntityTypes",
@@ -1288,70 +1304,77 @@
                       ]
                     }
                   ],
+                  "otherTargets": {
+                    "$type": "SelectTargetsByShape",
+                    "campTargetType": "AllExceptSelf",
+                    "sizeRatio": 1,
+                    "shapeName": "CircleR1H2"
+                  },
                   "modifierName": "Slime_Water_02_WetModifier_BeHit"
                 },
                 {
                   "$type": "FireEffect",
-                  "effectTempleteID": -1,
                   "scale": 1,
                   "born": {
                     "$type": "ConfigBornByHitPoint",
-                    "alongGround": true,
                     "direction": {
                       "$type": "ConfigDirectionByBackToHitBoxCenter"
-                    }
+                    },
+                    "alongGround": true
                   },
-                  "effectPattern": "Eff_Monster_Slime_Water_Pressed"
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Slime_Water_Pressed"
+                  }
                 }
-              ]
-            }
-          ],
-          "elementType": "Water",
-          "elementDurability": 712.5,
-          "IAKNCBDLFKJ": 0
-        },
-        "Slime_Water_02_WetModifier_BeHit": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 10,
-          "elementType": "Water",
-          "elementDurability": 712.5,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "Activity_V5_7_SlimeBallV2_Slime_Water_02_ElementState"
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "ElementState"
-        }
-      ],
-      "modifiers": {
-        "ElementState": {
-          "$type": "ConfigAbilityModifier",
-          "PPKOPMBNPJH": false,
-          "onBeingHit": [
-            {
-              "$type": "Predicated",
+              ],
               "targetPredicates": [
                 {
                   "$type": "ByHasAbilityState",
                   "abilityState": "ElementFreeze"
                 }
-              ],
+              ]
+            }
+          ],
+          "BHCGKKFIPLM": false,
+          "GIJKMFOJHFA": 0,
+          "elementType": "Water"
+        },
+        "Slime_Water_02_WetModifier_BeHit": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 712.5,
+          "NELPEKALHIA": "",
+          "duration": 10,
+          "GIJKMFOJHFA": 0,
+          "elementType": "Water"
+        }
+      },
+      "abilityName": "Activity_V5_7_SlimeBallV2_Slime_Water_02_ElementState",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "ElementState"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "modifiers": {
+        "ElementState": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 712.5,
+          "NELPEKALHIA": "",
+          "onBeingHit": [
+            {
+              "$type": "Predicated",
               "failActions": [
                 {
                   "$type": "ApplyModifier",
-                  "otherTargets": {
-                    "$type": "SelectTargetsByShape",
-                    "shapeName": "CircleR2H4",
-                    "campTargetType": "AllExceptSelf",
-                    "sizeRatio": 1
-                  },
                   "predicates": [
                     {
                       "$type": "ByEntityTypes",
@@ -1361,60 +1384,69 @@
                       ]
                     }
                   ],
+                  "otherTargets": {
+                    "$type": "SelectTargetsByShape",
+                    "campTargetType": "AllExceptSelf",
+                    "sizeRatio": 1,
+                    "shapeName": "CircleR2H4"
+                  },
                   "modifierName": "Slime_Water_03_WetModifier_BeHit"
                 },
                 {
                   "$type": "FireEffect",
-                  "effectTempleteID": -1,
                   "scale": 1,
                   "born": {
                     "$type": "ConfigBornByHitPoint",
-                    "alongGround": true,
                     "direction": {
                       "$type": "ConfigDirectionByBackToHitBoxCenter"
-                    }
+                    },
+                    "alongGround": true
                   },
-                  "effectPattern": "Eff_Monster_Slime_Water_Pressed"
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Slime_Water_Pressed"
+                  }
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByHasAbilityState",
+                  "abilityState": "ElementFreeze"
                 }
               ]
             }
           ],
-          "elementType": "Water",
-          "elementDurability": 712.5,
-          "IAKNCBDLFKJ": 0
+          "BHCGKKFIPLM": false,
+          "GIJKMFOJHFA": 0,
+          "elementType": "Water"
         },
         "Slime_Water_03_WetModifier_BeHit": {
           "$type": "ConfigAbilityModifier",
-          "duration": 10,
-          "elementType": "Water",
           "elementDurability": 712.5,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 10,
+          "GIJKMFOJHFA": 0,
+          "elementType": "Water"
         }
       },
-      "abilityName": "Activity_V5_7_SlimeBallV2_Slime_Water_03_ElementState"
+      "abilityName": "Activity_V5_7_SlimeBallV2_Slime_Water_03_ElementState",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "ElementState"
+        }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "Slime_Water_02_WetModifier": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 10,
-          "elementType": "Water",
-          "elementDurability": 712.5,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "ApplyModifier",
-          "otherTargets": {
-            "$type": "SelectTargetsByShape",
-            "shapeName": "CircleR1H2",
-            "campTargetType": "AllExceptSelf",
-            "sizeRatio": 1
-          },
           "predicates": [
             {
               "$type": "ByEntityTypes",
@@ -1424,39 +1456,45 @@
               ]
             }
           ],
+          "otherTargets": {
+            "$type": "SelectTargetsByShape",
+            "campTargetType": "AllExceptSelf",
+            "sizeRatio": 1,
+            "shapeName": "CircleR1H2"
+          },
           "modifierName": "Slime_Water_02_WetModifier"
         },
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
-          "effectPattern": "Eff_Monster_Slime_Water_Pressed_Ground"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Slime_Water_Pressed_Ground"
+          }
         }
       ],
+      "modifiers": {
+        "Slime_Water_02_WetModifier": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 712.5,
+          "NELPEKALHIA": "",
+          "duration": 10,
+          "GIJKMFOJHFA": 0,
+          "elementType": "Water"
+        }
+      },
       "abilityName": "Activity_V5_7_SlimeBallV2_Slime_Water_02_Wet"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "Slime_Water_03_WetModifier": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 10,
-          "elementType": "Water",
-          "elementDurability": 712.5,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "ApplyModifier",
-          "otherTargets": {
-            "$type": "SelectTargetsByShape",
-            "shapeName": "CircleR2H4",
-            "campTargetType": "AllExceptSelf",
-            "sizeRatio": 1
-          },
           "predicates": [
             {
               "$type": "ByEntityTypes",
@@ -1466,39 +1504,45 @@
               ]
             }
           ],
+          "otherTargets": {
+            "$type": "SelectTargetsByShape",
+            "campTargetType": "AllExceptSelf",
+            "sizeRatio": 1,
+            "shapeName": "CircleR2H4"
+          },
           "modifierName": "Slime_Water_03_WetModifier"
         },
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
-          "effectPattern": "Eff_Monster_Slime_Water_Pressed_Ground"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Slime_Water_Pressed_Ground"
+          }
         }
       ],
+      "modifiers": {
+        "Slime_Water_03_WetModifier": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 712.5,
+          "NELPEKALHIA": "",
+          "duration": 10,
+          "GIJKMFOJHFA": 0,
+          "elementType": "Water"
+        }
+      },
       "abilityName": "Activity_V5_7_SlimeBallV2_Slime_Water_03_Wet"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "Slime_Water_02_Dead_WetModifier": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 15,
-          "elementType": "Water",
-          "elementDurability": 712.5,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "ApplyModifier",
-          "otherTargets": {
-            "$type": "SelectTargetsByShape",
-            "shapeName": "CircleR1H2",
-            "campTargetType": "AllExceptSelf",
-            "sizeRatio": 1
-          },
           "predicates": [
             {
               "$type": "ByEntityTypes",
@@ -1508,39 +1552,45 @@
               ]
             }
           ],
+          "otherTargets": {
+            "$type": "SelectTargetsByShape",
+            "campTargetType": "AllExceptSelf",
+            "sizeRatio": 1,
+            "shapeName": "CircleR1H2"
+          },
           "modifierName": "Slime_Water_02_Dead_WetModifier"
         },
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
-          "effectPattern": "Eff_Monster_Slime_Water_Die"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Slime_Water_Die"
+          }
         }
       ],
+      "modifiers": {
+        "Slime_Water_02_Dead_WetModifier": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 712.5,
+          "NELPEKALHIA": "",
+          "duration": 15,
+          "GIJKMFOJHFA": 0,
+          "elementType": "Water"
+        }
+      },
       "abilityName": "Activity_V5_7_SlimeBallV2_Slime_Water_02_Dead"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "Slime_Water_03_Dead_WetModifier": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 15,
-          "elementType": "Water",
-          "elementDurability": 712.5,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "ApplyModifier",
-          "otherTargets": {
-            "$type": "SelectTargetsByShape",
-            "shapeName": "CircleR2H4",
-            "campTargetType": "AllExceptSelf",
-            "sizeRatio": 1
-          },
           "predicates": [
             {
               "$type": "ByEntityTypes",
@@ -1550,21 +1600,539 @@
               ]
             }
           ],
+          "otherTargets": {
+            "$type": "SelectTargetsByShape",
+            "campTargetType": "AllExceptSelf",
+            "sizeRatio": 1,
+            "shapeName": "CircleR2H4"
+          },
           "modifierName": "Slime_Water_03_Dead_WetModifier"
         },
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
-          "effectPattern": "Eff_Monster_Slime_Water_Die"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Slime_Water_Die"
+          }
         }
       ],
+      "modifiers": {
+        "Slime_Water_03_Dead_WetModifier": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 712.5,
+          "NELPEKALHIA": "",
+          "duration": 15,
+          "GIJKMFOJHFA": 0,
+          "elementType": "Water"
+        }
+      },
       "abilityName": "Activity_V5_7_SlimeBallV2_Slime_Water_03_Dead"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "modifiers": {
+        "ShieldBroken_Attack": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 1,
+          "onAdded": [
+            {
+              "$type": "DamageByAttackValue",
+              "attackInfo": {
+                "$type": "ConfigAttackInfo",
+                "attenuationTag": "",
+                "hitPattern": {
+                  "$type": "ConfigHitPattern",
+                  "hitHaltTimeScale": 0.05000000074505806,
+                  "onHitEffectName": "default",
+                  "hitImpulseType": "LV4"
+                },
+                "attackTag": "",
+                "attenuationGroup": "default",
+                "attackProperty": {
+                  "$type": "ConfigAttackProperty",
+                  "elementDurability": 100,
+                  "arkheGrade": 0,
+                  "enBreak": 1000.0,
+                  "damagePercentage": 0,
+                  "strikeType": "Default",
+                  "damagePercentageRatio": 0
+                }
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "UNIQUE_Monster_Weapon_GrassMatrial_SlimBallV2": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 120,
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Undead_01_Shield_Broken"
+              }
+            },
+            {
+              "$type": "KillSelf",
+              "configIdArray": [
+                50004146
+              ]
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onBeingHit": [
+            {
+              "$type": "Predicated",
+              "target": "Other",
+              "successActions": [
+                {
+                  "$type": "AddElementDurability",
+                  "modifierName": "UNIQUE_Monster_Weapon_GrassMatrial_SlimBallV2",
+                  "minValue": 0,
+                  "maxValue": 120,
+                  "value": -110,
+                  "useLimitRange": true
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByAttackTags",
+                  "attackTags": [
+                    "Activity_SlimeCannonV2_Fire",
+                    "Activity_SlimeCannonV2_Explode"
+                  ]
+                }
+              ]
+            }
+          ],
+          "stacking": "Unique",
+          "modifierMixins": [
+            {
+              "$type": "ElementShieldMixin",
+              "damageRatio": 0,
+              "showDamageText": "",
+              "elementType": "Grass",
+              "shieldHPRatio": 1,
+              "shieldAngle": 360
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "elementType": "Wood",
+          "isUnique": true
+        },
+        "FreezeDetect": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "modifierMixins": [
+            {
+              "$type": "AttachToAbilityStateMixin",
+              "abilityStates": [
+                "ElementFreeze"
+              ],
+              "modifierName": "BeFreezed"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "BeFreezed": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "ApplyModifier",
+              "predicates": [
+                {
+                  "$type": "ByHasElement",
+                  "element": "Grass"
+                }
+              ],
+              "otherTargets": {
+                "$type": "SelectTargetsByEquipParts",
+                "equipPartNames": [
+                  "equip02"
+                ]
+              },
+              "modifierName": "ReDefend"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "InDefend"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "BurningDetect": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "modifierMixins": [
+            {
+              "$type": "AttachToAbilityStateMixin",
+              "abilityStates": [
+                "ElementBurning"
+              ],
+              "modifierName": "WeaponOnFire"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "WeaponOnFire": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "SetPoseBool",
+              "target": "Owner",
+              "boolID": "WeaponOnFire"
+            },
+            {
+              "$type": "ApplyModifier",
+              "predicates": [
+                {
+                  "$type": "ByHasElement",
+                  "element": "Grass"
+                }
+              ],
+              "modifierName": "ReDefend"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetPoseBool",
+              "target": "Owner",
+              "value": true,
+              "boolID": "WeaponOnFire"
+            },
+            {
+              "$type": "RemoveModifier",
+              "target": "Owner",
+              "modifierName": "InDefend"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "ReDefend": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 0.1,
+          "onAdded": [
+            {
+              "$type": "ApplyModifier",
+              "target": "Owner",
+              "modifierName": "InDefend"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "InDefend": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "NormalDefend"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "ForceDefend"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "NormalDefend": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "modifierMixins": [
+            {
+              "$type": "MonsterDefendMixin",
+              "defendTimeInterval": 0,
+              "NODFIHCKGJI": {
+                "$type": "ABLHBNEKAMF",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "ANBCFHKJIPO": 0
+              },
+              "defendProbability": 1,
+              "stateIDs": [
+                "NormalIdle",
+                "NormalMove",
+                "Defend",
+                "DefendAttack"
+              ],
+              "MGJEJDKMKGA": true,
+              "defendTriggerID": "DefendTrigger",
+              "LPBKMDAAMFD": "",
+              "defendProbabilityDelta": 0,
+              "KNONBHGDFHJ": "",
+              "doNotTurnDirection": true,
+              "onDefendSucceded": [
+                {
+                  "$type": "FireEffect",
+                  "scale": 1,
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Hili_None_Block"
+                  }
+                },
+                {
+                  "$type": "ActCameraShake",
+                  "cameraShake": {
+                    "$type": "ConfigCameraShake",
+                    "CPJLIDMLMCA": "",
+                    "shakeTime": 0.18000000715255737,
+                    "shakeRange": 0.03999999910593033
+                  }
+                },
+                {
+                  "$type": "AddGlobalValue",
+                  "maxValue": 4,
+                  "value": 1,
+                  "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT",
+                  "useLimitRange": true,
+                  "minValue": 0
+                }
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "properties": {
+            "Actor_EndureDelta": 0.5
+          }
+        },
+        "DefendAttack": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Hili_None_ShieldDestroy"
+              }
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Hili_None_Shield"
+              }
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Hili_None_ShieldCreate"
+              }
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "MonsterDefendMixin",
+              "defendTimeInterval": 0,
+              "NODFIHCKGJI": {
+                "$type": "ABLHBNEKAMF",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "ANBCFHKJIPO": 0
+              },
+              "defendProbability": 1,
+              "stateIDs": [
+                "NormalIdle",
+                "NormalMove",
+                "Defend",
+                "DefendAttack",
+                "BeHit"
+              ],
+              "MGJEJDKMKGA": true,
+              "defendTriggerID": "DefendAttackTrigger",
+              "LPBKMDAAMFD": "",
+              "defendProbabilityDelta": 0,
+              "KNONBHGDFHJ": "",
+              "doNotTurnDirection": true,
+              "attackType": "Melee",
+              "onDefendSucceded": [
+                {
+                  "$type": "FireEffect",
+                  "scale": 1,
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Hili_None_Block"
+                  }
+                },
+                {
+                  "$type": "ActCameraShake",
+                  "cameraShake": {
+                    "$type": "ConfigCameraShake",
+                    "CPJLIDMLMCA": "",
+                    "shakeTime": 0.18000000715255737,
+                    "shakeRange": 0.03999999910593033
+                  }
+                },
+                {
+                  "$type": "AddGlobalValue",
+                  "maxValue": 4,
+                  "value": -5,
+                  "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT",
+                  "useLimitRange": true,
+                  "minValue": 0
+                }
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "ForceDefend": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "modifierMixins": [
+            {
+              "$type": "MonsterDefendMixin",
+              "defendTimeInterval": 4,
+              "NODFIHCKGJI": {
+                "$type": "ABLHBNEKAMF",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "ANBCFHKJIPO": 0
+              },
+              "defendProbability": 1,
+              "stateIDs": [
+                "BeHit",
+                "BeHitThrow"
+              ],
+              "MGJEJDKMKGA": true,
+              "defendTriggerID": "DefendTrigger",
+              "BLEGNEPMMNP": false,
+              "LPBKMDAAMFD": "",
+              "defendProbabilityDelta": 0,
+              "KNONBHGDFHJ": "",
+              "doNotTurnDirection": true,
+              "onDefendSucceded": [
+                {
+                  "$type": "ActCameraShake",
+                  "cameraShake": {
+                    "$type": "ConfigCameraShake",
+                    "CPJLIDMLMCA": "",
+                    "shakeTime": 0.18000000715255737,
+                    "shakeRange": 0.03999999910593033
+                  }
+                },
+                {
+                  "$type": "AddGlobalValue",
+                  "maxValue": 4,
+                  "value": 1,
+                  "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT",
+                  "useLimitRange": true,
+                  "minValue": 0
+                }
+              ]
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "properties": {
+            "Actor_EndureDelta": 0.5
+          }
+        }
+      },
+      "abilityName": "Monster_Weapon_ShieldDefendAttack_SlimBallV2",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_Monster_Weapon_GrassMatrial_SlimBallV2"
+        },
+        {
+          "$type": "ApplyModifier",
+          "target": "Owner",
+          "modifierName": "InDefend"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "BurningDetect"
+        },
+        {
+          "$type": "ApplyModifier",
+          "target": "Owner",
+          "modifierName": "FreezeDetect"
+        },
+        {
+          "$type": "AddGlobalValue",
+          "target": "Owner",
+          "maxValue": 4,
+          "value": 0,
+          "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT",
+          "useLimitRange": true,
+          "minValue": 0
+        }
+      ],
+      "onAttach": [
+        {
+          "$type": "ApplyModifier",
+          "target": "Target",
+          "modifierName": "InDefend"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "BurningDetect"
+        },
+        {
+          "$type": "ApplyModifier",
+          "target": "Target",
+          "modifierName": "FreezeDetect"
+        },
+        {
+          "$type": "AddGlobalValue",
+          "target": "Target",
+          "maxValue": 4,
+          "value": 0,
+          "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT",
+          "useLimitRange": true,
+          "minValue": 0
+        }
+      ],
       "onDetach": [
         {
           "$type": "RemoveModifier",
@@ -1595,93 +2163,85 @@
           "target": "Target",
           "triggerID": "DefendTrigger"
         }
-      ],
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "UNIQUE_Monster_Weapon_GrassMatrial_SlimBallV2"
-        },
-        {
-          "$type": "ApplyModifier",
-          "target": "Owner",
-          "modifierName": "InDefend"
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "BurningDetect"
-        },
-        {
-          "$type": "ApplyModifier",
-          "target": "Owner",
-          "modifierName": "FreezeDetect"
-        },
-        {
-          "$type": "AddGlobalValue",
-          "target": "Owner",
-          "value": 0,
-          "useLimitRange": true,
-          "minValue": 0,
-          "maxValue": 4,
-          "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT"
-        }
-      ],
+      ]
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
       "modifiers": {
         "ShieldBroken_Attack": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 1,
           "onAdded": [
             {
               "$type": "DamageByAttackValue",
               "attackInfo": {
                 "$type": "ConfigAttackInfo",
-                "attenuationGroup": "default",
+                "attenuationTag": "",
                 "hitPattern": {
                   "$type": "ConfigHitPattern",
-                  "hitImpulseType": "LV4",
+                  "hitHaltTimeScale": 0.05000000074505806,
                   "onHitEffectName": "default",
-                  "hitHaltTimeScale": 0.05000000074505806
+                  "hitImpulseType": "LV4"
                 },
+                "attackTag": "",
+                "attenuationGroup": "default",
                 "attackProperty": {
                   "$type": "ConfigAttackProperty",
-                  "damagePercentageRatio": 0,
-                  "strikeType": "Default",
-                  "damagePercentage": 0,
-                  "enBreak": 1000.0,
+                  "elementDurability": 100,
                   "arkheGrade": 0,
-                  "elementDurability": 100
+                  "enBreak": 1000.0,
+                  "damagePercentage": 0,
+                  "strikeType": "Default",
+                  "damagePercentageRatio": 0
                 }
+              }
+            },
+            {
+              "$type": "ActCameraShake",
+              "cameraShake": {
+                "$type": "ConfigCameraShake",
+                "shakeType": "CustomVector",
+                "CPJLIDMLMCA": "",
+                "shakeDir": {
+                  "$type": "NNDNANICNEA",
+                  "y": 1.0,
+                  "z": 0.5
+                },
+                "shakeTime": 0.15000000596046448,
+                "shakeDistance": 25.0,
+                "shakeRange": 0.20000000298023224
               }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
-        "UNIQUE_Monster_Weapon_GrassMatrial_SlimBallV2": {
+        "UNIQUE_Brute_Shield_GrassMaterial_SlimBallV2": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 120,
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_Monster_Undead_01_Shield_Broken"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Brute_Shield_ShieldBroken"
+              }
             },
             {
               "$type": "KillSelf",
               "configIdArray": [
-                50004146
+                50004145
               ]
             }
           ],
-          "modifierMixins": [
-            {
-              "$type": "ElementShieldMixin",
-              "shieldHPRatio": 1,
-              "damageRatio": 0,
-              "elementType": "Grass",
-              "shieldAngle": 360
-            }
-          ],
+          "NELPEKALHIA": "",
           "onBeingHit": [
             {
               "$type": "Predicated",
@@ -1689,11 +2249,11 @@
               "successActions": [
                 {
                   "$type": "AddElementDurability",
-                  "value": -110,
-                  "maxValue": 120,
+                  "modifierName": "UNIQUE_Brute_Shield_GrassMaterial_SlimBallV2",
                   "minValue": 0,
-                  "useLimitRange": true,
-                  "modifierName": "UNIQUE_Monster_Weapon_GrassMatrial_SlimBallV2"
+                  "maxValue": 120,
+                  "value": -110,
+                  "useLimitRange": true
                 }
               ],
               "targetPredicates": [
@@ -1707,327 +2267,277 @@
               ]
             }
           ],
-          "elementType": "Wood",
           "stacking": "Unique",
-          "elementDurability": 120,
-          "IAKNCBDLFKJ": 0
-        },
-        "FreezeDetect": {
-          "$type": "ConfigAbilityModifier",
           "modifierMixins": [
             {
-              "$type": "AttachToAbilityStateMixin",
-              "modifierName": "BeFreezed",
-              "abilityStates": [
-                "ElementFreeze"
-              ]
+              "$type": "ElementShieldMixin",
+              "damageRatio": 0,
+              "showDamageText": "",
+              "elementType": "Grass",
+              "shieldHPRatio": 1,
+              "shieldAngle": 360
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "BeFreezed": {
-          "$type": "ConfigAbilityModifier",
-          "onRemoved": [
-            {
-              "$type": "ApplyModifier",
-              "otherTargets": {
-                "$type": "SelectTargetsByEquipParts",
-                "equipPartNames": [
-                  "equip02"
-                ]
-              },
-              "predicates": [
-                {
-                  "$type": "ByHasElement",
-                  "element": "Grass"
-                }
-              ],
-              "modifierName": "ReDefend"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "RemoveModifier",
-              "modifierName": "InDefend"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "BurningDetect": {
-          "$type": "ConfigAbilityModifier",
-          "modifierMixins": [
-            {
-              "$type": "AttachToAbilityStateMixin",
-              "modifierName": "WeaponOnFire",
-              "abilityStates": [
-                "ElementBurning"
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "WeaponOnFire": {
-          "$type": "ConfigAbilityModifier",
-          "onRemoved": [
-            {
-              "$type": "SetPoseBool",
-              "target": "Owner",
-              "boolID": "WeaponOnFire"
-            },
-            {
-              "$type": "ApplyModifier",
-              "predicates": [
-                {
-                  "$type": "ByHasElement",
-                  "element": "Grass"
-                }
-              ],
-              "modifierName": "ReDefend"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "SetPoseBool",
-              "target": "Owner",
-              "boolID": "WeaponOnFire",
-              "value": true
-            },
-            {
-              "$type": "RemoveModifier",
-              "target": "Owner",
-              "modifierName": "InDefend"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "ReDefend": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 0.1,
-          "onAdded": [
-            {
-              "$type": "ApplyModifier",
-              "target": "Owner",
-              "modifierName": "InDefend"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "InDefend": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "AttachModifier",
-              "modifierName": "NormalDefend"
-            },
-            {
-              "$type": "AttachModifier",
-              "modifierName": "ForceDefend"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "elementType": "Wood",
+          "isUnique": true
         },
         "NormalDefend": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "EnablePushColliderName",
+              "pushColliderNames": [
+                "PushColliderShield",
+                "PushColliderShieldExtra"
+              ]
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "EnablePushColliderName",
+              "setEnable": true,
+              "pushColliderNames": [
+                "PushColliderShield",
+                "PushColliderShieldExtra"
+              ]
+            }
+          ],
           "modifierMixins": [
             {
               "$type": "MonsterDefendMixin",
-              "MBGDAIJDPBK": 0,
-              "defendProbabilityDelta": 0,
-              "KDACBFDCKNA": true,
               "defendTimeInterval": 0,
-              "defendTriggerID": "DefendTrigger",
+              "NODFIHCKGJI": {
+                "$type": "ABLHBNEKAMF",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "ANBCFHKJIPO": 0
+              },
               "defendProbability": 1,
               "stateIDs": [
                 "NormalIdle",
                 "NormalMove",
+                "TurnLeft",
+                "TurnRight",
+                "ShieldSmash",
                 "Defend",
-                "DefendAttack"
+                "Defend_AS",
+                "ShieldFlap"
               ],
+              "defendTriggerID": "DefendTrigger",
+              "LPBKMDAAMFD": "",
+              "defendAngle": 180.0,
+              "defendProbabilityDelta": 0,
+              "KNONBHGDFHJ": "",
               "doNotTurnDirection": true,
+              "defendAudioConfig": {
+                "$type": "MonsterDefendAudio",
+                "onDefendSucceded": {
+                  "$type": "ConfigWwiseString",
+                  "text": "Play_sfx_impact_shield"
+                }
+              },
               "onDefendSucceded": [
                 {
                   "$type": "FireEffect",
-                  "effectTempleteID": -1,
                   "scale": 1,
-                  "effectPattern": "Eff_Monster_Hili_None_Block"
-                },
-                {
-                  "$type": "ActCameraShake",
-                  "cameraShake": {
-                    "$type": "ConfigCameraShake",
-                    "shakeRange": 0.03999999910593033,
-                    "shakeTime": 0.18000000715255737
+                  "born": {
+                    "$type": "ConfigBornByTarget",
+                    "offset": {
+                      "$type": "DynamicFloatVector",
+                      "y": 1.5,
+                      "z": 1.2,
+                      "x": 0
+                    }
+                  },
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Brute_None_Shield_Defend"
                   }
-                },
-                {
-                  "$type": "AddGlobalValue",
-                  "value": 1,
-                  "useLimitRange": true,
-                  "minValue": 0,
-                  "maxValue": 4,
-                  "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT"
                 }
               ]
             }
           ],
+          "GIJKMFOJHFA": 0,
           "properties": {
-            "Actor_EndureDelta": 0.5
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "DefendAttack": {
-          "$type": "ConfigAbilityModifier",
-          "onRemoved": [
-            {
-              "$type": "FireEffect",
-              "effectTempleteID": -1,
-              "scale": 1,
-              "effectPattern": "Eff_Monster_Hili_None_ShieldDestroy"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Hili_None_Shield"
-            },
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Hili_None_ShieldCreate"
-            }
-          ],
-          "modifierMixins": [
-            {
-              "$type": "MonsterDefendMixin",
-              "MBGDAIJDPBK": 0,
-              "defendProbabilityDelta": 0,
-              "KDACBFDCKNA": true,
-              "defendTimeInterval": 0,
-              "defendTriggerID": "DefendAttackTrigger",
-              "defendProbability": 1,
-              "stateIDs": [
-                "NormalIdle",
-                "NormalMove",
-                "Defend",
-                "DefendAttack",
-                "BeHit"
-              ],
-              "doNotTurnDirection": true,
-              "onDefendSucceded": [
-                {
-                  "$type": "FireEffect",
-                  "effectTempleteID": -1,
-                  "scale": 1,
-                  "effectPattern": "Eff_Monster_Hili_None_Block"
-                },
-                {
-                  "$type": "ActCameraShake",
-                  "cameraShake": {
-                    "$type": "ConfigCameraShake",
-                    "shakeRange": 0.03999999910593033,
-                    "shakeTime": 0.18000000715255737
-                  }
-                },
-                {
-                  "$type": "AddGlobalValue",
-                  "value": -5,
-                  "useLimitRange": true,
-                  "minValue": 0,
-                  "maxValue": 4,
-                  "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT"
-                }
-              ],
-              "attackType": "Melee"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+            "Actor_EndureDelta": 0.65
+          }
         },
         "ForceDefend": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "MonsterDefendMixin",
-              "AEFOJAHHBJG": false,
-              "MBGDAIJDPBK": 0,
-              "defendProbabilityDelta": 0,
-              "KDACBFDCKNA": true,
-              "defendTimeInterval": 4,
-              "defendTriggerID": "DefendTrigger",
+              "defendTimeInterval": 2,
+              "NODFIHCKGJI": {
+                "$type": "ABLHBNEKAMF",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "ANBCFHKJIPO": 0
+              },
               "defendProbability": 1,
               "stateIDs": [
                 "BeHit",
                 "BeHitThrow"
               ],
+              "defendTriggerID": "DefendTrigger",
+              "BLEGNEPMMNP": false,
+              "LPBKMDAAMFD": "",
+              "defendProbabilityDelta": 0,
+              "KNONBHGDFHJ": "",
               "doNotTurnDirection": true,
+              "defendAudioConfig": {
+                "$type": "MonsterDefendAudio",
+                "onDefendSucceded": {
+                  "$type": "ConfigWwiseString",
+                  "text": "Play_sfx_impact_shield"
+                }
+              },
               "onDefendSucceded": [
                 {
-                  "$type": "ActCameraShake",
-                  "cameraShake": {
-                    "$type": "ConfigCameraShake",
-                    "shakeRange": 0.03999999910593033,
-                    "shakeTime": 0.18000000715255737
+                  "$type": "FireEffect",
+                  "scale": 1,
+                  "born": {
+                    "$type": "ConfigBornByTarget",
+                    "offset": {
+                      "$type": "DynamicFloatVector",
+                      "y": 1.5,
+                      "z": 1.2,
+                      "x": 0
+                    }
+                  },
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Brute_None_Shield_Defend"
                   }
-                },
-                {
-                  "$type": "AddGlobalValue",
-                  "value": 1,
-                  "useLimitRange": true,
-                  "minValue": 0,
-                  "maxValue": 4,
-                  "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT"
                 }
               ]
             }
           ],
+          "GIJKMFOJHFA": 0,
           "properties": {
-            "Actor_EndureDelta": 0.5
-          },
+            "Actor_EndureDelta": 0.65
+          }
+        },
+        "DetectFire": {
+          "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "modifierMixins": [
+            {
+              "$type": "AttachToAbilityStateMixin",
+              "abilityStates": [
+                "ElementBurning"
+              ],
+              "modifierName": "ShieldOnFire"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "ShieldOnFire": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "SetPoseBool",
+              "target": "Owner",
+              "boolID": "ShieldOnFire"
+            },
+            {
+              "$type": "RemoveModifier",
+              "target": "Owner",
+              "modifierName": "WatcherSuccess"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetPoseBool",
+              "target": "Owner",
+              "value": true,
+              "boolID": "ShieldOnFire"
+            },
+            {
+              "$type": "ApplyModifier",
+              "target": "Owner",
+              "modifierName": "WatcherSuccess"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "WatcherSuccess": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         }
       },
+      "abilityName": "Brute_Shield_Defend_SlimBallV2",
+      "onAdded": [
+        {
+          "$type": "SetPoseInt",
+          "target": "Owner",
+          "value": 1,
+          "intID": "ShieldType"
+        },
+        {
+          "$type": "AddGlobalValue",
+          "target": "Owner",
+          "maxValue": 1,
+          "value": 1,
+          "key": "_MONSTER_BRUNT_SHIELDTYPE_GRASS",
+          "useLimitRange": true,
+          "minValue": 0
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_Brute_Shield_GrassMaterial_SlimBallV2"
+        },
+        {
+          "$type": "ApplyModifier",
+          "target": "Owner",
+          "modifierName": "NormalDefend"
+        },
+        {
+          "$type": "ApplyModifier",
+          "target": "Owner",
+          "modifierName": "ForceDefend"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "DetectFire"
+        },
+        {
+          "$type": "EnableHeadControl",
+          "target": "Owner"
+        }
+      ],
       "onAttach": [
         {
           "$type": "ApplyModifier",
           "target": "Target",
-          "modifierName": "InDefend"
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "BurningDetect"
+          "modifierName": "NormalDefend"
         },
         {
           "$type": "ApplyModifier",
           "target": "Target",
-          "modifierName": "FreezeDetect"
+          "modifierName": "ForceDefend"
         },
         {
-          "$type": "AddGlobalValue",
-          "target": "Target",
-          "value": 0,
-          "useLimitRange": true,
-          "minValue": 0,
-          "maxValue": 4,
-          "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT"
+          "$type": "EnableHeadControl",
+          "target": "Target"
         }
       ],
-      "abilityName": "Monster_Weapon_ShieldDefendAttack_SlimBallV2"
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
       "onDetach": [
         {
           "$type": "RemoveModifier",
@@ -2063,130 +2573,258 @@
           "target": "Target",
           "modifierName": "ShieldBroken_Attack"
         }
-      ],
-      "onAdded": [
+      ]
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "onAbilityStart": [
         {
           "$type": "SetPoseInt",
-          "target": "Owner",
-          "value": 1,
-          "intID": "ShieldType"
-        },
-        {
-          "$type": "AddGlobalValue",
-          "target": "Owner",
-          "value": 1,
-          "useLimitRange": true,
-          "minValue": 0,
-          "maxValue": 1,
-          "key": "_MONSTER_BRUNT_SHIELDTYPE_GRASS"
+          "value": 2,
+          "intID": "ElementState"
         },
         {
           "$type": "ApplyModifier",
-          "modifierName": "UNIQUE_Brute_Shield_GrassMaterial_SlimBallV2"
-        },
+          "modifierName": "UNIQUE_Abyss_Water_ElementShield_SlimBallV2"
+        }
+      ],
+      "abilityMixins": [
         {
-          "$type": "ApplyModifier",
-          "target": "Owner",
-          "modifierName": "NormalDefend"
-        },
-        {
-          "$type": "ApplyModifier",
-          "target": "Owner",
-          "modifierName": "ForceDefend"
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "DetectFire"
-        },
-        {
-          "$type": "EnableHeadControl",
-          "target": "Owner"
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Abyss_Water_ElementShield_RecoverHandler",
+          "poseIDs": [
+            300,
+            301,
+            302
+          ]
         }
       ],
       "modifiers": {
-        "ShieldBroken_Attack": {
+        "Abyss_Water_ElementShield_RecoverHandler": {
           "$type": "ConfigAbilityModifier",
-          "duration": 1,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onReconnect": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_Abyss_Water_ElementShield_SlimBallV2"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "UNIQUE_MonsterEliteAffix_DefaultState": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
+              "$type": "UseSkillEliteSet",
+              "skillEliteSetID": 1
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
+        },
+        "UNIQUE_Abyss_Water_ElementShield_SlimBallV2": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 1000,
+          "onRemoved": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "INJAALDLKBE": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "ShiledBrokenTrigger"
+              }
+            },
+            {
+              "$type": "SetPoseInt",
+              "intID": "ElementState"
+            },
+            {
+              "$type": "AddGlobalValue",
+              "maxValue": 1,
+              "value": -1,
+              "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD",
+              "useLimitRange": true,
+              "minValue": 0
+            },
+            {
+              "$type": "ServerLuaCall",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "target": "Self",
+                  "compareType": "MoreThan",
+                  "key": "ShieldActivity",
+                  "value": 0
+                }
+              ],
+              "param1": 0,
+              "param2": 0,
+              "funcName": "SLC_BuffDungeon_50_Add_Counter",
+              "luaCallType": "FromGroup",
+              "param3": 0
+            },
+            {
+              "$type": "RemoveUniqueModifier",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_RETURNTOBORN_TAG_",
+                  "value": 0
+                }
+              ],
+              "modifierName": "UNIQUE_Abyss_Water_MoveOnWaterHandler_SlimBallV2"
+            },
+            {
+              "$type": "RemoveUniqueModifier",
+              "modifierName": "UNIQUE_Abyss_Water_ElementShield_Effect"
+            }
+          ],
+          "onKill": [
+            {
+              "$type": "RemoveUniqueModifier",
+              "modifierName": "UNIQUE_Abyss_Water_ElementShield_SlimBallV2"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onBeingHit": [
+            {
               "$type": "DamageByAttackValue",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "forceByCaster": true,
+                  "key": "_ELITEAFFIX_DEFENCE_ENHANCE",
+                  "value": 1
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Avatar",
+                    "Vehicle",
+                    "Partner"
+                  ]
+                },
+                {
+                  "$type": "ByAnimatorFloat",
+                  "target": "Caster",
+                  "logic": "GreaterOrEqual",
+                  "value": 301,
+                  "parameter": "PoseID"
+                }
+              ],
+              "target": "Target",
               "attackInfo": {
                 "$type": "ConfigAttackInfo",
-                "attenuationGroup": "default",
+                "attenuationTag": "",
                 "hitPattern": {
                   "$type": "ConfigHitPattern",
-                  "hitImpulseType": "LV4",
-                  "onHitEffectName": "default",
-                  "hitHaltTimeScale": 0.05000000074505806
+                  "onHitEffectName": "none",
+                  "muteHitText": true,
+                  "hitImpulseType": "LV0"
                 },
+                "attackTag": "",
+                "attenuationGroup": "default",
                 "attackProperty": {
                   "$type": "ConfigAttackProperty",
-                  "damagePercentageRatio": 0,
-                  "strikeType": "Default",
-                  "damagePercentage": 0,
-                  "enBreak": 1000.0,
+                  "elementDurability": 25,
                   "arkheGrade": 0,
-                  "elementDurability": 100
+                  "enBreak": 0.0,
+                  "damagePercentage": 0,
+                  "elementType": "Water",
+                  "damagePercentageRatio": 0
                 }
               }
             },
             {
-              "$type": "ActCameraShake",
-              "cameraShake": {
-                "$type": "ConfigCameraShake",
-                "shakeRange": 0.20000000298023224,
-                "shakeDistance": 25.0,
-                "shakeDir": {
-                  "$type": "MFDCPCDMCNP",
-                  "z": 0.5,
-                  "y": 1.0
+              "$type": "DamageByAttackValue",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "forceByCaster": true,
+                  "key": "_ELITEAFFIX_DEFENCE_ENHANCE",
+                  "value": 1
                 },
-                "shakeType": "CustomVector",
-                "shakeTime": 0.15000000596046448
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Avatar",
+                    "Vehicle",
+                    "Partner"
+                  ]
+                },
+                {
+                  "$type": "ByAnimatorFloat",
+                  "target": "Caster",
+                  "logic": "GreaterOrEqual",
+                  "value": 301,
+                  "parameter": "PoseID"
+                }
+              ],
+              "target": "TargetOwner",
+              "attackInfo": {
+                "$type": "ConfigAttackInfo",
+                "attenuationTag": "",
+                "hitPattern": {
+                  "$type": "ConfigHitPattern",
+                  "onHitEffectName": "none",
+                  "muteHitText": true,
+                  "hitImpulseType": "LV0"
+                },
+                "attackTag": "",
+                "attenuationGroup": "default",
+                "attackProperty": {
+                  "$type": "ConfigAttackProperty",
+                  "elementDurability": 25,
+                  "arkheGrade": 0,
+                  "enBreak": 0.0,
+                  "damagePercentage": 0,
+                  "elementType": "Water",
+                  "damagePercentageRatio": 0
+                }
               }
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_Brute_Shield_GrassMaterial_SlimBallV2": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "onRemoved": [
-            {
-              "$type": "FireEffect",
-              "effectTempleteID": -1,
-              "scale": 1,
-              "effectPattern": "Eff_Monster_Brute_Shield_ShieldBroken"
             },
-            {
-              "$type": "KillSelf",
-              "configIdArray": [
-                50004145
-              ]
-            }
-          ],
-          "modifierMixins": [
-            {
-              "$type": "ElementShieldMixin",
-              "shieldHPRatio": 1,
-              "damageRatio": 0,
-              "elementType": "Grass",
-              "shieldAngle": 360
-            }
-          ],
-          "onBeingHit": [
             {
               "$type": "Predicated",
               "target": "Other",
+              "failActions": [
+                {
+                  "$type": "Predicated",
+                  "target": "Other",
+                  "successActions": [
+                    {
+                      "$type": "AddElementDurability",
+                      "modifierName": "UNIQUE_Abyss_Water_ElementShield_SlimBallV2",
+                      "minValue": 0,
+                      "maxValue": 1000,
+                      "value": -1000,
+                      "useLimitRange": true
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByAttackTags",
+                      "attackTags": [
+                        "Activity_SlimeCannonV2_Ice"
+                      ]
+                    }
+                  ]
+                }
+              ],
               "successActions": [
                 {
                   "$type": "AddElementDurability",
-                  "value": -110,
-                  "maxValue": 120,
+                  "modifierName": "UNIQUE_Abyss_Water_ElementShield_SlimBallV2",
                   "minValue": 0,
-                  "useLimitRange": true,
-                  "modifierName": "UNIQUE_Brute_Shield_GrassMaterial_SlimBallV2"
+                  "maxValue": 1000,
+                  "value": -500,
+                  "useLimitRange": true
                 }
               ],
               "targetPredicates": [
@@ -2200,313 +2838,15 @@
               ]
             }
           ],
-          "elementType": "Wood",
           "stacking": "Unique",
-          "elementDurability": 120,
-          "IAKNCBDLFKJ": 0
-        },
-        "NormalDefend": {
-          "$type": "ConfigAbilityModifier",
-          "onRemoved": [
-            {
-              "$type": "EnablePushColliderName",
-              "pushColliderNames": [
-                "PushColliderShield",
-                "PushColliderShieldExtra"
-              ]
-            }
-          ],
           "onAdded": [
-            {
-              "$type": "EnablePushColliderName",
-              "pushColliderNames": [
-                "PushColliderShield",
-                "PushColliderShieldExtra"
-              ],
-              "setEnable": true
-            }
-          ],
-          "modifierMixins": [
-            {
-              "$type": "MonsterDefendMixin",
-              "MBGDAIJDPBK": 0,
-              "defendProbabilityDelta": 0,
-              "defendTimeInterval": 0,
-              "defendTriggerID": "DefendTrigger",
-              "defendProbability": 1,
-              "defendAngle": 180.0,
-              "stateIDs": [
-                "NormalIdle",
-                "NormalMove",
-                "TurnLeft",
-                "TurnRight",
-                "ShieldSmash",
-                "Defend",
-                "Defend_AS",
-                "ShieldFlap"
-              ],
-              "doNotTurnDirection": true,
-              "onDefendSucceded": [
-                {
-                  "$type": "FireEffect",
-                  "effectTempleteID": -1,
-                  "scale": 1,
-                  "born": {
-                    "$type": "ConfigBornByTarget",
-                    "offset": {
-                      "$type": "DynamicFloatVector",
-                      "z": 1.2,
-                      "y": 1.5,
-                      "x": 0
-                    }
-                  },
-                  "effectPattern": "Eff_Monster_Brute_None_Shield_Defend"
-                }
-              ],
-              "defendAudioConfig": {
-                "$type": "MonsterDefendAudio",
-                "onDefendSucceded": {
-                  "$type": "ConfigWwiseString",
-                  "text": "Play_sfx_impact_shield"
-                }
-              }
-            }
-          ],
-          "properties": {
-            "Actor_EndureDelta": 0.65
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "ForceDefend": {
-          "$type": "ConfigAbilityModifier",
-          "modifierMixins": [
-            {
-              "$type": "MonsterDefendMixin",
-              "AEFOJAHHBJG": false,
-              "MBGDAIJDPBK": 0,
-              "defendProbabilityDelta": 0,
-              "defendTimeInterval": 2,
-              "defendTriggerID": "DefendTrigger",
-              "defendProbability": 1,
-              "stateIDs": [
-                "BeHit",
-                "BeHitThrow"
-              ],
-              "doNotTurnDirection": true,
-              "onDefendSucceded": [
-                {
-                  "$type": "FireEffect",
-                  "effectTempleteID": -1,
-                  "scale": 1,
-                  "born": {
-                    "$type": "ConfigBornByTarget",
-                    "offset": {
-                      "$type": "DynamicFloatVector",
-                      "z": 1.2,
-                      "y": 1.5,
-                      "x": 0
-                    }
-                  },
-                  "effectPattern": "Eff_Monster_Brute_None_Shield_Defend"
-                }
-              ],
-              "defendAudioConfig": {
-                "$type": "MonsterDefendAudio",
-                "onDefendSucceded": {
-                  "$type": "ConfigWwiseString",
-                  "text": "Play_sfx_impact_shield"
-                }
-              }
-            }
-          ],
-          "properties": {
-            "Actor_EndureDelta": 0.65
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "DetectFire": {
-          "$type": "ConfigAbilityModifier",
-          "modifierMixins": [
-            {
-              "$type": "AttachToAbilityStateMixin",
-              "modifierName": "ShieldOnFire",
-              "abilityStates": [
-                "ElementBurning"
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "ShieldOnFire": {
-          "$type": "ConfigAbilityModifier",
-          "onRemoved": [
-            {
-              "$type": "SetPoseBool",
-              "target": "Owner",
-              "boolID": "ShieldOnFire"
-            },
-            {
-              "$type": "RemoveModifier",
-              "target": "Owner",
-              "modifierName": "WatcherSuccess"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "SetPoseBool",
-              "target": "Owner",
-              "boolID": "ShieldOnFire",
-              "value": true
-            },
-            {
-              "$type": "ApplyModifier",
-              "target": "Owner",
-              "modifierName": "WatcherSuccess"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "WatcherSuccess": {
-          "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "onAttach": [
-        {
-          "$type": "ApplyModifier",
-          "target": "Target",
-          "modifierName": "NormalDefend"
-        },
-        {
-          "$type": "ApplyModifier",
-          "target": "Target",
-          "modifierName": "ForceDefend"
-        },
-        {
-          "$type": "EnableHeadControl",
-          "target": "Target"
-        }
-      ],
-      "abilityName": "Brute_Shield_Defend_SlimBallV2"
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "value": 0,
-              "compareType": "NoneOrEqual",
-              "key": "_ELITEAFFIX_TAG"
-            }
-          ],
-          "modifierName": "UNIQUE_MonsterEliteAffix_DefaultState"
-        },
-        {
-          "$type": "SetPoseInt",
-          "value": 2,
-          "intID": "ElementState"
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "UNIQUE_Abyss_Water_ElementShield_SlimBallV2"
-        }
-      ],
-      "modifiers": {
-        "Abyss_Water_ElementShield_RecoverHandler": {
-          "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
-          "onReconnect": [
-            {
-              "$type": "ApplyModifier",
-              "modifierName": "UNIQUE_Abyss_Water_ElementShield_SlimBallV2"
-            }
-          ],
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_MonsterEliteAffix_DefaultState": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "onAdded": [
-            {
-              "$type": "UseSkillEliteSet",
-              "skillEliteSetID": 1
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_Abyss_Water_ElementShield_SlimBallV2": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "onRemoved": [
-            {
-              "$type": "SetAnimatorTrigger",
-              "triggerID": "ShiledBrokenTrigger"
-            },
-            {
-              "$type": "SetPoseInt",
-              "intID": "ElementState"
-            },
             {
               "$type": "AddGlobalValue",
-              "value": -1,
-              "useLimitRange": true,
-              "minValue": 0,
               "maxValue": 1,
-              "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD"
-            },
-            {
-              "$type": "ServerLuaCall",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Self",
-                  "value": 0,
-                  "compareType": "MoreThan",
-                  "key": "ShieldActivity"
-                }
-              ],
-              "funcName": "SLC_BuffDungeon_50_Add_Counter",
-              "param2": 0,
-              "luaCallType": "FromGroup",
-              "param1": 0,
-              "param3": 0
-            },
-            {
-              "$type": "RemoveUniqueModifier",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "compareType": "NoneOrEqual",
-                  "key": "_RETURNTOBORN_TAG_"
-                }
-              ],
-              "modifierName": "UNIQUE_Abyss_Water_MoveOnWaterHandler_SlimBallV2"
-            },
-            {
-              "$type": "RemoveUniqueModifier",
-              "modifierName": "UNIQUE_Abyss_Water_ElementShield_Effect"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "AddGlobalValue",
               "value": 1,
+              "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD",
               "useLimitRange": true,
-              "minValue": 0,
-              "maxValue": 1,
-              "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD"
+              "minValue": 0
             },
             {
               "$type": "ApplyModifier",
@@ -2520,24 +2860,40 @@
           "modifierMixins": [
             {
               "$type": "ElementShieldMixin",
-              "shieldHPRatio": 1,
+              "damageRatio": 0,
+              "showDamageText": "",
               "onShieldSuccess": [
                 {
                   "$type": "Predicated",
                   "target": "Target",
+                  "failActions": [
+                    {
+                      "$type": "SetGlobalDir",
+                      "target": "TargetOriginOwner",
+                      "BCBAHMDPEFI": false,
+                      "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT",
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "useRotation": true,
+                        "direction": {
+                          "$type": "ConfigDirectionByLookAtEntity"
+                        }
+                      }
+                    }
+                  ],
                   "successActions": [
                     {
                       "$type": "SetGlobalDir",
                       "target": "Target",
+                      "BCBAHMDPEFI": false,
                       "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT",
                       "born": {
                         "$type": "ConfigBornBySelf",
+                        "useRotation": true,
                         "direction": {
                           "$type": "ConfigDirectionByLookAtEntity"
-                        },
-                        "useRotation": true
-                      },
-                      "KCPIGJLELMH": false
+                        }
+                      }
                     }
                   ],
                   "targetPredicates": [
@@ -2549,60 +2905,76 @@
                         "Vehicle"
                       ]
                     }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "SetGlobalDir",
-                      "target": "TargetOriginOwner",
-                      "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT",
-                      "born": {
-                        "$type": "ConfigBornBySelf",
-                        "direction": {
-                          "$type": "ConfigDirectionByLookAtEntity"
-                        },
-                        "useRotation": true
-                      },
-                      "KCPIGJLELMH": false
-                    }
                   ]
                 },
                 {
                   "$type": "FireEffect",
-                  "effectTempleteID": -1,
                   "scale": 1,
                   "born": {
                     "$type": "ConfigBornByTarget",
+                    "useRotation": true,
                     "direction": {
                       "$type": "ConfigDirectionByGlobalValue",
                       "directionKey": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT"
-                    },
-                    "useRotation": true
+                    }
                   },
-                  "effectPattern": "Eff_Monster_Abyss_Water_ElementShield_Hit_Invalid"
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_ElementShield_Hit_Invalid"
+                  }
                 },
                 {
                   "$type": "SendEffectTrigger",
-                  "effectPattern": "Eff_Monster_Abyss_Water_ElementShield_BS",
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_ElementShield_BS"
+                  },
+                  "attachPoint": "",
                   "parameter": "BeHitInvalid"
                 }
               ],
+              "CMCJMGAHLJE": true,
+              "elementType": "Water",
+              "useMutiPlayerFixData": true,
+              "HOIGMEPKEJE": true,
+              "shieldHPRatio": 1,
               "onShieldFailed": [
                 {
                   "$type": "Predicated",
                   "target": "Target",
+                  "failActions": [
+                    {
+                      "$type": "SetGlobalDir",
+                      "target": "TargetOriginOwner",
+                      "BCBAHMDPEFI": false,
+                      "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT",
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "useRotation": true,
+                        "direction": {
+                          "$type": "ConfigDirectionByLookAtEntity"
+                        }
+                      }
+                    }
+                  ],
                   "successActions": [
                     {
                       "$type": "SetGlobalDir",
                       "target": "Target",
+                      "BCBAHMDPEFI": false,
                       "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT",
                       "born": {
                         "$type": "ConfigBornBySelf",
+                        "useRotation": true,
                         "direction": {
                           "$type": "ConfigDirectionByLookAtEntity"
-                        },
-                        "useRotation": true
-                      },
-                      "KCPIGJLELMH": false
+                        }
+                      }
                     }
                   ],
                   "targetPredicates": [
@@ -2614,48 +2986,39 @@
                         "Vehicle"
                       ]
                     }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "SetGlobalDir",
-                      "target": "TargetOriginOwner",
-                      "key": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT",
-                      "born": {
-                        "$type": "ConfigBornBySelf",
-                        "direction": {
-                          "$type": "ConfigDirectionByLookAtEntity"
-                        },
-                        "useRotation": true
-                      },
-                      "KCPIGJLELMH": false
-                    }
                   ]
                 },
                 {
                   "$type": "FireEffect",
-                  "effectTempleteID": -1,
                   "scale": 1,
                   "born": {
                     "$type": "ConfigBornByTarget",
+                    "useRotation": true,
                     "direction": {
                       "$type": "ConfigDirectionByGlobalValue",
                       "directionKey": "_ABILITY_ABYSS_WATER_ELEMENTSHIELD_HIT"
-                    },
-                    "useRotation": true
+                    }
                   },
-                  "effectPattern": "Eff_Monster_Abyss_Water_ElementShield_Hit"
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_ElementShield_Hit"
+                  }
                 },
                 {
                   "$type": "SendEffectTrigger",
-                  "effectPattern": "Eff_Monster_Abyss_Water_ElementShield_BS",
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Abyss_Water_ElementShield_BS"
+                  },
+                  "attachPoint": "",
                   "parameter": "BeHit"
                 }
               ],
-              "AGDODNNPLFA": true,
-              "OECIGOFKOIL": true,
-              "damageRatio": 0,
-              "elementType": "Water",
-              "useMutiPlayerFixData": true,
               "onShieldBroken": [
                 {
                   "$type": "ServerLuaCall",
@@ -2663,15 +3026,15 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 1,
-                      "key": "_MONSTER_MonsterTag_ForNatlanArena_"
+                      "key": "_MONSTER_MonsterTag_ForNatlanArena_",
+                      "value": 1
                     }
                   ],
-                  "paramNum": 1,
-                  "funcName": "SLC_TriggerWatcher",
-                  "param2": 0,
-                  "luaCallType": "FromGroup",
                   "param1": 1,
+                  "paramNum": 1,
+                  "param2": 0,
+                  "funcName": "SLC_TriggerWatcher",
+                  "luaCallType": "FromGroup",
                   "param3": 0
                 }
               ],
@@ -2684,210 +3047,36 @@
               ]
             }
           ],
+          "GIJKMFOJHFA": 0,
+          "elementType": "Water",
+          "isUnique": true,
           "properties": {
             "Actor_EndureDelta": 0
-          },
-          "onKill": [
-            {
-              "$type": "RemoveUniqueModifier",
-              "modifierName": "UNIQUE_Abyss_Water_ElementShield_SlimBallV2"
-            }
-          ],
-          "onBeingHit": [
-            {
-              "$type": "DamageByAttackValue",
-              "target": "Target",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "forceByCaster": true,
-                  "key": "_ELITEAFFIX_DEFENCE_ENHANCE"
-                },
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Avatar",
-                    "Vehicle",
-                    "Partner"
-                  ]
-                },
-                {
-                  "$type": "ByAnimatorFloat",
-                  "target": "Caster",
-                  "logic": "GreaterOrEqual",
-                  "value": 301,
-                  "parameter": "PoseID"
-                }
-              ],
-              "attackInfo": {
-                "$type": "ConfigAttackInfo",
-                "attenuationGroup": "default",
-                "hitPattern": {
-                  "$type": "ConfigHitPattern",
-                  "hitImpulseType": "LV0",
-                  "onHitEffectName": "none",
-                  "muteHitText": true
-                },
-                "attackProperty": {
-                  "$type": "ConfigAttackProperty",
-                  "damagePercentageRatio": 0,
-                  "elementType": "Water",
-                  "damagePercentage": 0,
-                  "enBreak": 0.0,
-                  "arkheGrade": 0,
-                  "elementDurability": 25
-                }
-              }
-            },
-            {
-              "$type": "DamageByAttackValue",
-              "target": "TargetOwner",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "forceByCaster": true,
-                  "key": "_ELITEAFFIX_DEFENCE_ENHANCE"
-                },
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Avatar",
-                    "Vehicle",
-                    "Partner"
-                  ]
-                },
-                {
-                  "$type": "ByAnimatorFloat",
-                  "target": "Caster",
-                  "logic": "GreaterOrEqual",
-                  "value": 301,
-                  "parameter": "PoseID"
-                }
-              ],
-              "attackInfo": {
-                "$type": "ConfigAttackInfo",
-                "attenuationGroup": "default",
-                "hitPattern": {
-                  "$type": "ConfigHitPattern",
-                  "hitImpulseType": "LV0",
-                  "onHitEffectName": "none",
-                  "muteHitText": true
-                },
-                "attackProperty": {
-                  "$type": "ConfigAttackProperty",
-                  "damagePercentageRatio": 0,
-                  "elementType": "Water",
-                  "damagePercentage": 0,
-                  "enBreak": 0.0,
-                  "arkheGrade": 0,
-                  "elementDurability": 25
-                }
-              }
-            },
-            {
-              "$type": "Predicated",
-              "target": "Other",
-              "successActions": [
-                {
-                  "$type": "AddElementDurability",
-                  "value": -500,
-                  "maxValue": 1000,
-                  "minValue": 0,
-                  "useLimitRange": true,
-                  "modifierName": "UNIQUE_Abyss_Water_ElementShield_SlimBallV2"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByAttackTags",
-                  "attackTags": [
-                    "Activity_SlimeCannonV2_Fire",
-                    "Activity_SlimeCannonV2_Explode"
-                  ]
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "Predicated",
-                  "target": "Other",
-                  "successActions": [
-                    {
-                      "$type": "AddElementDurability",
-                      "value": -1000,
-                      "maxValue": 1000,
-                      "minValue": 0,
-                      "useLimitRange": true,
-                      "modifierName": "UNIQUE_Abyss_Water_ElementShield_SlimBallV2"
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByAttackTags",
-                      "attackTags": [
-                        "Activity_SlimeCannonV2_Ice"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ],
-          "elementType": "Water",
-          "stacking": "Unique",
-          "elementDurability": 1000,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "UNIQUE_Abyss_Water_MoveOnWaterHandler_SlimBallV2": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "EnableCharacterMoveOnWaterMixin"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         }
       },
-      "onAbilityStart": [
-        {
-          "$type": "SetPoseInt",
-          "value": 2,
-          "intID": "ElementState"
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "UNIQUE_Abyss_Water_ElementShield_SlimBallV2"
-        }
-      ],
       "abilityName": "Abyss_Water_ElementShield_SlimBallV2",
-      "abilityMixins": [
-        {
-          "$type": "AttachToPoseIDMixin",
-          "poseIDs": [
-            300,
-            301,
-            302
-          ],
-          "modifierName": "Abyss_Water_ElementShield_RecoverHandler"
-        }
-      ]
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
       "onAdded": [
         {
           "$type": "ApplyModifier",
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 0,
               "compareType": "NoneOrEqual",
-              "key": "_ELITEAFFIX_TAG"
+              "key": "_ELITEAFFIX_TAG",
+              "value": 0
             }
           ],
           "modifierName": "UNIQUE_MonsterEliteAffix_DefaultState"
@@ -2899,47 +3088,92 @@
         },
         {
           "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_Abyss_Water_ElementShield_SlimBallV2"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "onAbilityStart": [
+        {
+          "$type": "SetPoseInt",
+          "value": 2,
+          "intID": "ElementState"
+        },
+        {
+          "$type": "ApplyModifier",
           "modifierName": "UNIQUE_Abyss_Ice_ElementShield_SlimBallV2"
+        }
+      ],
+      "abilityMixins": [
+        {
+          "$type": "IceFloorMixin",
+          "BCAFHGJCOOK": 1.25,
+          "doAction": {
+            "$type": "AttachModifier",
+            "target": "Other",
+            "modifierName": "UNIQUE_IceSurface"
+          },
+          "AECIIHEBKIG": 1.25
+        },
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Abyss_Ice_ElementShield_RecoverHandler",
+          "poseIDs": [
+            300,
+            301,
+            302
+          ]
         }
       ],
       "modifiers": {
         "Abyss_Ice_ElementShield_RecoverHandler": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onReconnect": [
             {
               "$type": "ApplyModifier",
               "modifierName": "UNIQUE_Abyss_Ice_ElementShield_SlimBallV2"
             }
           ],
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_MonsterEliteAffix_DefaultState": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "UseSkillEliteSet",
               "skillEliteSetID": 1
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_IceSurface": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "elementType": "Ice",
           "elementDurability": 80,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
+          "elementType": "Ice",
+          "isUnique": true
         },
         "UNIQUE_Abyss_Ice_ElementShield_SlimBallV2": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 1000,
           "onRemoved": [
             {
               "$type": "SetAnimatorTrigger",
-              "triggerID": "ShiledBrokenTrigger"
+              "INJAALDLKBE": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "ShiledBrokenTrigger"
+              }
             },
             {
               "$type": "SetPoseInt",
@@ -2947,11 +3181,11 @@
             },
             {
               "$type": "AddGlobalValue",
-              "value": -1,
-              "useLimitRange": true,
-              "minValue": 0,
               "maxValue": 1,
-              "key": "_ABILITY_ABYSS_ICE_ELEMENTSHIELD"
+              "value": -1,
+              "key": "_ABILITY_ABYSS_ICE_ELEMENTSHIELD",
+              "useLimitRange": true,
+              "minValue": 0
             },
             {
               "$type": "ServerLuaCall",
@@ -2959,15 +3193,15 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Self",
-                  "value": 0,
                   "compareType": "MoreThan",
-                  "key": "ShieldActivity"
+                  "key": "ShieldActivity",
+                  "value": 0
                 }
               ],
-              "funcName": "SLC_BuffDungeon_50_Add_Counter",
-              "param2": 0,
-              "luaCallType": "FromGroup",
               "param1": 0,
+              "param2": 0,
+              "funcName": "SLC_BuffDungeon_50_Add_Counter",
+              "luaCallType": "FromGroup",
               "param3": 0
             },
             {
@@ -2975,9 +3209,9 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "_RETURNTOBORN_TAG_"
+                  "key": "_RETURNTOBORN_TAG_",
+                  "value": 0
                 }
               ],
               "modifierName": "UNIQUE_Abyss_Ice_MoveOnWaterHandler_SlimBallV2"
@@ -2987,14 +3221,143 @@
               "modifierName": "UNIQUE_Abyss_Ice_ElementShield_Effect"
             }
           ],
+          "onKill": [
+            {
+              "$type": "RemoveUniqueModifier",
+              "modifierName": "UNIQUE_Abyss_Ice_ElementShield"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onBeingHit": [
+            {
+              "$type": "DamageByAttackValue",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "forceByCaster": true,
+                  "key": "_ELITEAFFIX_DEFENCE_ENHANCE",
+                  "value": 1
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Avatar",
+                    "Vehicle",
+                    "Partner"
+                  ]
+                },
+                {
+                  "$type": "ByAnimatorFloat",
+                  "target": "Caster",
+                  "logic": "GreaterOrEqual",
+                  "value": 301,
+                  "parameter": "PoseID"
+                }
+              ],
+              "target": "Target",
+              "attackInfo": {
+                "$type": "ConfigAttackInfo",
+                "attenuationTag": "",
+                "hitPattern": {
+                  "$type": "ConfigHitPattern",
+                  "onHitEffectName": "none",
+                  "muteHitText": true,
+                  "hitImpulseType": "LV0"
+                },
+                "attackTag": "",
+                "attenuationGroup": "default",
+                "attackProperty": {
+                  "$type": "ConfigAttackProperty",
+                  "elementDurability": 25,
+                  "arkheGrade": 0,
+                  "enBreak": 0.0,
+                  "damagePercentage": 0,
+                  "elementType": "Ice",
+                  "damagePercentageRatio": 0
+                }
+              }
+            },
+            {
+              "$type": "DamageByAttackValue",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "forceByCaster": true,
+                  "key": "_ELITEAFFIX_DEFENCE_ENHANCE",
+                  "value": 1
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Avatar",
+                    "Vehicle",
+                    "Partner"
+                  ]
+                },
+                {
+                  "$type": "ByAnimatorFloat",
+                  "target": "Caster",
+                  "logic": "GreaterOrEqual",
+                  "value": 301,
+                  "parameter": "PoseID"
+                }
+              ],
+              "target": "TargetOwner",
+              "attackInfo": {
+                "$type": "ConfigAttackInfo",
+                "attenuationTag": "",
+                "hitPattern": {
+                  "$type": "ConfigHitPattern",
+                  "onHitEffectName": "none",
+                  "muteHitText": true,
+                  "hitImpulseType": "LV0"
+                },
+                "attackTag": "",
+                "attenuationGroup": "default",
+                "attackProperty": {
+                  "$type": "ConfigAttackProperty",
+                  "elementDurability": 25,
+                  "arkheGrade": 0,
+                  "enBreak": 0.0,
+                  "damagePercentage": 0,
+                  "elementType": "Ice",
+                  "damagePercentageRatio": 0
+                }
+              }
+            },
+            {
+              "$type": "Predicated",
+              "target": "Other",
+              "successActions": [
+                {
+                  "$type": "AddElementDurability",
+                  "modifierName": "UNIQUE_Abyss_Ice_ElementShield_SlimBallV2",
+                  "minValue": 0,
+                  "maxValue": 1000,
+                  "value": -1000,
+                  "useLimitRange": true
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByAttackTags",
+                  "attackTags": [
+                    "Activity_SlimeCannonV2_Fire",
+                    "Activity_SlimeCannonV2_Explode"
+                  ]
+                }
+              ]
+            }
+          ],
+          "stacking": "Unique",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
-              "value": 1,
-              "useLimitRange": true,
-              "minValue": 0,
               "maxValue": 1,
-              "key": "_ABILITY_ABYSS_ICE_ELEMENTSHIELD"
+              "value": 1,
+              "key": "_ABILITY_ABYSS_ICE_ELEMENTSHIELD",
+              "useLimitRange": true,
+              "minValue": 0
             },
             {
               "$type": "AttachAbilityStateResistance",
@@ -3012,24 +3375,40 @@
           "modifierMixins": [
             {
               "$type": "ElementShieldMixin",
-              "shieldHPRatio": 1,
+              "damageRatio": 0,
+              "showDamageText": "",
               "onShieldSuccess": [
                 {
                   "$type": "Predicated",
                   "target": "Target",
+                  "failActions": [
+                    {
+                      "$type": "SetGlobalDir",
+                      "target": "TargetOriginOwner",
+                      "BCBAHMDPEFI": false,
+                      "key": "_ABILITY_ABYSS_ICE_ELEMENTSHIELD_HIT",
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "useRotation": true,
+                        "direction": {
+                          "$type": "ConfigDirectionByLookAtEntity"
+                        }
+                      }
+                    }
+                  ],
                   "successActions": [
                     {
                       "$type": "SetGlobalDir",
                       "target": "Target",
+                      "BCBAHMDPEFI": false,
                       "key": "_ABILITY_ABYSS_ICE_ELEMENTSHIELD_HIT",
                       "born": {
                         "$type": "ConfigBornBySelf",
+                        "useRotation": true,
                         "direction": {
                           "$type": "ConfigDirectionByLookAtEntity"
-                        },
-                        "useRotation": true
-                      },
-                      "KCPIGJLELMH": false
+                        }
+                      }
                     }
                   ],
                   "targetPredicates": [
@@ -3041,60 +3420,76 @@
                         "Vehicle"
                       ]
                     }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "SetGlobalDir",
-                      "target": "TargetOriginOwner",
-                      "key": "_ABILITY_ABYSS_ICE_ELEMENTSHIELD_HIT",
-                      "born": {
-                        "$type": "ConfigBornBySelf",
-                        "direction": {
-                          "$type": "ConfigDirectionByLookAtEntity"
-                        },
-                        "useRotation": true
-                      },
-                      "KCPIGJLELMH": false
-                    }
                   ]
                 },
                 {
                   "$type": "FireEffect",
-                  "effectTempleteID": -1,
                   "scale": 1,
                   "born": {
                     "$type": "ConfigBornByTarget",
+                    "useRotation": true,
                     "direction": {
                       "$type": "ConfigDirectionByGlobalValue",
                       "directionKey": "_ABILITY_ABYSS_ICE_ELEMENTSHIELD_HIT"
-                    },
-                    "useRotation": true
+                    }
                   },
-                  "effectPattern": "Eff_Monster_Abyss_Ice_ElementShield_Hit_Invalid"
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Abyss_Ice_ElementShield_Hit_Invalid"
+                  }
                 },
                 {
                   "$type": "SendEffectTrigger",
-                  "effectPattern": "Eff_Monster_Abyss_Ice_ElementShield_BS",
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Abyss_Ice_ElementShield_BS"
+                  },
+                  "attachPoint": "",
                   "parameter": "BeHitInvalid"
                 }
               ],
+              "CMCJMGAHLJE": true,
+              "elementType": "Frozen",
+              "useMutiPlayerFixData": true,
+              "HOIGMEPKEJE": true,
+              "shieldHPRatio": 1,
               "onShieldFailed": [
                 {
                   "$type": "Predicated",
                   "target": "Target",
+                  "failActions": [
+                    {
+                      "$type": "SetGlobalDir",
+                      "target": "TargetOriginOwner",
+                      "BCBAHMDPEFI": false,
+                      "key": "_ABILITY_ABYSS_ICE_ELEMENTSHIELD_HIT",
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "useRotation": true,
+                        "direction": {
+                          "$type": "ConfigDirectionByLookAtEntity"
+                        }
+                      }
+                    }
+                  ],
                   "successActions": [
                     {
                       "$type": "SetGlobalDir",
                       "target": "Target",
+                      "BCBAHMDPEFI": false,
                       "key": "_ABILITY_ABYSS_ICE_ELEMENTSHIELD_HIT",
                       "born": {
                         "$type": "ConfigBornBySelf",
+                        "useRotation": true,
                         "direction": {
                           "$type": "ConfigDirectionByLookAtEntity"
-                        },
-                        "useRotation": true
-                      },
-                      "KCPIGJLELMH": false
+                        }
+                      }
                     }
                   ],
                   "targetPredicates": [
@@ -3106,48 +3501,39 @@
                         "Vehicle"
                       ]
                     }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "SetGlobalDir",
-                      "target": "TargetOriginOwner",
-                      "key": "_ABILITY_ABYSS_ICE_ELEMENTSHIELD_HIT",
-                      "born": {
-                        "$type": "ConfigBornBySelf",
-                        "direction": {
-                          "$type": "ConfigDirectionByLookAtEntity"
-                        },
-                        "useRotation": true
-                      },
-                      "KCPIGJLELMH": false
-                    }
                   ]
                 },
                 {
                   "$type": "FireEffect",
-                  "effectTempleteID": -1,
                   "scale": 1,
                   "born": {
                     "$type": "ConfigBornByTarget",
+                    "useRotation": true,
                     "direction": {
                       "$type": "ConfigDirectionByGlobalValue",
                       "directionKey": "_ABILITY_ABYSS_ICE_ELEMENTSHIELD_HIT"
-                    },
-                    "useRotation": true
+                    }
                   },
-                  "effectPattern": "Eff_Monster_Abyss_Ice_ElementShield_Hit"
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Abyss_Ice_ElementShield_Hit"
+                  }
                 },
                 {
                   "$type": "SendEffectTrigger",
-                  "effectPattern": "Eff_Monster_Abyss_Ice_ElementShield_BS",
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Abyss_Ice_ElementShield_BS"
+                  },
+                  "attachPoint": "",
                   "parameter": "BeHit"
                 }
               ],
-              "AGDODNNPLFA": true,
-              "OECIGOFKOIL": true,
-              "damageRatio": 0,
-              "elementType": "Frozen",
-              "useMutiPlayerFixData": true,
               "onShieldBroken": [
                 {
                   "$type": "ServerLuaCall",
@@ -3155,15 +3541,15 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 1,
-                      "key": "_MONSTER_MonsterTag_ForNatlanArena_"
+                      "key": "_MONSTER_MonsterTag_ForNatlanArena_",
+                      "value": 1
                     }
                   ],
-                  "paramNum": 1,
-                  "funcName": "SLC_TriggerWatcher",
-                  "param2": 0,
-                  "luaCallType": "FromGroup",
                   "param1": 1,
+                  "paramNum": 1,
+                  "param2": 0,
+                  "funcName": "SLC_TriggerWatcher",
+                  "luaCallType": "FromGroup",
                   "param3": 0
                 }
               ],
@@ -3176,150 +3562,40 @@
               ]
             }
           ],
+          "GIJKMFOJHFA": 0,
+          "elementType": "Frozen",
+          "isUnique": true,
           "properties": {
             "Actor_EndureDelta": 0
-          },
-          "onKill": [
-            {
-              "$type": "RemoveUniqueModifier",
-              "modifierName": "UNIQUE_Abyss_Ice_ElementShield"
-            }
-          ],
-          "onBeingHit": [
-            {
-              "$type": "DamageByAttackValue",
-              "target": "Target",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "forceByCaster": true,
-                  "key": "_ELITEAFFIX_DEFENCE_ENHANCE"
-                },
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Avatar",
-                    "Vehicle",
-                    "Partner"
-                  ]
-                },
-                {
-                  "$type": "ByAnimatorFloat",
-                  "target": "Caster",
-                  "logic": "GreaterOrEqual",
-                  "value": 301,
-                  "parameter": "PoseID"
-                }
-              ],
-              "attackInfo": {
-                "$type": "ConfigAttackInfo",
-                "attenuationGroup": "default",
-                "hitPattern": {
-                  "$type": "ConfigHitPattern",
-                  "hitImpulseType": "LV0",
-                  "onHitEffectName": "none",
-                  "muteHitText": true
-                },
-                "attackProperty": {
-                  "$type": "ConfigAttackProperty",
-                  "damagePercentageRatio": 0,
-                  "elementType": "Ice",
-                  "damagePercentage": 0,
-                  "enBreak": 0.0,
-                  "arkheGrade": 0,
-                  "elementDurability": 25
-                }
-              }
-            },
-            {
-              "$type": "DamageByAttackValue",
-              "target": "TargetOwner",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "forceByCaster": true,
-                  "key": "_ELITEAFFIX_DEFENCE_ENHANCE"
-                },
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Avatar",
-                    "Vehicle",
-                    "Partner"
-                  ]
-                },
-                {
-                  "$type": "ByAnimatorFloat",
-                  "target": "Caster",
-                  "logic": "GreaterOrEqual",
-                  "value": 301,
-                  "parameter": "PoseID"
-                }
-              ],
-              "attackInfo": {
-                "$type": "ConfigAttackInfo",
-                "attenuationGroup": "default",
-                "hitPattern": {
-                  "$type": "ConfigHitPattern",
-                  "hitImpulseType": "LV0",
-                  "onHitEffectName": "none",
-                  "muteHitText": true
-                },
-                "attackProperty": {
-                  "$type": "ConfigAttackProperty",
-                  "damagePercentageRatio": 0,
-                  "elementType": "Ice",
-                  "damagePercentage": 0,
-                  "enBreak": 0.0,
-                  "arkheGrade": 0,
-                  "elementDurability": 25
-                }
-              }
-            },
-            {
-              "$type": "Predicated",
-              "target": "Other",
-              "successActions": [
-                {
-                  "$type": "AddElementDurability",
-                  "value": -1000,
-                  "maxValue": 1000,
-                  "minValue": 0,
-                  "useLimitRange": true,
-                  "modifierName": "UNIQUE_Abyss_Ice_ElementShield_SlimBallV2"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByAttackTags",
-                  "attackTags": [
-                    "Activity_SlimeCannonV2_Fire",
-                    "Activity_SlimeCannonV2_Explode"
-                  ]
-                }
-              ]
-            }
-          ],
-          "elementType": "Frozen",
-          "stacking": "Unique",
-          "elementDurability": 1000,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "UNIQUE_Abyss_Ice_MoveOnWaterHandler_SlimBallV2": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "EnableCharacterMoveOnWaterMixin"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         }
       },
-      "onAbilityStart": [
+      "abilityName": "Abyss_Ice_ElementShield_SlimBallV2",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
+              "key": "_ELITEAFFIX_TAG",
+              "value": 0
+            }
+          ],
+          "modifierName": "UNIQUE_MonsterEliteAffix_DefaultState"
+        },
         {
           "$type": "SetPoseInt",
           "value": 2,
@@ -3329,43 +3605,25 @@
           "$type": "ApplyModifier",
           "modifierName": "UNIQUE_Abyss_Ice_ElementShield_SlimBallV2"
         }
-      ],
-      "abilityName": "Abyss_Ice_ElementShield_SlimBallV2",
-      "abilityMixins": [
-        {
-          "$type": "IceFloorMixin",
-          "width": 1.25,
-          "height": 1.25,
-          "doAction": {
-            "$type": "AttachModifier",
-            "target": "Other",
-            "modifierName": "UNIQUE_IceSurface"
-          }
-        },
-        {
-          "$type": "AttachToPoseIDMixin",
-          "poseIDs": [
-            300,
-            301,
-            302
-          ],
-          "modifierName": "Abyss_Ice_ElementShield_RecoverHandler"
-        }
       ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "SupportAttack"
+          ],
+          "modifierName": "SupportAttack_SlimBallV2"
+        }
+      ],
       "onKill": [
         {
           "$type": "Predicated",
-          "otherTargets": {
-            "$type": "SelectTargetsByShape",
-            "shapeName": "CircleR50",
-            "campTargetType": "Alliance",
-            "sizeRatio": 1
-          },
           "predicates": [
             {
               "$type": "ByEntityTypes",
@@ -3374,6 +3632,12 @@
               ]
             }
           ],
+          "otherTargets": {
+            "$type": "SelectTargetsByShape",
+            "campTargetType": "Alliance",
+            "sizeRatio": 1,
+            "shapeName": "CircleR50"
+          },
           "successActions": [
             {
               "$type": "ApplyModifier",
@@ -3384,8 +3648,8 @@
           "targetPredicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 1,
-              "key": "_Has_Shield_SlimBallV2"
+              "key": "_Has_Shield_SlimBallV2",
+              "value": 1
             }
           ]
         }
@@ -3393,15 +3657,33 @@
       "modifiers": {
         "SupportAttack_SlimBallV2": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "INJAALDLKBE": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "StopSupportAtk"
+              }
+            }
+          ],
+          "NELPEKALHIA": "",
+          "duration": 5,
+          "onAdded": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "WeaponEffect_SupportAttack"
+            },
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "Predicated",
-              "otherTargets": {
-                "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR50",
-                "campTargetType": "Alliance",
-                "sizeRatio": 1
-              },
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
@@ -3410,6 +3692,12 @@
                   ]
                 }
               ],
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "Alliance",
+                "sizeRatio": 1,
+                "shapeName": "CircleR50"
+              },
               "successActions": [
                 {
                   "$type": "ApplyModifier",
@@ -3420,93 +3708,81 @@
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "_Has_Shield_SlimBallV2"
+                  "key": "_Has_Shield_SlimBallV2",
+                  "value": 0
                 }
               ]
             }
           ],
-          "duration": 5,
-          "onRemoved": [
-            {
-              "$type": "SetAnimatorTrigger",
-              "triggerID": "StopSupportAtk"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "AttachModifier",
-              "modifierName": "WeaponEffect_SupportAttack"
-            },
-            {
-              "$type": "TriggerThinkInterval"
-            }
-          ],
-          "thinkInterval": 2.5,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 2.5
         },
         "WeaponEffect_SupportAttack": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Shaman_Rock_WeaponElement_Resonance"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Shaman_Rock_WeaponElement_Resonance"
+              }
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Shaman_Rock_SupportAttack_Gather"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Shaman_Rock_SupportAttack_Gather"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "CreateShield_SlimBallV2": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "duration": 1,
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_Has_Shield_SlimBallV2",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_Has_Shield_SlimBallV2"
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "DestroyShield_SlimBallV2": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_Has_Shield_SlimBallV2",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_Has_Shield_SlimBallV2"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Monster_Shaman_Rock_SupportAttack_SlimBallV2",
-      "abilityMixins": [
-        {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "SupportAttack_SlimBallV2",
-          "stateIDs": [
-            "SupportAttack"
-          ]
-        }
-      ]
+      "abilityName": "Monster_Shaman_Rock_SupportAttack_SlimBallV2"
     }
   }
 ]

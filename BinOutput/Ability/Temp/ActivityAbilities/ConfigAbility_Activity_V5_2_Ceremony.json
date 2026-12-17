@@ -2,104 +2,127 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "isDynamicAbility": true,
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "AttachModifier",
-          "modifierName": "UNIQUE_CeremonyGhost_CameraFix"
+          "$type": "CurLocalAvatarMixinV2",
+          "modifierName": "CeremonyGhost_Sprint_ReduceCost"
         },
         {
-          "$type": "AttachModifier",
-          "modifierName": "UNIQUE_CeremonyGhost_Forbid"
+          "$type": "AttachModifierToPredicateMixin",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "target": "Self",
+              "compareType": "MoreThan",
+              "key": "GV_GateForbidArea_GateMark",
+              "value": 0
+            }
+          ],
+          "modifierName": "CeremonyGhost_PlayerInOthersArea"
         },
         {
-          "$type": "AttachModifier",
-          "modifierName": "UNIQUE_CeremonyGhost_Immune"
+          "$type": "CurLocalAvatarMixinV2",
+          "modifierName": "CeremonyGhost_TeleportState"
         },
         {
-          "$type": "AttachModifier",
-          "modifierName": "CeremonyGhost_PunishScore"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "useLimitRange": true,
-          "key": "_CeremonyGhost_AreaWarning",
-          "maxValue": 15,
-          "minValue": 0,
-          "value": 0
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_CeremonyGhost_PunishmentCount",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 0
+          "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+          "modifierNameSteps": [
+            "CeremonyGhost_TeamBuff"
+          ],
+          "DMMGGANFIBI": true,
+          "valueSteps": [
+            0.5,
+            1.5
+          ],
+          "globalValueKey": "SGV_CeremonyGhost_TeamBuff"
         }
       ],
+      "BMHLNEGPMCM": [
+        "SGV_CeremonyGhost_Player",
+        "GV_GateForbidArea_GateMark",
+        "GV_GateForbidArea_PrevGateMark"
+      ],
+      "isDynamicAbility": true,
       "modifiers": {
         "CeremonyGhost_TeleportState": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "AttachToStateIDMixin",
-              "modifierName": "CeremonyGhost_PlayerTeleporting",
+              "LPBKMDAAMFD": "",
               "stateIDs": [
                 "ActivitySkill_CommonMove"
-              ]
+              ],
+              "modifierName": "CeremonyGhost_PlayerTeleporting"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "CeremonyGhost_PlayerTeleporting": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
               "target": "Team",
-              "key": "GV_GateForbidArea_GateMark",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "GV_GateForbidArea_GateMark",
+              "value": 0,
+              "maxValue": 0
             }
           ],
+          "NELPEKALHIA": "",
+          "state": "IsGhostToEnemy",
           "onAdded": [
             {
               "$type": "AddGlobalValueV2",
               "target": "Team",
-              "useLimitRange": true,
+              "minValue": 0,
               "maxValue": 10,
-              "value": 1,
+              "useLimitRange": true,
               "key": "_CeremonyGhost_PunishmentCount",
-              "minValue": 0
+              "value": 1
             },
             {
               "$type": "SetGlobalValueV2",
               "target": "Team",
-              "key": "GV_GateForbidArea_GateMark",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "GV_GateForbidArea_GateMark",
+              "value": 0,
+              "maxValue": 0
             }
           ],
-          "state": "IsGhostToEnemy",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "CeremonyGhost_PunishScore": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "Predicated",
               "target": "Team",
+              "failActions": [
+                {
+                  "$type": "AddGlobalValueV2",
+                  "minValue": 0,
+                  "maxValue": 15,
+                  "useLimitRange": true,
+                  "key": "_CeremonyGhost_AreaWarning",
+                  "value": -2
+                }
+              ],
               "successActions": [
                 {
                   "$type": "AddGlobalValueV2",
-                  "useLimitRange": true,
+                  "minValue": 0,
                   "maxValue": 15,
-                  "value": 1,
+                  "useLimitRange": true,
                   "key": "_CeremonyGhost_AreaWarning",
-                  "minValue": 0
+                  "value": 1
                 }
               ],
               "targetPredicates": [
@@ -107,88 +130,81 @@
                   "$type": "ByHasModifier",
                   "modifierName": "CeremonyGhost_PlayerInOthersArea"
                 }
-              ],
-              "failActions": [
-                {
-                  "$type": "AddGlobalValueV2",
-                  "useLimitRange": true,
-                  "maxValue": 15,
-                  "value": -2,
-                  "key": "_CeremonyGhost_AreaWarning",
-                  "minValue": 0
-                }
               ]
             }
           ],
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 1
         },
         "CeremonyGhost_PlayerInOthersArea_Fatal": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "CeremonyGhost_PlayerInOthersArea_Warning",
+                "CeremonyGhost_PlayerInOthersArea_Punish"
+              ],
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 8.5,
                 12.5,
                 9999
               ],
+              "globalValueKey": "_CeremonyGhost_AreaWarning"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "CeremonyGhost_PlayerInOthersArea_Normal": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
               "modifierNameSteps": [
                 "CeremonyGhost_PlayerInOthersArea_Warning",
                 "CeremonyGhost_PlayerInOthersArea_Punish"
               ],
-              "EECIIMBIDGB": true,
-              "globalValueKey": "_CeremonyGhost_AreaWarning"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "CeremonyGhost_PlayerInOthersArea_Normal": {
-          "$type": "ConfigAbilityModifier",
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 10.5,
                 14.5,
                 9999
               ],
-              "modifierNameSteps": [
-                "CeremonyGhost_PlayerInOthersArea_Warning",
-                "CeremonyGhost_PlayerInOthersArea_Punish"
-              ],
-              "EECIIMBIDGB": true,
               "globalValueKey": "_CeremonyGhost_AreaWarning"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "CeremonyGhost_PlayerInOthersArea": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "CeremonyGhost_PlayerInOthersArea_Normal",
+                "CeremonyGhost_PlayerInOthersArea_Fatal"
+              ],
+              "DMMGGANFIBI": true,
               "valueSteps": [
                 -0.5,
                 2.5,
                 9999
               ],
-              "modifierNameSteps": [
-                "CeremonyGhost_PlayerInOthersArea_Normal",
-                "CeremonyGhost_PlayerInOthersArea_Fatal"
-              ],
-              "EECIIMBIDGB": true,
               "globalValueKey": "_CeremonyGhost_PunishmentCount"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "CeremonyGhost_PlayerInOthersArea_Warning": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ShowReminder",
@@ -196,34 +212,36 @@
               "id": 480600103
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "CeremonyGhost_PlayerInOthersArea_Punish": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ServerLuaCall",
-              "paramNum": 1,
-              "funcName": "SLC_CeremonyGhost_Punish",
-              "param2": 0,
-              "luaCallType": "CurGalleryControlGroup",
               "param1": "GV_GateForbidArea_GateMark",
+              "paramNum": 1,
+              "param2": 0,
+              "funcName": "SLC_CeremonyGhost_Punish",
+              "luaCallType": "CurGalleryControlGroup",
               "param3": 0
             },
             {
               "$type": "SetGlobalValueV2",
-              "key": "GV_GateForbidArea_GateMark",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "GV_GateForbidArea_GateMark",
+              "value": 0,
+              "maxValue": 0
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "CeremonyGhost_ClearIndicator": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "KillGadget",
@@ -233,63 +251,66 @@
               }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_CeremonyGhost_CameraFix": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "modifierMixins": [
             {
               "$type": "ModifyCameraMaxDistanceMixin",
-              "LerpInDuration": 0.5,
+              "MaxDistance": 10.0,
               "ResetToMaxOnStart": true,
               "LerpOutDuration": 2.0,
-              "MaxDistance": 10.0
+              "LerpInDuration": 0.5
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_CeremonyGhost_Billboard": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixinV2",
               "modifierName": "CeremonyGhost_Billboard_Avator"
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "CeremonyGhost_Billboard_Avator": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "ChangeBillboardMixin",
               "billboard": {
                 "$type": "ConfigProgressBillboard",
+                "attachPoint": "BillboardAttach",
+                "radiusOffset": 0.5,
                 "showDistance": 80.0,
                 "offset": {
-                  "$type": "MFDCPCDMCNP",
+                  "$type": "NNDNANICNEA",
                   "y": 2.0
                 },
-                "radiusOffset": 0.5,
-                "attachPoint": "BillboardAttach",
-                "type": "FilmfestBallgame",
-                "prefabPluginName": "FilmfestBallGame"
+                "prefabPluginName": "FilmfestBallGame",
+                "type": "FilmfestBallgame"
               }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_CeremonyGhost_Forbid": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "HideAvatarSkillMixin",
@@ -321,45 +342,49 @@
               "$type": "ForbidAvatarFlyMixin"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "CeremonyGhost_Sprint_ReduceCost": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
           "properties": {
             "Actor_CostStaminaRatio": -0.5
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "UNIQUE_CeremonyGhost_Immune_Avatar": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
           "isUnique": true,
           "properties": {
             "Actor_FallingDamageRatio": -1
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "UNIQUE_CeremonyGhost_Immune": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixinV2",
               "modifierName": "UNIQUE_CeremonyGhost_Immune_Avatar"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "CeremonyGhost_TeamBuff": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
-              "$type": "FPKOILEHNHH",
+              "$type": "MOKMKLPBOOL",
               "muteRemoteAction": true,
-              "canBeHandledOnRecover": true,
+              "NPKMCBPHIEJ": true,
               "doOffStage": {
                 "$type": "ConfigStateCameraParam",
                 "value": true
@@ -367,11 +392,12 @@
               "effectName": "Eff_UI_CeremonyGhost_Screen_01"
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
-              "$type": "FPKOILEHNHH",
+              "$type": "MOKMKLPBOOL",
               "muteRemoteAction": true,
-              "canBeHandledOnRecover": true,
+              "NPKMCBPHIEJ": true,
               "doOffStage": {
                 "$type": "ConfigStateCameraParam",
                 "value": true
@@ -383,52 +409,50 @@
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Activity_CeremonyGhost_Attract"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Activity_CeremonyGhost_Attract"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "CELKHCPEMFI": [
-        "SGV_CeremonyGhost_Player",
-        "GV_GateForbidArea_GateMark",
-        "GV_GateForbidArea_PrevGateMark"
-      ],
       "abilityName": "Activity_CeremonyGhost_TeamAbility",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "CurLocalAvatarMixinV2",
-          "modifierName": "CeremonyGhost_Sprint_ReduceCost"
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_CeremonyGhost_CameraFix"
         },
         {
-          "$type": "AttachModifierToPredicateMixin",
-          "modifierName": "CeremonyGhost_PlayerInOthersArea",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Self",
-              "value": 0,
-              "compareType": "MoreThan",
-              "key": "GV_GateForbidArea_GateMark"
-            }
-          ]
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_CeremonyGhost_Forbid"
         },
         {
-          "$type": "CurLocalAvatarMixinV2",
-          "modifierName": "CeremonyGhost_TeleportState"
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_CeremonyGhost_Immune"
         },
         {
-          "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-          "valueSteps": [
-            0.5,
-            1.5
-          ],
-          "modifierNameSteps": [
-            "CeremonyGhost_TeamBuff"
-          ],
-          "EECIIMBIDGB": true,
-          "globalValueKey": "SGV_CeremonyGhost_TeamBuff"
+          "$type": "AttachModifier",
+          "modifierName": "CeremonyGhost_PunishScore"
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "_CeremonyGhost_AreaWarning",
+          "useLimitRange": true,
+          "value": 0,
+          "maxValue": 15
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "_CeremonyGhost_PunishmentCount",
+          "value": 0,
+          "maxValue": 0
         }
       ]
     }
@@ -436,378 +460,6 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "isDynamicAbility": true,
-      "abilitySpecials": {
-        "buffDuration": {
-          "$type": "FDECPOBJIBC",
-          "value": 15.0
-        }
-      },
-      "modifiers": {
-        "CeremonyGhost_BuffDetect_Avatar_Normal": {
-          "$type": "ConfigAbilityModifier",
-          "onThinkInterval": [
-            {
-              "$type": "Predicated",
-              "otherTargets": {
-                "$type": "SelectTargetsByShape",
-                "sortType": "Nearest",
-                "shapeName": "CircleR1.5H3",
-                "campTargetType": "AllExceptSelf",
-                "sizeRatio": 1
-              },
-              "successActions": [
-                {
-                  "$type": "ServerLuaCall",
-                  "funcName": "SLC_CeremonyGhost_BuffPicked",
-                  "param2": 0,
-                  "luaCallType": "CurGalleryControlGroup",
-                  "param1": 0,
-                  "param3": 0
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "modifierName": "UNIQUE_CeremonyGhost_Buff_01"
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "target": "Other",
-                  "modifierName": "DisableBuff"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_Ability_CeremonyGhost_BuffType"
-                }
-              ]
-            },
-            {
-              "$type": "Predicated",
-              "otherTargets": {
-                "$type": "SelectTargetsByShape",
-                "sortType": "Nearest",
-                "shapeName": "CircleR1.5H3",
-                "campTargetType": "AllExceptSelf",
-                "sizeRatio": 1
-              },
-              "successActions": [
-                {
-                  "$type": "ServerLuaCall",
-                  "funcName": "SLC_CeremonyGhost_BuffPicked",
-                  "param2": 0,
-                  "luaCallType": "CurGalleryControlGroup",
-                  "param1": 0,
-                  "param3": 0
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "modifierName": "UNIQUE_CeremonyGhost_Buff_02"
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "target": "Other",
-                  "modifierName": "DisableBuff"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 2,
-                  "key": "_Ability_CeremonyGhost_BuffType"
-                }
-              ]
-            },
-            {
-              "$type": "Predicated",
-              "otherTargets": {
-                "$type": "SelectTargetsByShape",
-                "sortType": "Nearest",
-                "shapeName": "CircleR1.5H3",
-                "campTargetType": "AllExceptSelf",
-                "sizeRatio": 1
-              },
-              "successActions": [
-                {
-                  "$type": "ServerLuaCall",
-                  "funcName": "SLC_CeremonyGhost_BuffPicked",
-                  "param2": 0,
-                  "luaCallType": "CurGalleryControlGroup",
-                  "param1": 0,
-                  "param3": 0
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "modifierName": "UNIQUE_CeremonyGhost_Buff_03"
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "target": "Other",
-                  "modifierName": "DisableBuff"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 3,
-                  "key": "_Ability_CeremonyGhost_BuffType"
-                }
-              ]
-            }
-          ],
-          "thinkInterval": 0.2,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_CeremonyGhost_CheckJump_Avatar": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "duration": 0.4,
-          "modifierMixins": [
-            {
-              "$type": "AttachToAnimatorStateIDMixin",
-              "modifierName": "UNIQUE_CeremonyGhost_Land_Avatar",
-              "isCheckOnAttach": true,
-              "stateIDs": [
-                "FallOnGround",
-                "FallOnGroundLit",
-                "FallToGroundRun",
-                "FallToGroundRunHard",
-                "FallToGroundSprint"
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_CeremonyGhost_Land_Avatar": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "onAdded": [
-            {
-              "$type": "CopyGlobalValue",
-              "otherTargets": {
-                "$type": "IJIALHOBAAE",
-                "targetKey": "_Ability_CeremonyGhost_CurFloor"
-              },
-              "doOffStage": {
-                "$type": "ConfigStateCameraParam",
-                "value": true
-              },
-              "dstKey": "_Ability_CeremonyGhost_StepCount",
-              "srcKey": "SGV_CeremonyGhost_StepCount",
-              "srcTarget": "Other",
-              "dstTarget": "Team"
-            },
-            {
-              "$type": "ApplyModifier",
-              "otherTargets": {
-                "$type": "IJIALHOBAAE",
-                "targetKey": "_Ability_CeremonyGhost_CurFloor"
-              },
-              "predicates": [
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "compareType": "Y",
-                  "value": 3.8
-                }
-              ],
-              "modifierName": "SteppedOn_Once"
-            },
-            {
-              "$type": "ServerLuaCall",
-              "target": "Other",
-              "otherTargets": {
-                "$type": "IJIALHOBAAE",
-                "targetKey": "_Ability_CeremonyGhost_CurFloor"
-              },
-              "predicates": [
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "compareType": "Y",
-                  "value": 3.8
-                }
-              ],
-              "funcName": "SLC_CeremonyGhost_Step",
-              "param2": 0,
-              "luaCallType": "CurGalleryControlGroup",
-              "param1": 0,
-              "isTarget": true,
-              "param3": 0
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "SteppedOn_Once": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 0.2,
-          "onAdded": [
-            {
-              "$type": "AddGlobalValueV2",
-              "useLimitRange": true,
-              "maxValue": "_Ability_CeremonyGhost_StepCount",
-              "value": 1,
-              "key": "_Ability_CeremonyGhost_StepCount",
-              "minValue": 0
-            },
-            {
-              "$type": "FireEffect",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Self",
-                  "value": [
-                    "_Ability_CeremonyGhost_StepCount",
-                    1,
-                    "SUB"
-                  ],
-                  "compareType": "LessAndEqual",
-                  "key": "_Ability_CeremonyGhost_StepCount"
-                }
-              ],
-              "effectTempleteID": -1,
-              "scale": 1,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "AttachPoint"
-              },
-              "effectPattern": "Eff_SceneObj_CeremonyGhostBox_01_CrackBurst"
-            }
-          ],
-          "stacking": "Multiple",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "DisableBuff": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 0.1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "minValue": 0,
-              "key": "_Ability_CeremonyGhost_BuffType",
-              "value": -10,
-              "maxValue": 0
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_CeremonyGhost_Buff_01": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "duration": 0.2,
-          "onAdded": [
-            {
-              "$type": "ReviveStamina",
-              "target": "CurLocalAvatar",
-              "doOffStage": {
-                "$type": "ConfigStateCameraParam",
-                "value": true
-              },
-              "value": 50
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_CeremonyGhost_Buff_02": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "duration": "buffDuration",
-          "isLimitedProperties": true,
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Avatar_Properties_Speed_Up"
-            }
-          ],
-          "properties": {
-            "Animator_MoveSpeedRatio": 0.4
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_CeremonyGhost_Buff_03": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "duration": "buffDuration",
-          "onRemoved": [
-            {
-              "$type": "EnableRocketJump",
-              "target": "CurTeamAvatars",
-              "doOffStage": {
-                "$type": "ConfigStateCameraParam",
-                "value": true
-              },
-              "type": "DungeonJump"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_SceneObj_JumpUp_01_Buff"
-            },
-            {
-              "$type": "EnableRocketJump",
-              "canBeHandledOnRecover": true,
-              "type": "DungeonJump",
-              "enable": true,
-              "extention": {
-                "$type": "LJINDPPDMLI",
-                "xzMultiplier": 1.5,
-                "yMultiplier": 1.2999999523162842
-              }
-            }
-          ],
-          "modifierMixins": [
-            {
-              "$type": "AttachToStateIDMixin",
-              "modifierName": "CeremonyGhost_RocketJumpEffect",
-              "stateIDs": [
-                "Jump"
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "CeremonyGhost_RocketJumpEffect": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 0.5,
-          "onAdded": [
-            {
-              "$type": "ServerLuaCall",
-              "funcName": "SLC_CeremonyGhost_DoJump",
-              "param2": 0,
-              "luaCallType": "CurGalleryControlGroup",
-              "param1": 0,
-              "param3": 0
-            },
-            {
-              "$type": "FireEffect",
-              "effectTempleteID": -1,
-              "scale": 1,
-              "effectPattern": "Eff_Stages_Level_Common_Jumpplatform_01_Active"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "CELKHCPEMFI": [
-        "_Ability_CeremonyGhost_StepCount"
-      ],
-      "abilityName": "Activity_CeremonyGhost_TeamAbility_Buff",
       "abilityMixins": [
         {
           "$type": "CurLocalAvatarMixinV2",
@@ -815,16 +467,19 @@
         },
         {
           "$type": "LocalTeamTriggerMixin",
-          "IAHBEFAOKEM": {
-            "$type": "FPOKLCNJHBN",
-            "triggerType": "TriggerAlways",
-            "BEMILDPEOOH": "InterTarget",
+          "HIAKKDJNKLA": "EffectMesh",
+          "GLNFNGPJMJN": {
+            "$type": "IPODJGGEKHE",
+            "shapeName": "",
+            "JCKPEEKPPGN": "InterTarget",
+            "campTargetType": "AllExceptSelf",
             "triggerCD": 0.10000000149011612,
             "prefabName": "MTP_LocalTeamTriggerMixin_CeremonyGhost",
-            "campTargetType": "AllExceptSelf"
+            "triggerType": "TriggerAlways"
           },
-          "PGAGEMLADPA": "EffectMesh",
-          "JKMJMNAEAEI": [
+          "triggerName": "CeremonyGhost",
+          "PMDLFJKHGDL": 25.0,
+          "GGAPKAKNPGC": [
             {
               "$type": "DebugLog",
               "content": "CeremonyGhost: trigger action!!!"
@@ -845,16 +500,16 @@
                 {
                   "$type": "SetTargetToTargetKey",
                   "target": "Target",
-                  "MCJFBGILFAC": "CurLocalAvatar",
-                  "targetKey": "_Ability_CeremonyGhost_CurFloor"
+                  "targetKey": "_Ability_CeremonyGhost_CurFloor",
+                  "EKGNHENDIMD": "CurLocalAvatar"
                 }
               ],
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "MoreThan",
-                  "key": "SGV_CeremonyGhost_FloorType"
+                  "key": "SGV_CeremonyGhost_FloorType",
+                  "value": 0
                 },
                 {
                   "$type": "ByTargetGadgetState",
@@ -862,9 +517,436 @@
                 }
               ]
             }
+          ]
+        }
+      ],
+      "BMHLNEGPMCM": [
+        "_Ability_CeremonyGhost_StepCount"
+      ],
+      "isDynamicAbility": true,
+      "modifiers": {
+        "CeremonyGhost_BuffDetect_Avatar_Normal": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "sortType": "Nearest",
+                "campTargetType": "AllExceptSelf",
+                "sizeRatio": 1,
+                "shapeName": "CircleR1.5H3"
+              },
+              "successActions": [
+                {
+                  "$type": "ServerLuaCall",
+                  "param1": 0,
+                  "param2": 0,
+                  "funcName": "SLC_CeremonyGhost_BuffPicked",
+                  "luaCallType": "CurGalleryControlGroup",
+                  "param3": 0
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "UNIQUE_CeremonyGhost_Buff_01"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "target": "Other",
+                  "modifierName": "DisableBuff"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_Ability_CeremonyGhost_BuffType",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "sortType": "Nearest",
+                "campTargetType": "AllExceptSelf",
+                "sizeRatio": 1,
+                "shapeName": "CircleR1.5H3"
+              },
+              "successActions": [
+                {
+                  "$type": "ServerLuaCall",
+                  "param1": 0,
+                  "param2": 0,
+                  "funcName": "SLC_CeremonyGhost_BuffPicked",
+                  "luaCallType": "CurGalleryControlGroup",
+                  "param3": 0
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "UNIQUE_CeremonyGhost_Buff_02"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "target": "Other",
+                  "modifierName": "DisableBuff"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_Ability_CeremonyGhost_BuffType",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "sortType": "Nearest",
+                "campTargetType": "AllExceptSelf",
+                "sizeRatio": 1,
+                "shapeName": "CircleR1.5H3"
+              },
+              "successActions": [
+                {
+                  "$type": "ServerLuaCall",
+                  "param1": 0,
+                  "param2": 0,
+                  "funcName": "SLC_CeremonyGhost_BuffPicked",
+                  "luaCallType": "CurGalleryControlGroup",
+                  "param3": 0
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "UNIQUE_CeremonyGhost_Buff_03"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "target": "Other",
+                  "modifierName": "DisableBuff"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_Ability_CeremonyGhost_BuffType",
+                  "value": 3
+                }
+              ]
+            }
           ],
-          "KPLAJEJGEHJ": 25.0,
-          "triggerName": "CeremonyGhost"
+          "thinkInterval": 0.2
+        },
+        "UNIQUE_CeremonyGhost_CheckJump_Avatar": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 0.4,
+          "modifierMixins": [
+            {
+              "$type": "AttachToAnimatorStateIDMixin",
+              "LPBKMDAAMFD": "",
+              "stateIDs": [
+                "FallOnGround",
+                "FallOnGroundLit",
+                "FallToGroundRun",
+                "FallToGroundRunHard",
+                "FallToGroundSprint"
+              ],
+              "modifierName": "UNIQUE_CeremonyGhost_Land_Avatar",
+              "isCheckOnAttach": true
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
+        },
+        "UNIQUE_CeremonyGhost_Land_Avatar": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "onAdded": [
+            {
+              "$type": "CopyGlobalValue",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "otherTargets": {
+                "$type": "MKGAKPHLHMN",
+                "targetKey": "_Ability_CeremonyGhost_CurFloor"
+              },
+              "dstTarget": "Team",
+              "srcKey": "SGV_CeremonyGhost_StepCount",
+              "dstKey": "_Ability_CeremonyGhost_StepCount",
+              "srcTarget": "Other"
+            },
+            {
+              "$type": "ApplyModifier",
+              "predicates": [
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "value": 3.8,
+                  "compareType": "Y"
+                }
+              ],
+              "otherTargets": {
+                "$type": "MKGAKPHLHMN",
+                "targetKey": "_Ability_CeremonyGhost_CurFloor"
+              },
+              "modifierName": "SteppedOn_Once"
+            },
+            {
+              "$type": "ServerLuaCall",
+              "predicates": [
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "value": 3.8,
+                  "compareType": "Y"
+                }
+              ],
+              "target": "Other",
+              "otherTargets": {
+                "$type": "MKGAKPHLHMN",
+                "targetKey": "_Ability_CeremonyGhost_CurFloor"
+              },
+              "param1": 0,
+              "param2": 0,
+              "isTarget": true,
+              "funcName": "SLC_CeremonyGhost_Step",
+              "luaCallType": "CurGalleryControlGroup",
+              "param3": 0
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
+        },
+        "SteppedOn_Once": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Multiple",
+          "duration": 0.2,
+          "onAdded": [
+            {
+              "$type": "AddGlobalValueV2",
+              "minValue": 0,
+              "maxValue": "_Ability_CeremonyGhost_StepCount",
+              "useLimitRange": true,
+              "key": "_Ability_CeremonyGhost_StepCount",
+              "value": 1
+            },
+            {
+              "$type": "FireEffect",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "target": "Self",
+                  "compareType": "LessAndEqual",
+                  "key": "_Ability_CeremonyGhost_StepCount",
+                  "value": [
+                    "_Ability_CeremonyGhost_StepCount",
+                    1,
+                    "SUB"
+                  ]
+                }
+              ],
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "AttachPoint"
+              },
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_CeremonyGhostBox_01_CrackBurst"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "DisableBuff": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 0.1,
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "minValue": 0,
+              "value": -10,
+              "maxValue": 0,
+              "key": "_Ability_CeremonyGhost_BuffType"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "UNIQUE_CeremonyGhost_Buff_01": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "duration": 0.2,
+          "onAdded": [
+            {
+              "$type": "ReviveStamina",
+              "target": "CurLocalAvatar",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "value": 50
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
+        },
+        "UNIQUE_CeremonyGhost_Buff_02": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": "buffDuration",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Avatar_Properties_Speed_Up"
+              }
+            }
+          ],
+          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
+          "properties": {
+            "Animator_MoveSpeedRatio": 0.4
+          }
+        },
+        "UNIQUE_CeremonyGhost_Buff_03": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "EnableRocketJump",
+              "target": "CurTeamAvatars",
+              "doOffStage": {
+                "$type": "ConfigStateCameraParam",
+                "value": true
+              },
+              "type": "DungeonJump"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "duration": "buffDuration",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_SceneObj_JumpUp_01_Buff"
+              }
+            },
+            {
+              "$type": "EnableRocketJump",
+              "canBeHandledOnRecover": true,
+              "extention": {
+                "$type": "MIHGPPBDJCA",
+                "yMultiplier": 1.2999999523162842,
+                "xzMultiplier": 1.5
+              },
+              "CMLACHNABKA": true,
+              "type": "DungeonJump"
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "AttachToStateIDMixin",
+              "LPBKMDAAMFD": "",
+              "stateIDs": [
+                "Jump"
+              ],
+              "modifierName": "CeremonyGhost_RocketJumpEffect"
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
+        },
+        "CeremonyGhost_RocketJumpEffect": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 0.5,
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "param1": 0,
+              "param2": 0,
+              "funcName": "SLC_CeremonyGhost_DoJump",
+              "luaCallType": "CurGalleryControlGroup",
+              "param3": 0
+            },
+            {
+              "$type": "FireEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Stages_Level_Common_Jumpplatform_01_Active"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "Activity_CeremonyGhost_TeamAbility_Buff",
+      "abilitySpecials": {
+        "buffDuration": {
+          "$type": "BDBLLPLECAG",
+          "value": 15.0
+        }
+      }
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "isDynamicAbility": true,
+      "abilityName": "Activity_CeremonyGhost_TeamAbility_PlayerMark_01",
+      "onAdded": [
+        {
+          "$type": "ServerLuaCall",
+          "param1": 0,
+          "param2": 0,
+          "funcName": "SLC_CeremonyGhost_GetPlayerIndex",
+          "CallParamList": [
+            248060001
+          ],
+          "luaCallType": "SpecificGroup",
+          "param3": 0
         }
       ]
     }
@@ -873,80 +955,60 @@
     "Default": {
       "$type": "ConfigAbility",
       "isDynamicAbility": true,
+      "abilityName": "Activity_CeremonyGhost_TeamAbility_PlayerMark_02",
       "onAdded": [
         {
           "$type": "ServerLuaCall",
-          "funcName": "SLC_CeremonyGhost_GetPlayerIndex",
-          "param2": 0,
-          "luaCallType": "SpecificGroup",
           "param1": 0,
-          "CallParamList": [
-            248060001
-          ],
-          "param3": 0
-        }
-      ],
-      "abilityName": "Activity_CeremonyGhost_TeamAbility_PlayerMark_01"
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
-      "isDynamicAbility": true,
-      "onAdded": [
-        {
-          "$type": "ServerLuaCall",
-          "funcName": "SLC_CeremonyGhost_GetPlayerIndex",
           "param2": 0,
-          "luaCallType": "SpecificGroup",
-          "param1": 0,
+          "funcName": "SLC_CeremonyGhost_GetPlayerIndex",
           "CallParamList": [
             248061002
           ],
+          "luaCallType": "SpecificGroup",
           "param3": 0
         }
-      ],
-      "abilityName": "Activity_CeremonyGhost_TeamAbility_PlayerMark_02"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
       "isDynamicAbility": true,
+      "abilityName": "Activity_CeremonyGhost_TeamAbility_PlayerMark_03",
       "onAdded": [
         {
           "$type": "ServerLuaCall",
-          "funcName": "SLC_CeremonyGhost_GetPlayerIndex",
-          "param2": 0,
-          "luaCallType": "SpecificGroup",
           "param1": 0,
+          "param2": 0,
+          "funcName": "SLC_CeremonyGhost_GetPlayerIndex",
           "CallParamList": [
             248062002
           ],
+          "luaCallType": "SpecificGroup",
           "param3": 0
         }
-      ],
-      "abilityName": "Activity_CeremonyGhost_TeamAbility_PlayerMark_03"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
       "isDynamicAbility": true,
+      "abilityName": "Activity_CeremonyGhost_TeamAbility_PlayerMark_04",
       "onAdded": [
         {
           "$type": "ServerLuaCall",
-          "funcName": "SLC_CeremonyGhost_GetPlayerIndex",
-          "param2": 0,
-          "luaCallType": "SpecificGroup",
           "param1": 0,
+          "param2": 0,
+          "funcName": "SLC_CeremonyGhost_GetPlayerIndex",
           "CallParamList": [
             248063002
           ],
+          "luaCallType": "SpecificGroup",
           "param3": 0
         }
-      ],
-      "abilityName": "Activity_CeremonyGhost_TeamAbility_PlayerMark_04"
+      ]
     }
   }
 ]

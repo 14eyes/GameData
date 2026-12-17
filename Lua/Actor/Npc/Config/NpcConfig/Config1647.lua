@@ -17,22 +17,22 @@ return {
         Alias = "Npc1647",
         DailyScheduleData = {
             {
-                condition = {
-                    daily = dailyCondition.AllDay,
-                    mainQuestId = 359,
-                    questState = questState.Finished,
-                    sceneId = 3,
-                    priority = 0
+                condition = {sceneId = 3, priority = 0},
+                conditionGrp = {
+                    {
+                        {_type_ = LuaVirtualType.NpcActionDayNightCondition, daily = dailyCondition.AllDay},
+                        {_type_ = LuaVirtualType.NpcActionMainQuestCondition, mainQuestId = 359, questState = 3}
+                    }
                 },
                 schedulePoints = {{startTime = 0, id = 2052, actionType1 = actionPointType.MultiTalkPoint}}
             }
         },
-        TitleData = {
+        TitleDataNew = {
             titleDatas = {
                 {
                     titleStr = "NPC_TITLE_1647",
                     priority = 0,
-                    condList = {{condition = {daily = dailyCondition.AllDay}, priority = 0, isShow = true}}
+                    conditions = {{{_type_ = LuaVirtualType.NpcActionDayNightCondition, daily = dailyCondition.AllDay}}}
                 }
             }
         }

@@ -129,6 +129,14 @@ function GlobalActorProxy:EndGuide(arg1)
     uActor:EndGuide(arg1)
 end
 
+function GlobalActorProxy:StartGuideV2(arg1)
+    actorUtils.StartGuide(arg1)
+end
+
+function GlobalActorProxy:EndGuideV2(arg1)
+    actorUtils.FinishGuide(arg1)
+end
+
 function GlobalActorProxy:StopLocalAvatar()
     uActor:StopLocalAvatar()
 end

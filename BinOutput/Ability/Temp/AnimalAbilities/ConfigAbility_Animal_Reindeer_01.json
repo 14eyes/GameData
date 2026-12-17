@@ -2,92 +2,160 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "onAbilityStart": [
         {
-          "$type": "ApplyModifier",
-          "modifierName": "Modifier_ReconnectSupport"
+          "$type": "FireEffect",
+          "scale": 1,
+          "born": {
+            "$type": "ConfigBornBySelf",
+            "useRotation": true,
+            "offset": {
+              "$type": "DynamicFloatVector",
+              "y": 1.5
+            }
+          },
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Animal_Reindeer_Heal"
+          }
         },
         {
-          "$type": "SetGlobalValueV2",
-          "key": "_NeedHornLightCheck",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 1
+          "$type": "ApplyModifier",
+          "modifierName": "Modifier_HornTrigger"
+        }
+      ],
+      "abilityMixins": [
+        {
+          "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Heal_BS",
+            "Heal"
+          ],
+          "modifierName": "Modifier_Heal_OnlyOne"
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "_NeedHornLightCheck",
+          "modifierNameSteps": [
+            "Blank",
+            "Modifier_HornLightCheck"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ],
+          "defaultGlobalValueOnCreate": 0
         }
       ],
       "modifiers": {
         "Blank": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         },
         "Modifier_ReconnectSupport": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onKill": [
             {
               "$type": "StartDither",
               "predicates": [
                 {
-                  "$type": "KMNAKCAFGPK",
-                  "NMBAFFHBEFE": "DieDrawn"
+                  "$type": "DLMNECOPBEH",
+                  "FOPFIBONNJO": "DieDrawn"
                 }
               ],
               "duration": 3.0
             }
           ],
-          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onReconnect": [
             {
               "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "Can_BeHit"
+              "boolID": "Can_BeHit",
+              "value": true
             },
             {
               "$type": "SetGlobalValueV2",
+              "minValue": 0,
               "key": "_Flee_Prepare",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 1
+              "value": 1,
+              "maxValue": 0
             },
             {
               "$type": "SetGlobalValueV2",
-              "key": "_NeedHornLightCheck",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 1
+              "key": "_NeedHornLightCheck",
+              "value": 1,
+              "maxValue": 0
             }
           ],
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Modifier_HornLightCheck": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "SetAnimatorFloat",
+                  "floatID": "Emission",
+                  "value": 0
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "minValue": 0,
+                  "key": "_CanResponse",
+                  "value": 0,
+                  "maxValue": 0
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "minValue": 0,
+                  "key": "_CanResponse_Not",
+                  "value": 1,
+                  "maxValue": 0
+                }
+              ],
               "successActions": [
                 {
                   "$type": "SetAnimatorFloat",
-                  "value": 1,
-                  "floatID": "Emission"
-                },
-                {
-                  "$type": "SetPoseBool",
-                  "boolID": "ToResponse_ByTimer",
-                  "value": true
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "key": "_CanResponse",
-                  "maxValue": 0,
-                  "minValue": 0,
+                  "floatID": "Emission",
                   "value": 1
                 },
                 {
+                  "$type": "SetPoseBool",
+                  "value": true,
+                  "boolID": "ToResponse_ByTimer"
+                },
+                {
                   "$type": "SetGlobalValueV2",
-                  "key": "_CanResponse_Not",
-                  "maxValue": 0,
                   "minValue": 0,
-                  "value": 0
+                  "key": "_CanResponse",
+                  "value": 1,
+                  "maxValue": 0
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "minValue": 0,
+                  "key": "_CanResponse_Not",
+                  "value": 0,
+                  "maxValue": 0
                 },
                 {
                   "$type": "RemoveUniqueModifier",
@@ -96,49 +164,22 @@
               ],
               "targetPredicates": [
                 {
-                  "$type": "PJPPEJJOPMO",
-                  "JDBHPGGNOJO": 1001
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "SetAnimatorFloat",
-                  "value": 0,
-                  "floatID": "Emission"
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "key": "_CanResponse",
-                  "maxValue": 0,
-                  "minValue": 0,
-                  "value": 0
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "key": "_CanResponse_Not",
-                  "maxValue": 0,
-                  "minValue": 0,
-                  "value": 1
+                  "$type": "OGBJBGKNELN",
+                  "BMCPBBHFGIO": 1001
                 }
               ]
             }
           ],
-          "onAdded": [
-            {
-              "$type": "TriggerThinkInterval"
-            }
-          ],
-          "thinkInterval": 6,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 6
         },
         "Modifier_Heal_OnlyOne": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "Can_BeHit"
+              "boolID": "Can_BeHit",
+              "value": true
             },
             {
               "$type": "RemoveModifierByAbilityStateResistanceID",
@@ -146,47 +187,48 @@
             },
             {
               "$type": "SetGlobalValueV2",
-              "key": "_NeedHornLightCheck",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 1
+              "key": "_NeedHornLightCheck",
+              "value": 1,
+              "maxValue": 0
             },
             {
               "$type": "ApplyModifier",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "Alliance",
+                "sizeRatio": 1,
+                "shapeName": "CircleR100H80"
+              },
               "predicatesForeach": [
                 {
-                  "$type": "OLEJKJFOBPF",
+                  "$type": "ELIKPBOAGIL",
                   "configIdArray": [
                     28021501
                   ]
                 }
               ],
-              "otherTargets": {
-                "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR100H80",
-                "campTargetType": "Alliance",
-                "sizeRatio": 1
-              },
               "modifierName": "Modifier_Heal_Open"
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "Alliance",
+                "sizeRatio": 1,
+                "shapeName": "CircleR100H80"
+              },
               "predicatesForeach": [
                 {
-                  "$type": "OLEJKJFOBPF",
+                  "$type": "ELIKPBOAGIL",
                   "configIdArray": [
                     28021501
                   ]
                 }
               ],
-              "otherTargets": {
-                "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR100H80",
-                "campTargetType": "Alliance",
-                "sizeRatio": 1
-              },
               "modifierName": "Modifier_Heal_Close"
             },
             {
@@ -199,124 +241,95 @@
             },
             {
               "$type": "SetGlobalValueV2",
-              "key": "_NeedHornLightCheck",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "_NeedHornLightCheck",
+              "value": 0,
+              "maxValue": 0
             }
           ],
+          "GIJKMFOJHFA": 0,
           "properties": {
             "Actor_EndureDelta": 0
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "Modifier_Heal_Close": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 0.5,
           "onAdded": [
             {
               "$type": "SetAnimatorFloat",
-              "value": 0,
-              "floatID": "Emission"
+              "floatID": "Emission",
+              "value": 0
             },
             {
               "$type": "SetGlobalValueV2",
+              "minValue": 0,
               "key": "_CanResponse",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 0
+              "value": 0,
+              "maxValue": 0
             },
             {
               "$type": "SetGlobalValueV2",
+              "minValue": 0,
               "key": "_CanResponse_Not",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 1
+              "value": 1,
+              "maxValue": 0
             },
             {
               "$type": "SetGlobalValueV2",
-              "key": "_NeedHornLightCheck",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 0
+              "key": "_NeedHornLightCheck",
+              "value": 0,
+              "maxValue": 0
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Modifier_Heal_Open": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 0.5,
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "key": "_NeedHornLightCheck",
-              "maxValue": 0,
               "minValue": 0,
-              "value": 1
+              "key": "_NeedHornLightCheck",
+              "value": 1,
+              "maxValue": 0
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Modifier_HornTrigger": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 1,
           "onAdded": [
             {
               "$type": "SetAnimatorFloat",
-              "value": 2,
-              "floatID": "Emission"
+              "floatID": "Emission",
+              "value": 2
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
-        {
-          "$type": "FireEffect",
-          "effectTempleteID": -1,
-          "scale": 1,
-          "born": {
-            "$type": "ConfigBornBySelf",
-            "offset": {
-              "$type": "DynamicFloatVector",
-              "y": 1.5
-            },
-            "useRotation": true
-          },
-          "effectPattern": "Eff_Animal_Reindeer_Heal"
-        },
+      "abilityName": "Animal_Reindeer_Heal_BS",
+      "onAdded": [
         {
           "$type": "ApplyModifier",
-          "modifierName": "Modifier_HornTrigger"
-        }
-      ],
-      "abilityName": "Animal_Reindeer_Heal_BS",
-      "abilityMixins": [
-        {
-          "$type": "AttachToAnimatorStateIDMixin",
-          "modifierName": "Modifier_Heal_OnlyOne",
-          "stateIDs": [
-            "Heal_BS",
-            "Heal"
-          ]
+          "modifierName": "Modifier_ReconnectSupport"
         },
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "Blank",
-            "Modifier_HornLightCheck"
-          ],
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "_NeedHornLightCheck"
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "_NeedHornLightCheck",
+          "value": 1,
+          "maxValue": 0
         }
       ]
     }
@@ -324,9 +337,54 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAbilityStart": [
+        {
+          "$type": "ApplyModifier",
+          "predicates": [
+            {
+              "$type": "ByEntityTypes",
+              "entityTypes": [
+                "Avatar"
+              ]
+            }
+          ],
+          "otherTargets": {
+            "$type": "SelectTargetsByShape",
+            "campTargetType": "Enemy",
+            "sizeRatio": 1,
+            "shapeName": "CircleR30H10"
+          },
+          "modifierName": "Modifier_Reindeer_Heal"
+        },
+        {
+          "$type": "SetAnimatorFloat",
+          "floatID": "Emission",
+          "value": 3
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "_CanResponse",
+          "value": 0,
+          "maxValue": 0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "_CanResponse_Not",
+          "value": 1,
+          "maxValue": 0
+        },
+        {
+          "$type": "RefreshCycleDropSubfield",
+          "BMCPBBHFGIO": 1001
+        }
+      ],
       "modifiers": {
         "Modifier_Reindeer_Heal": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 0.2,
           "onAdded": [
             {
@@ -349,6 +407,7 @@
             {
               "$type": "HealHP",
               "target": "CurTeamAvatars",
+              "HMKEHIOCJNJ": "",
               "amountByTargetMaxHPRatio": 0.5
             },
             {
@@ -357,76 +416,57 @@
               "ratio": 1
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Modifier_Reindeer_Heal_Fx": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.1,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_AvatarCommon_Heal"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_AvatarCommon_Heal"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 0.1,
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
-        {
-          "$type": "ApplyModifier",
-          "otherTargets": {
-            "$type": "SelectTargetsByShape",
-            "shapeName": "CircleR30H10",
-            "campTargetType": "Enemy",
-            "sizeRatio": 1
-          },
-          "predicates": [
-            {
-              "$type": "ByEntityTypes",
-              "entityTypes": [
-                "Avatar"
-              ]
-            }
-          ],
-          "modifierName": "Modifier_Reindeer_Heal"
-        },
-        {
-          "$type": "SetAnimatorFloat",
-          "value": 3,
-          "floatID": "Emission"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_CanResponse",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 0
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_CanResponse_Not",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 1
-        },
-        {
-          "$type": "RefreshCycleDropSubfield",
-          "JDBHPGGNOJO": 1001
-        }
-      ],
       "abilityName": "Animal_Reindeer_Heal"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Kindy"
+          ],
+          "modifierName": "Modifier_Reindeer_HitState_1"
+        },
+        {
+          "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Perform01"
+          ],
+          "modifierName": "Modifier_Reindeer_HitState_2"
+        }
+      ],
       "modifiers": {
         "Modifier_Reindeer_HitState_1": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetAnimatorInt",
@@ -434,6 +474,7 @@
               "value": 0
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
@@ -441,11 +482,11 @@
               "value": 1
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Modifier_Reindeer_HitState_2": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetAnimatorInt",
@@ -453,6 +494,7 @@
               "value": 0
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
@@ -460,46 +502,58 @@
               "value": 2
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Animal_Reindeer_HitStateSet",
-      "abilityMixins": [
-        {
-          "$type": "AttachToAnimatorStateIDMixin",
-          "modifierName": "Modifier_Reindeer_HitState_1",
-          "stateIDs": [
-            "Kindy"
-          ]
-        },
-        {
-          "$type": "AttachToAnimatorStateIDMixin",
-          "modifierName": "Modifier_Reindeer_HitState_2",
-          "stateIDs": [
-            "Perform01"
-          ]
-        }
-      ]
+      "abilityName": "Animal_Reindeer_HitStateSet"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToAIAlertnessMixin",
+          "modifierName": "Modifier_Reindeer_TransDelayReSet",
+          "alertness": [
+            0
+          ]
+        },
+        {
+          "$type": "AttachToAIAlertnessMixin",
+          "modifierName": "Modifier_Reindeer_CheckResponse",
+          "alertness": [
+            1,
+            2
+          ]
+        },
+        {
+          "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Heal_BS",
+            "Kindy"
+          ],
+          "modifierName": "Modifier_ExitResposePose_Skill"
+        }
+      ],
       "modifiers": {
         "Modifier_Reindeer_TransDelayReSet": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
               "boolID": "TransDelay"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Modifier_ExitResposePose_Skill": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
@@ -510,48 +564,71 @@
               "modifierName": "UNIQUE_Modifier_Response_Interval"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_Modifier_Response_Interval": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "duration": 120,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetPoseBool",
-              "boolID": "ToResponse_ByTimer",
-              "value": true
+              "value": true,
+              "boolID": "ToResponse_ByTimer"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 120,
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "Modifier_Reindeer_CheckResponse": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 1,
           "onAdded": [
             {
               "$type": "Predicated",
-              "successActions": [
+              "failActions": [
                 {
                   "$type": "SetAnimatorFloat",
-                  "value": 1,
-                  "floatID": "Emission"
+                  "floatID": "Emission",
+                  "value": 0
                 },
                 {
                   "$type": "SetGlobalValueV2",
-                  "key": "_CanResponse",
-                  "maxValue": 0,
                   "minValue": 0,
+                  "key": "_CanResponse",
+                  "value": 0,
+                  "maxValue": 0
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "minValue": 0,
+                  "key": "_CanResponse_Not",
+                  "value": 1,
+                  "maxValue": 0
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "SetAnimatorFloat",
+                  "floatID": "Emission",
                   "value": 1
                 },
                 {
                   "$type": "SetGlobalValueV2",
-                  "key": "_CanResponse_Not",
-                  "maxValue": 0,
                   "minValue": 0,
-                  "value": 0
+                  "key": "_CanResponse",
+                  "value": 1,
+                  "maxValue": 0
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "minValue": 0,
+                  "key": "_CanResponse_Not",
+                  "value": 0,
+                  "maxValue": 0
                 },
                 {
                   "$type": "RemoveUniqueModifier",
@@ -560,145 +637,77 @@
               ],
               "targetPredicates": [
                 {
-                  "$type": "PJPPEJJOPMO",
-                  "JDBHPGGNOJO": 1001
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "SetAnimatorFloat",
-                  "value": 0,
-                  "floatID": "Emission"
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "key": "_CanResponse",
-                  "maxValue": 0,
-                  "minValue": 0,
-                  "value": 0
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "key": "_CanResponse_Not",
-                  "maxValue": 0,
-                  "minValue": 0,
-                  "value": 1
+                  "$type": "OGBJBGKNELN",
+                  "BMCPBBHFGIO": 1001
                 }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Animal_Reindeer_CheckResponse",
-      "abilityMixins": [
-        {
-          "$type": "AttachToAIAlertnessMixin",
-          "alertness": [
-            0
-          ],
-          "modifierName": "Modifier_Reindeer_TransDelayReSet"
-        },
-        {
-          "$type": "AttachToAIAlertnessMixin",
-          "alertness": [
-            1,
-            2
-          ],
-          "modifierName": "Modifier_Reindeer_CheckResponse"
-        },
-        {
-          "$type": "AttachToAnimatorStateIDMixin",
-          "modifierName": "Modifier_ExitResposePose_Skill",
-          "stateIDs": [
-            "Heal_BS",
-            "Kindy"
-          ]
-        }
-      ]
+      "abilityName": "Animal_Reindeer_CheckResponse"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "ApplyModifier",
-          "modifierName": "TargetChangeChecker"
-        },
-        {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "_AITargetChangeMixin_FromTarget_0",
-          "value": 0,
-          "maxValue": 0
-        },
-        {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "_AITargetChangeMixin_FromTarget_1",
-          "value": 0,
-          "maxValue": 0
-        },
-        {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "_AITargetChangeMixin_ToTarget_0",
-          "value": 0,
-          "maxValue": 0
-        },
-        {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "_AITargetChangeMixin_ToTarget_1",
-          "value": 0,
-          "maxValue": 0
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Modifier_CheckTransDelay",
+          "poseIDs": [
+            201
+          ]
         }
       ],
       "modifiers": {
         "Modifier_CheckTransDelay": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.4,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetPoseBool",
-              "boolID": "TransDelay",
-              "value": true
+              "value": true,
+              "boolID": "TransDelay"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 0.4,
+          "GIJKMFOJHFA": 0
         },
         "CombatCheck_FromFriendlyAnimal": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "EntityInCombatMixin",
-              "EJJBKLOFNMG": [
+              "target": "SelfAttackActiveTarget",
+              "FKEOBHPKFHE": [
                 {
                   "$type": "SetPoseBool",
-                  "boolID": "ShouldFlee",
-                  "value": true
+                  "value": true,
+                  "boolID": "ShouldFlee"
                 },
                 {
                   "$type": "SetAnimatorBool",
-                  "value": true,
-                  "boolID": "ShouldFlee"
+                  "boolID": "ShouldFlee",
+                  "value": true
                 }
-              ],
-              "target": "SelfAttackActiveTarget"
+              ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "TargetChangeChecker": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "AITargetChangeMixin",
-              "FIIEOCFGGJI": [
+              "KCJJCBKAMNM": [
                 {
                   "$type": "RemoveModifier",
                   "modifierName": "CombatCheck_FromFriendlyAnimal"
@@ -706,17 +715,17 @@
                 {
                   "$type": "Predicated",
                   "target": "TempTarget",
-                  "OJKHOHJPKAM": {
-                    "$type": "ONKCEJNDIDN",
-                    "NCANFKGNAMG": "_AITargetChangeMixin_FromTarget"
+                  "NMDLCJGAMOI": {
+                    "$type": "NGBDFBJJDGF",
+                    "LONLBMANHNO": "_AITargetChangeMixin_FromTarget"
                   },
                   "successActions": [
                     {
                       "$type": "SetGlobalValueV2",
-                      "key": "_Animal_CanResponseToMoon",
-                      "maxValue": 0,
                       "minValue": 0,
-                      "value": 0
+                      "key": "_Animal_CanResponseToMoon",
+                      "value": 0,
+                      "maxValue": 0
                     },
                     {
                       "$type": "SetPoseInt",
@@ -734,8 +743,92 @@
                   ]
                 }
               ],
-              "OGLGIIDAIGB": true,
-              "AECPPPBEBPB": [
+              "GOOIFFFALAC": true,
+              "MHJLIGKPLEO": [
+                {
+                  "$type": "Predicated",
+                  "target": "TempTarget",
+                  "NMDLCJGAMOI": {
+                    "$type": "NGBDFBJJDGF",
+                    "LONLBMANHNO": "_AITargetChangeMixin_ToTarget"
+                  },
+                  "failActions": [
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "minValue": 0,
+                      "key": "_Animal_CanResponseToMoon",
+                      "value": 0,
+                      "maxValue": 0
+                    },
+                    {
+                      "$type": "SetPoseInt",
+                      "value": 2,
+                      "intID": "HasMoonChar"
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "minValue": 0,
+                      "key": "_Animal_CanResponseToMoon",
+                      "value": 1,
+                      "maxValue": 0
+                    },
+                    {
+                      "$type": "SetPoseInt",
+                      "value": 1,
+                      "intID": "HasMoonChar"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "NBPMMFAANPF",
+                      "logic": "GreaterOrEqual",
+                      "DDPGJNEENOA": true,
+                      "featureTagID": 2201,
+                      "number": 1
+                    },
+                    {
+                      "$type": "ByTargetInArea",
+                      "areas": [
+                        7
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "$type": "Predicated",
+                  "target": "TempTarget",
+                  "NMDLCJGAMOI": {
+                    "$type": "NGBDFBJJDGF",
+                    "LONLBMANHNO": "_AITargetChangeMixin_ToTarget"
+                  },
+                  "failActions": [
+                    {
+                      "$type": "AttachModifier",
+                      "modifierName": "CombatCheck_FromFriendlyAnimal"
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetPoseBool",
+                      "value": true,
+                      "boolID": "ShouldFlee"
+                    },
+                    {
+                      "$type": "SetAnimatorBool",
+                      "boolID": "ShouldFlee",
+                      "value": true
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "JDBNGANPAHA"
+                    }
+                  ]
+                }
+              ],
+              "PMHLCCHGAAN": [
                 {
                   "$type": "RemoveModifier",
                   "modifierName": "CombatCheck_FromFriendlyAnimal"
@@ -743,17 +836,31 @@
                 {
                   "$type": "Predicated",
                   "target": "TempTarget",
-                  "OJKHOHJPKAM": {
-                    "$type": "ONKCEJNDIDN",
-                    "NCANFKGNAMG": "_AITargetChangeMixin_ToTarget"
+                  "NMDLCJGAMOI": {
+                    "$type": "NGBDFBJJDGF",
+                    "LONLBMANHNO": "_AITargetChangeMixin_ToTarget"
                   },
+                  "failActions": [
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "minValue": 0,
+                      "key": "_Animal_CanResponseToMoon",
+                      "value": 0,
+                      "maxValue": 0
+                    },
+                    {
+                      "$type": "SetPoseInt",
+                      "value": 2,
+                      "intID": "HasMoonChar"
+                    }
+                  ],
                   "successActions": [
                     {
                       "$type": "SetGlobalValueV2",
-                      "key": "_Animal_CanResponseToMoon",
-                      "maxValue": 0,
                       "minValue": 0,
-                      "value": 1
+                      "key": "_Animal_CanResponseToMoon",
+                      "value": 1,
+                      "maxValue": 0
                     },
                     {
                       "$type": "SetPoseInt",
@@ -763,11 +870,11 @@
                   ],
                   "targetPredicates": [
                     {
-                      "$type": "IAEJDELADNO",
+                      "$type": "NBPMMFAANPF",
                       "logic": "GreaterOrEqual",
-                      "number": 1,
-                      "OMHFFGJLJEP": true,
-                      "featureTagID": 2201
+                      "DDPGJNEENOA": true,
+                      "featureTagID": 2201,
+                      "number": 1
                     },
                     {
                       "$type": "ByTargetInArea",
@@ -775,153 +882,79 @@
                         7
                       ]
                     }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "key": "_Animal_CanResponseToMoon",
-                      "maxValue": 0,
-                      "minValue": 0,
-                      "value": 0
-                    },
-                    {
-                      "$type": "SetPoseInt",
-                      "value": 2,
-                      "intID": "HasMoonChar"
-                    }
                   ]
                 },
                 {
                   "$type": "Predicated",
                   "target": "TempTarget",
-                  "OJKHOHJPKAM": {
-                    "$type": "ONKCEJNDIDN",
-                    "NCANFKGNAMG": "_AITargetChangeMixin_ToTarget"
+                  "NMDLCJGAMOI": {
+                    "$type": "NGBDFBJJDGF",
+                    "LONLBMANHNO": "_AITargetChangeMixin_ToTarget"
                   },
-                  "successActions": [
-                    {
-                      "$type": "SetPoseBool",
-                      "boolID": "ShouldFlee",
-                      "value": true
-                    },
-                    {
-                      "$type": "SetAnimatorBool",
-                      "value": true,
-                      "boolID": "ShouldFlee"
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "MPAGICLJIHJ"
-                    }
-                  ],
                   "failActions": [
                     {
                       "$type": "AttachModifier",
                       "modifierName": "CombatCheck_FromFriendlyAnimal"
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetPoseBool",
+                      "value": true,
+                      "boolID": "ShouldFlee"
+                    },
+                    {
+                      "$type": "SetAnimatorBool",
+                      "boolID": "ShouldFlee",
+                      "value": true
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "JDBNGANPAHA"
                     }
                   ]
                 }
               ],
-              "JOJHKLLGCNE": true,
-              "GBPKJGLBIKB": [
-                {
-                  "$type": "Predicated",
-                  "target": "TempTarget",
-                  "OJKHOHJPKAM": {
-                    "$type": "ONKCEJNDIDN",
-                    "NCANFKGNAMG": "_AITargetChangeMixin_ToTarget"
-                  },
-                  "successActions": [
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "key": "_Animal_CanResponseToMoon",
-                      "maxValue": 0,
-                      "minValue": 0,
-                      "value": 1
-                    },
-                    {
-                      "$type": "SetPoseInt",
-                      "value": 1,
-                      "intID": "HasMoonChar"
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "IAEJDELADNO",
-                      "logic": "GreaterOrEqual",
-                      "number": 1,
-                      "OMHFFGJLJEP": true,
-                      "featureTagID": 2201
-                    },
-                    {
-                      "$type": "ByTargetInArea",
-                      "areas": [
-                        7
-                      ]
-                    }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "key": "_Animal_CanResponseToMoon",
-                      "maxValue": 0,
-                      "minValue": 0,
-                      "value": 0
-                    },
-                    {
-                      "$type": "SetPoseInt",
-                      "value": 2,
-                      "intID": "HasMoonChar"
-                    }
-                  ]
-                },
-                {
-                  "$type": "Predicated",
-                  "target": "TempTarget",
-                  "OJKHOHJPKAM": {
-                    "$type": "ONKCEJNDIDN",
-                    "NCANFKGNAMG": "_AITargetChangeMixin_ToTarget"
-                  },
-                  "successActions": [
-                    {
-                      "$type": "SetPoseBool",
-                      "boolID": "ShouldFlee",
-                      "value": true
-                    },
-                    {
-                      "$type": "SetAnimatorBool",
-                      "value": true,
-                      "boolID": "ShouldFlee"
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "MPAGICLJIHJ"
-                    }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "AttachModifier",
-                      "modifierName": "CombatCheck_FromFriendlyAnimal"
-                    }
-                  ]
-                }
-              ]
+              "DOIFAAEBMGC": true
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
       "abilityName": "Animal_Reindeer_CheckMoonPlayer",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToPoseIDMixin",
-          "poseIDs": [
-            201
-          ],
-          "modifierName": "Modifier_CheckTransDelay"
+          "$type": "ApplyModifier",
+          "modifierName": "TargetChangeChecker"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 0,
+          "maxValue": 0,
+          "key": "_AITargetChangeMixin_FromTarget_0"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 0,
+          "maxValue": 0,
+          "key": "_AITargetChangeMixin_FromTarget_1"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 0,
+          "maxValue": 0,
+          "key": "_AITargetChangeMixin_ToTarget_0"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 0,
+          "maxValue": 0,
+          "key": "_AITargetChangeMixin_ToTarget_1"
         }
       ]
     }
@@ -932,14 +965,19 @@
       "onAbilityStart": [
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornByAttachPoint",
             "useRotation": true,
             "attachPointName": "BillboardAttach"
           },
-          "effectPattern": "Eff_Animal_ResponseToMoon"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Animal_ResponseToMoon"
+          }
         }
       ],
       "abilityName": "Animal_ResponseToMoon_Mark"
@@ -948,196 +986,77 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "modifiers": {
-        "Modifier_PlayMarkEffect": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 1,
-          "onAdded": [
-            {
-              "$type": "FireEffect",
-              "effectTempleteID": -1,
-              "scale": 1,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "attachPointName": "BillboardAttach"
-              },
-              "effectPattern": "Eff_Animal_ResponseToMoon"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "FireEffect",
-          "effectTempleteID": -1,
           "scale": 1,
           "born": {
             "$type": "ConfigBornByAttachPoint",
             "useRotation": true,
             "attachPointName": "BillboardAttach"
           },
-          "effectPattern": "Eff_Animal_ResponseToMoon"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Animal_ResponseToMoon"
+          }
         }
       ],
-      "abilityName": "Animal_ResponseToMoon_Mark_EnterFriendly",
       "abilityMixins": [
         {
           "$type": "AttachToPoseIDMixin",
+          "modifierName": "Modifier_PlayMarkEffect",
           "poseIDs": [
             301
-          ],
-          "modifierName": "Modifier_PlayMarkEffect"
+          ]
         }
-      ]
+      ],
+      "modifiers": {
+        "Modifier_PlayMarkEffect": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "duration": 1,
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "scale": 1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "useRotation": true,
+                "attachPointName": "BillboardAttach"
+              },
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Animal_ResponseToMoon"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "Animal_ResponseToMoon_Mark_EnterFriendly"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_Flee_Prepare",
-          "maxValue": 0,
-          "minValue": 0,
-          "value": 1
-        }
-      ],
-      "abilitySpecials": {
-        "RandomTimer": {
-          "$type": "FDECPOBJIBC",
-          "value": 2.0
-        }
-      },
-      "modifiers": {
-        "Flee_Pre": {
-          "$type": "ConfigAbilityModifier",
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValue",
-              "minValue": 0,
-              "key": "_Flee_Prepare",
-              "value": 0,
-              "maxValue": 0
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "SetRandomOverrideMapValue",
-              "valueRangeMax": 3.5,
-              "overrideMapKey": "RandomTimer",
-              "valueRangeMin": 1.5
-            }
-          ],
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "modifierNameSteps": [
-                "Blank",
-                "Flee"
-              ],
-              "globalValueKey": "_Flee_Prepare"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "Blank": {
-          "$type": "ConfigAbilityModifier",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "Modifier_SetFleeGV": {
-          "$type": "ConfigAbilityModifier",
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_Flee_Prepare",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 1
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_Flee_Prepare",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 0
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "Flee": {
-          "$type": "ConfigAbilityModifier",
-          "duration": "RandomTimer",
-          "onRemoved": [
-            {
-              "$type": "ApplyModifier",
-              "modifierName": "DisappearTimer"
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "DisappearTimer": {
-          "$type": "ConfigAbilityModifier",
-          "duration": 2,
-          "onRemoved": [
-            {
-              "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "Disappear"
-            },
-            {
-              "$type": "KillSelf",
-              "killSelfType": "Disappear",
-              "PAMDEOCFNAE": true,
-              "configIdArray": [
-                28021501,
-                28021502,
-                28021503
-              ],
-              "KKIEMHEJMHG": true
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "StartDither",
-              "duration": 3.5
-            },
-            {
-              "$type": "HideUIBillBoard",
-              "hide": true
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "Animal_Reindeer_ExitState",
       "abilityMixins": [
         {
           "$type": "AttachToPoseIDMixin",
+          "modifierName": "Flee_Pre",
           "poseIDs": [
             902
-          ],
-          "modifierName": "Flee_Pre"
+          ]
         },
         {
           "$type": "AttachToAnimatorStateIDMixin",
-          "modifierName": "Modifier_SetFleeGV",
-          "isCheckOnAttach": true,
+          "LPBKMDAAMFD": "",
           "stateIDs": [
             "Heal_BS",
             "Heal",
@@ -1148,49 +1067,197 @@
             "Perform01",
             "Perform01_AS",
             "Lookout_Headcontrol"
-          ]
+          ],
+          "modifierName": "Modifier_SetFleeGV",
+          "isCheckOnAttach": true
         }
-      ]
+      ],
+      "modifiers": {
+        "Flee_Pre": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "minValue": 0,
+              "value": 0,
+              "maxValue": 0,
+              "key": "_Flee_Prepare"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetRandomOverrideMapValue",
+              "overrideMapKey": "RandomTimer",
+              "valueRangeMin": 1.5,
+              "valueRangeMax": 3.5
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "modifierNameSteps": [
+                "Blank",
+                "Flee"
+              ],
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ],
+              "globalValueKey": "_Flee_Prepare"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "Blank": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
+        },
+        "Modifier_SetFleeGV": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "_Flee_Prepare",
+              "value": 1,
+              "maxValue": 0
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "_Flee_Prepare",
+              "value": 0,
+              "maxValue": 0
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "Flee": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "DisappearTimer"
+            }
+          ],
+          "NELPEKALHIA": "",
+          "duration": "RandomTimer",
+          "GIJKMFOJHFA": 0
+        },
+        "DisappearTimer": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "Disappear",
+              "value": true
+            },
+            {
+              "$type": "KillSelf",
+              "FCBCFHMCJBG": true,
+              "EEJGFOAEAEN": true,
+              "killSelfType": "Disappear",
+              "configIdArray": [
+                28021501,
+                28021502,
+                28021503
+              ]
+            }
+          ],
+          "NELPEKALHIA": "",
+          "duration": 2,
+          "onAdded": [
+            {
+              "$type": "StartDither",
+              "duration": 3.5
+            },
+            {
+              "$type": "HideUIBillBoard",
+              "hide": true
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "Animal_Reindeer_ExitState",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "minValue": 0,
+          "key": "_Flee_Prepare",
+          "value": 1,
+          "maxValue": 0
+        }
+      ],
+      "abilitySpecials": {
+        "RandomTimer": {
+          "$type": "BDBLLPLECAG",
+          "value": 2.0
+        }
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Modifier_Hurt",
+          "poseIDs": [
+            902
+          ]
+        }
+      ],
       "modifiers": {
         "Modifier_Hurt": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "HideUIBillBoard"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Animal_Reindeer_Die",
-      "abilityMixins": [
-        {
-          "$type": "AttachToPoseIDMixin",
-          "poseIDs": [
-            902
-          ],
-          "modifierName": "Modifier_Hurt"
-        }
-      ]
+      "abilityName": "Animal_Reindeer_Die"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Modifier_PoseTrans",
+          "poseIDs": [
+            201
+          ]
+        }
+      ],
       "modifiers": {
         "Modifier_PoseTrans": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "boolID": "TransDelay",
-              "value": true
+              "value": true,
+              "boolID": "TransDelay"
             },
             {
               "$type": "SetPoseInt",
@@ -1198,20 +1265,10 @@
               "intID": "HasMoonChar"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Animal_Reindeer_Normal_PoseControl",
-      "abilityMixins": [
-        {
-          "$type": "AttachToPoseIDMixin",
-          "poseIDs": [
-            201
-          ],
-          "modifierName": "Modifier_PoseTrans"
-        }
-      ]
+      "abilityName": "Animal_Reindeer_Normal_PoseControl"
     }
   }
 ]

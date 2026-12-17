@@ -2,66 +2,70 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "modifierName": "Monster_Apep_Underling_SeedOfShiva_ExplodeTrigger"
-        },
+      "onAbilityStart": [
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "_MONSTER_Apep_Underling_SeedOfShiva_Tag",
           "value": 1,
-          "maxValue": 0
-        },
+          "maxValue": 0,
+          "key": "_MONSTER_Apep_Underling_SeedOfShiva_ExplodeTrigger"
+        }
+      ],
+      "abilityMixins": [
         {
-          "$type": "ShowReminder",
-          "predicates": [
+          "$type": "DoActionByAnimatorStateIDMixin",
+          "enterActions": [
             {
-              "$type": "ByTargetGlobalValue",
-              "value": 0,
-              "compareType": "NoneOrEqual",
-              "key": "_MONSTER_IgnoreReminder"
+              "$type": "SetAnimatorBool",
+              "boolID": "Charging",
+              "value": true
             }
           ],
-          "id": 201790203
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Explode"
+          ]
         },
         {
-          "$type": "ServerMonsterLog",
-          "paramList": [
-            1,
-            0
+          "$type": "SteerAttackMixin",
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "angularSpeed": 90.0,
+          "endNormalizedTime": 99.0,
+          "steerStateIDs": [
+            "NormalMove"
           ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "angularSpeed": 90.0,
+          "endNormalizedTime": 99.0,
+          "steerStateIDs": [
+            "Explode"
+          ]
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "_MONSTER_Apep_Underling_SeedOfShiva_ExplodeTrigger",
+          "modifierNameSteps": [
+            "SeedOfShiva_Die",
+            "SeedOfShiva_Explode"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ],
+          "defaultGlobalValueOnCreate": 0
         }
       ],
       "modifiers": {
         "Monster_Apep_Underling_SeedOfShiva_ExplodeTrigger": {
           "$type": "ConfigAbilityModifier",
-          "onThinkInterval": [
-            {
-              "$type": "Predicated",
-              "target": "SelfAttackTarget",
-              "successActions": [
-                {
-                  "$type": "SetPoseBool",
-                  "boolID": "Explode",
-                  "value": true
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_MONSTER_Apep_Stage2_DefendTarget"
-                },
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "logic": "LesserOrEqual",
-                  "value": 3.5
-                }
-              ]
-            }
-          ],
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "Predicated",
@@ -69,30 +73,60 @@
               "successActions": [
                 {
                   "$type": "SetPoseBool",
-                  "boolID": "Explode",
-                  "value": true
+                  "value": true,
+                  "boolID": "Explode"
                 }
               ],
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_MONSTER_Apep_Stage2_DefendTarget"
+                  "key": "_MONSTER_Apep_Stage2_DefendTarget",
+                  "value": 1
                 },
                 {
                   "$type": "ByTargetPositionToSelfPosition",
                   "logic": "LesserOrEqual",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
                   "value": 3
                 }
               ]
             }
           ],
-          "thinkInterval": 0.2,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "target": "SelfAttackTarget",
+              "successActions": [
+                {
+                  "$type": "SetPoseBool",
+                  "value": true,
+                  "boolID": "Explode"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_MONSTER_Apep_Stage2_DefendTarget",
+                  "value": 1
+                },
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "logic": "LesserOrEqual",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "value": 3.5
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 0.2
         },
         "SeedOfShiva_Die": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "ServerCreateGadgetOnKillMixin",
@@ -103,16 +137,17 @@
               "campID": 1001
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "SeedOfShiva_Explode": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "ExplodeDie"
+              "boolID": "ExplodeDie",
+              "value": true
             },
             {
               "$type": "ServerMonsterLog",
@@ -128,13 +163,14 @@
           "modifierMixins": [
             {
               "$type": "DiePatternSwitchMixin",
-              "DJKFJDBFJJH": true,
-              "IGOFADFEMKB": true,
-              "GCPBNALGGHJ": true,
-              "PCAIDBJKFGA": true,
-              "EDKPGLFDDLG": true,
-              "BEOKLIIJOBN": true,
-              "dieForceDisappearTime": 0.0
+              "MOLOJHMBCNG": true,
+              "PDAJLIMEONN": true,
+              "dieDisappearEffect": "",
+              "MEDGIMGHNOO": true,
+              "OHHNIPKDOCB": true,
+              "dieForceDisappearTime": 0.0,
+              "CCELFGDCMHO": true,
+              "HHNHPEFHGMC": true
             },
             {
               "$type": "ServerCreateGadgetOnKillMixin",
@@ -145,63 +181,40 @@
               "campID": 4001
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
+      "abilityName": "Monster_Apep_Underling_SeedOfShiva_ExplodeTrigger",
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Monster_Apep_Underling_SeedOfShiva_ExplodeTrigger"
+        },
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "_MONSTER_Apep_Underling_SeedOfShiva_ExplodeTrigger",
           "value": 1,
-          "maxValue": 0
-        }
-      ],
-      "abilityName": "Monster_Apep_Underling_SeedOfShiva_ExplodeTrigger",
-      "abilityMixins": [
+          "maxValue": 0,
+          "key": "_MONSTER_Apep_Underling_SeedOfShiva_Tag"
+        },
         {
-          "$type": "DoActionByAnimatorStateIDMixin",
-          "enterActions": [
+          "$type": "ShowReminder",
+          "predicates": [
             {
-              "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "Charging"
+              "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
+              "key": "_MONSTER_IgnoreReminder",
+              "value": 0
             }
           ],
-          "stateIDs": [
-            "Explode"
+          "id": 201790203
+        },
+        {
+          "$type": "ServerMonsterLog",
+          "paramList": [
+            1,
+            0
           ]
-        },
-        {
-          "$type": "SteerAttackMixin",
-          "steerStateIDs": [
-            "NormalMove"
-          ],
-          "angularSpeed": 90.0,
-          "endNormalizedTime": 99.0
-        },
-        {
-          "$type": "SteerAttackMixin",
-          "steerStateIDs": [
-            "Explode"
-          ],
-          "angularSpeed": 90.0,
-          "endNormalizedTime": 99.0
-        },
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "SeedOfShiva_Die",
-            "SeedOfShiva_Explode"
-          ],
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "_MONSTER_Apep_Underling_SeedOfShiva_ExplodeTrigger"
         }
       ]
     }
@@ -209,37 +222,38 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityName": "Apep_Underling_SeedOfShiva_Die",
       "onAdded": [
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "_MONSTER_Apep_Underling_SpecialGadget",
           "value": 1,
-          "maxValue": 0
+          "maxValue": 0,
+          "key": "_MONSTER_Apep_Underling_SpecialGadget"
         },
         {
           "$type": "ServerLuaCall",
-          "otherTargets": {
-            "$type": "SelectTargetsByShape",
-            "topLimit": 1,
-            "sortType": "Nearest",
-            "shapeName": "CircleR50",
-            "campTargetType": "SelfCamp",
-            "sizeRatio": 1
-          },
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 1,
-              "key": "SGV_Show_Bar"
+              "key": "SGV_Show_Bar",
+              "value": 1
             }
           ],
-          "paramNum": 1,
-          "funcName": "SLC_UpdateProtectScore",
-          "param2": 0,
-          "luaCallType": "FromGroup",
+          "otherTargets": {
+            "$type": "SelectTargetsByShape",
+            "sortType": "Nearest",
+            "topLimit": 1,
+            "campTargetType": "SelfCamp",
+            "sizeRatio": 1,
+            "shapeName": "CircleR50"
+          },
           "param1": 220,
+          "paramNum": 1,
+          "param2": 0,
           "isTarget": true,
+          "funcName": "SLC_UpdateProtectScore",
+          "luaCallType": "FromGroup",
           "param3": 0
         },
         {
@@ -255,80 +269,82 @@
           "$type": "KillSelf",
           "duration": 2.0
         }
-      ],
-      "abilityName": "Apep_Underling_SeedOfShiva_Die"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "modifierName": "SelfExplosion"
-        }
-      ],
       "modifiers": {
         "SelfExplosion": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_Monster_Apep_Underling_SeedOfShiva_Explode"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Apep_Underling_SeedOfShiva_Explode"
+              }
             },
             {
               "$type": "TriggerAttackEvent",
               "attackEvent": {
                 "$type": "ConfigAttackEvent",
+                "attackInfo": {
+                  "$type": "ConfigAttackInfo",
+                  "attenuationTag": "",
+                  "cameraShake": {
+                    "$type": "ConfigCameraShake",
+                    "CPJLIDMLMCA": "",
+                    "shakeTime": 0.30000001192092896,
+                    "extension": {
+                      "$type": "ConfigCameraShakeExt",
+                      "cycleDamping": 0.03999999910593033,
+                      "rangeAttenuation": 0.8999999761581421,
+                      "baseCycle": 0.07999999821186066
+                    },
+                    "shakeRange": 0.03999999910593033
+                  },
+                  "forceCameraShake": true,
+                  "hitPattern": {
+                    "$type": "ConfigHitPattern",
+                    "onHitEffectName": "default",
+                    "hitImpulseType": "LV4"
+                  },
+                  "attackTag": "Apep_UnderlingAttack_Type3",
+                  "attenuationGroup": "default",
+                  "attackProperty": {
+                    "$type": "ConfigAttackProperty",
+                    "elementDurability": 25,
+                    "arkheGrade": 0,
+                    "enBreak": 100.0,
+                    "damagePercentage": 1,
+                    "elementType": "Grass",
+                    "attackType": "Melee",
+                    "strikeType": "Slash",
+                    "damagePercentageRatio": 0
+                  }
+                },
                 "attackPattern": {
                   "$type": "ConfigAttackSphere",
                   "triggerType": "TriggerNoRepeat",
                   "born": {
                     "$type": "ConfigBornBySelf",
+                    "useRotation": true,
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "z": 0,
                       "y": 0,
+                      "z": 0,
                       "x": 0
-                    },
-                    "useRotation": true
+                    }
                   },
                   "radius": 3.5
-                },
-                "attackInfo": {
-                  "$type": "ConfigAttackInfo",
-                  "cameraShake": {
-                    "$type": "ConfigCameraShake",
-                    "extension": {
-                      "$type": "ConfigCameraShakeExt",
-                      "rangeAttenuation": 0.8999999761581421,
-                      "baseCycle": 0.07999999821186066,
-                      "cycleDamping": 0.03999999910593033
-                    },
-                    "shakeRange": 0.03999999910593033,
-                    "shakeTime": 0.30000001192092896
-                  },
-                  "attenuationGroup": "default",
-                  "hitPattern": {
-                    "$type": "ConfigHitPattern",
-                    "hitImpulseType": "LV4",
-                    "onHitEffectName": "default"
-                  },
-                  "forceCameraShake": true,
-                  "attackTag": "Apep_UnderlingAttack_Type3",
-                  "attackProperty": {
-                    "$type": "ConfigAttackProperty",
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Slash",
-                    "elementType": "Grass",
-                    "attackType": "Melee",
-                    "damagePercentage": 1,
-                    "enBreak": 100.0,
-                    "arkheGrade": 0,
-                    "elementDurability": 25
-                  }
                 }
               },
               "targetType": "Enemy"
@@ -338,11 +354,16 @@
               "duration": 3.0
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Apep_Underling_SeedOfShiva_SelfExplosion"
+      "abilityName": "Apep_Underling_SeedOfShiva_SelfExplosion",
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "SelfExplosion"
+        }
+      ]
     }
   }
 ]

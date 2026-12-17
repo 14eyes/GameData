@@ -28,6 +28,17 @@ return {
                         action = generalPattern.Stand
                     }
                 }
+            },
+            {
+                bornConfigId = 707463000,
+                condition = {sceneId = 0, priority = 1},
+                conditionGrp = {{{_type_ = LuaVirtualType.NpcActionCommonCondition, condType = 31, paramList = {5358}}}},
+                actionPoints = {
+                    {
+                        dummypoint = {pos = {x = 9932.398, y = 414.5252, z = 6732.871}, rot = {x = 0, y = 256.4084, z = 0}},
+                        action = generalPattern.Hide
+                    }
+                }
             }
         },
         TitleData = {titleDatas = {{titleStr = "NPC_TITLE_7463", priority = 0}}}

@@ -64,7 +64,15 @@ end
 function Quest77251:OnSubStart7725101(arg1)
     print("OnSubStart7725101")
     this:AfterInterCall(function(arg1)
+        if this.uActor == nil then
+            return
+        end
+
         this:AfterMainPageActiveSafeCall(function(arg1)
+            if this.uActor == nil then
+                return
+            end
+
             this:NpcCreateWithNpcTriggerAndBlackscreen(7725101, 0, 15, 1, npcs.Npc1338.id)
         end, true)
     end)

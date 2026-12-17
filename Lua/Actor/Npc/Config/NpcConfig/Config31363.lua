@@ -23,6 +23,7 @@ return {
                     {
                         dummypoint = {pos = {x = 9637.974, y = 402.6256, z = 6519.927}, rot = {x = 0, y = 39.59681, z = 0}},
                         freestyle = 1020,
+                        disableBlink = false,
                         lookAtType = focusToPlayerType.Default,
                         reactOnCollide = reactEnableType.Default,
                         reactOnBodyLang = reactEnableType.Default,

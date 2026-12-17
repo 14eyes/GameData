@@ -20,21 +20,11 @@ return {
             {
                 bornConfigId = 442523000,
                 condition = {sceneId = 3, priority = 0},
-                conditionGrp = {
-                    {
-                        {
-                            _type_ = LuaVirtualType.NpcActionActivityCondCondition,
-                            activityId = 2051,
-                            activityCondId = 2051001,
-                            isActivityValid = true
-                        }
-                    }
-                },
+                conditionGrp = {{{_type_ = LuaVirtualType.NpcActionDayNightCondition, daily = dailyCondition.AllDay}}},
                 actionPoints = {
                     {
-                        dummypoint = {pos = {x = 2436.623, y = 343.059, z = 2402.824}, rot = {x = 0, y = 7.244494, z = 0}},
+                        dummypoint = {pos = {x = 2515.792, y = 346.7431, z = 2443.634}, rot = {x = 0, y = 250.0262, z = 0}},
                         freestyle = 4100,
-                        time = 5,
                         lookAtType = focusToPlayerType.Ignore,
                         reactOnCollide = reactEnableType.Ignore,
                         reactOnBodyLang = reactEnableType.Ignore,

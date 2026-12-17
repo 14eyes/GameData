@@ -131,7 +131,7 @@ local tbl6 = {
 local tbl7 = {
     validQuestIds = {70140},
     priority = 300,
-    dialogDataList = {{dialogId = 701409915, duration = 5, intervalMin = 20, intervalMax = 30}},
+    dialogDataList = {{dialogId = 701409915, duration = 0, intervalMin = 20, intervalMax = 30}},
     conditions = {
         {
             {

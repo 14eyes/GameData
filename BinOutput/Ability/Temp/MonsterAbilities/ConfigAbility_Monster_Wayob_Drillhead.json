@@ -2,10 +2,13 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "ApplyModifier",
-          "modifierName": "Monster_Wayob_Drillhead_Initial"
+          "$type": "AttachToAIAlertnessMixin",
+          "modifierName": "Monster_Wayob_Drillhead_GoBattle",
+          "alertness": [
+            2
+          ]
         }
       ],
       "onKill": [
@@ -17,44 +20,49 @@
       "modifiers": {
         "Monster_Wayob_Drillhead_GoBattle": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
               "boolID": "Show"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Drillhead_Initial": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_WAYOB_ELEMENT",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_WAYOB_ELEMENT"
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Wayob_Drillhead_Body"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Wayob_Drillhead_Body"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
       "abilityName": "Monster_Wayob_Drillhead_Initial",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToAIAlertnessMixin",
-          "alertness": [
-            2
-          ],
-          "modifierName": "Monster_Wayob_Drillhead_GoBattle"
+          "$type": "ApplyModifier",
+          "modifierName": "Monster_Wayob_Drillhead_Initial"
         }
       ]
     }
@@ -62,86 +70,162 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "onAbilityStart": [
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "WAYOB_PROTECT_SHIELD_REMAIN",
           "value": 1,
-          "maxValue": 0
+          "maxValue": 0,
+          "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF"
         },
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "WAYOB_PROTECT_SHIELD_MAX",
-          "value": 1,
-          "maxValue": 0
+          "value": 0,
+          "maxValue": 0,
+          "key": "_SHIELD_OPEN"
         },
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "WAYOB_GET_MAXSHIELD",
           "value": 1,
-          "maxValue": 0
+          "maxValue": 0,
+          "key": "_WAYOB_OPEN_FIELD"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Monster_Wayob_Drillhead_CreateField_Duration"
         }
       ],
-      "abilitySpecials": {
-        "Wayob_GetAvatar_Cur_Energy": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "_WAYOB_OPEN_FIELD",
+          "modifierNameSteps": [
+            "Monster_Wayob_Drillhead_CreateFieldEmpty",
+            "Monster_Wayob_Drillhead_InFieldPose"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ],
+          "defaultGlobalValueOnCreate": 0
         },
-        "Wayob_FieldShield_Ratio": {
-          "$type": "FDECPOBJIBC",
-          "value": 1.0
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "_SHIELD_OPEN",
+          "modifierNameSteps": [
+            "Monster_Wayob_Drillhead_ShieldClose",
+            "Monster_Wayob_Drillhead_ShieldOpen"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ],
+          "defaultGlobalValueOnCreate": 0
         },
-        "Wayob_Shield_Parameter1": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "ReleaseField_AS"
+          ],
+          "modifierName": "Monster_Wayob_GoCreateField"
         },
-        "Wayob_Shield_Parameter2": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "ReleaseField_BS",
+            "ReleaseField_Loop",
+            "ReleaseField_AS"
+          ],
+          "modifierName": "Monster_Wayob_MuteFreeze"
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "_WAYOB_GO_FIELD_FIRST",
+          "modifierNameSteps": [
+            "Monster_Wayob_FieldFirstEmpty",
+            "Monster_Wayob_FieldFirst",
+            "Monster_Wayob_FieldFirstNoAlert"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5,
+            2.5
+          ],
+          "defaultGlobalValueOnCreate": 0
+        },
+        {
+          "$type": "AttachToAIAlertnessMixin",
+          "modifierName": "Monster_Wayob_GetMaxHpRatio",
+          "alertness": [
+            2
+          ]
+        },
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Monster_Wayob_OutOfBattle_RecoverShield",
+          "poseIDs": [
+            901
+          ]
         }
-      },
+      ],
+      "BMHLNEGPMCM": [
+        "WAYOB_PROTECT_SHIELD_REMAIN",
+        "WAYOB_PROTECT_SHIELD_MAX",
+        "WAYOB_GET_AVATAR_CUR_ENERGY",
+        "WAYOB_GET_MAXHPRATIO",
+        "WAYOB_GET_MAXSHIELD"
+      ],
       "modifiers": {
         "Monster_Wayob_GetMaxHpRatio": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
-              "$type": "IHIIJJKBCAO",
-              "CABBKKKKDMH": "Actor_MaxHPRatio",
-              "globalValueKey": "WAYOB_GET_MAXHPRATIO"
+              "$type": "KDCLHNCFMCG",
+              "globalValueKey": "WAYOB_GET_MAXHPRATIO",
+              "EJKDMCJINKB": "Actor_MaxHPRatio"
             },
             {
               "$type": "SetOverrideMapValue",
-              "minValue": 0,
+              "COHJKPCILGH": 0,
+              "abilityName": "",
+              "maxValue": 0,
+              "overrideMapKey": "Wayob_Shield_Parameter1",
               "value": [
                 0.9,
                 "WAYOB_GET_MAXHPRATIO",
                 "MUL",
                 1,
                 "ADD"
-              ],
-              "maxValue": 0,
-              "overrideMapKey": "Wayob_Shield_Parameter1"
+              ]
             },
             {
               "$type": "SetOverrideMapValue",
-              "minValue": 0,
+              "COHJKPCILGH": 0,
+              "abilityName": "",
+              "maxValue": 0,
+              "overrideMapKey": "Wayob_Shield_Parameter2",
               "value": [
                 0.8,
                 "Wayob_Shield_Parameter1",
                 "DIV"
-              ],
-              "maxValue": 0,
-              "overrideMapKey": "Wayob_Shield_Parameter2"
+              ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_FieldFirstEmpty": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "UseSkillEliteSet",
@@ -149,11 +233,12 @@
               "skillEliteSetID": 1
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_FieldFirst": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "UseSkillEliteSet",
@@ -161,11 +246,12 @@
               "skillEliteSetID": 2
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_FieldFirstNoAlert": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "UseSkillEliteSet",
@@ -173,11 +259,12 @@
               "skillEliteSetID": 3
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_MuteFreeze": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachAbilityStateResistance",
@@ -187,63 +274,66 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_GoCreateField": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetElementDurabilityToGlobalValue",
-              "maxValue": 0,
               "globalValueKey": "WAYOB_PROTECT_SHIELD_REMAIN",
-              "minValue": 0,
-              "modifierName": "Monster_Wayob_Drillhead_FieldProtect"
+              "modifierName": "Monster_Wayob_Drillhead_FieldProtect",
+              "ICKDPKAIMKM": 0,
+              "COHJKPCILGH": 0
             },
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_PROTECT_SHIELD_OVER",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_PROTECT_SHIELD_OVER"
             },
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_WAYOB_OPEN_FIELD",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_WAYOB_OPEN_FIELD"
             },
             {
               "$type": "ApplyModifier",
               "modifierName": "Monster_Wayob_Drillhead_CreateShield_Delay"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Drillhead_ShieldClose": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
               "boolID": "HasElementShield"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Drillhead_ShieldOpen": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "_WAYOB_ELEMENT"
+                  "key": "_WAYOB_ELEMENT",
+                  "value": 0
                 }
               ],
               "modifierName": "Monster_Wayob_Drillhead_Shield"
@@ -253,8 +343,8 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_WAYOB_ELEMENT"
+                  "key": "_WAYOB_ELEMENT",
+                  "value": 1
                 }
               ],
               "modifierName": "Monster_Wayob_Mosasaurus_Shield"
@@ -264,8 +354,8 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 2,
-                  "key": "_WAYOB_ELEMENT"
+                  "key": "_WAYOB_ELEMENT",
+                  "value": 2
                 }
               ],
               "modifierName": "Monster_Wayob_Hookwalker_Shield"
@@ -275,8 +365,8 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 3,
-                  "key": "_WAYOB_ELEMENT"
+                  "key": "_WAYOB_ELEMENT",
+                  "value": 3
                 }
               ],
               "modifierName": "Monster_Wayob_Shamansaurus_Shield"
@@ -286,8 +376,8 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 4,
-                  "key": "_WAYOB_ELEMENT"
+                  "key": "_WAYOB_ELEMENT",
+                  "value": 4
                 }
               ],
               "modifierName": "Monster_Wayob_Flamingo_Shield"
@@ -297,198 +387,250 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 5,
-                  "key": "_WAYOB_ELEMENT"
+                  "key": "_WAYOB_ELEMENT",
+                  "value": 5
                 }
               ],
               "modifierName": "Monster_Wayob_Bisonsaurus_Shield"
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "HasElementShield",
-              "value": true
+              "value": true,
+              "boolID": "HasElementShield"
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Wayob_PowerBody"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Wayob_PowerBody"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Drillhead_CreateFieldEmpty": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
               "boolID": "Charging"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Drillhead_InFieldPose": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onChangeAuthority": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "INJAALDLKBE": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "RecoverField"
+              }
+            }
+          ],
+          "onReconnect": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "INJAALDLKBE": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "RecoverField"
+              }
+            }
+          ],
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "boolID": "Charging",
-              "value": true
+              "value": true,
+              "boolID": "Charging"
             },
             {
               "$type": "AttachModifier",
               "modifierName": "Monster_Wayob_Drillhead_FieldProtect"
             }
           ],
-          "elementDurability": 100,
-          "onReconnect": [
-            {
-              "$type": "SetAnimatorTrigger",
-              "triggerID": "RecoverField"
-            }
-          ],
-          "IAKNCBDLFKJ": 0,
-          "onChangeAuthority": [
-            {
-              "$type": "SetAnimatorTrigger",
-              "triggerID": "RecoverField"
-            }
-          ]
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Field_ChargeEff_Rock": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Wayob_Field_Charge_Rock"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Wayob_Field_Charge_Rock"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Field_ChargeEff_Water": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Wayob_Field_Charge_Water"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Wayob_Field_Charge_Water"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Field_ChargeEff_Grass": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Wayob_Field_Open_Grass"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Wayob_Field_Open_Grass"
+              }
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Wayob_Field_Charge_Grass"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Wayob_Field_Charge_Grass"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Field_ChargeEff_Ice": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Wayob_Field_Open_Ice"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Wayob_Field_Open_Ice"
+              }
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Wayob_Field_Charge_Ice"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Wayob_Field_Charge_Ice"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Field_ChargeEff_Fire": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Wayob_Field_Charge_Fire"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Wayob_Field_Charge_Fire"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Field_ChargeEff_Thunder": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Wayob_Field_Charge_Thunder"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Wayob_Field_Charge_Thunder"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Drillhead_CreateField_Duration": {
           "$type": "ConfigAbilityModifier",
-          "onThinkInterval": [
-            {
-              "$type": "Predicated",
-              "otherTargets": {
-                "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR10H8",
-                "campTargetType": "Enemy",
-                "sizeRatio": 1
-              },
-              "predicates": [
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Avatar"
-                  ]
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "ApplyModifier",
-                  "target": "Target",
-                  "modifierName": "Monster_Wayob_Drillhead_AbsorbAvatarEnergy_AddAvatar"
-                }
-              ]
-            }
-          ],
-          "duration": 13,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetAnimatorTrigger",
-              "triggerID": "OpenFieldOver"
+              "INJAALDLKBE": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "OpenFieldOver"
+              }
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 13,
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_PROTECT_SHIELD_OVER",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_PROTECT_SHIELD_OVER"
             },
             {
               "$type": "Predicated",
@@ -502,8 +644,8 @@
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "key": "_WAYOB_ELEMENT"
+                  "key": "_WAYOB_ELEMENT",
+                  "value": 0
                 }
               ]
             },
@@ -519,8 +661,8 @@
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_WAYOB_ELEMENT"
+                  "key": "_WAYOB_ELEMENT",
+                  "value": 1
                 }
               ]
             },
@@ -536,8 +678,8 @@
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 2,
-                  "key": "_WAYOB_ELEMENT"
+                  "key": "_WAYOB_ELEMENT",
+                  "value": 2
                 }
               ]
             },
@@ -553,8 +695,8 @@
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 3,
-                  "key": "_WAYOB_ELEMENT"
+                  "key": "_WAYOB_ELEMENT",
+                  "value": 3
                 }
               ]
             },
@@ -570,8 +712,8 @@
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 4,
-                  "key": "_WAYOB_ELEMENT"
+                  "key": "_WAYOB_ELEMENT",
+                  "value": 4
                 }
               ]
             },
@@ -587,17 +729,17 @@
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 5,
-                  "key": "_WAYOB_ELEMENT"
+                  "key": "_WAYOB_ELEMENT",
+                  "value": 5
                 }
               ]
             },
             {
               "$type": "SetElementDurabilityToGlobalValue",
-              "maxValue": 0,
               "globalValueKey": "WAYOB_PROTECT_SHIELD_MAX",
-              "minValue": 0,
-              "modifierName": "Monster_Wayob_Drillhead_FieldProtect"
+              "modifierName": "Monster_Wayob_Drillhead_FieldProtect",
+              "ICKDPKAIMKM": 0,
+              "COHJKPCILGH": 0
             },
             {
               "$type": "AttachModifier",
@@ -616,22 +758,10 @@
               ]
             }
           ],
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "Monster_Wayob_Drillhead_GiveAvatarNearBuff": {
-          "$type": "ConfigAbilityModifier",
-          "onThinkIntervalIsFixedUpdate": true,
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "Predicated",
-              "otherTargets": {
-                "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR10H8",
-                "campTargetType": "Enemy",
-                "sizeRatio": 1
-              },
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
@@ -640,6 +770,51 @@
                   ]
                 }
               ],
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "Enemy",
+                "sizeRatio": 1,
+                "shapeName": "CircleR10H8"
+              },
+              "successActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "target": "Target",
+                  "modifierName": "Monster_Wayob_Drillhead_AbsorbAvatarEnergy_AddAvatar"
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 0.5
+        },
+        "Monster_Wayob_Drillhead_GiveAvatarNearBuff": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onThinkIntervalIsFixedUpdate": true,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "predicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Avatar"
+                  ]
+                }
+              ],
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "Enemy",
+                "sizeRatio": 1,
+                "shapeName": "CircleR10H8"
+              },
               "successActions": [
                 {
                   "$type": "ApplyModifier",
@@ -649,18 +824,15 @@
               ]
             }
           ],
-          "onAdded": [
-            {
-              "$type": "TriggerThinkInterval"
-            }
-          ],
-          "thinkInterval": 0.2,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 0.2
         },
         "UNIQUE_Monster_Wayob_Drillhead_GiveAvatarAttackUp": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "buffID": 10001,
+          "NELPEKALHIA": "",
+          "stacking": "RefreshUniqueDurability",
+          "state": "AttackUp",
           "duration": 0.4,
           "modifierMixins": [
             {
@@ -671,64 +843,64 @@
               ]
             }
           ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
           "properties": {
             "Actor_AddHurtDelta": 1.2
-          },
-          "stacking": "RefreshUniqueDurability",
-          "state": "AttackUp",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0,
-          "buffID": 10001
+          }
         },
         "Monster_Wayob_Drillhead_FieldProtect": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 200,
           "onRemoved": [
             {
               "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "AddGlobalValue",
-                  "value": 1,
-                  "useLimitRange": true,
-                  "minValue": 0,
                   "maxValue": 2,
-                  "key": "_FIELD_SHIELD_DECREASE_TIMES"
+                  "value": 1,
+                  "key": "_FIELD_SHIELD_DECREASE_TIMES",
+                  "useLimitRange": true,
+                  "minValue": 0
                 },
                 {
                   "$type": "SetOverrideMapValue",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_FIELD_SHIELD_DECREASE_TIMES"
+                      "key": "_FIELD_SHIELD_DECREASE_TIMES",
+                      "value": 1
                     }
                   ],
-                  "minValue": 0,
-                  "value": 0.66,
+                  "COHJKPCILGH": 0,
+                  "abilityName": "",
                   "maxValue": 0,
-                  "overrideMapKey": "Wayob_FieldShield_Ratio"
+                  "overrideMapKey": "Wayob_FieldShield_Ratio",
+                  "value": 0.66
                 },
                 {
                   "$type": "SetOverrideMapValue",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 2,
-                      "key": "_FIELD_SHIELD_DECREASE_TIMES"
+                      "key": "_FIELD_SHIELD_DECREASE_TIMES",
+                      "value": 2
                     }
                   ],
-                  "minValue": 0,
-                  "value": 0.33,
+                  "COHJKPCILGH": 0,
+                  "abilityName": "",
                   "maxValue": 0,
-                  "overrideMapKey": "Wayob_FieldShield_Ratio"
+                  "overrideMapKey": "Wayob_FieldShield_Ratio",
+                  "value": 0.33
                 }
               ],
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "_WAYOB_GO_FIELD_FIRST"
+                  "key": "_WAYOB_GO_FIELD_FIRST",
+                  "value": 0
                 }
               ]
             },
@@ -741,15 +913,15 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 0,
                       "compareType": "MoreThan",
-                      "key": "ShieldActivity"
+                      "key": "ShieldActivity",
+                      "value": 0
                     }
                   ],
-                  "funcName": "SLC_BuffDungeon_50_Add_Counter",
-                  "param2": 0,
-                  "luaCallType": "FromGroup",
                   "param1": 0,
+                  "param2": 0,
+                  "funcName": "SLC_BuffDungeon_50_Add_Counter",
+                  "luaCallType": "FromGroup",
                   "param3": 0
                 },
                 {
@@ -758,20 +930,25 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 0,
                       "compareType": "MoreThan",
-                      "key": "Activity_V5_7_CooperateChallenge_Wayob"
+                      "key": "Activity_V5_7_CooperateChallenge_Wayob",
+                      "value": 0
                     }
                   ],
-                  "funcName": "SLC_CooperateChallenge_MonsterNotify",
-                  "param2": 0,
-                  "luaCallType": "FromGroup",
                   "param1": 0,
+                  "param2": 0,
+                  "funcName": "SLC_CooperateChallenge_MonsterNotify",
+                  "luaCallType": "FromGroup",
                   "param3": 0
                 },
                 {
                   "$type": "SetAnimatorTrigger",
-                  "triggerID": "GoBreak"
+                  "INJAALDLKBE": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "GoBreak"
+                  }
                 },
                 {
                   "$type": "RemoveModifier",
@@ -784,13 +961,13 @@
                   "configID": 2024,
                   "born": {
                     "$type": "ConfigBornBySelf",
+                    "useRotation": true,
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "z": 0,
                       "y": 0.5,
+                      "z": 0,
                       "x": 0
                     },
-                    "useRotation": true,
                     "bornRandom": {
                       "$type": "BornRandomFromCenter",
                       "maxRandomRange": 1,
@@ -805,13 +982,13 @@
                   "configID": 2024,
                   "born": {
                     "$type": "ConfigBornBySelf",
+                    "useRotation": true,
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "z": 0,
                       "y": 0.5,
+                      "z": 0,
                       "x": 0
                     },
-                    "useRotation": true,
                     "bornRandom": {
                       "$type": "BornRandomFromCenter",
                       "maxRandomRange": 1,
@@ -826,13 +1003,13 @@
                   "configID": 2024,
                   "born": {
                     "$type": "ConfigBornBySelf",
+                    "useRotation": true,
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "z": 0,
                       "y": 0.5,
+                      "z": 0,
                       "x": 0
                     },
-                    "useRotation": true,
                     "bornRandom": {
                       "$type": "BornRandomFromCenter",
                       "maxRandomRange": 1,
@@ -844,16 +1021,20 @@
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "_PROTECT_SHIELD_OVER"
+                  "key": "_PROTECT_SHIELD_OVER",
+                  "value": 0
                 }
               ]
             }
           ],
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "ElementShieldMixin",
+              "damageRatio": 1,
+              "showDamageText": "",
+              "HOIGMEPKEJE": true,
               "shieldHPRatio": [
                 1.114,
                 0.2,
@@ -867,16 +1048,15 @@
                 "MUL",
                 "ADD"
               ],
-              "AGDODNNPLFA": true,
-              "damageRatio": 1,
               "shieldAngle": 360
             }
           ],
-          "elementDurability": 200,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Drillhead_AbsorbAvatarEnergy_AddAvatar": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 0.1,
           "onAdded": [
             {
@@ -885,12 +1065,12 @@
               "modifierName": "UNIQUE_Monster_Wayob_Drillhead_AbsorbAvatarEnergy_AddTeam"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_Monster_Wayob_Drillhead_AbsorbAvatarEnergy_AddTeam": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 0.5,
           "modifierMixins": [
             {
@@ -898,11 +1078,13 @@
               "modifierName": "Monster_Wayob_Drillhead_AbsorbAvatarEnergy"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "Monster_Wayob_Drillhead_AbsorbAvatarEnergy": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "Predicated",
@@ -917,6 +1099,7 @@
                     "$type": "ConfigStateCameraParam",
                     "value": true
                   },
+                  "LACIAMEKHMA": "",
                   "effectPattern": "Eff_UI_Debuff_BurnBlue_DecreaseEnergy_More",
                   "effectSlot": "ElementBurst"
                 },
@@ -935,8 +1118,8 @@
                     "$type": "ConfigStateCameraParam",
                     "value": true
                   },
-                  "globalValueKey": "WAYOB_GET_AVATAR_CUR_ENERGY",
-                  "overrideMapKey": "Wayob_GetAvatar_Cur_Energy"
+                  "overrideMapKey": "Wayob_GetAvatar_Cur_Energy",
+                  "globalValueKey": "WAYOB_GET_AVATAR_CUR_ENERGY"
                 },
                 {
                   "$type": "ReviveElemEnergy",
@@ -953,39 +1136,40 @@
               ],
               "targetPredicates": [
                 {
-                  "$type": "BBDCBCFEIAL",
+                  "$type": "HKLNHOFNNFE",
                   "value": 0
                 }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Drillhead_CreateShield_Delay": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.5,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF"
             },
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_SHIELD_OPEN",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_SHIELD_OPEN"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 0.5,
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Drillhead_Shield": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 600,
           "onRemoved": [
             {
               "$type": "Predicated",
@@ -996,20 +1180,25 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "target": "Self",
-                      "value": 0,
                       "compareType": "MoreThan",
-                      "key": "ShieldActivity"
+                      "key": "ShieldActivity",
+                      "value": 0
                     }
                   ],
-                  "funcName": "SLC_BuffDungeon_50_Add_Counter",
-                  "param2": 0,
-                  "luaCallType": "FromGroup",
                   "param1": 0,
+                  "param2": 0,
+                  "funcName": "SLC_BuffDungeon_50_Add_Counter",
+                  "luaCallType": "FromGroup",
                   "param3": 0
                 },
                 {
                   "$type": "SetAnimatorTrigger",
-                  "triggerID": "GoBreak"
+                  "INJAALDLKBE": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "GoBreak"
+                  }
                 },
                 {
                   "$type": "RemoveModifier",
@@ -1019,13 +1208,14 @@
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF"
+                  "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF",
+                  "value": 0
                 }
               ]
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
@@ -1035,34 +1225,38 @@
           "modifierMixins": [
             {
               "$type": "ElementShieldMixin",
-              "shieldHPRatio": 1,
-              "AGDODNNPLFA": true,
               "damageRatio": 0.2,
+              "showDamageText": "",
               "elementType": "Rock",
               "useMutiPlayerFixData": true,
+              "HOIGMEPKEJE": true,
+              "shieldHPRatio": 1,
               "shieldAngle": 360
             }
           ],
+          "GIJKMFOJHFA": 0,
+          "elementType": "Rock",
           "properties": {
             "Actor_EndureDelta": 0
-          },
-          "elementType": "Rock",
-          "elementDurability": 600,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "Monster_Wayob_Drillhead_CreateField_ModifyElement": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.03,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetElementDurabilityToGlobalValue",
-              "maxValue": 0,
               "globalValueKey": "WAYOB_GET_MAXSHIELD",
-              "minValue": 0,
-              "modifierName": "Monster_Wayob_Drillhead_Shield"
+              "modifierName": "Monster_Wayob_Drillhead_Shield",
+              "ICKDPKAIMKM": 0,
+              "COHJKPCILGH": 0
             },
             {
               "$type": "AddElementDurability",
+              "modifierName": "Monster_Wayob_Drillhead_Shield",
+              "minValue": 1,
+              "elementType": "Rock",
+              "maxValue": 3.4028235E+38,
               "value": [
                 "WAYOB_GET_MAXSHIELD",
                 "WAYOB_PROTECT_SHIELD_REMAIN",
@@ -1072,25 +1266,28 @@
                 "WAYOB_GET_MAXSHIELD",
                 "SUB"
               ],
-              "maxValue": 3.4028235E+38,
-              "minValue": 1,
-              "elementType": "Rock",
-              "useLimitRange": true,
-              "modifierName": "Monster_Wayob_Drillhead_Shield"
+              "useLimitRange": true
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 0.03,
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Mosasaurus_Shield": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 1200,
           "onRemoved": [
             {
               "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "SetAnimatorTrigger",
-                  "triggerID": "GoBreak"
+                  "INJAALDLKBE": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "GoBreak"
+                  }
                 },
                 {
                   "$type": "RemoveModifier",
@@ -1100,13 +1297,14 @@
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF"
+                  "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF",
+                  "value": 0
                 }
               ]
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
@@ -1116,34 +1314,38 @@
           "modifierMixins": [
             {
               "$type": "ElementShieldMixin",
-              "shieldHPRatio": 1,
-              "AGDODNNPLFA": true,
               "damageRatio": 0.2,
+              "showDamageText": "",
               "elementType": "Water",
               "useMutiPlayerFixData": true,
+              "HOIGMEPKEJE": true,
+              "shieldHPRatio": 1,
               "shieldAngle": 360
             }
           ],
+          "GIJKMFOJHFA": 0,
+          "elementType": "Water",
           "properties": {
             "Actor_EndureDelta": 0
-          },
-          "elementType": "Water",
-          "elementDurability": 1200,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "Monster_Wayob_Mosasaurus_CreateField_ModifyElement": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.03,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetElementDurabilityToGlobalValue",
-              "maxValue": 0,
               "globalValueKey": "WAYOB_GET_MAXSHIELD",
-              "minValue": 0,
-              "modifierName": "Monster_Wayob_Mosasaurus_Shield"
+              "modifierName": "Monster_Wayob_Mosasaurus_Shield",
+              "ICKDPKAIMKM": 0,
+              "COHJKPCILGH": 0
             },
             {
               "$type": "AddElementDurability",
+              "modifierName": "Monster_Wayob_Mosasaurus_Shield",
+              "minValue": 1,
+              "elementType": "Water",
+              "maxValue": 3.4028235E+38,
               "value": [
                 "WAYOB_GET_MAXSHIELD",
                 "WAYOB_PROTECT_SHIELD_REMAIN",
@@ -1153,25 +1355,28 @@
                 "WAYOB_GET_MAXSHIELD",
                 "SUB"
               ],
-              "maxValue": 3.4028235E+38,
-              "minValue": 1,
-              "elementType": "Water",
-              "useLimitRange": true,
-              "modifierName": "Monster_Wayob_Mosasaurus_Shield"
+              "useLimitRange": true
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 0.03,
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Hookwalker_Shield": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 600,
           "onRemoved": [
             {
               "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "SetAnimatorTrigger",
-                  "triggerID": "GoBreak"
+                  "INJAALDLKBE": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "GoBreak"
+                  }
                 },
                 {
                   "$type": "RemoveModifier",
@@ -1181,13 +1386,14 @@
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF"
+                  "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF",
+                  "value": 0
                 }
               ]
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
@@ -1197,34 +1403,38 @@
           "modifierMixins": [
             {
               "$type": "ElementShieldMixin",
-              "shieldHPRatio": 1,
-              "AGDODNNPLFA": true,
               "damageRatio": 0.2,
+              "showDamageText": "",
               "elementType": "Grass",
               "useMutiPlayerFixData": true,
+              "HOIGMEPKEJE": true,
+              "shieldHPRatio": 1,
               "shieldAngle": 360
             }
           ],
+          "GIJKMFOJHFA": 0,
+          "elementType": "Grass",
           "properties": {
             "Actor_EndureDelta": 0
-          },
-          "elementType": "Grass",
-          "elementDurability": 600,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "Monster_Wayob_Hookwalker_CreateField_ModifyElement": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.03,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetElementDurabilityToGlobalValue",
-              "maxValue": 0,
               "globalValueKey": "WAYOB_GET_MAXSHIELD",
-              "minValue": 0,
-              "modifierName": "Monster_Wayob_Hookwalker_Shield"
+              "modifierName": "Monster_Wayob_Hookwalker_Shield",
+              "ICKDPKAIMKM": 0,
+              "COHJKPCILGH": 0
             },
             {
               "$type": "AddElementDurability",
+              "modifierName": "Monster_Wayob_Hookwalker_Shield",
+              "minValue": 1,
+              "elementType": "Grass",
+              "maxValue": 3.4028235E+38,
               "value": [
                 "WAYOB_GET_MAXSHIELD",
                 "WAYOB_PROTECT_SHIELD_REMAIN",
@@ -1234,25 +1444,28 @@
                 "WAYOB_GET_MAXSHIELD",
                 "SUB"
               ],
-              "maxValue": 3.4028235E+38,
-              "minValue": 1,
-              "elementType": "Grass",
-              "useLimitRange": true,
-              "modifierName": "Monster_Wayob_Hookwalker_Shield"
+              "useLimitRange": true
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 0.03,
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Shamansaurus_Shield": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 1200,
           "onRemoved": [
             {
               "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "SetAnimatorTrigger",
-                  "triggerID": "GoBreak"
+                  "INJAALDLKBE": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "GoBreak"
+                  }
                 },
                 {
                   "$type": "RemoveModifier",
@@ -1262,13 +1475,14 @@
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF"
+                  "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF",
+                  "value": 0
                 }
               ]
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
@@ -1278,34 +1492,38 @@
           "modifierMixins": [
             {
               "$type": "ElementShieldMixin",
-              "shieldHPRatio": 1,
-              "AGDODNNPLFA": true,
               "damageRatio": 0.2,
+              "showDamageText": "",
               "elementType": "Frozen",
               "useMutiPlayerFixData": true,
+              "HOIGMEPKEJE": true,
+              "shieldHPRatio": 1,
               "shieldAngle": 360
             }
           ],
+          "GIJKMFOJHFA": 0,
+          "elementType": "Frozen",
           "properties": {
             "Actor_EndureDelta": 0
-          },
-          "elementType": "Frozen",
-          "elementDurability": 1200,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "Monster_Wayob_Shamansaurus_CreateField_ModifyElement": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.03,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetElementDurabilityToGlobalValue",
-              "maxValue": 0,
               "globalValueKey": "WAYOB_GET_MAXSHIELD",
-              "minValue": 0,
-              "modifierName": "Monster_Wayob_Shamansaurus_Shield"
+              "modifierName": "Monster_Wayob_Shamansaurus_Shield",
+              "ICKDPKAIMKM": 0,
+              "COHJKPCILGH": 0
             },
             {
               "$type": "AddElementDurability",
+              "modifierName": "Monster_Wayob_Shamansaurus_Shield",
+              "minValue": 1,
+              "elementType": "Frozen",
+              "maxValue": 3.4028235E+38,
               "value": [
                 "WAYOB_GET_MAXSHIELD",
                 "WAYOB_PROTECT_SHIELD_REMAIN",
@@ -1315,25 +1533,28 @@
                 "WAYOB_GET_MAXSHIELD",
                 "SUB"
               ],
-              "maxValue": 3.4028235E+38,
-              "minValue": 1,
-              "elementType": "Frozen",
-              "useLimitRange": true,
-              "modifierName": "Monster_Wayob_Shamansaurus_Shield"
+              "useLimitRange": true
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 0.03,
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Flamingo_Shield": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 1200,
           "onRemoved": [
             {
               "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "SetAnimatorTrigger",
-                  "triggerID": "GoBreak"
+                  "INJAALDLKBE": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "GoBreak"
+                  }
                 },
                 {
                   "$type": "RemoveModifier",
@@ -1343,13 +1564,14 @@
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF"
+                  "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF",
+                  "value": 0
                 }
               ]
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
@@ -1359,34 +1581,38 @@
           "modifierMixins": [
             {
               "$type": "ElementShieldMixin",
-              "shieldHPRatio": 1,
-              "AGDODNNPLFA": true,
               "damageRatio": 0.2,
+              "showDamageText": "",
               "elementType": "Fire",
               "useMutiPlayerFixData": true,
+              "HOIGMEPKEJE": true,
+              "shieldHPRatio": 1,
               "shieldAngle": 360
             }
           ],
+          "GIJKMFOJHFA": 0,
+          "elementType": "Fire",
           "properties": {
             "Actor_EndureDelta": 0
-          },
-          "elementType": "Fire",
-          "elementDurability": 1200,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "Monster_Wayob_Flamingo_CreateField_ModifyElement": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.03,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetElementDurabilityToGlobalValue",
-              "maxValue": 0,
               "globalValueKey": "WAYOB_GET_MAXSHIELD",
-              "minValue": 0,
-              "modifierName": "Monster_Wayob_Flamingo_Shield"
+              "modifierName": "Monster_Wayob_Flamingo_Shield",
+              "ICKDPKAIMKM": 0,
+              "COHJKPCILGH": 0
             },
             {
               "$type": "AddElementDurability",
+              "modifierName": "Monster_Wayob_Flamingo_Shield",
+              "minValue": 1,
+              "elementType": "Fire",
+              "maxValue": 3.4028235E+38,
               "value": [
                 "WAYOB_GET_MAXSHIELD",
                 "WAYOB_PROTECT_SHIELD_REMAIN",
@@ -1396,25 +1622,28 @@
                 "WAYOB_GET_MAXSHIELD",
                 "SUB"
               ],
-              "maxValue": 3.4028235E+38,
-              "minValue": 1,
-              "elementType": "Fire",
-              "useLimitRange": true,
-              "modifierName": "Monster_Wayob_Flamingo_Shield"
+              "useLimitRange": true
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 0.03,
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Bisonsaurus_Shield": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 600,
           "onRemoved": [
             {
               "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "SetAnimatorTrigger",
-                  "triggerID": "GoBreak"
+                  "INJAALDLKBE": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "GoBreak"
+                  }
                 },
                 {
                   "$type": "RemoveModifier",
@@ -1424,13 +1653,14 @@
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF"
+                  "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF",
+                  "value": 0
                 }
               ]
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
@@ -1440,34 +1670,38 @@
           "modifierMixins": [
             {
               "$type": "ElementShieldMixin",
-              "shieldHPRatio": 1,
-              "AGDODNNPLFA": true,
               "damageRatio": 0.2,
+              "showDamageText": "",
               "elementType": "Electric",
               "useMutiPlayerFixData": true,
+              "HOIGMEPKEJE": true,
+              "shieldHPRatio": 1,
               "shieldAngle": 360
             }
           ],
+          "GIJKMFOJHFA": 0,
+          "elementType": "Electric",
           "properties": {
             "Actor_EndureDelta": 0
-          },
-          "elementType": "Electric",
-          "elementDurability": 600,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "Monster_Wayob_Biosonsaurus_CreateField_ModifyElement": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.03,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetElementDurabilityToGlobalValue",
-              "maxValue": 0,
               "globalValueKey": "WAYOB_GET_MAXSHIELD",
-              "minValue": 0,
-              "modifierName": "Monster_Wayob_Bisonsaurus_Shield"
+              "modifierName": "Monster_Wayob_Bisonsaurus_Shield",
+              "ICKDPKAIMKM": 0,
+              "COHJKPCILGH": 0
             },
             {
               "$type": "AddElementDurability",
+              "modifierName": "Monster_Wayob_Bisonsaurus_Shield",
+              "minValue": 1,
+              "elementType": "Fire",
+              "maxValue": 3.4028235E+38,
               "value": [
                 "WAYOB_GET_MAXSHIELD",
                 "WAYOB_PROTECT_SHIELD_REMAIN",
@@ -1477,41 +1711,40 @@
                 "WAYOB_GET_MAXSHIELD",
                 "SUB"
               ],
-              "maxValue": 3.4028235E+38,
-              "minValue": 1,
-              "elementType": "Fire",
-              "useLimitRange": true,
-              "modifierName": "Monster_Wayob_Bisonsaurus_Shield"
+              "useLimitRange": true
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 0.03,
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_OutOfBattle_RecoverShield": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF"
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF"
             },
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "WAYOB_PROTECT_SHIELD_REMAIN",
               "value": "WAYOB_PROTECT_SHIELD_MAX",
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "WAYOB_PROTECT_SHIELD_REMAIN"
             },
             {
               "$type": "Predicated",
@@ -1519,230 +1752,213 @@
                 {
                   "$type": "SetGlobalValue",
                   "minValue": 0,
-                  "key": "_SHIELD_OPEN",
                   "value": 0,
-                  "maxValue": 0
+                  "maxValue": 0,
+                  "key": "_SHIELD_OPEN"
                 },
                 {
                   "$type": "SetGlobalValue",
                   "minValue": 0,
-                  "key": "_SHIELD_OPEN",
                   "value": 1,
-                  "maxValue": 0
+                  "maxValue": 0,
+                  "key": "_SHIELD_OPEN"
                 }
               ],
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_SHIELD_OPEN"
+                  "key": "_SHIELD_OPEN",
+                  "value": 1
                 }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
-        {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF",
-          "value": 1,
-          "maxValue": 0
-        },
-        {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "_SHIELD_OPEN",
-          "value": 0,
-          "maxValue": 0
-        },
-        {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "_WAYOB_OPEN_FIELD",
-          "value": 1,
-          "maxValue": 0
-        },
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Monster_Wayob_Drillhead_CreateField_Duration"
-        }
-      ],
-      "CELKHCPEMFI": [
-        "WAYOB_PROTECT_SHIELD_REMAIN",
-        "WAYOB_PROTECT_SHIELD_MAX",
-        "WAYOB_GET_AVATAR_CUR_ENERGY",
-        "WAYOB_GET_MAXHPRATIO",
-        "WAYOB_GET_MAXSHIELD"
-      ],
       "abilityName": "Monster_Wayob_CreateField_General",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "Monster_Wayob_Drillhead_CreateFieldEmpty",
-            "Monster_Wayob_Drillhead_InFieldPose"
-          ],
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "_WAYOB_OPEN_FIELD"
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 1,
+          "maxValue": 0,
+          "key": "WAYOB_PROTECT_SHIELD_REMAIN"
         },
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "Monster_Wayob_Drillhead_ShieldClose",
-            "Monster_Wayob_Drillhead_ShieldOpen"
-          ],
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "_SHIELD_OPEN"
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 1,
+          "maxValue": 0,
+          "key": "WAYOB_PROTECT_SHIELD_MAX"
         },
         {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "Monster_Wayob_GoCreateField",
-          "stateIDs": [
-            "ReleaseField_AS"
-          ]
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "Monster_Wayob_MuteFreeze",
-          "stateIDs": [
-            "ReleaseField_BS",
-            "ReleaseField_Loop",
-            "ReleaseField_AS"
-          ]
-        },
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "Monster_Wayob_FieldFirstEmpty",
-            "Monster_Wayob_FieldFirst",
-            "Monster_Wayob_FieldFirstNoAlert"
-          ],
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5,
-            2.5
-          ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "_WAYOB_GO_FIELD_FIRST"
-        },
-        {
-          "$type": "AttachToAIAlertnessMixin",
-          "alertness": [
-            2
-          ],
-          "modifierName": "Monster_Wayob_GetMaxHpRatio"
-        },
-        {
-          "$type": "AttachToPoseIDMixin",
-          "poseIDs": [
-            901
-          ],
-          "modifierName": "Monster_Wayob_OutOfBattle_RecoverShield"
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 1,
+          "maxValue": 0,
+          "key": "WAYOB_GET_MAXSHIELD"
         }
-      ]
+      ],
+      "abilitySpecials": {
+        "Wayob_GetAvatar_Cur_Energy": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "Wayob_FieldShield_Ratio": {
+          "$type": "BDBLLPLECAG",
+          "value": 1.0
+        },
+        "Wayob_Shield_Parameter1": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "Wayob_Shield_Parameter2": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        }
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Weak_BS"
+          ],
+          "modifierName": "Monster_Wayob_Drillhead_Weak"
+        }
+      ],
       "modifiers": {
         "Monster_Wayob_Drillhead_Weak": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_MONSTER_WAYOB_REMOVE_ELEMENTSHIELD_SELF"
             },
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_SHIELD_OPEN",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_SHIELD_OPEN"
             },
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_WAYOB_OPEN_FIELD",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_WAYOB_OPEN_FIELD"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Monster_Wayob_Drillhead_Weak",
-      "abilityMixins": [
-        {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "Monster_Wayob_Drillhead_Weak",
-          "stateIDs": [
-            "Weak_BS"
-          ]
-        }
-      ]
+      "abilityName": "Monster_Wayob_Drillhead_Weak"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "ReleaseField_BS",
+            "ReleaseField_Loop"
+          ],
+          "modifierName": "Monster_Wayob_Drillhead_FieldAttack_Rock"
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "ReleaseField_BS"
+          ],
+          "modifierName": "Monster_Wayob_Drillhead_FieldDuration_SwitchHitBox"
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "normalizeEnd": 0.5,
+          "modifierName": "Monster_Wayob_Drillhead_SummonAtk_PlusAtk",
+          "stateID": "SummonAttack2_BS",
+          "normalizeStart": 0.18000000715255737
+        }
+      ],
       "modifiers": {
         "Monster_Wayob_Drillhead_SummonAtk_PlusAtk": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "TriggerBullet",
               "born": {
                 "$type": "ConfigBornBySelf",
+                "useRotation": true,
                 "direction": {
                   "$type": "ConfigDirectionByDefault",
                   "useCorrectDir": true,
                   "angleOffsetCorrect": {
                     "$type": "DynamicFloatVector",
-                    "z": 0,
                     "y": 45,
+                    "z": 0,
                     "x": 0
                   }
-                },
-                "useRotation": true
+                }
               },
               "bulletID": 42626009,
               "lifeByOwnerV2": true
             },
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_Monster_Wayob_Field_ChargeAttack_BS_Rock"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Wayob_Field_ChargeAttack_BS_Rock"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Drillhead_FieldDuration_SwitchHitBox": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "AttachActionToModifierMixin",
+              "onAdded": [
+                {
+                  "$type": "EnableHitBoxByName",
+                  "hitBoxNames": [
+                    "HitBoxSP"
+                  ],
+                  "setEnable": true
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "setEnable": true,
+                  "pushColliderNames": [
+                    "PushColliderSP"
+                  ]
+                }
+              ],
               "onRemoved": [
                 {
                   "$type": "EnableHitBoxByName",
@@ -1756,30 +1972,25 @@
                     "PushColliderSP"
                   ]
                 }
-              ],
-              "onAdded": [
-                {
-                  "$type": "EnableHitBoxByName",
-                  "setEnable": true,
-                  "hitBoxNames": [
-                    "HitBoxSP"
-                  ]
-                },
-                {
-                  "$type": "EnablePushColliderName",
-                  "pushColliderNames": [
-                    "PushColliderSP"
-                  ],
-                  "setEnable": true
-                }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_Drillhead_FieldAttack_Rock": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "minValue": 0,
+              "value": 0,
+              "maxValue": 0,
+              "key": "_WAYOB_FIELD_ATTACK_TYPE"
+            }
+          ],
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "Predicated",
@@ -1788,33 +1999,38 @@
                   "$type": "TriggerBullet",
                   "born": {
                     "$type": "ConfigBornBySelf",
+                    "useRotation": true,
                     "direction": {
                       "$type": "ConfigDirectionByDefault",
                       "useCorrectDir": true,
                       "angleOffsetCorrect": {
                         "$type": "DynamicFloatVector",
-                        "z": 0,
                         "y": 45,
+                        "z": 0,
                         "x": 0
                       }
-                    },
-                    "useRotation": true
+                    }
                   },
                   "bulletID": 42626009,
                   "lifeByOwnerV2": true
                 },
                 {
                   "$type": "FireEffect",
-                  "effectTempleteID": -1,
                   "scale": 1,
-                  "effectPattern": "Eff_Monster_Wayob_Field_ChargeAttack_BS_Rock"
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Wayob_Field_ChargeAttack_BS_Rock"
+                  }
                 }
               ],
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "key": "_WAYOB_FIELD_ATTACK_TYPE"
+                  "key": "_WAYOB_FIELD_ATTACK_TYPE",
+                  "value": 0
                 }
               ]
             },
@@ -1832,81 +2048,51 @@
                 },
                 {
                   "$type": "FireEffect",
-                  "effectTempleteID": -1,
                   "scale": 1,
-                  "effectPattern": "Eff_Monster_Wayob_Field_ChargeAttack_BS_Rock"
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Wayob_Field_ChargeAttack_BS_Rock"
+                  }
                 }
               ],
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_WAYOB_FIELD_ATTACK_TYPE"
+                  "key": "_WAYOB_FIELD_ATTACK_TYPE",
+                  "value": 1
                 }
               ]
             },
             {
               "$type": "AddGlobalValue",
-              "value": 1,
-              "useLimitRange": true,
-              "minValue": 0,
               "maxValue": 2,
-              "key": "_WAYOB_FIELD_ATTACK_TYPE"
+              "value": 1,
+              "key": "_WAYOB_FIELD_ATTACK_TYPE",
+              "useLimitRange": true,
+              "minValue": 0
             },
             {
               "$type": "SetGlobalValue",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 2,
-                  "key": "_WAYOB_FIELD_ATTACK_TYPE"
+                  "key": "_WAYOB_FIELD_ATTACK_TYPE",
+                  "value": 2
                 }
               ],
               "minValue": 0,
-              "key": "_WAYOB_FIELD_ATTACK_TYPE",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_WAYOB_FIELD_ATTACK_TYPE"
             }
           ],
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "minValue": 0,
-              "key": "_WAYOB_FIELD_ATTACK_TYPE",
-              "value": 0,
-              "maxValue": 0
-            }
-          ],
-          "thinkInterval": 4,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 4
         }
       },
-      "abilityName": "Monster_Wayob_Drillhead_FieldAttack_Rock",
-      "abilityMixins": [
-        {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "Monster_Wayob_Drillhead_FieldAttack_Rock",
-          "stateIDs": [
-            "ReleaseField_BS",
-            "ReleaseField_Loop"
-          ]
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "Monster_Wayob_Drillhead_FieldDuration_SwitchHitBox",
-          "stateIDs": [
-            "ReleaseField_BS"
-          ]
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "SummonAttack2_BS",
-          "modifierName": "Monster_Wayob_Drillhead_SummonAtk_PlusAtk",
-          "normalizeStart": 0.18000000715255737,
-          "normalizeEnd": 0.5
-        }
-      ]
+      "abilityName": "Monster_Wayob_Drillhead_FieldAttack_Rock"
     }
   },
   {
@@ -1915,32 +2101,33 @@
       "onAbilityStart": [
         {
           "$type": "DamageByAttackValue",
-          "ILELAOFJIKJ": false,
+          "BOJOEDHDDDE": false,
           "target": "Other",
           "born": {
             "$type": "ConfigBornByCollisionPoint"
           },
           "attackInfo": {
             "$type": "ConfigAttackInfo",
-            "attenuationGroup": "default",
+            "attenuationTag": "",
             "hitPattern": {
               "$type": "ConfigHitPattern",
-              "hitImpulseType": "LV4",
+              "retreatType": "ByHitDirection",
               "onHitEffectName": "default",
-              "retreatType": "ByHitDirection"
+              "hitImpulseType": "LV4"
             },
             "canBeModifiedBy": "OriginOwner",
             "attackTag": "FieldAttack",
+            "attenuationGroup": "default",
             "attackProperty": {
               "$type": "ConfigAttackProperty",
-              "damagePercentageRatio": 0,
-              "strikeType": "Blunt",
+              "elementDurability": 25,
+              "arkheGrade": 0,
+              "enBreak": 101.0,
+              "damagePercentage": 0.5,
               "elementType": "Rock",
               "attackType": "Melee",
-              "damagePercentage": 0.5,
-              "enBreak": 101.0,
-              "arkheGrade": 0,
-              "elementDurability": 25
+              "strikeType": "Blunt",
+              "damagePercentageRatio": 0
             }
           }
         }
@@ -1951,160 +2138,175 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "Monster_Wayob_FieldAttack_Bullet_RockControl"
-        }
-      ],
       "modifiers": {
         "Monster_Wayob_FieldAttack_Bullet_RockControl": {
           "$type": "ConfigAbilityModifier",
-          "duration": 1.5,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "TriggerBullet",
-              "ILELAOFJIKJ": false,
-              "ownerIs": "Owner",
+              "BOJOEDHDDDE": false,
               "born": {
                 "$type": "ConfigBornBySelf",
                 "useRotation": true
               },
               "bulletID": 42626001,
+              "ownerIs": "Owner",
               "lifeByOwnerV2": true
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 1.5,
           "onAdded": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_Monster_Wayob_Field_ChargeAttack_Rock"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Wayob_Field_ChargeAttack_Rock"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Monster_Wayob_FieldAttack_Bullet_RockControl"
+      "abilityName": "Monster_Wayob_FieldAttack_Bullet_RockControl",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Monster_Wayob_FieldAttack_Bullet_RockControl"
+        }
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityMixins": [
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "normalizeEnd": 0.42899999022483826,
+          "modifierName": "Monster_Wayob_DodgeL",
+          "stateID": "DodgeLeft",
+          "normalizeStart": 0.16899999976158142
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "normalizeEnd": 0.42899999022483826,
+          "modifierName": "Monster_Wayob_DodgeR",
+          "stateID": "DodgeRight",
+          "normalizeStart": 0.16899999976158142
+        }
+      ],
       "modifiers": {
         "Monster_Wayob_DodgeL": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "FixedMonsterRushMove",
-              "maxRange": 10.0,
               "timeRange": 0.6,
+              "CLLMACIFDNE": "",
               "animatorStateIDs": [
                 "DodgeLeft"
               ],
               "toPos": {
                 "$type": "ConfigBornBySelf",
+                "useRotation": true,
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": -7,
                   "y": 0,
+                  "z": -7,
                   "x": -4
-                },
-                "useRotation": true
-              }
+                }
+              },
+              "maxRange": 10.0
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Monster_Wayob_DodgeR": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "FixedMonsterRushMove",
-              "maxRange": 10.0,
               "timeRange": 0.6,
+              "CLLMACIFDNE": "",
               "animatorStateIDs": [
                 "DodgeRight"
               ],
               "toPos": {
                 "$type": "ConfigBornBySelf",
+                "useRotation": true,
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": -7,
                   "y": 0,
+                  "z": -7,
                   "x": 4
-                },
-                "useRotation": true
-              }
+                }
+              },
+              "maxRange": 10.0
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Monster_Wayob_Dodge",
-      "abilityMixins": [
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "DodgeLeft",
-          "modifierName": "Monster_Wayob_DodgeL",
-          "normalizeStart": 0.16899999976158142,
-          "normalizeEnd": 0.42899999022483826
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "DodgeRight",
-          "modifierName": "Monster_Wayob_DodgeR",
-          "normalizeStart": 0.16899999976158142,
-          "normalizeEnd": 0.42899999022483826
-        }
-      ]
+      "abilityName": "Monster_Wayob_Dodge"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "isDynamicAbility": true,
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "MonsterAffix_Wayob_GoFirstField"
-        }
-      ],
-      "modifiers": {
-        "MonsterAffix_Wayob_GoFirstField": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_WAYOB_GO_FIELD_FIRST",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 1
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "MonsterAffix_Wayob_AlertEndure": {
-          "$type": "ConfigAbilityModifier",
-          "properties": {
-            "Actor_EndureDelta": 0
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "MonsterAffix_Wayob_GoFirstField",
       "abilityMixins": [
         {
           "$type": "AttachToStateIDMixin",
-          "modifierName": "MonsterAffix_Wayob_AlertEndure",
+          "LPBKMDAAMFD": "",
           "stateIDs": [
             "Alert"
-          ]
+          ],
+          "modifierName": "MonsterAffix_Wayob_AlertEndure"
+        }
+      ],
+      "isDynamicAbility": true,
+      "modifiers": {
+        "MonsterAffix_Wayob_GoFirstField": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "_WAYOB_GO_FIELD_FIRST",
+              "value": 1,
+              "maxValue": 0
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "MonsterAffix_Wayob_AlertEndure": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
+          "properties": {
+            "Actor_EndureDelta": 0
+          }
+        }
+      },
+      "abilityName": "MonsterAffix_Wayob_GoFirstField",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "MonsterAffix_Wayob_GoFirstField"
         }
       ]
     }
@@ -2113,115 +2315,136 @@
     "Default": {
       "$type": "ConfigAbility",
       "isDynamicAbility": true,
+      "modifiers": {
+        "MonsterAffix_Wayob_GoFirstField": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "minValue": 0,
+              "key": "_WAYOB_GO_FIELD_FIRST",
+              "value": 2,
+              "maxValue": 0
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        }
+      },
+      "abilityName": "MonsterAffix_Wayob_GoFirstFieldNoAlert",
       "onAdded": [
         {
           "$type": "ApplyModifier",
           "modifierName": "MonsterAffix_Wayob_GoFirstField"
         }
-      ],
-      "modifiers": {
-        "MonsterAffix_Wayob_GoFirstField": {
-          "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_WAYOB_GO_FIELD_FIRST",
-              "maxValue": 0,
-              "minValue": 0,
-              "value": 2
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "MonsterAffix_Wayob_GoFirstFieldNoAlert"
+      ]
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "abilityName": "Monster_Wayob_Steer",
       "abilityMixins": [
         {
           "$type": "SteerAttackMixin",
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "angularSpeed": 250.0,
+          "endNormalizedTime": 0.18000000715255737,
           "steerStateIDs": [
             "MeleeAttack1"
-          ],
-          "angularSpeed": 250.0,
-          "endNormalizedTime": 0.18000000715255737
+          ]
         },
         {
           "$type": "SteerAttackMixin",
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "angularSpeed": 250.0,
+          "endNormalizedTime": 0.10000000149011612,
           "steerStateIDs": [
             "MeleeAttack2"
-          ],
-          "angularSpeed": 250.0,
-          "endNormalizedTime": 0.10000000149011612
+          ]
         },
         {
           "$type": "SteerAttackMixin",
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "angularSpeed": 200.0,
+          "endNormalizedTime": 0.8999999761581421,
           "steerStateIDs": [
             "RangeAttack1_BS"
-          ],
-          "angularSpeed": 200.0,
-          "endNormalizedTime": 0.8999999761581421
+          ]
         },
         {
           "$type": "SteerAttackMixin",
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "angularSpeed": 200.0,
+          "endNormalizedTime": 0.3400000035762787,
           "steerStateIDs": [
             "RangeAttack2"
-          ],
-          "angularSpeed": 200.0,
-          "endNormalizedTime": 0.3400000035762787
+          ]
         },
         {
           "$type": "SteerAttackTraceMixin",
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "angularSpeed": 300.0,
           "steerStateIDs": [
             "RushForward"
-          ],
-          "angularSpeed": 300.0
+          ]
         },
         {
           "$type": "SteerAttackMixin",
-          "steerStateIDs": [
-            "SummonAttack2_BS"
-          ],
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
           "angularSpeed": 700.0,
-          "endNormalizedTime": 0.05000000074505806
+          "endNormalizedTime": 0.05000000074505806,
+          "steerStateIDs": [
+            "SummonAttack2_BS"
+          ]
         },
         {
           "$type": "SteerAttackMixin",
-          "steerStateIDs": [
-            "SummonAttack2_BS"
-          ],
+          "startNormalizedTime": 0.550000011920929,
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
           "angularSpeed": 360.0,
           "endNormalizedTime": 0.5899999737739563,
-          "startNormalizedTime": 0.550000011920929
+          "steerStateIDs": [
+            "SummonAttack2_BS"
+          ]
         },
         {
           "$type": "SteerAttackMixin",
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "angularSpeed": 300.0,
+          "endNormalizedTime": 0.15000000596046448,
           "steerStateIDs": [
             "SummonAttack1"
-          ],
-          "angularSpeed": 300.0,
-          "endNormalizedTime": 0.15000000596046448
+          ]
         },
         {
           "$type": "SteerAttackTraceMixin",
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "angularSpeed": 300.0,
           "steerStateIDs": [
             "DodgeLeft"
-          ],
-          "angularSpeed": 300.0
+          ]
         },
         {
           "$type": "SteerAttackTraceMixin",
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "angularSpeed": 300.0,
           "steerStateIDs": [
             "DodgeRight"
-          ],
-          "angularSpeed": 300.0
+          ]
         }
-      ]
+      ],
+      "abilityName": "Monster_Wayob_Steer"
     }
   }
 ]

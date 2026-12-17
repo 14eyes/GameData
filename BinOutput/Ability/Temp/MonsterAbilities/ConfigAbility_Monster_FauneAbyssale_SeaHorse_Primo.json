@@ -2,91 +2,109 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "onAbilityStart": [
         {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "_SHIELD_RECOVERED_",
-          "value": 0,
-          "maxValue": 0
+          "$type": "ServerMonsterLog",
+          "paramList": [
+            0,
+            0,
+            1
+          ]
         },
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "_DISABLE_ANNIHILATION_",
-          "value": 0,
-          "maxValue": 0
+          "value": 3,
+          "maxValue": 0,
+          "key": "_SEA_DRAGON_STAGE_"
         },
         {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "ACHIEVEMENT_82185_MARK",
-          "value": 0,
-          "maxValue": 0
+          "$type": "SetAnimatorTrigger",
+          "INJAALDLKBE": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "BreakingTrigger"
+          }
         },
         {
-          "$type": "CreateGadget",
-          "MLPCPJKNALC": true,
-          "lifeByOwnerV2": true,
-          "gadgetID": 42601115,
-          "byServer": true
+          "$type": "FireEffect",
+          "scale": 1,
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_FauneAbyssale_SeaHorse_Primo_Shield_Break"
+          }
         },
         {
-          "$type": "Predicated",
-          "successActions": [
-            {
-              "$type": "SetOverrideMapValue",
-              "minValue": 0,
-              "value": 0.8,
-              "maxValue": 0,
-              "overrideMapKey": "sub_hurt_delta_positive"
-            }
-          ],
-          "targetPredicates": [
+          "$type": "DamageByAttackValue",
+          "attackInfo": {
+            "$type": "ConfigAttackInfo",
+            "attenuationTag": "",
+            "hitPattern": {
+              "$type": "ConfigHitPattern",
+              "hitHaltTime": 0.10000000149011612,
+              "hitHaltTimeScale": 0.05000000074505806,
+              "onHitEffectName": "default",
+              "hitImpulseType": "LV0"
+            },
+            "attackTag": "",
+            "attenuationGroup": "default"
+          }
+        },
+        {
+          "$type": "DoWatcherSystemAction",
+          "predicates": [
             {
               "$type": "ByTargetGlobalValue",
               "target": "Self",
-              "value": 1,
-              "key": "_IS_IN_ABYSS"
+              "key": "ACHIEVEMENT_82185_MARK",
+              "value": 1
             }
           ],
-          "failActions": [
-            {
-              "$type": "SetOverrideMapValue",
-              "minValue": 0,
-              "value": 0.6,
-              "maxValue": 0,
-              "overrideMapKey": "sub_hurt_delta_positive"
-            }
-          ]
+          "inThreatListOnly": true,
+          "watcherId": 82185
         }
       ],
-      "abilitySpecials": {
-        "sub_hurt_delta_positive": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        },
-        "sub_hurt_delta_positive_before_battle": {
-          "$type": "FDECPOBJIBC",
-          "value": 2.0
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "_SEA_DRAGON_STAGE_",
+          "modifierNameSteps": [
+            "SeaDragon_BeforeBattle",
+            "SeaDragon_PearlState",
+            "SeaDragon_Broken"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            2.5,
+            4.5
+          ],
+          "defaultGlobalValueOnCreate": 0
         }
-      },
+      ],
       "modifiers": {
         "SeaDragon_BeforeBattle": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "TriggerSetRenderersEnable",
               "canBeHandledOnRecover": true,
+              "setEnable": true,
               "renderNames": [
                 "Chest",
                 "Horn",
                 "Shell",
                 "Pearl"
-              ],
-              "setEnable": true
+              ]
             }
           ],
+          "GIJKMFOJHFA": 0,
           "properties": {
             "Actor_EndureDelta": 0.001,
             "Actor_PhysicalSubHurtDelta": "sub_hurt_delta_positive_before_battle",
@@ -97,56 +115,19 @@
             "Actor_GrassSubHurtDelta": "sub_hurt_delta_positive_before_battle",
             "Actor_WindSubHurtDelta": "sub_hurt_delta_positive_before_battle",
             "Actor_RockSubHurtDelta": "sub_hurt_delta_positive_before_battle"
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "SeaDragon_PearlState": {
           "$type": "ConfigAbilityModifier",
-          "onAdded": [
-            {
-              "$type": "TriggerSetRenderersEnable",
-              "canBeHandledOnRecover": true,
-              "renderNames": [
-                "Chest",
-                "Horn",
-                "Shell",
-                "Pearl"
-              ],
-              "setEnable": true
-            },
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_FauneAbyssale_SeaHorse_Primo_Common_Pearl"
-            },
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_FauneAbyssale_SeaHorse_Primo_Common_TrailWeak"
-            }
-          ],
-          "properties": {
-            "Actor_EndureDelta": 0.001,
-            "Actor_PhysicalSubHurtDelta": "sub_hurt_delta_positive",
-            "Actor_FireSubHurtDelta": "sub_hurt_delta_positive",
-            "Actor_ElecSubHurtDelta": "sub_hurt_delta_positive",
-            "Actor_IceSubHurtDelta": "sub_hurt_delta_positive",
-            "Actor_WaterSubHurtDelta": "sub_hurt_delta_positive",
-            "Actor_GrassSubHurtDelta": "sub_hurt_delta_positive",
-            "Actor_WindSubHurtDelta": "sub_hurt_delta_positive",
-            "Actor_RockSubHurtDelta": "sub_hurt_delta_positive"
-          },
           "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onReconnect": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "ACHIEVEMENT_82185_MARK",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "ACHIEVEMENT_82185_MARK"
             },
             {
               "$type": "KillMultiBullet",
@@ -160,25 +141,76 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "key": "_CORAL_GADGET_NOT_EXIST_"
+                  "key": "_CORAL_GADGET_NOT_EXIST_",
+                  "value": 0
                 }
               ],
               "minValue": 0,
-              "key": "_CORAL_GADGET_NOT_EXIST_",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_CORAL_GADGET_NOT_EXIST_"
             },
             {
               "$type": "SetLockingV3Config",
+              "lockTrans": "",
               "specialCameraName": "default",
               "enable": true
             }
           ],
-          "IAKNCBDLFKJ": 0
+          "onAdded": [
+            {
+              "$type": "TriggerSetRenderersEnable",
+              "canBeHandledOnRecover": true,
+              "setEnable": true,
+              "renderNames": [
+                "Chest",
+                "Horn",
+                "Shell",
+                "Pearl"
+              ]
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_FauneAbyssale_SeaHorse_Primo_Common_Pearl"
+              }
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_FauneAbyssale_SeaHorse_Primo_Common_TrailWeak"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "properties": {
+            "Actor_EndureDelta": 0.001,
+            "Actor_PhysicalSubHurtDelta": "sub_hurt_delta_positive",
+            "Actor_FireSubHurtDelta": "sub_hurt_delta_positive",
+            "Actor_ElecSubHurtDelta": "sub_hurt_delta_positive",
+            "Actor_IceSubHurtDelta": "sub_hurt_delta_positive",
+            "Actor_WaterSubHurtDelta": "sub_hurt_delta_positive",
+            "Actor_GrassSubHurtDelta": "sub_hurt_delta_positive",
+            "Actor_WindSubHurtDelta": "sub_hurt_delta_positive",
+            "Actor_RockSubHurtDelta": "sub_hurt_delta_positive"
+          }
         },
         "SeaDragon_Broken": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "TriggerSetRenderersEnable",
@@ -194,133 +226,212 @@
           "modifierMixins": [
             {
               "$type": "ReplaceEventPatternMixin",
-              "newPatterns": [
-                "FauneAbyssale_SeaHorse_Primo_TailWhip01_NoElement",
-                "FauneAbyssale_SeaHorse_Primo_TailWhip02_NoElement"
-              ],
               "oldPatterns": [
                 "FauneAbyssale_SeaHorse_Primo_TailWhip01",
                 "FauneAbyssale_SeaHorse_Primo_TailWhip02"
+              ],
+              "newPatterns": [
+                "FauneAbyssale_SeaHorse_Primo_TailWhip01_NoElement",
+                "FauneAbyssale_SeaHorse_Primo_TailWhip02_NoElement"
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
+      "abilityName": "FauneAbyssale_SeaHorse_Primo_PearlStateManager",
+      "onAdded": [
         {
-          "$type": "ServerMonsterLog",
-          "paramList": [
-            0,
-            0,
-            1
-          ]
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 0,
+          "maxValue": 0,
+          "key": "_SHIELD_RECOVERED_"
         },
         {
           "$type": "SetGlobalValue",
           "minValue": 0,
-          "key": "_SEA_DRAGON_STAGE_",
-          "value": 3,
-          "maxValue": 0
+          "value": 0,
+          "maxValue": 0,
+          "key": "_DISABLE_ANNIHILATION_"
         },
         {
-          "$type": "SetAnimatorTrigger",
-          "triggerID": "BreakingTrigger"
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 0,
+          "maxValue": 0,
+          "key": "ACHIEVEMENT_82185_MARK"
         },
         {
-          "$type": "FireEffect",
-          "effectTempleteID": -1,
-          "scale": 1,
-          "effectPattern": "Eff_Monster_FauneAbyssale_SeaHorse_Primo_Shield_Break"
+          "$type": "CreateGadget",
+          "lifeByOwnerV2": true,
+          "DPNGEBNOEJG": true,
+          "gadgetID": 42601115,
+          "byServer": true
         },
         {
-          "$type": "DamageByAttackValue",
-          "attackInfo": {
-            "$type": "ConfigAttackInfo",
-            "attenuationGroup": "default",
-            "hitPattern": {
-              "$type": "ConfigHitPattern",
-              "hitHaltTime": 0.10000000149011612,
-              "hitImpulseType": "LV0",
-              "onHitEffectName": "default",
-              "hitHaltTimeScale": 0.05000000074505806
+          "$type": "Predicated",
+          "failActions": [
+            {
+              "$type": "SetOverrideMapValue",
+              "COHJKPCILGH": 0,
+              "abilityName": "",
+              "maxValue": 0,
+              "overrideMapKey": "sub_hurt_delta_positive",
+              "value": 0.6
             }
-          }
-        },
-        {
-          "$type": "DoWatcherSystemAction",
-          "predicates": [
+          ],
+          "successActions": [
+            {
+              "$type": "SetOverrideMapValue",
+              "COHJKPCILGH": 0,
+              "abilityName": "",
+              "maxValue": 0,
+              "overrideMapKey": "sub_hurt_delta_positive",
+              "value": 0.8
+            }
+          ],
+          "targetPredicates": [
             {
               "$type": "ByTargetGlobalValue",
               "target": "Self",
-              "value": 1,
-              "key": "ACHIEVEMENT_82185_MARK"
+              "key": "_IS_IN_ABYSS",
+              "value": 1
             }
-          ],
-          "watcherId": 82185,
-          "inThreatListOnly": true
+          ]
         }
       ],
-      "abilityName": "FauneAbyssale_SeaHorse_Primo_PearlStateManager",
+      "abilitySpecials": {
+        "sub_hurt_delta_positive": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "sub_hurt_delta_positive_before_battle": {
+          "$type": "BDBLLPLECAG",
+          "value": 2.0
+        }
+      }
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "onAbilityStart": [
+        {
+          "$type": "SetElementDurabilityToGlobalValue",
+          "globalValueKey": "_CURRENT_SHIELD_DURABILITY_",
+          "modifierName": "UNIQUE_PearlGadget_Handler",
+          "ICKDPKAIMKM": 0,
+          "COHJKPCILGH": 0
+        }
+      ],
       "abilityMixins": [
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "$type": "AttachModifierToGlobalValueMixin",
+          "BHOPIMCBHNH": false,
           "modifierNameSteps": [
-            "SeaDragon_BeforeBattle",
-            "SeaDragon_PearlState",
-            "SeaDragon_Broken"
+            "PearlGadget_Broken",
+            "UNIQUE_PearlGadget_Handler",
+            "PearlGadget_Broken"
           ],
+          "globalValueKey": "_SEA_DRAGON_STAGE_",
           "valueSteps": [
             -0.5,
             0.5,
             2.5,
             4.5
           ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "_SEA_DRAGON_STAGE_"
-        }
-      ]
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
-      "onAdded": [
+          "globalValueTarget": "Owner"
+        },
         {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "_CURRENT_SHIELD_DURABILITY_",
-          "value": 0,
-          "maxValue": 0
+          "$type": "AttachModifierToGlobalValueMixin",
+          "modifierNameSteps": [
+            "Shield_Recovered_False",
+            "Shield_Recovered_True"
+          ],
+          "globalValueKey": "_SHIELD_RECOVERED_",
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ],
+          "globalValueTarget": "Owner"
         }
       ],
-      "abilitySpecials": {
-        "element_durability_max": {
-          "$type": "FDECPOBJIBC",
-          "value": 475.0
-        },
-        "element_durability_threshold": {
-          "$type": "FDECPOBJIBC",
-          "value": 175.0
-        },
-        "element_durability_weaken_ratio": {
-          "$type": "FDECPOBJIBC",
-          "value": 1.0
-        }
-      },
       "modifiers": {
         "UNIQUE_PearlGadget_Handler": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
           "forceSyncToRemote": true,
+          "elementDurability": [
+            "element_durability_max",
+            "element_durability_weaken_ratio",
+            "MUL"
+          ],
+          "NELPEKALHIA": "",
+          "onBeingHit": [
+            {
+              "$type": "Predicated",
+              "target": "Target",
+              "successActions": [
+                {
+                  "$type": "ActCameraShake",
+                  "cameraShake": {
+                    "$type": "ConfigCameraShake",
+                    "CPJLIDMLMCA": "",
+                    "shakeTime": 0.20000000298023224,
+                    "shakeDistance": 10.0,
+                    "shakeRange": 0.3499999940395355
+                  }
+                },
+                {
+                  "$type": "FireEffect",
+                  "scale": 1,
+                  "born": {
+                    "$type": "ConfigBornByAttachPoint",
+                    "useRotation": true,
+                    "attachPointName": "RootNode"
+                  },
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_FauneAbyssale_SeaHorse_Primo_Shield_CorrectElementHit"
+                  }
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByHitElement",
+                      "target": "Self",
+                      "element": "Ice"
+                    },
+                    {
+                      "$type": "ByHitElement",
+                      "target": "Self",
+                      "element": "Grass"
+                    },
+                    {
+                      "$type": "ByHitElement",
+                      "target": "Self",
+                      "element": "Fire"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "stacking": "Unique",
           "onAdded": [
             {
               "$type": "EnableHitBoxByName",
-              "setEnable": true,
               "hitBoxNames": [
                 "HitBox"
-              ]
+              ],
+              "setEnable": true
             },
             {
               "$type": "HideUIBillBoard"
@@ -334,6 +445,7 @@
           "modifierMixins": [
             {
               "$type": "ShieldBarMixin",
+              "FHLMAKEDDCO": "Electric",
               "onShieldBroken": [
                 {
                   "$type": "TriggerAbility",
@@ -341,7 +453,7 @@
                   "abilityName": "FauneAbyssale_SeaHorse_Primo_PearlStateManager"
                 }
               ],
-              "LAPNKLDMFIC": "Electric"
+              "OPECIJKGGBF": ""
             },
             {
               "$type": "AttachModifierToElementDurabilityMixin",
@@ -373,67 +485,15 @@
               ]
             }
           ],
-          "onBeingHit": [
-            {
-              "$type": "Predicated",
-              "target": "Target",
-              "successActions": [
-                {
-                  "$type": "ActCameraShake",
-                  "cameraShake": {
-                    "$type": "ConfigCameraShake",
-                    "shakeRange": 0.3499999940395355,
-                    "shakeDistance": 10.0,
-                    "shakeTime": 0.20000000298023224
-                  }
-                },
-                {
-                  "$type": "FireEffect",
-                  "effectTempleteID": -1,
-                  "scale": 1,
-                  "born": {
-                    "$type": "ConfigBornByAttachPoint",
-                    "useRotation": true,
-                    "attachPointName": "RootNode"
-                  },
-                  "effectPattern": "Eff_Monster_FauneAbyssale_SeaHorse_Primo_Shield_CorrectElementHit"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByAny",
-                  "predicates": [
-                    {
-                      "$type": "ByHitElement",
-                      "target": "Self",
-                      "element": "Ice"
-                    },
-                    {
-                      "$type": "ByHitElement",
-                      "target": "Self",
-                      "element": "Grass"
-                    },
-                    {
-                      "$type": "ByHitElement",
-                      "target": "Self",
-                      "element": "Fire"
-                    }
-                  ]
-                }
-              ]
-            }
-          ],
+          "GIJKMFOJHFA": 0,
           "elementType": "Electric",
-          "stacking": "Unique",
-          "elementDurability": [
-            "element_durability_max",
-            "element_durability_weaken_ratio",
-            "MUL"
-          ],
-          "IAKNCBDLFKJ": 0
+          "isUnique": true
         },
         "PearlGadget_Broken": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "state": "IsGhostToEnemy",
           "onAdded": [
             {
               "$type": "EnableHitBoxByName",
@@ -446,45 +506,50 @@
               "hide": true
             }
           ],
-          "state": "IsGhostToEnemy",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Shield_Recovered_False": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetOverrideMapValue",
-              "minValue": 0,
-              "value": 1,
+              "COHJKPCILGH": 0,
+              "abilityName": "",
               "maxValue": 0,
-              "overrideMapKey": "element_durability_weaken_ratio"
+              "overrideMapKey": "element_durability_weaken_ratio",
+              "value": 1
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Shield_Recovered_True": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetOverrideMapValue",
-              "minValue": 0,
-              "value": 0.6,
+              "COHJKPCILGH": 0,
+              "abilityName": "",
               "maxValue": 0,
-              "overrideMapKey": "element_durability_weaken_ratio"
+              "overrideMapKey": "element_durability_weaken_ratio",
+              "value": 0.6
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Elem_Dummy": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         },
         "Elem_LowDuration": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
@@ -492,142 +557,122 @@
               "modifierName": "SeaDragon_ToStage2"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "SeaDragon_ToStage2": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
           "onAdded": [
             {
               "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "SetGlobalValue",
+                  "minValue": 0,
+                  "value": 2,
+                  "maxValue": 0,
+                  "key": "_SEA_DRAGON_STAGE_"
+                }
+              ],
               "successActions": [
                 {
                   "$type": "SetGlobalValue",
                   "minValue": 0,
-                  "key": "_DISABLE_ANNIHILATION_",
                   "value": 0,
-                  "maxValue": 0
+                  "maxValue": 0,
+                  "key": "_DISABLE_ANNIHILATION_"
                 }
               ],
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_DISABLE_ANNIHILATION_"
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "SetGlobalValue",
-                  "minValue": 0,
-                  "key": "_SEA_DRAGON_STAGE_",
-                  "value": 2,
-                  "maxValue": 0
+                  "key": "_DISABLE_ANNIHILATION_",
+                  "value": 1
                 }
               ]
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
+      "abilityName": "FauneAbyssale_SeaHorse_Primo_PearlGadget",
+      "onAdded": [
         {
-          "$type": "SetElementDurabilityToGlobalValue",
-          "maxValue": 0,
-          "globalValueKey": "_CURRENT_SHIELD_DURABILITY_",
+          "$type": "SetGlobalValue",
           "minValue": 0,
-          "modifierName": "UNIQUE_PearlGadget_Handler"
+          "value": 0,
+          "maxValue": 0,
+          "key": "_CURRENT_SHIELD_DURABILITY_"
         }
       ],
-      "abilityName": "FauneAbyssale_SeaHorse_Primo_PearlGadget",
-      "abilityMixins": [
-        {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "NGDIBMPMDDG": false,
-          "globalValueTarget": "Owner",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            2.5,
-            4.5
-          ],
-          "globalValueKey": "_SEA_DRAGON_STAGE_",
-          "modifierNameSteps": [
-            "PearlGadget_Broken",
-            "UNIQUE_PearlGadget_Handler",
-            "PearlGadget_Broken"
-          ]
+      "abilitySpecials": {
+        "element_durability_max": {
+          "$type": "BDBLLPLECAG",
+          "value": 475.0
         },
-        {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "globalValueTarget": "Owner",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "globalValueKey": "_SHIELD_RECOVERED_",
-          "modifierNameSteps": [
-            "Shield_Recovered_False",
-            "Shield_Recovered_True"
-          ]
+        "element_durability_threshold": {
+          "$type": "BDBLLPLECAG",
+          "value": 175.0
+        },
+        "element_durability_weaken_ratio": {
+          "$type": "BDBLLPLECAG",
+          "value": 1.0
         }
-      ]
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "abilitySpecials": {
-        "current_shield_durability": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        },
-        "element_durability_weaken_ratio": {
-          "$type": "FDECPOBJIBC",
-          "value": 1.0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "SetGlobalValueToOverrideMap",
-          "globalValueKey": "_CURRENT_SHIELD_DURABILITY_",
-          "overrideMapKey": "current_shield_durability"
+          "overrideMapKey": "current_shield_durability",
+          "globalValueKey": "_CURRENT_SHIELD_DURABILITY_"
         },
         {
           "$type": "Predicated",
           "target": "Owner",
+          "failActions": [
+            {
+              "$type": "SetOverrideMapValue",
+              "COHJKPCILGH": 0,
+              "abilityName": "",
+              "maxValue": 0,
+              "overrideMapKey": "element_durability_weaken_ratio",
+              "value": 1
+            }
+          ],
           "successActions": [
             {
               "$type": "SetOverrideMapValue",
-              "minValue": 0,
-              "value": 0.6,
+              "COHJKPCILGH": 0,
+              "abilityName": "",
               "maxValue": 0,
-              "overrideMapKey": "element_durability_weaken_ratio"
+              "overrideMapKey": "element_durability_weaken_ratio",
+              "value": 0.6
             }
           ],
           "targetPredicates": [
             {
               "$type": "ByTargetGlobalValue",
               "target": "Owner",
-              "value": 1,
-              "key": "_SHIELD_RECOVERED_"
-            }
-          ],
-          "failActions": [
-            {
-              "$type": "SetOverrideMapValue",
-              "minValue": 0,
-              "value": 1,
-              "maxValue": 0,
-              "overrideMapKey": "element_durability_weaken_ratio"
+              "key": "_SHIELD_RECOVERED_",
+              "value": 1
             }
           ]
         },
         {
           "$type": "AddElementDurability",
+          "modifierName": "UNIQUE_PearlGadget_Handler",
+          "minValue": 0,
+          "maxValue": [
+            475,
+            "element_durability_weaken_ratio",
+            "MUL"
+          ],
           "value": [
             "current_shield_durability",
             3,
@@ -635,36 +680,36 @@
             50,
             "ADD"
           ],
-          "maxValue": [
-            475,
-            "element_durability_weaken_ratio",
-            "MUL"
-          ],
-          "minValue": 0,
-          "useLimitRange": true,
-          "modifierName": "UNIQUE_PearlGadget_Handler"
+          "useLimitRange": true
         }
       ],
-      "abilityName": "FauneAbyssale_SeaHorse_Primo_PearlGadget_PlusElement"
+      "abilityName": "FauneAbyssale_SeaHorse_Primo_PearlGadget_PlusElement",
+      "abilitySpecials": {
+        "current_shield_durability": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "element_durability_weaken_ratio": {
+          "$type": "BDBLLPLECAG",
+          "value": 1.0
+        }
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "abilitySpecials": {
-        "current_shield_durability": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "SetGlobalValueToOverrideMap",
-          "globalValueKey": "_CURRENT_SHIELD_DURABILITY_",
-          "overrideMapKey": "current_shield_durability"
+          "overrideMapKey": "current_shield_durability",
+          "globalValueKey": "_CURRENT_SHIELD_DURABILITY_"
         },
         {
           "$type": "AddElementDurability",
+          "modifierName": "UNIQUE_PearlGadget_Handler",
+          "minValue": 0,
+          "maxValue": 475,
           "value": [
             0,
             1,
@@ -676,27 +721,52 @@
             0.01,
             "SUB"
           ],
-          "maxValue": 475,
-          "minValue": 0,
-          "useLimitRange": true,
-          "modifierName": "UNIQUE_PearlGadget_Handler"
+          "useLimitRange": true
         }
       ],
-      "abilityName": "FauneAbyssale_SeaHorse_Primo_PearlGadget_MinusElement"
+      "abilityName": "FauneAbyssale_SeaHorse_Primo_PearlGadget_MinusElement",
+      "abilitySpecials": {
+        "current_shield_durability": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        }
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "abilitySpecials": {
-        "coral_gadget_radius": {
-          "$type": "FDECPOBJIBC",
-          "value": 11.0
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Annihilation_Loop"
+          ],
+          "modifierName": "Annihilation_Thunder_Handler"
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "stateIDs": [
+            "Annihilation_Cast",
+            "Annihilation_Loop"
+          ],
+          "modifierName": "Annihilation_Handler"
         }
-      },
+      ],
       "modifiers": {
         "Annihilation_Thunder_Handler": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Annihilation_Thunder"
+            }
+          ],
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "ServerMonsterLog",
@@ -708,11 +778,20 @@
             },
             {
               "$type": "SetAnimatorTrigger",
-              "MPTriggerOnRemote": true,
-              "triggerID": "EndAnnihilation"
+              "INJAALDLKBE": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "EndAnnihilation"
+              },
+              "MPTriggerOnRemote": true
             },
             {
               "$type": "Predicated",
+              "otherTargets": {
+                "$type": "SelectTargetsByChildren",
+                "configID": 42601116
+              },
               "predicatesForeach": [
                 {
                   "$type": "ByEntityTypes",
@@ -721,17 +800,13 @@
                   ]
                 }
               ],
-              "otherTargets": {
-                "$type": "SelectTargetsByChildren",
-                "configID": 42601116
-              },
               "successActions": [
                 {
                   "$type": "TriggerAbility",
                   "otherTargets": {
                     "$type": "SelectTargetsByChildren",
-                    "topLimit": 1,
                     "sortType": "Nearest",
+                    "topLimit": 1,
                     "configID": 42601115
                   },
                   "abilityName": "FauneAbyssale_SeaHorse_Primo_PearlGadget_PlusElement"
@@ -741,69 +816,38 @@
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "ACHIEVEMENT_82185_MARK",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "ACHIEVEMENT_82185_MARK"
             },
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_SEA_DRAGON_STAGE_",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_SEA_DRAGON_STAGE_"
             }
           ],
-          "onAdded": [
-            {
-              "$type": "AttachModifier",
-              "modifierName": "Annihilation_Thunder"
-            }
-          ],
-          "thinkInterval": 15.5,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 15.5
         },
         "Annihilation_Thunder": {
           "$type": "ConfigAbilityModifier",
-          "onThinkInterval": [
-            {
-              "$type": "Predicated",
-              "predicatesForeach": [
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Avatar"
-                  ]
-                }
-              ],
-              "otherTargets": {
-                "$type": "SelectTargetsByShape",
-                "topLimit": 2,
-                "sortType": "Random",
-                "entityTypePriority": [
-                  "Avatar"
-                ],
-                "shapeName": "CircleR28H15C",
-                "campTargetType": "Enemy",
-                "sizeRatio": 1
-              },
-              "successActions": [
-                {
-                  "$type": "CreateGadget",
-                  "target": "Target",
-                  "born": {
-                    "$type": "ConfigBornByPredicatePoint",
-                    "onGround": true,
-                    "timeForPredictive": 0.30000001192092896
-                  },
-                  "gadgetID": 42601118
-                }
-              ]
-            }
-          ],
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "Predicated",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "entityTypePriority": [
+                  "Avatar"
+                ],
+                "sortType": "Random",
+                "topLimit": 2,
+                "campTargetType": "Enemy",
+                "sizeRatio": 1,
+                "shapeName": "CircleR28H15C"
+              },
               "predicatesForeach": [
                 {
                   "$type": "ByEntityTypes",
@@ -812,17 +856,6 @@
                   ]
                 }
               ],
-              "otherTargets": {
-                "$type": "SelectTargetsByShape",
-                "topLimit": 2,
-                "sortType": "Random",
-                "entityTypePriority": [
-                  "Avatar"
-                ],
-                "shapeName": "CircleR28H15C",
-                "campTargetType": "Enemy",
-                "sizeRatio": 1
-              },
               "successActions": [
                 {
                   "$type": "CreateGadget",
@@ -837,12 +870,48 @@
               ]
             }
           ],
-          "thinkInterval": 4,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "entityTypePriority": [
+                  "Avatar"
+                ],
+                "sortType": "Random",
+                "topLimit": 2,
+                "campTargetType": "Enemy",
+                "sizeRatio": 1,
+                "shapeName": "CircleR28H15C"
+              },
+              "predicatesForeach": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Avatar"
+                  ]
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "CreateGadget",
+                  "target": "Target",
+                  "born": {
+                    "$type": "ConfigBornByPredicatePoint",
+                    "onGround": true,
+                    "timeForPredictive": 0.30000001192092896
+                  },
+                  "gadgetID": 42601118
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 4
         },
         "Annihilation_Handler": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ServerMonsterLog",
@@ -864,76 +933,84 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "key": "_CORAL_GADGET_NOT_EXIST_"
+                  "key": "_CORAL_GADGET_NOT_EXIST_",
+                  "value": 0
                 }
               ],
               "minValue": 0,
-              "key": "_CORAL_GADGET_NOT_EXIST_",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_CORAL_GADGET_NOT_EXIST_"
             },
             {
               "$type": "SetLockingV3Config",
+              "lockTrans": "",
+              "BIPJBBFDNEH": 1,
               "specialCameraName": "default",
-              "enable": true,
-              "GAHDLGMLDGG": 1
+              "enable": true
             },
             {
               "$type": "SetLockingV3Config",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 3,
-                  "key": "_SEA_DRAGON_STAGE_"
+                  "key": "_SEA_DRAGON_STAGE_",
+                  "value": 3
                 }
               ],
+              "lockTrans": "",
+              "BIPJBBFDNEH": 1,
               "specialCameraName": "StunFocus",
-              "enable": true,
-              "GAHDLGMLDGG": 1
+              "enable": true
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_DISABLE_ANNIHILATION_",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_DISABLE_ANNIHILATION_"
             },
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_CORAL_GADGET_NOT_EXIST_",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_CORAL_GADGET_NOT_EXIST_"
             },
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "ACHIEVEMENT_82185_MARK",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "ACHIEVEMENT_82185_MARK"
             },
             {
               "$type": "TriggerAbility",
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
-                "topLimit": 1,
                 "sortType": "Nearest",
+                "topLimit": 1,
                 "configID": 42601115
               },
               "abilityName": "FauneAbyssale_SeaHorse_Primo_PearlGadget"
             },
             {
               "$type": "CreateGadget",
-              "MLPCPJKNALC": true,
               "lifeByOwnerV2": true,
               "born": {
                 "$type": "ConfigBornBySelf",
+                "useRotation": true,
+                "direction": {
+                  "$type": "ConfigDirectionByLookAtEntity",
+                  "maxAngleType": "Horizontal"
+                },
                 "onGround": true,
                 "offset": {
                   "$type": "DynamicFloatVector",
+                  "y": 0,
                   "z": [
                     0,
                     0.5,
@@ -941,7 +1018,6 @@
                     "MUL",
                     "SUB"
                   ],
-                  "y": 0,
                   "x": [
                     0,
                     0.866,
@@ -949,25 +1025,25 @@
                     "MUL",
                     "SUB"
                   ]
-                },
-                "direction": {
-                  "$type": "ConfigDirectionByLookAtEntity",
-                  "maxAngleType": "Horizontal"
-                },
-                "useRotation": true
+                }
               },
+              "DPNGEBNOEJG": true,
               "gadgetID": 42601116,
               "byServer": true
             },
             {
               "$type": "CreateGadget",
-              "MLPCPJKNALC": true,
               "lifeByOwnerV2": true,
               "born": {
                 "$type": "ConfigBornBySelf",
+                "useRotation": true,
+                "direction": {
+                  "$type": "ConfigDirectionByLookAtEntity"
+                },
                 "onGround": true,
                 "offset": {
                   "$type": "DynamicFloatVector",
+                  "y": 0,
                   "z": [
                     0,
                     0.5,
@@ -975,40 +1051,36 @@
                     "MUL",
                     "SUB"
                   ],
-                  "y": 0,
                   "x": [
                     0.866,
                     "coral_gadget_radius",
                     "MUL"
                   ]
-                },
-                "direction": {
-                  "$type": "ConfigDirectionByLookAtEntity"
-                },
-                "useRotation": true
+                }
               },
+              "DPNGEBNOEJG": true,
               "gadgetID": 42601116,
               "byServer": true
             },
             {
               "$type": "CreateGadget",
-              "MLPCPJKNALC": true,
               "lifeByOwnerV2": true,
               "born": {
                 "$type": "ConfigBornBySelf",
-                "onGround": true,
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": "coral_gadget_radius",
-                  "y": 0,
-                  "x": 0
-                },
+                "useRotation": true,
                 "direction": {
                   "$type": "ConfigDirectionByLookAtEntity",
                   "maxAngleType": "Horizontal"
                 },
-                "useRotation": true
+                "onGround": true,
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "y": 0,
+                  "z": "coral_gadget_radius",
+                  "x": 0
+                }
               },
+              "DPNGEBNOEJG": true,
               "gadgetID": 42601116,
               "byServer": true
             },
@@ -1016,39 +1088,51 @@
               "$type": "ActCameraRadialBlur",
               "cameraRadialBlur": {
                 "$type": "ConfigCameraRadialBlur",
+                "fadeTime": 0.5,
                 "blurTime": 0.11999999731779099,
-                "power": 1.2000000476837158,
-                "fadeTime": 0.5
+                "power": 1.2000000476837158
               }
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "alongGround": true,
+                "useRotation": true,
                 "direction": {
                   "$type": "ConfigDirectionByEntity"
                 },
-                "useRotation": true,
+                "alongGround": true,
                 "attachPointName": "TeslaCoil"
               },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_FauneAbyssale_SeaHorse_Primo_Annihilation_TeslaCoil"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_FauneAbyssale_SeaHorse_Primo_Annihilation_TeslaCoil"
+              }
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_FauneAbyssale_SeaHorse_Primo_Annihilation_Ripple_LoopB"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_FauneAbyssale_SeaHorse_Primo_Annihilation_Ripple_LoopB"
+              }
             },
             {
               "$type": "TriggerBullet",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "onGround": true,
-                "alongGround": true,
                 "useRotation": true,
+                "alongGround": true,
+                "onGround": true,
                 "attachPointName": "Motion_Root"
               },
               "bulletID": 42601119
@@ -1065,12 +1149,21 @@
           "modifierMixins": [
             {
               "$type": "ChangeLockTypeMixin",
-              "DMDBEDMHLEM": 0.20000000298023224,
+              "lockType": "Default",
               "overrideRange": 0.009999999776482582,
-              "lockType": "Default"
+              "LONFHPLBNNO": 0.20000000298023224
             },
             {
               "$type": "AttachActionToModifierMixin",
+              "onAdded": [
+                {
+                  "$type": "EnablePushColliderName",
+                  "setEnable": true,
+                  "pushColliderNames": [
+                    "FlyPushCollider"
+                  ]
+                }
+              ],
               "onRemoved": [
                 {
                   "$type": "EnablePushColliderName",
@@ -1078,40 +1171,19 @@
                     "FlyPushCollider"
                   ]
                 }
-              ],
-              "onAdded": [
-                {
-                  "$type": "EnablePushColliderName",
-                  "pushColliderNames": [
-                    "FlyPushCollider"
-                  ],
-                  "setEnable": true
-                }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
       "abilityName": "FauneAbyssale_SeaHorse_Primo_Annihilation",
-      "abilityMixins": [
-        {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "Annihilation_Thunder_Handler",
-          "stateIDs": [
-            "Annihilation_Loop"
-          ]
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "modifierName": "Annihilation_Handler",
-          "stateIDs": [
-            "Annihilation_Cast",
-            "Annihilation_Loop"
-          ]
+      "abilitySpecials": {
+        "coral_gadget_radius": {
+          "$type": "BDBLLPLECAG",
+          "value": 11.0
         }
-      ]
+      }
     }
   }
 ]

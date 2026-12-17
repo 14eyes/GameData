@@ -2,30 +2,81 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "ApplyModifier",
-          "modifierName": "Activity_ChannellerSlab_DangerArea_CoolDown_Recover"
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "_DANGERAREA_StateID",
+          "modifierNameSteps": [
+            "Activity_ChannellerSlab_DangerArea_Active",
+            "Activity_ChannellerSlab_DangerArea_CoolDown"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ],
+          "defaultGlobalValueOnCreate": -1
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "_DANGERAREA_ActiveEffect",
+          "modifierNameSteps": [
+            "Activity_ChannellerSlab_DangerArea_ActiveEffect"
+          ],
+          "valueSteps": [
+            0.5,
+            1.5
+          ],
+          "defaultGlobalValueOnCreate": 0
+        },
+        {
+          "$type": "FieldEntityCountChangeMixin",
+          "simpleCountMaxValue": 0,
+          "onFieldExit": [
+            {
+              "$type": "AddGlobalValue",
+              "maxValue": 0,
+              "value": -1,
+              "key": "_DANGERAREA_Avatar_Count",
+              "minValue": 0
+            }
+          ],
+          "campTargetType": "Enemy",
+          "targetPredicates": [
+            {
+              "$type": "ByEntityTypes",
+              "entityTypes": [
+                "Avatar"
+              ]
+            }
+          ],
+          "onFieldEnter": [
+            {
+              "$type": "AddGlobalValue",
+              "maxValue": 0,
+              "value": 1,
+              "key": "_DANGERAREA_Avatar_Count",
+              "minValue": 0
+            }
+          ],
+          "NMHICJLPNMJ": 0
         }
       ],
-      "abilitySpecials": {
-        "RandomLatency": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.10000000149011612
-        }
-      },
       "modifiers": {
         "Activity_ChannellerSlab_DangerArea_Active": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "AttachModifier",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0.5,
                   "compareType": "MoreThan",
-                  "key": "_DANGERAREA_Avatar_Count"
+                  "key": "_DANGERAREA_Avatar_Count",
+                  "value": 0.5
                 }
               ],
               "modifierName": "Activity_ChannellerSlab_CountDown"
@@ -35,27 +86,70 @@
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0.5,
                   "compareType": "LessAndEqual",
-                  "key": "_DANGERAREA_Avatar_Count"
+                  "key": "_DANGERAREA_Avatar_Count",
+                  "value": 0.5
                 }
               ],
               "modifierName": "Activity_ChannellerSlab_CountDown"
             }
           ],
-          "thinkInterval": 0.2,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 0.2
         },
         "Blank": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         },
         "Activity_ChannellerSlab_CountDown": {
           "$type": "ConfigAbilityModifier",
-          "thinkIntervalIgnoreTimeScale": true,
+          "elementDurability": 100,
           "onThinkIntervalIsFixedUpdate": true,
+          "thinkIntervalIgnoreTimeScale": true,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ACTIVIITY_ChannellerSlab_DangerArea_EnhancedTag",
+                  "value": 0
+                }
+              ],
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Activity_ChannellerSlab_DangerArea_Alert"
+              }
+            },
+            {
+              "$type": "AttachEffect",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ACTIVIITY_ChannellerSlab_DangerArea_EnhancedTag",
+                  "value": 1
+                }
+              ],
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Activity_ChannellerSlab_DangerArea_Alert_Enhanced"
+              }
+            }
+          ],
+          "GIJKMFOJHFA": 0,
           "onThinkInterval": [
             {
               "$type": "CreateGadget",
@@ -66,119 +160,93 @@
                   "HPRatio": 0
                 }
               ],
-              "lifeByOwnerIsAlive": true,
               "born": {
                 "$type": "ConfigBornBySelf",
-                "onGround": true,
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": 0,
-                  "y": 0,
-                  "x": 0
-                },
-                "alongGround": true,
                 "direction": {
                   "$type": "ConfigDirectionByWorld",
                   "eularAngles": {
-                    "$type": "MFDCPCDMCNP",
-                    "z": 0.10000000149011612,
+                    "$type": "NNDNANICNEA",
                     "y": 0.10000000149011612,
+                    "z": 0.10000000149011612,
                     "x": 0.10000000149011612
                   }
+                },
+                "alongGround": true,
+                "onGround": true,
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "y": 0,
+                  "z": 0,
+                  "x": 0
                 }
               },
+              "lifeByOwnerIsAlive": true,
               "campID": 4001,
               "gadgetID": 49001018
             },
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_DANGERAREA_ActiveEffect",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_DANGERAREA_ActiveEffect"
             },
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_DANGERAREA_StateID",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_DANGERAREA_StateID"
             }
           ],
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "compareType": "NoneOrEqual",
-                  "key": "_ACTIVIITY_ChannellerSlab_DangerArea_EnhancedTag"
-                }
-              ],
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Activity_ChannellerSlab_DangerArea_Alert"
-            },
-            {
-              "$type": "AttachEffect",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_ACTIVIITY_ChannellerSlab_DangerArea_EnhancedTag"
-                }
-              ],
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Activity_ChannellerSlab_DangerArea_Alert_Enhanced"
-            }
-          ],
-          "thinkInterval": 2,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 2
         },
         "Activity_ChannellerSlab_DangerArea_CoolDown": {
           "$type": "ConfigAbilityModifier",
-          "duration": 6.5,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
               "modifierName": "Activity_ChannellerSlab_DangerArea_CoolDown_Recover"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 6.5,
+          "GIJKMFOJHFA": 0
         },
         "Activity_ChannellerSlab_DangerArea_CoolDown_Recover": {
           "$type": "ConfigAbilityModifier",
-          "duration": 1.5,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_DANGERAREA_StateID",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_DANGERAREA_StateID"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 1.5,
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "_DANGERAREA_ActiveEffect",
               "value": 1,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "_DANGERAREA_ActiveEffect"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Activity_ChannellerSlab_DangerArea_ActiveEffect": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
+              "globalValueKey": "_ACTIVIITY_ChannellerSlab_DangerArea_EnhancedTag",
               "modifierNameSteps": [
                 "DangerArea_ActiveEffect_Normal",
                 "DangerArea_ActiveEffect_Enhanced"
@@ -188,99 +256,78 @@
                 0.5,
                 1.5
               ],
-              "defaultGlobalValueOnCreate": 0,
-              "globalValueKey": "_ACTIVIITY_ChannellerSlab_DangerArea_EnhancedTag"
+              "defaultGlobalValueOnCreate": 0
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "DangerArea_ActiveEffect_Normal": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Activity_ChannellerSlab_DangerArea_Active"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Activity_ChannellerSlab_DangerArea_Active"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "DangerArea_ActiveEffect_Enhanced": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Activity_ChannellerSlab_DangerArea_Active_Enhanced"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Activity_ChannellerSlab_DangerArea_Active_Enhanced"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
       "abilityName": "Activity_ChannellerSlab_DangerArea",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "Activity_ChannellerSlab_DangerArea_Active",
-            "Activity_ChannellerSlab_DangerArea_CoolDown"
-          ],
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "defaultGlobalValueOnCreate": -1,
-          "globalValueKey": "_DANGERAREA_StateID"
-        },
+          "$type": "ApplyModifier",
+          "modifierName": "Activity_ChannellerSlab_DangerArea_CoolDown_Recover"
+        }
+      ],
+      "abilitySpecials": {
+        "RandomLatency": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.10000000149011612
+        }
+      }
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "abilityName": "Activity_ChannellerSlab_DangerArea_EnhancedTag",
+      "onAdded": [
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "Activity_ChannellerSlab_DangerArea_ActiveEffect"
-          ],
-          "valueSteps": [
-            0.5,
-            1.5
-          ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "_DANGERAREA_ActiveEffect"
-        },
-        {
-          "$type": "FieldEntityCountChangeMixin",
-          "campTargetType": "Enemy",
-          "simpleCountMaxValue": 0,
-          "targetPredicates": [
-            {
-              "$type": "ByEntityTypes",
-              "entityTypes": [
-                "Avatar"
-              ]
-            }
-          ],
-          "onFieldExit": [
-            {
-              "$type": "AddGlobalValue",
-              "value": -1,
-              "minValue": 0,
-              "maxValue": 0,
-              "key": "_DANGERAREA_Avatar_Count"
-            }
-          ],
-          "onFieldEnter": [
-            {
-              "$type": "AddGlobalValue",
-              "value": 1,
-              "minValue": 0,
-              "maxValue": 0,
-              "key": "_DANGERAREA_Avatar_Count"
-            }
-          ],
-          "POCKFGCIKOH": 0
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 1,
+          "maxValue": 0,
+          "key": "_ACTIVIITY_ChannellerSlab_DangerArea_EnhancedTag"
         }
       ]
     }
@@ -288,50 +335,11 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "_ACTIVIITY_ChannellerSlab_DangerArea_EnhancedTag",
-          "value": 1,
-          "maxValue": 0
-        }
-      ],
-      "abilityName": "Activity_ChannellerSlab_DangerArea_EnhancedTag"
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "ChargeAtk_LatencyGadget"
-        },
-        {
-          "$type": "SetSystemValueToOverrideMap",
-          "type": "ElementLevelCo",
-          "key": "ElementLevelCo",
-          "KKFCNNHEPEL": -1
-        }
-      ],
-      "abilitySpecials": {
-        "ElementLevelCo": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        },
-        "DamageRatio": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        },
-        "DamageRatioEnhanced": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        }
-      },
       "modifiers": {
         "ChargeAtk_LatencyGadget": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 0.5,
           "onAdded": [
             {
@@ -340,34 +348,39 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Owner",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "_ACTIVIITY_ChannellerSlab_DangerArea_EnhancedTag"
+                  "key": "_ACTIVIITY_ChannellerSlab_DangerArea_EnhancedTag",
+                  "value": 0
                 }
               ],
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornBySelf",
-                "onGround": true,
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": 0,
-                  "y": 0,
-                  "x": 0
-                },
-                "alongGround": true,
                 "direction": {
                   "$type": "ConfigDirectionByWorld",
                   "eularAngles": {
-                    "$type": "MFDCPCDMCNP",
-                    "z": 0.10000000149011612,
+                    "$type": "NNDNANICNEA",
                     "y": 0.10000000149011612,
+                    "z": 0.10000000149011612,
                     "x": 0.10000000149011612
                   }
+                },
+                "alongGround": true,
+                "onGround": true,
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "y": 0,
+                  "z": 0,
+                  "x": 0
                 }
               },
-              "effectPattern": "Eff_Activity_ChannellerSlab_DangerArea_Trigger"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Activity_ChannellerSlab_DangerArea_Trigger"
+              }
             },
             {
               "$type": "FireEffect",
@@ -375,33 +388,38 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Owner",
-                  "value": 1,
-                  "key": "_ACTIVIITY_ChannellerSlab_DangerArea_EnhancedTag"
+                  "key": "_ACTIVIITY_ChannellerSlab_DangerArea_EnhancedTag",
+                  "value": 1
                 }
               ],
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornBySelf",
-                "onGround": true,
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": 0,
-                  "y": 0,
-                  "x": 0
-                },
-                "alongGround": true,
                 "direction": {
                   "$type": "ConfigDirectionByWorld",
                   "eularAngles": {
-                    "$type": "MFDCPCDMCNP",
-                    "z": 0.10000000149011612,
+                    "$type": "NNDNANICNEA",
                     "y": 0.10000000149011612,
+                    "z": 0.10000000149011612,
                     "x": 0.10000000149011612
                   }
+                },
+                "alongGround": true,
+                "onGround": true,
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "y": 0,
+                  "z": 0,
+                  "x": 0
                 }
               },
-              "effectPattern": "Eff_Activity_ChannellerSlab_DangerArea_Trigger_Enhanced"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Activity_ChannellerSlab_DangerArea_Trigger_Enhanced"
+              }
             },
             {
               "$type": "TriggerAttackEvent",
@@ -413,64 +431,67 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Owner",
-                  "value": 0,
                   "compareType": "NoneOrEqual",
-                  "key": "_ACTIVIITY_ChannellerSlab_DangerArea_EnhancedTag"
+                  "key": "_ACTIVIITY_ChannellerSlab_DangerArea_EnhancedTag",
+                  "value": 0
                 }
               ],
               "attackEvent": {
                 "$type": "ConfigAttackEvent",
-                "attackPattern": {
-                  "$type": "ConfigAttackCircle",
-                  "triggerType": "TriggerNoRepeat",
-                  "born": {
-                    "$type": "ConfigBornBySelf",
-                    "offset": {
-                      "$type": "DynamicFloatVector",
-                      "z": 0,
-                      "y": 0,
-                      "x": 0
-                    }
-                  },
-                  "height": 20.0,
-                  "radius": 7.5
-                },
                 "attackInfo": {
                   "$type": "ConfigAttackInfo",
+                  "attenuationTag": "",
                   "cameraShake": {
                     "$type": "ConfigCameraShake",
-                    "shakeRange": 0.11999999731779099,
-                    "shakeDistance": 30.0,
+                    "shakeType": "CustomVector",
+                    "CPJLIDMLMCA": "",
                     "shakeDir": {
-                      "$type": "MFDCPCDMCNP",
+                      "$type": "NNDNANICNEA",
                       "z": -1.0
                     },
-                    "shakeType": "CustomVector",
-                    "shakeTime": 0.11999999731779099
-                  },
-                  "attenuationGroup": "default",
-                  "hitPattern": {
-                    "$type": "ConfigHitPattern",
-                    "hitImpulseType": "LV4",
-                    "onHitEffectName": "default"
+                    "shakeTime": 0.11999999731779099,
+                    "shakeDistance": 30.0,
+                    "shakeRange": 0.11999999731779099
                   },
                   "forceCameraShake": true,
+                  "hitPattern": {
+                    "$type": "ConfigHitPattern",
+                    "onHitEffectName": "default",
+                    "hitImpulseType": "LV4"
+                  },
+                  "attackTag": "",
+                  "attenuationGroup": "default",
                   "attackProperty": {
                     "$type": "ConfigAttackProperty",
+                    "elementDurability": 100,
+                    "ignoreAttackerProperty": true,
+                    "trueDamage": true,
+                    "arkheGrade": 0,
+                    "damagePercentage": 0,
                     "damageExtra": [
                       "ElementLevelCo",
                       "DamageRatio",
                       "MUL"
                     ],
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Default",
-                    "trueDamage": true,
                     "attackType": "Range",
-                    "damagePercentage": 0,
-                    "arkheGrade": 0,
-                    "ignoreAttackerProperty": true,
-                    "elementDurability": 100
+                    "strikeType": "Default",
+                    "damagePercentageRatio": 0
                   }
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackCircle",
+                  "triggerType": "TriggerNoRepeat",
+                  "born": {
+                    "$type": "ConfigBornBySelf",
+                    "offset": {
+                      "$type": "DynamicFloatVector",
+                      "y": 0,
+                      "z": 0,
+                      "x": 0
+                    }
+                  },
+                  "height": 20.0,
+                  "radius": 7.5
                 }
               },
               "targetType": "Enemy"
@@ -485,12 +506,52 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Owner",
-                  "value": 1,
-                  "key": "_ACTIVIITY_ChannellerSlab_DangerArea_EnhancedTag"
+                  "key": "_ACTIVIITY_ChannellerSlab_DangerArea_EnhancedTag",
+                  "value": 1
                 }
               ],
               "attackEvent": {
                 "$type": "ConfigAttackEvent",
+                "attackInfo": {
+                  "$type": "ConfigAttackInfo",
+                  "attenuationTag": "",
+                  "cameraShake": {
+                    "$type": "ConfigCameraShake",
+                    "shakeType": "CustomVector",
+                    "CPJLIDMLMCA": "",
+                    "shakeDir": {
+                      "$type": "NNDNANICNEA",
+                      "z": -1.0
+                    },
+                    "shakeTime": 0.11999999731779099,
+                    "shakeDistance": 30.0,
+                    "shakeRange": 0.11999999731779099
+                  },
+                  "forceCameraShake": true,
+                  "hitPattern": {
+                    "$type": "ConfigHitPattern",
+                    "onHitEffectName": "default",
+                    "hitImpulseType": "LV4"
+                  },
+                  "attackTag": "",
+                  "attenuationGroup": "default",
+                  "attackProperty": {
+                    "$type": "ConfigAttackProperty",
+                    "elementDurability": 100,
+                    "ignoreAttackerProperty": true,
+                    "trueDamage": true,
+                    "arkheGrade": 0,
+                    "damagePercentage": 0,
+                    "damageExtra": [
+                      "ElementLevelCo",
+                      "DamageRatioEnhanced",
+                      "MUL"
+                    ],
+                    "attackType": "Range",
+                    "strikeType": "Default",
+                    "damagePercentageRatio": 0
+                  }
+                },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
                   "triggerType": "TriggerNoRepeat",
@@ -498,66 +559,69 @@
                     "$type": "ConfigBornBySelf",
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "z": 0,
                       "y": 0,
+                      "z": 0,
                       "x": 0
                     }
                   },
                   "height": 20.0,
                   "radius": 10
-                },
-                "attackInfo": {
-                  "$type": "ConfigAttackInfo",
-                  "cameraShake": {
-                    "$type": "ConfigCameraShake",
-                    "shakeRange": 0.11999999731779099,
-                    "shakeDistance": 30.0,
-                    "shakeDir": {
-                      "$type": "MFDCPCDMCNP",
-                      "z": -1.0
-                    },
-                    "shakeType": "CustomVector",
-                    "shakeTime": 0.11999999731779099
-                  },
-                  "attenuationGroup": "default",
-                  "hitPattern": {
-                    "$type": "ConfigHitPattern",
-                    "hitImpulseType": "LV4",
-                    "onHitEffectName": "default"
-                  },
-                  "forceCameraShake": true,
-                  "attackProperty": {
-                    "$type": "ConfigAttackProperty",
-                    "damageExtra": [
-                      "ElementLevelCo",
-                      "DamageRatioEnhanced",
-                      "MUL"
-                    ],
-                    "damagePercentageRatio": 0,
-                    "strikeType": "Default",
-                    "trueDamage": true,
-                    "attackType": "Range",
-                    "damagePercentage": 0,
-                    "arkheGrade": 0,
-                    "ignoreAttackerProperty": true,
-                    "elementDurability": 100
-                  }
                 }
               },
               "targetType": "Enemy"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "Activity_ChannellerSlab_DamageArea_Impulse"
+      "abilityName": "Activity_ChannellerSlab_DamageArea_Impulse",
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "ChargeAtk_LatencyGadget"
+        },
+        {
+          "$type": "SetSystemValueToOverrideMap",
+          "type": "ElementLevelCo",
+          "EGEPCNJHALI": -1,
+          "key": "ElementLevelCo"
+        }
+      ],
+      "abilitySpecials": {
+        "ElementLevelCo": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "DamageRatio": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "DamageRatioEnhanced": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        }
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
       "isDynamicAbility": true,
+      "modifiers": {
+        "UNIQUE_LevelEntity_ChannellerSlabV2_Monster_HpUp_Lv1": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
+          "properties": {
+            "Actor_MaxHPRatio": "HPUpRatio"
+          }
+        }
+      },
+      "abilityName": "LevelEntity_ChannellerSlabV2_Monster_HpUp_Lv1",
       "onAdded": [
         {
           "$type": "AttachModifier",
@@ -566,30 +630,31 @@
       ],
       "abilitySpecials": {
         "HPUpRatio": {
-          "$type": "FDECPOBJIBC",
+          "$type": "BDBLLPLECAG",
           "value": 0.0
         }
-      },
-      "modifiers": {
-        "UNIQUE_LevelEntity_ChannellerSlabV2_Monster_HpUp_Lv1": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_MaxHPRatio": "HPUpRatio"
-          },
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "LevelEntity_ChannellerSlabV2_Monster_HpUp_Lv1"
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
       "isDynamicAbility": true,
+      "modifiers": {
+        "UNIQUE_LevelEntity_ChannellerSlabV2_Monster_HpUp_Lv2": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
+          "properties": {
+            "Actor_MaxHPRatio": "HPUpRatio"
+          }
+        }
+      },
+      "abilityName": "LevelEntity_ChannellerSlabV2_Monster_HpUp_Lv2",
       "onAdded": [
         {
           "$type": "AttachModifier",
@@ -598,30 +663,31 @@
       ],
       "abilitySpecials": {
         "HPUpRatio": {
-          "$type": "FDECPOBJIBC",
+          "$type": "BDBLLPLECAG",
           "value": 0.0
         }
-      },
-      "modifiers": {
-        "UNIQUE_LevelEntity_ChannellerSlabV2_Monster_HpUp_Lv2": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_MaxHPRatio": "HPUpRatio"
-          },
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "LevelEntity_ChannellerSlabV2_Monster_HpUp_Lv2"
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
       "isDynamicAbility": true,
+      "modifiers": {
+        "UNIQUE_LevelEntity_ChannellerSlabV2_Monster_HpUp_Lv3": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
+          "properties": {
+            "Actor_MaxHPRatio": "HPUpRatio"
+          }
+        }
+      },
+      "abilityName": "LevelEntity_ChannellerSlabV2_Monster_HpUp_Lv3",
       "onAdded": [
         {
           "$type": "AttachModifier",
@@ -630,30 +696,31 @@
       ],
       "abilitySpecials": {
         "HPUpRatio": {
-          "$type": "FDECPOBJIBC",
+          "$type": "BDBLLPLECAG",
           "value": 0.0
         }
-      },
-      "modifiers": {
-        "UNIQUE_LevelEntity_ChannellerSlabV2_Monster_HpUp_Lv3": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_MaxHPRatio": "HPUpRatio"
-          },
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "LevelEntity_ChannellerSlabV2_Monster_HpUp_Lv3"
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
       "isDynamicAbility": true,
+      "modifiers": {
+        "UNIQUE_LevelEntity_ChannellerSlabV2_Monster_AtkUp_Lv1": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
+          "properties": {
+            "Actor_AttackRatio": "AtkUpRatio"
+          }
+        }
+      },
+      "abilityName": "LevelEntity_ChannellerSlabV2_Monster_AtkUp_Lv1",
       "onAdded": [
         {
           "$type": "AttachModifier",
@@ -662,30 +729,31 @@
       ],
       "abilitySpecials": {
         "AtkUpRatio": {
-          "$type": "FDECPOBJIBC",
+          "$type": "BDBLLPLECAG",
           "value": 0.0
         }
-      },
-      "modifiers": {
-        "UNIQUE_LevelEntity_ChannellerSlabV2_Monster_AtkUp_Lv1": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_AttackRatio": "AtkUpRatio"
-          },
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "LevelEntity_ChannellerSlabV2_Monster_AtkUp_Lv1"
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
       "isDynamicAbility": true,
+      "modifiers": {
+        "UNIQUE_LevelEntity_ChannellerSlabV2_Avatar_ShieldCostMinusDown": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
+          "properties": {
+            "Actor_ShieldCostMinusRatio": "ShieldCostMinusRatio"
+          }
+        }
+      },
+      "abilityName": "LevelEntity_ChannellerSlabV2_Avatar_ShieldCostMinusDown",
       "onAdded": [
         {
           "$type": "AttachModifier",
@@ -695,30 +763,31 @@
       ],
       "abilitySpecials": {
         "ShieldCostMinusRatio": {
-          "$type": "FDECPOBJIBC",
+          "$type": "BDBLLPLECAG",
           "value": 0.0
         }
-      },
-      "modifiers": {
-        "UNIQUE_LevelEntity_ChannellerSlabV2_Avatar_ShieldCostMinusDown": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_ShieldCostMinusRatio": "ShieldCostMinusRatio"
-          },
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "LevelEntity_ChannellerSlabV2_Avatar_ShieldCostMinusDown"
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
       "isDynamicAbility": true,
+      "modifiers": {
+        "UNIQUE_LevelEntity_ChannellerSlabV2_Avatar_MoveSpeedDown": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
+          "properties": {
+            "Animator_MoveSpeedRatio": "MoveSpeedRatio"
+          }
+        }
+      },
+      "abilityName": "LevelEntity_ChannellerSlabV2_Avatar_MoveSpeedDown",
       "onAdded": [
         {
           "$type": "AttachModifier",
@@ -728,30 +797,50 @@
       ],
       "abilitySpecials": {
         "MoveSpeedRatio": {
-          "$type": "FDECPOBJIBC",
+          "$type": "BDBLLPLECAG",
           "value": 0.0
         }
-      },
-      "modifiers": {
-        "UNIQUE_LevelEntity_ChannellerSlabV2_Avatar_MoveSpeedDown": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "isLimitedProperties": true,
-          "properties": {
-            "Animator_MoveSpeedRatio": "MoveSpeedRatio"
-          },
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "LevelEntity_ChannellerSlabV2_Avatar_MoveSpeedDown"
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
       "isDynamicAbility": true,
+      "modifiers": {
+        "UNIQUE_LevelEntity_ChannellerSlabV2_Avatar_DashStaminaUp": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "modifierMixins": [
+            {
+              "$type": "AttachToStateIDMixin",
+              "LPBKMDAAMFD": "",
+              "stateIDs": [
+                "Sprint",
+                "SprintBS"
+              ],
+              "modifierName": "UNIQUE_ChannellerSlabV2_DashStaminaReduction"
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
+        },
+        "UNIQUE_ChannellerSlabV2_DashStaminaReduction": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
+          "properties": {
+            "Actor_CostStaminaRatio": "CostStaminaRatio"
+          }
+        }
+      },
+      "abilityName": "LevelEntity_ChannellerSlabV2_Avatar_DashStaminaUp",
       "onAdded": [
         {
           "$type": "AttachModifier",
@@ -761,47 +850,31 @@
       ],
       "abilitySpecials": {
         "CostStaminaRatio": {
-          "$type": "FDECPOBJIBC",
+          "$type": "BDBLLPLECAG",
           "value": 0.0
         }
-      },
-      "modifiers": {
-        "UNIQUE_LevelEntity_ChannellerSlabV2_Avatar_DashStaminaUp": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "modifierMixins": [
-            {
-              "$type": "AttachToStateIDMixin",
-              "modifierName": "UNIQUE_ChannellerSlabV2_DashStaminaReduction",
-              "stateIDs": [
-                "Sprint",
-                "SprintBS"
-              ]
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_ChannellerSlabV2_DashStaminaReduction": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_CostStaminaRatio": "CostStaminaRatio"
-          },
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "LevelEntity_ChannellerSlabV2_Avatar_DashStaminaUp"
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
       "isDynamicAbility": true,
+      "modifiers": {
+        "UNIQUE_LevelEntity_ChannellerSlabV2_Avatar_SkillCDIncrement": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
+          "properties": {
+            "Actor_SkillCDMinusRatio": "SkillCDMinusRatio"
+          }
+        }
+      },
+      "abilityName": "LevelEntity_ChannellerSlabV2_Avatar_SkillCDIncrement",
       "onAdded": [
         {
           "$type": "AttachModifier",
@@ -815,30 +888,31 @@
       ],
       "abilitySpecials": {
         "SkillCDMinusRatio": {
-          "$type": "FDECPOBJIBC",
+          "$type": "BDBLLPLECAG",
           "value": 0.0
         }
-      },
-      "modifiers": {
-        "UNIQUE_LevelEntity_ChannellerSlabV2_Avatar_SkillCDIncrement": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_SkillCDMinusRatio": "SkillCDMinusRatio"
-          },
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "LevelEntity_ChannellerSlabV2_Avatar_SkillCDIncrement"
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
       "isDynamicAbility": true,
+      "modifiers": {
+        "UNIQUE_LevelEntity_ChannellerSlabV2_Avatar_RecoverStaminaRatioDown": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
+          "properties": {
+            "Actor_RecoverStaminaRatio": "RecoverStaminaRatio"
+          }
+        }
+      },
+      "abilityName": "LevelEntity_ChannellerSlabV2_Avatar_RecoverStaminaRatioDown",
       "onAdded": [
         {
           "$type": "AttachModifier",
@@ -848,47 +922,21 @@
       ],
       "abilitySpecials": {
         "RecoverStaminaRatio": {
-          "$type": "FDECPOBJIBC",
+          "$type": "BDBLLPLECAG",
           "value": 0.0
         }
-      },
-      "modifiers": {
-        "UNIQUE_LevelEntity_ChannellerSlabV2_Avatar_RecoverStaminaRatioDown": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_RecoverStaminaRatio": "RecoverStaminaRatio"
-          },
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "LevelEntity_ChannellerSlabV2_Avatar_RecoverStaminaRatioDown"
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
       "isDynamicAbility": true,
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "target": "AllPlayerAvatars",
-          "modifierName": "UNIQUE_EnergyDisk_Lv1_NoShieldAtkDown_Handler_AS"
-        }
-      ],
-      "abilitySpecials": {
-        "AttackRatio": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        }
-      },
       "modifiers": {
         "UNIQUE_EnergyDisk_Lv1_NoShieldAtkDown_Handler_AS": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
@@ -902,6 +950,7 @@
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
+              "globalValueKey": "_Ability_EnergyDisk_NoShieldAtkDown_Check",
               "modifierNameSteps": [
                 "UNIQUE_EnergyDisk_Lv1_NoShieldAtkDown_HasDebuff",
                 "UNIQUE_EnergyDisk_Lv1_NoShieldAtkDown_NoDebuff"
@@ -911,15 +960,17 @@
                 0.5,
                 1.5
               ],
-              "defaultGlobalValueOnCreate": 0,
-              "globalValueKey": "_Ability_EnergyDisk_NoShieldAtkDown_Check"
+              "defaultGlobalValueOnCreate": 0
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_EnergyDisk_Lv1_NoShieldAtkDown_Handler": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
           "isUnique": true,
           "onThinkInterval": [
             {
@@ -928,26 +979,6 @@
                 "$type": "ConfigStateCameraParam",
                 "value": true
               },
-              "successActions": [
-                {
-                  "$type": "AddGlobalValue",
-                  "doOffStage": {
-                    "$type": "ConfigStateCameraParam",
-                    "value": true
-                  },
-                  "value": 0,
-                  "useLimitRange": true,
-                  "minValue": 1,
-                  "maxValue": 1,
-                  "key": "_Ability_EnergyDisk_NoShieldAtkDown_Check"
-                }
-              ],
-              "targetPredicates": [
-                {
-                  "$type": "ByHasShield",
-                  "type": "All"
-                }
-              ],
               "failActions": [
                 {
                   "$type": "AddGlobalValue",
@@ -955,22 +986,41 @@
                     "$type": "ConfigStateCameraParam",
                     "value": true
                   },
-                  "value": 0,
-                  "useLimitRange": true,
-                  "minValue": 0,
                   "maxValue": 0,
-                  "key": "_Ability_EnergyDisk_NoShieldAtkDown_Check"
+                  "value": 0,
+                  "key": "_Ability_EnergyDisk_NoShieldAtkDown_Check",
+                  "useLimitRange": true,
+                  "minValue": 0
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "AddGlobalValue",
+                  "doOffStage": {
+                    "$type": "ConfigStateCameraParam",
+                    "value": true
+                  },
+                  "maxValue": 1,
+                  "value": 0,
+                  "key": "_Ability_EnergyDisk_NoShieldAtkDown_Check",
+                  "useLimitRange": true,
+                  "minValue": 1
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByHasShield",
+                  "type": "All"
                 }
               ]
             }
           ],
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "thinkInterval": 1
         },
         "UNIQUE_EnergyDisk_Lv1_NoShieldAtkDown_NoDebuff": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "RemoveUniqueModifier",
@@ -981,13 +1031,13 @@
               "modifierName": "UNIQUE_EffigyChallenge_NoShieldAtkDown_HasDebuff"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_EnergyDisk_Lv1_NoShieldAtkDown_HasDebuff": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "isLimitedProperties": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
@@ -997,43 +1047,54 @@
               },
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Avatar_Properties_Attack_Down"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Avatar_Properties_Attack_Down"
+              }
             }
           ],
+          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
           "properties": {
             "Actor_AttackRatio": "AttackRatio"
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          }
         }
       },
-      "abilityName": "LevelEntity_ChannellerSlabV2_Avatar_NoShieldAtkDown"
+      "abilityName": "LevelEntity_ChannellerSlabV2_Avatar_NoShieldAtkDown",
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "target": "AllPlayerAvatars",
+          "modifierName": "UNIQUE_EnergyDisk_Lv1_NoShieldAtkDown_Handler_AS"
+        }
+      ],
+      "abilitySpecials": {
+        "AttackRatio": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        }
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "isDynamicAbility": true,
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "ApplyModifier",
+          "$type": "CurLocalAvatarMixin",
           "modifierName": "UNIQUE_EnergyDisk_AtkDownLowHP"
         }
       ],
-      "abilitySpecials": {
-        "HpRate_P1": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        },
-        "AtkRate_P2": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        }
-      },
+      "isDynamicAbility": true,
       "modifiers": {
         "UNIQUE_EnergyDisk_AtkDownLowHP": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
@@ -1050,94 +1111,103 @@
           "modifierMixins": [
             {
               "$type": "AttachModifierToPredicateMixin",
-              "modifierName": "UNIQUE_Del_EnergyDisk_AtkDownLowHP_Sub",
-              "onEvent": "HP",
               "predicates": [
                 {
                   "$type": "ByTargetHPRatio",
                   "HPRatio": "HpRate_P1"
                 }
-              ]
+              ],
+              "modifierName": "UNIQUE_Del_EnergyDisk_AtkDownLowHP_Sub",
+              "onEvent": "HP"
             },
             {
               "$type": "AttachModifierToPredicateMixin",
-              "modifierName": "UNIQUE_EnergyDisk_AtkDownLowHP_Sub",
-              "onEvent": "HP",
               "predicates": [
                 {
                   "$type": "ByTargetHPRatio",
                   "logic": "Lesser",
                   "HPRatio": "HpRate_P1"
                 }
-              ]
+              ],
+              "modifierName": "UNIQUE_EnergyDisk_AtkDownLowHP_Sub",
+              "onEvent": "HP"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_Del_EnergyDisk_AtkDownLowHP_Sub": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
               "modifierName": "UNIQUE_EnergyDisk_AtkDownLowHP_Sub"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_EnergyDisk_AtkDownLowHP_Sub": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Avatar_Properties_Attack_Down"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Avatar_Properties_Attack_Down"
+              }
             }
           ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
           "properties": {
             "Actor_AttackRatio": "AtkRate_P2"
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          }
         }
       },
       "abilityName": "LevelEntity_ChannellerSlabV2_Team_AtkDownLowHP",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "CurLocalAvatarMixin",
+          "$type": "ApplyModifier",
           "modifierName": "UNIQUE_EnergyDisk_AtkDownLowHP"
         }
-      ]
+      ],
+      "abilitySpecials": {
+        "HpRate_P1": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "AtkRate_P2": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        }
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "isDynamicAbility": true,
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "ApplyModifier",
+          "$type": "CurLocalAvatarMixin",
           "modifierName": "UNIQUE_EnergyDisk_SpeedDownLowHP"
         }
       ],
-      "abilitySpecials": {
-        "HpRate_P1": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        },
-        "MoveSpeedRatio_P2": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        }
-      },
+      "isDynamicAbility": true,
       "modifiers": {
         "UNIQUE_EnergyDisk_SpeedDownLowHP": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
@@ -1154,75 +1224,154 @@
           "modifierMixins": [
             {
               "$type": "AttachModifierToPredicateMixin",
-              "modifierName": "UNIQUE_Del_EnergyDisk_SpeedDownLowHP_Sub",
-              "onEvent": "HP",
               "predicates": [
                 {
                   "$type": "ByTargetHPRatio",
                   "logic": "GreaterOrEqual",
                   "HPRatio": "HpRate_P1"
                 }
-              ]
+              ],
+              "modifierName": "UNIQUE_Del_EnergyDisk_SpeedDownLowHP_Sub",
+              "onEvent": "HP"
             },
             {
               "$type": "AttachModifierToPredicateMixin",
-              "modifierName": "UNIQUE_EnergyDisk_SpeedDownLowHP_Sub",
-              "onEvent": "HP",
               "predicates": [
                 {
                   "$type": "ByTargetHPRatio",
                   "logic": "Lesser",
                   "HPRatio": "HpRate_P1"
                 }
-              ]
+              ],
+              "modifierName": "UNIQUE_EnergyDisk_SpeedDownLowHP_Sub",
+              "onEvent": "HP"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_Del_EnergyDisk_SpeedDownLowHP_Sub": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
               "modifierName": "UNIQUE_EnergyDisk_SpeedDownLowHP_Sub"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_EnergyDisk_SpeedDownLowHP_Sub": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Avatar_Properties_Attack_Down"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Avatar_Properties_Attack_Down"
+              }
             }
           ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
           "properties": {
             "Animator_MoveSpeedRatio": "MoveSpeedRatio_P2"
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          }
         }
       },
       "abilityName": "LevelEntity_ChannellerSlabV2_Team_SpeedDownLowHP",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "CurLocalAvatarMixin",
+          "$type": "ApplyModifier",
           "modifierName": "UNIQUE_EnergyDisk_SpeedDownLowHP"
         }
-      ]
+      ],
+      "abilitySpecials": {
+        "HpRate_P1": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "MoveSpeedRatio_P2": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        }
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
       "isDynamicAbility": true,
+      "modifiers": {
+        "LevelEntity_EnergyDisk_Lv3_SprintBeHurtDamageUp_Check": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "modifierMixins": [
+            {
+              "$type": "AttachToStateIDMixin",
+              "LPBKMDAAMFD": "",
+              "stateIDs": [
+                "SprintBS"
+              ],
+              "modifierName": "UNIQUE_LevelEntity_EnergyDisk_Lv3_SprintBeHurtDamageUp_Applier"
+            }
+          ],
+          "GIJKMFOJHFA": 0
+        },
+        "UNIQUE_LevelEntity_EnergyDisk_Lv3_SprintBeHurtDamageUp_Applier": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "onAdded": [
+            {
+              "$type": "ApplyModifier",
+              "target": "Team",
+              "modifierName": "UNIQUE_LevelEntity_EnergyDisk_Lv3_SprintBeHurtDamageUp_Team"
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
+        },
+        "UNIQUE_LevelEntity_EnergyDisk_Lv3_SprintBeHurtDamageUp_Team": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "RefreshUniqueDurability",
+          "duration": "Duration",
+          "modifierMixins": [
+            {
+              "$type": "CurLocalAvatarMixinV2",
+              "modifierName": "UNIQUE_EnergyDisk_Lv3_SprintBeHurtDamageUp_Avatar"
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
+        },
+        "UNIQUE_EnergyDisk_Lv3_SprintBeHurtDamageUp_Avatar": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "state": "DefenseDown",
+          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
+          "properties": {
+            "Actor_SubHurtDelta": "SubHurtDelta"
+          }
+        }
+      },
+      "abilityName": "LevelEntity_ChannellerSlabV2_Avatar_SprintBeHurtDamageUp",
       "onAdded": [
         {
           "$type": "ApplyModifier",
@@ -1231,121 +1380,47 @@
       ],
       "abilitySpecials": {
         "Duration": {
-          "$type": "FDECPOBJIBC",
+          "$type": "BDBLLPLECAG",
           "value": 0.0
         },
         "SubHurtDelta": {
-          "$type": "FDECPOBJIBC",
+          "$type": "BDBLLPLECAG",
           "value": 0.0
         }
-      },
-      "modifiers": {
-        "LevelEntity_EnergyDisk_Lv3_SprintBeHurtDamageUp_Check": {
-          "$type": "ConfigAbilityModifier",
-          "modifierMixins": [
-            {
-              "$type": "AttachToStateIDMixin",
-              "modifierName": "UNIQUE_LevelEntity_EnergyDisk_Lv3_SprintBeHurtDamageUp_Applier",
-              "stateIDs": [
-                "SprintBS"
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_LevelEntity_EnergyDisk_Lv3_SprintBeHurtDamageUp_Applier": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "onAdded": [
-            {
-              "$type": "ApplyModifier",
-              "target": "Team",
-              "modifierName": "UNIQUE_LevelEntity_EnergyDisk_Lv3_SprintBeHurtDamageUp_Team"
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_LevelEntity_EnergyDisk_Lv3_SprintBeHurtDamageUp_Team": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "duration": "Duration",
-          "modifierMixins": [
-            {
-              "$type": "CurLocalAvatarMixinV2",
-              "modifierName": "UNIQUE_EnergyDisk_Lv3_SprintBeHurtDamageUp_Avatar"
-            }
-          ],
-          "stacking": "RefreshUniqueDurability",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        },
-        "UNIQUE_EnergyDisk_Lv3_SprintBeHurtDamageUp_Avatar": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_SubHurtDelta": "SubHurtDelta"
-          },
-          "state": "DefenseDown",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "LevelEntity_ChannellerSlabV2_Avatar_SprintBeHurtDamageUp"
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "isDynamicAbility": true,
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValue",
-          "minValue": 0,
-          "key": "EnergyDisk_BeHurtDamageUpAfterChangeAvatar_BuffLayer",
-          "value": 0,
-          "maxValue": 0
+          "$type": "CurLocalAvatarMixin",
+          "modifierName": "UNIQUE_LevelEntity_EnergyDisk_Lv3_BeHurtDamageUpAfterChangeAvatar"
         }
       ],
-      "abilitySpecials": {
-        "BuffMaxCount": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        },
-        "EnergyDisk_BuffCurCount": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        },
-        "EnergyDisk_BeHurtSubHurt": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        },
-        "Duration": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        }
-      },
+      "isDynamicAbility": true,
       "modifiers": {
         "UNIQUE_LevelEntity_EnergyDisk_Lv3_BeHurtDamageUpAfterChangeAvatar": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0,
           "isUnique": true,
           "onAvatarIn": [
             {
               "$type": "AddGlobalValue",
-              "target": "Team",
               "predicates": [
                 {
                   "$type": "ByIsCombat"
                 }
               ],
-              "value": 1,
-              "useLimitRange": true,
-              "minValue": -1,
+              "target": "Team",
               "maxValue": "BuffMaxCount",
-              "key": "EnergyDisk_BeHurtDamageUpAfterChangeAvatar_BuffLayer"
+              "value": 1,
+              "key": "EnergyDisk_BeHurtDamageUpAfterChangeAvatar_BuffLayer",
+              "useLimitRange": true,
+              "minValue": -1
             },
             {
               "$type": "Predicated",
@@ -1354,8 +1429,8 @@
                 {
                   "$type": "SetGlobalValueToOverrideMap",
                   "target": "Team",
-                  "globalValueKey": "EnergyDisk_BeHurtDamageUpAfterChangeAvatar_BuffLayer",
-                  "overrideMapKey": "EnergyDisk_BuffCurCount"
+                  "overrideMapKey": "EnergyDisk_BuffCurCount",
+                  "globalValueKey": "EnergyDisk_BeHurtDamageUpAfterChangeAvatar_BuffLayer"
                 },
                 {
                   "$type": "AttachModifier",
@@ -1365,109 +1440,107 @@
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "compareType": "MoreThan",
-                  "key": "EnergyDisk_BeHurtDamageUpAfterChangeAvatar_BuffLayer"
+                  "key": "EnergyDisk_BeHurtDamageUpAfterChangeAvatar_BuffLayer",
+                  "value": 0
                 }
               ]
             }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          ]
         },
         "UNIQUE_EnergyDisk_Lv3_BeHurtDamageUpAfterChangeAvatarEffect": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "duration": "Duration",
-          "isLimitedProperties": true,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "target": "Team",
               "minValue": 0,
-              "key": "EnergyDisk_BeHurtDamageUpAfterChangeAvatar_BuffLayer",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "EnergyDisk_BeHurtDamageUpAfterChangeAvatar_BuffLayer"
             }
           ],
+          "NELPEKALHIA": "",
+          "state": "DefenseDown",
+          "duration": "Duration",
+          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
           "properties": {
             "Actor_SubHurtDelta": [
               "EnergyDisk_BeHurtSubHurt",
               "EnergyDisk_BuffCurCount",
               "MUL"
             ]
-          },
-          "state": "DefenseDown",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          }
         }
       },
       "abilityName": "LevelEntity_ChannellerSlabV2_Team_BeHurtDamageUpAfterChangeAvatar",
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "CurLocalAvatarMixin",
-          "modifierName": "UNIQUE_LevelEntity_EnergyDisk_Lv3_BeHurtDamageUpAfterChangeAvatar"
+          "$type": "SetGlobalValue",
+          "minValue": 0,
+          "value": 0,
+          "maxValue": 0,
+          "key": "EnergyDisk_BeHurtDamageUpAfterChangeAvatar_BuffLayer"
         }
-      ]
+      ],
+      "abilitySpecials": {
+        "BuffMaxCount": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "EnergyDisk_BuffCurCount": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "EnergyDisk_BeHurtSubHurt": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "Duration": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        }
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
       "isDynamicAbility": true,
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "modifierName": "UNIQUE_ChannellerSlabV2_Team_BeHurtDamageUpAfterULT_Manager"
-        }
-      ],
-      "abilitySpecials": {
-        "BuffMaxCount": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        },
-        "EnergyDisk_BuffCurCount": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        },
-        "EnergyDisk_BeHurtSubHurt": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        },
-        "Duration": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        }
-      },
       "modifiers": {
         "UNIQUE_ChannellerSlabV2_Team_BeHurtDamageUpAfterULT_Manager": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixin",
               "modifierName": "UNIQUE_LevelEntity_ChannellerSlabV2_Team_BeHurtDamageUpAfterULT_CastDetect"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_LevelEntity_ChannellerSlabV2_Team_BeHurtDamageUpAfterULT_CastDetect": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "target": "CurTeamAvatars",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "target": "Caster",
-                  "value": 0,
                   "compareType": "MoreThan",
-                  "key": "EnergyDisk_BeHurtDamageUpAfterULT_BuffLayer"
+                  "key": "EnergyDisk_BeHurtDamageUpAfterULT_BuffLayer",
+                  "value": 0
                 }
               ],
+              "target": "CurTeamAvatars",
               "modifierName": "UNIQUE_ChannellerSlabV2_Team_BeHurtDamageUpAfterULT_Effect"
             }
           ],
@@ -1478,17 +1551,17 @@
               "onTriggerUltimateSkill": [
                 {
                   "$type": "AddGlobalValue",
-                  "target": "Team",
                   "predicates": [
                     {
                       "$type": "ByIsCombat"
                     }
                   ],
-                  "value": 1,
-                  "useLimitRange": true,
-                  "minValue": -1,
+                  "target": "Team",
                   "maxValue": "BuffMaxCount",
-                  "key": "EnergyDisk_BeHurtDamageUpAfterULT_BuffLayer"
+                  "value": 1,
+                  "key": "EnergyDisk_BeHurtDamageUpAfterULT_BuffLayer",
+                  "useLimitRange": true,
+                  "minValue": -1
                 },
                 {
                   "$type": "RemoveUniqueModifier",
@@ -1498,8 +1571,8 @@
                 {
                   "$type": "SetGlobalValueToOverrideMap",
                   "target": "Team",
-                  "globalValueKey": "EnergyDisk_BeHurtDamageUpAfterULT_BuffLayer",
-                  "overrideMapKey": "EnergyDisk_BuffCurCount"
+                  "overrideMapKey": "EnergyDisk_BuffCurCount",
+                  "globalValueKey": "EnergyDisk_BeHurtDamageUpAfterULT_BuffLayer"
                 },
                 {
                   "$type": "AttachModifier",
@@ -1514,72 +1587,87 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_ChannellerSlabV2_Team_BeHurtDamageUpAfterULT_Effect": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "state": "DefenseDown",
           "duration": "Duration",
           "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
           "properties": {
             "Actor_SubHurtDelta": [
               "EnergyDisk_BeHurtSubHurt",
               "EnergyDisk_BuffCurCount",
               "MUL"
             ]
-          },
-          "stacking": "Unique",
-          "state": "DefenseDown",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "Reset_CountDown": {
           "$type": "ConfigAbilityModifier",
-          "duration": "Duration",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "minValue": 0,
-              "key": "EnergyDisk_BeHurtDamageUpAfterULT_BuffLayer",
               "value": 0,
-              "maxValue": 0
+              "maxValue": 0,
+              "key": "EnergyDisk_BeHurtDamageUpAfterULT_BuffLayer"
             }
           ],
+          "NELPEKALHIA": "",
           "state": "DefenseDown",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "duration": "Duration",
+          "GIJKMFOJHFA": 0
         }
       },
-      "abilityName": "LevelEntity_ChannellerSlabV2_Team_BeHurtDamageUpAfterULT"
+      "abilityName": "LevelEntity_ChannellerSlabV2_Team_BeHurtDamageUpAfterULT",
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_ChannellerSlabV2_Team_BeHurtDamageUpAfterULT_Manager"
+        }
+      ],
+      "abilitySpecials": {
+        "BuffMaxCount": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "EnergyDisk_BuffCurCount": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "EnergyDisk_BeHurtSubHurt": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "Duration": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        }
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "isDynamicAbility": true,
-      "abilitySpecials": {
-        "HpRate_P1": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        },
-        "HpRate_P2": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        },
-        "DmgRate_P3": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        },
-        "DmgRate_P4": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
+      "abilityMixins": [
+        {
+          "$type": "CurLocalAvatarMixin",
+          "modifierName": "UNIQUE_EnergyDisk_Lv2_AtkDownLowHP"
         }
-      },
+      ],
+      "isDynamicAbility": true,
       "modifiers": {
         "UNIQUE_EnergyDisk_Lv2_AtkDownLowHP": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
@@ -1612,8 +1700,6 @@
           "modifierMixins": [
             {
               "$type": "AttachModifierToPredicateMixin",
-              "modifierName": "UNIQUE_EnergyDisk_AtkDownLowHP_Sub1",
-              "onEvent": "HP",
               "predicates": [
                 {
                   "$type": "ByTargetHPRatio",
@@ -1625,39 +1711,42 @@
                   "logic": "GreaterOrEqual",
                   "HPRatio": "HpRate_P2"
                 }
-              ]
+              ],
+              "modifierName": "UNIQUE_EnergyDisk_AtkDownLowHP_Sub1",
+              "onEvent": "HP"
             },
             {
               "$type": "AttachModifierToPredicateMixin",
-              "modifierName": "UNIQUE_EnergyDisk_AtkDownLowHP_Sub2",
-              "onEvent": "HP",
               "predicates": [
                 {
                   "$type": "ByTargetHPRatio",
                   "logic": "Lesser",
                   "HPRatio": "HpRate_P2"
                 }
-              ]
+              ],
+              "modifierName": "UNIQUE_EnergyDisk_AtkDownLowHP_Sub2",
+              "onEvent": "HP"
             },
             {
               "$type": "AttachModifierToPredicateMixin",
-              "modifierName": "UNIQUE_Del_EnergyDisk_AtkDownLowHP_Sub",
-              "onEvent": "HP",
               "predicates": [
                 {
                   "$type": "ByTargetHPRatio",
                   "logic": "GreaterOrEqual",
                   "HPRatio": "HpRate_P1"
                 }
-              ]
+              ],
+              "modifierName": "UNIQUE_Del_EnergyDisk_AtkDownLowHP_Sub",
+              "onEvent": "HP"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_Del_EnergyDisk_AtkDownLowHP_Sub": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
@@ -1668,12 +1757,13 @@
               "modifierName": "UNIQUE_EnergyDisk_AtkDownLowHP_Sub2"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
         },
         "UNIQUE_EnergyDisk_AtkDownLowHP_Sub1": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
@@ -1683,18 +1773,25 @@
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Avatar_Properties_Attack_Down"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Avatar_Properties_Attack_Down"
+              }
             }
           ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
           "properties": {
             "Actor_AddHurtDelta": "DmgRate_P3"
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          }
         },
         "UNIQUE_EnergyDisk_AtkDownLowHP_Sub2": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
@@ -1704,29 +1801,77 @@
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Avatar_Properties_Attack_Down"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Avatar_Properties_Attack_Down"
+              }
             }
           ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
           "properties": {
             "Actor_AddHurtDelta": "DmgRate_P4"
-          },
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          }
         }
       },
       "abilityName": "LevelEntity_ChannellerSlabV2_Team_AtkDownLowHP_TwoStages",
-      "abilityMixins": [
-        {
-          "$type": "CurLocalAvatarMixin",
-          "modifierName": "UNIQUE_EnergyDisk_Lv2_AtkDownLowHP"
+      "abilitySpecials": {
+        "HpRate_P1": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "HpRate_P2": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "DmgRate_P3": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "DmgRate_P4": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
         }
-      ]
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
       "isDynamicAbility": true,
+      "modifiers": {
+        "UNIQUE_MonsterAffix_WeakTimeModify_ForChannellerSlabV2": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "onRemoved": [
+            {
+              "$type": "AddGlobalValue",
+              "maxValue": 10,
+              "value": "ModifyRatio",
+              "key": "_MONSTER_WeakTime_ExtraRatio",
+              "useLimitRange": true,
+              "minValue": -1
+            }
+          ],
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "minValue": -1,
+              "useLimitRange": true,
+              "value": "ModifyRatio",
+              "maxValue": 10,
+              "key": "_MONSTER_WeakTime_ExtraRatio"
+            }
+          ],
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
+        }
+      },
+      "abilityName": "MonsterAffix_WeakTimeModify_ForChannellerSlabV2",
       "onAdded": [
         {
           "$type": "AttachModifier",
@@ -1735,63 +1880,36 @@
       ],
       "abilitySpecials": {
         "ModifyRatio": {
-          "$type": "FDECPOBJIBC",
+          "$type": "BDBLLPLECAG",
           "value": 0.0
         }
-      },
-      "modifiers": {
-        "UNIQUE_MonsterAffix_WeakTimeModify_ForChannellerSlabV2": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "onRemoved": [
-            {
-              "$type": "AddGlobalValue",
-              "value": "ModifyRatio",
-              "useLimitRange": true,
-              "minValue": -1,
-              "maxValue": 10,
-              "key": "_MONSTER_WeakTime_ExtraRatio"
-            }
-          ],
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "minValue": -1,
-              "key": "_MONSTER_WeakTime_ExtraRatio",
-              "value": "ModifyRatio",
-              "maxValue": 10,
-              "useLimitRange": true
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "MonsterAffix_WeakTimeModify_ForChannellerSlabV2"
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "isDynamicAbility": true,
-      "abilitySpecials": {
-        "SelfHealThreshold": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        },
-        "SelfHealLatency": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        },
-        "SelfHealRatio": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
-        },
-        "Times": {
-          "$type": "FDECPOBJIBC",
-          "value": 0.0
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "_MONSTER_GeneralSkill_WaterEnhance_SelfHeal_Times",
+          "modifierNameSteps": [
+            "GeneralSkill_WaterEnhance_SelfHeal_Manager",
+            "Blank"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            [
+              "Times",
+              0.5,
+              "ADD"
+            ]
+          ],
+          "defaultGlobalValueOnCreate": 0
         }
-      },
+      ],
+      "isDynamicAbility": true,
       "onKill": [
         {
           "$type": "RemoveModifier",
@@ -1806,16 +1924,25 @@
         "Blank": {
           "$type": "ConfigAbilityModifier",
           "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "GIJKMFOJHFA": 0
         },
         "GeneralSkill_WaterEnhance_SelfHeal_Manager": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_GeneralSkill_SelfHeal_FootCircle"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_GeneralSkill_SelfHeal_FootCircle"
+              }
             }
           ],
           "modifierMixins": [
@@ -1830,20 +1957,21 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "GeneralSkill_WaterEnhance_SelfHeal_Trigger": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "AddGlobalValue",
-              "value": 1,
-              "minValue": 0,
               "maxValue": 0,
-              "key": "_MONSTER_GeneralSkill_WaterEnhance_SelfHeal_Times"
+              "value": 1,
+              "key": "_MONSTER_GeneralSkill_WaterEnhance_SelfHeal_Times",
+              "minValue": 0
             }
           ],
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
@@ -1856,12 +1984,11 @@
               "modifierName": "GeneralSkill_WaterEnhance_SelfHeal_Latency"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "GeneralSkill_WaterEnhance_SelfHeal_Latency": {
           "$type": "ConfigAbilityModifier",
-          "duration": "SelfHealLatency",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "HealHP",
@@ -1870,6 +1997,7 @@
                   "$type": "ByEntityIsAlive"
                 }
               ],
+              "HMKEHIOCJNJ": "",
               "amountByTargetMaxHPRatio": "SelfHealRatio"
             },
             {
@@ -1879,50 +2007,75 @@
                   "$type": "ByEntityIsAlive"
                 }
               ],
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_Monster_GeneralSkill_SelfHeal_HealEffect"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_GeneralSkill_SelfHeal_HealEffect"
+              }
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": "SelfHealLatency",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_GeneralSkill_SelfHeal_Alert"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_GeneralSkill_SelfHeal_Alert"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
       "abilityName": "GeneralSkill_SelfHeal_ForChannellerSlabV2",
-      "abilityMixins": [
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "GeneralSkill_WaterEnhance_SelfHeal_Manager",
-            "Blank"
-          ],
-          "valueSteps": [
-            -0.5,
-            0.5,
-            [
-              "Times",
-              0.5,
-              "ADD"
-            ]
-          ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "_MONSTER_GeneralSkill_WaterEnhance_SelfHeal_Times"
+      "abilitySpecials": {
+        "SelfHealThreshold": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "SelfHealLatency": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "SelfHealRatio": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
+        },
+        "Times": {
+          "$type": "BDBLLPLECAG",
+          "value": 0.0
         }
-      ]
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
       "isDynamicAbility": true,
+      "modifiers": {
+        "UNIQUE_LevelEntity_ChannellerSlabV2_Avatar_ChargeEfficiencyDelta": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0,
+          "isUnique": true,
+          "properties": {
+            "Actor_ChargeEfficiencyDelta": "ChargeEfficiencyDelta"
+          }
+        }
+      },
+      "abilityName": "LevelEntity_ChannellerSlabV2_Avatar_ChargeEfficiencyDelta",
       "onAdded": [
         {
           "$type": "AttachModifier",
@@ -1931,24 +2084,10 @@
       ],
       "abilitySpecials": {
         "ChargeEfficiencyDelta": {
-          "$type": "FDECPOBJIBC",
+          "$type": "BDBLLPLECAG",
           "value": 0.0
         }
-      },
-      "modifiers": {
-        "UNIQUE_LevelEntity_ChannellerSlabV2_Avatar_ChargeEfficiencyDelta": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_ChargeEfficiencyDelta": "ChargeEfficiencyDelta"
-          },
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
-      "abilityName": "LevelEntity_ChannellerSlabV2_Avatar_ChargeEfficiencyDelta"
+      }
     }
   }
 ]

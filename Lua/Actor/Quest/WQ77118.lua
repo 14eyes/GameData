@@ -454,8 +454,7 @@ end
 
 function Quest77118:OnSubStart7711816(arg1)
     print("OnSubStart7711816")
-    this:NpcCreateWithNpcTrigger(npcs.Npc22427.id, 0, 4, 7711816)
-    this:CreateQuestNpc(arg1, npcs.Npc22681.id, 0, false, 0)
+    this:NpcCreateWithNpcTriggerAndBlackscreen(7711816, 0, 10, 1, npcs.Npc22427.id)
     this:BanCrowdNpc(3719, 3, datas.InstanceIDList, true, true)
 end
 
@@ -463,10 +462,10 @@ function Quest77118:OnSubFinish7711816(arg1)
     print("OnSubFinish7711816")
     this:NpcDestroyImmediately(3, npcs.Npc22427.alias)
     this:NpcDestroyImmediately(3, npcs.Npc22494.alias)
-    this:NpcDestroyImmediately(3, npcs.Npc22681.alias)
     this:NpcDestroyImmediately(3, npcs.Npc22882.alias)
     this:NpcDestroyImmediately(3, npcs.Npc22883.alias)
     this:NpcDestroyImmediately(3, npcs.Npc22884.alias)
+    this:NpcDestroyImmediately(3, npcs.Npc22681.alias)
     this:QuestNarratorTask(datas.Narrator_9, nil)
 end
 

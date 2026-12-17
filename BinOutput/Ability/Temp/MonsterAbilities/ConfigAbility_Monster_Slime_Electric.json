@@ -5,14 +5,15 @@
       "modifiers": {
         "ResistShock": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachAbilityStateResistance",
               "resistanceListID": 14004
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
       "abilityName": "Slime_Electric_ResistShock"
@@ -33,15 +34,41 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "abilitySpecials": {
-        "DischargeTime": {
-          "$type": "FDECPOBJIBC",
-          "value": 7.0
+      "onAbilityStart": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_SLime_Electric_ElementState"
         }
-      },
+      ],
+      "abilityMixins": [
+        {
+          "$type": "AttachToElementTypeMixin",
+          "reject": true,
+          "modifierName": "ElectricDetect",
+          "elementTypes": [
+            "Electric"
+          ]
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "_MONSTER_Slime_SimpleStick",
+          "modifierNameSteps": [
+            "UNIQUE_SLime_Electric_ElementState",
+            "UNIQUE_SLime_02_Electric_ElementState_SimpleStick"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ],
+          "defaultGlobalValueOnCreate": 0
+        }
+      ],
       "modifiers": {
         "ElectricDetect": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onBeingHit": [
             {
               "$type": "TriggerAbility",
@@ -60,12 +87,11 @@
               "abilityName": "Slime_Electric_02_ElementState"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_SLime_Electric_ElementState": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ClearGlobalValue",
@@ -92,14 +118,31 @@
               "modifierName": "RebornTimer"
             }
           ],
+          "NELPEKALHIA": "",
+          "onBeingHit": [
+            {
+              "$type": "AddElementDurability",
+              "predicates": [
+                {
+                  "$type": "ByHitElement",
+                  "element": "Electric"
+                }
+              ],
+              "modifierName": "UNIQUE_SLime_Electric_ElementState",
+              "minValue": 0,
+              "maxValue": 100,
+              "value": 25,
+              "useLimitRange": true
+            }
+          ],
           "onAdded": [
             {
               "$type": "AddGlobalValue",
-              "value": 0,
-              "useLimitRange": true,
-              "minValue": 0,
               "maxValue": 1,
-              "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY"
+              "value": 0,
+              "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY",
+              "useLimitRange": true,
+              "minValue": 0
             },
             {
               "$type": "ApplyModifier",
@@ -107,24 +150,31 @@
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "ElementState",
-              "value": true
+              "value": true,
+              "boolID": "ElementState"
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "SkinShader"
+              "boolID": "SkinShader",
+              "value": true
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Idle"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Idle"
+              }
             }
           ],
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
+              "globalValueKey": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
               "modifierNameSteps": [
                 "Discharge_Timer",
                 "Discharge_Timer_Off"
@@ -134,32 +184,11 @@
                 0.5,
                 1.5
               ],
-              "defaultGlobalValueOnCreate": 0,
-              "globalValueKey": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT"
+              "defaultGlobalValueOnCreate": 0
             },
             {
               "$type": "FieldEntityCountChangeMixin",
-              "campTargetType": "SelfCamp",
               "simpleCountMaxValue": 0,
-              "simpleCountGlobaValueKey": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
-              "CPDDCLPHDAF": true,
-              "targetPredicates": [
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Monster"
-                  ]
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY"
-                },
-                {
-                  "$type": "ByHasElement",
-                  "element": "Electric"
-                }
-              ],
               "onFieldExit": [
                 {
                   "$type": "Predicated",
@@ -185,8 +214,8 @@
                     },
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY"
+                      "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY",
+                      "value": 1
                     },
                     {
                       "$type": "ByHasElement",
@@ -196,33 +225,6 @@
                 },
                 {
                   "$type": "Predicated",
-                  "successActions": [
-                    {
-                      "$type": "SetPoseBool",
-                      "boolID": "IsAttract",
-                      "value": true
-                    },
-                    {
-                      "$type": "SetAnimatorBool",
-                      "value": true,
-                      "boolID": "IsAttract"
-                    },
-                    {
-                      "$type": "EnablePartControl",
-                      "enable": true,
-                      "partRootNames": [
-                        "AntennaControl"
-                      ]
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 0,
-                      "compareType": "MoreThan",
-                      "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT"
-                    }
-                  ],
                   "failActions": [
                     {
                       "$type": "SetPoseBool",
@@ -238,7 +240,53 @@
                         "AntennaControl"
                       ]
                     }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetPoseBool",
+                      "value": true,
+                      "boolID": "IsAttract"
+                    },
+                    {
+                      "$type": "SetAnimatorBool",
+                      "boolID": "IsAttract",
+                      "value": true
+                    },
+                    {
+                      "$type": "EnablePartControl",
+                      "enable": true,
+                      "partRootNames": [
+                        "AntennaControl"
+                      ]
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
+                      "value": 0
+                    }
                   ]
+                }
+              ],
+              "campTargetType": "SelfCamp",
+              "FKKDHCFIOIA": true,
+              "targetPredicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY",
+                  "value": 1
+                },
+                {
+                  "$type": "ByHasElement",
+                  "element": "Electric"
                 }
               ],
               "onFieldEnter": [
@@ -266,8 +314,8 @@
                     },
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY"
+                      "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY",
+                      "value": 1
                     },
                     {
                       "$type": "ByHasElement",
@@ -277,33 +325,6 @@
                 },
                 {
                   "$type": "Predicated",
-                  "successActions": [
-                    {
-                      "$type": "SetPoseBool",
-                      "boolID": "IsAttract",
-                      "value": true
-                    },
-                    {
-                      "$type": "SetAnimatorBool",
-                      "value": true,
-                      "boolID": "IsAttract"
-                    },
-                    {
-                      "$type": "EnablePartControl",
-                      "enable": true,
-                      "partRootNames": [
-                        "AntennaControl"
-                      ]
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 0,
-                      "compareType": "MoreThan",
-                      "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT"
-                    }
-                  ],
                   "failActions": [
                     {
                       "$type": "SetPoseBool",
@@ -319,119 +340,107 @@
                         "AntennaControl"
                       ]
                     }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetPoseBool",
+                      "value": true,
+                      "boolID": "IsAttract"
+                    },
+                    {
+                      "$type": "SetAnimatorBool",
+                      "boolID": "IsAttract",
+                      "value": true
+                    },
+                    {
+                      "$type": "EnablePartControl",
+                      "enable": true,
+                      "partRootNames": [
+                        "AntennaControl"
+                      ]
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
+                      "value": 0
+                    }
                   ]
                 }
               ],
-              "POCKFGCIKOH": 0
+              "simpleCountGlobaValueKey": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
+              "NMHICJLPNMJ": 0
             }
           ],
-          "onBeingHit": [
-            {
-              "$type": "AddElementDurability",
-              "predicates": [
-                {
-                  "$type": "ByHitElement",
-                  "element": "Electric"
-                }
-              ],
-              "value": 25,
-              "maxValue": 100,
-              "minValue": 0,
-              "useLimitRange": true,
-              "modifierName": "UNIQUE_SLime_Electric_ElementState"
-            }
-          ],
+          "GIJKMFOJHFA": 0,
           "elementType": "Electric",
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "isUnique": true
         },
         "RebornTimer": {
           "$type": "ConfigAbilityModifier",
-          "duration": 7.5,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetPoseBool",
               "boolID": "RebornGCD"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 7.5,
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "boolID": "RebornGCD",
-              "value": true
+              "value": true,
+              "boolID": "RebornGCD"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Discharge": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.05,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Discharge_Ready"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Discharge_Ready"
+              }
             },
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": 0,
-                  "y": -0.15,
-                  "x": 0
-                },
                 "direction": {
                   "$type": "ConfigDirectionByEntity"
                 },
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "y": -0.15,
+                  "z": 0,
+                  "x": 0
+                },
                 "attachPointName": "ElectrifiedBody"
               },
-              "effectPattern": "Eff_Monster_Slime_Electric_Discharge"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Discharge"
+              }
             },
             {
               "$type": "TriggerAttackTargetMapEvent",
               "attackTargetMapEvent": {
                 "$type": "ConfigAttackTargetMapEvent",
-                "attackInfoMap": {
-                  "2": {
-                    "$type": "ConfigAttackInfo",
-                    "attenuationGroup": "default",
-                    "hitPattern": {
-                      "$type": "ConfigHitPattern",
-                      "hitImpulseType": "LV2",
-                      "onHitEffectName": "default",
-                      "hitHaltTimeScale": 0.009999999776482582
-                    },
-                    "attackProperty": {
-                      "$type": "ConfigAttackProperty",
-                      "damagePercentageRatio": 0,
-                      "strikeType": "Default",
-                      "elementType": "Electric",
-                      "damagePercentage": 1,
-                      "enBreak": 80.0,
-                      "arkheGrade": 0,
-                      "elementDurability": 50
-                    }
-                  },
-                  "1": {
-                    "$type": "ConfigAttackInfo",
-                    "attenuationGroup": "default",
-                    "attackProperty": {
-                      "$type": "ConfigAttackProperty",
-                      "damagePercentageRatio": 0,
-                      "elementType": "Electric",
-                      "damagePercentage": 0,
-                      "enBreak": 80.0,
-                      "arkheGrade": 0,
-                      "elementDurability": 50
-                    }
-                  }
-                },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
                   "triggerType": "TriggerAlways",
@@ -439,29 +448,68 @@
                     "$type": "ConfigBornBySelf",
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "z": -0.5,
                       "y": 0.35,
+                      "z": -0.5,
                       "x": 0
                     }
                   },
                   "height": 0.5,
                   "radius": 1.55
+                },
+                "attackInfoMap": {
+                  "2": {
+                    "$type": "ConfigAttackInfo",
+                    "attenuationTag": "",
+                    "hitPattern": {
+                      "$type": "ConfigHitPattern",
+                      "hitHaltTimeScale": 0.009999999776482582,
+                      "onHitEffectName": "default",
+                      "hitImpulseType": "LV2"
+                    },
+                    "attackTag": "",
+                    "attenuationGroup": "default",
+                    "attackProperty": {
+                      "$type": "ConfigAttackProperty",
+                      "elementDurability": 50,
+                      "arkheGrade": 0,
+                      "enBreak": 80.0,
+                      "damagePercentage": 1,
+                      "elementType": "Electric",
+                      "strikeType": "Default",
+                      "damagePercentageRatio": 0
+                    }
+                  },
+                  "1": {
+                    "$type": "ConfigAttackInfo",
+                    "attenuationTag": "",
+                    "attackTag": "",
+                    "attenuationGroup": "default",
+                    "attackProperty": {
+                      "$type": "ConfigAttackProperty",
+                      "elementDurability": 50,
+                      "arkheGrade": 0,
+                      "enBreak": 80.0,
+                      "damagePercentage": 0,
+                      "elementType": "Electric",
+                      "damagePercentageRatio": 0
+                    }
+                  }
                 }
               }
             },
             {
               "$type": "AddGlobalValue",
-              "randomInRange": true,
-              "value": 0,
-              "useLimitRange": true,
-              "minValue": 5,
               "maxValue": 9,
-              "key": "_ABILITY_SLIME_ELECTRIC_DISCHARGE"
+              "value": 0,
+              "key": "_ABILITY_SLIME_ELECTRIC_DISCHARGE",
+              "useLimitRange": true,
+              "randomInRange": true,
+              "minValue": 5
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "globalValueKey": "_ABILITY_SLIME_ELECTRIC_DISCHARGE",
-              "overrideMapKey": "DischargeTime"
+              "overrideMapKey": "DischargeTime",
+              "globalValueKey": "_ABILITY_SLIME_ELECTRIC_DISCHARGE"
             },
             {
               "$type": "ApplyModifier",
@@ -469,19 +517,20 @@
             },
             {
               "$type": "AddElementDurability",
-              "value": -25,
-              "maxValue": 100,
+              "modifierName": "UNIQUE_SLime_Electric_ElementState",
               "minValue": 0,
-              "useLimitRange": true,
-              "modifierName": "UNIQUE_SLime_Electric_ElementState"
+              "maxValue": 100,
+              "value": -25,
+              "useLimitRange": true
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 0.05,
+          "GIJKMFOJHFA": 0
         },
         "Discharge_Timer": {
           "$type": "ConfigAbilityModifier",
-          "duration": "DischargeTime",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
@@ -492,9 +541,9 @@
                 },
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "forceByCaster": true,
-                  "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT"
+                  "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
+                  "value": 0
                 }
               ],
               "modifierName": "Discharge_Transition"
@@ -508,50 +557,69 @@
                 },
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "forceByCaster": true,
-                  "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT"
+                  "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
+                  "value": 0
                 }
               ],
-              "MPTriggerOnRemote": true,
-              "triggerID": "Discharge"
+              "INJAALDLKBE": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Discharge"
+              },
+              "MPTriggerOnRemote": true
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": "DischargeTime",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "attachPointName": "ElectrifiedBody"
               },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Discharge_Gap"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Discharge_Gap"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Discharge_Timer_Off": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "attachPointName": "ElectrifiedBody"
               },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Discharge_Gap"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Discharge_Gap"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Discharge_Transition": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.5,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
@@ -564,101 +632,111 @@
               "modifierName": "Discharge"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 0.5,
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Discharge_BS"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Discharge_BS"
+              }
             },
             {
               "$type": "TriggerFaceAnimation",
               "faceAnimation": "Attack"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_SLime_02_Electric_ElementState_SimpleStick": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "PPKOPMBNPJH": false,
+          "elementDurability": 50,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "BHCGKKFIPLM": false,
+          "state": "LockHP",
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "boolID": "ElementState",
-              "value": true
+              "value": true,
+              "boolID": "ElementState"
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "SkinShader"
+              "boolID": "SkinShader",
+              "value": true
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Idle"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Idle"
+              }
             }
           ],
+          "GIJKMFOJHFA": 0,
           "elementType": "Electric",
-          "stacking": "Unique",
-          "state": "LockHP",
-          "elementDurability": 50,
-          "IAKNCBDLFKJ": 0
+          "isUnique": true
         }
       },
+      "abilityName": "Slime_Electric_02_ElementState",
+      "abilitySpecials": {
+        "DischargeTime": {
+          "$type": "BDBLLPLECAG",
+          "value": 7.0
+        }
+      }
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
       "onAbilityStart": [
         {
           "$type": "ApplyModifier",
           "modifierName": "UNIQUE_SLime_Electric_ElementState"
         }
       ],
-      "abilityName": "Slime_Electric_02_ElementState",
       "abilityMixins": [
         {
           "$type": "AttachToElementTypeMixin",
+          "reject": true,
+          "modifierName": "ElectricDetect",
           "elementTypes": [
             "Electric"
-          ],
-          "reject": true,
-          "modifierName": "ElectricDetect"
+          ]
         },
         {
           "$type": "AttachModifierToSelfGlobalValueMixin",
+          "globalValueKey": "_MONSTER_Slime_SimpleStick",
           "modifierNameSteps": [
             "UNIQUE_SLime_Electric_ElementState",
-            "UNIQUE_SLime_02_Electric_ElementState_SimpleStick"
+            "UNIQUE_SLime_03_Electric_ElementState_SimpleStick"
           ],
           "valueSteps": [
             -0.5,
             0.5,
             1.5
           ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "_MONSTER_Slime_SimpleStick"
-        }
-      ]
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "UNIQUE_SLime_Electric_ElementState"
+          "defaultGlobalValueOnCreate": 0
         }
       ],
-      "abilitySpecials": {
-        "DischargeTime": {
-          "$type": "FDECPOBJIBC",
-          "value": 7.0
-        }
-      },
       "modifiers": {
         "ElectricDetect": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onBeingHit": [
             {
               "$type": "Predicated",
@@ -686,12 +764,11 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_SLime_Electric_ElementState": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 200,
           "onRemoved": [
             {
               "$type": "ClearGlobalValue",
@@ -718,14 +795,31 @@
               "modifierName": "RebornTimer"
             }
           ],
+          "NELPEKALHIA": "",
+          "onBeingHit": [
+            {
+              "$type": "AddElementDurability",
+              "predicates": [
+                {
+                  "$type": "ByHitElement",
+                  "element": "Electric"
+                }
+              ],
+              "modifierName": "UNIQUE_SLime_Electric_ElementState",
+              "minValue": 0,
+              "maxValue": 200,
+              "value": 25,
+              "useLimitRange": true
+            }
+          ],
           "onAdded": [
             {
               "$type": "AddGlobalValue",
-              "value": 0,
-              "useLimitRange": true,
-              "minValue": 0,
               "maxValue": 1,
-              "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY"
+              "value": 0,
+              "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY",
+              "useLimitRange": true,
+              "minValue": 0
             },
             {
               "$type": "ApplyModifier",
@@ -733,35 +827,42 @@
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "ElementState",
-              "value": true
+              "value": true,
+              "boolID": "ElementState"
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "SkinShader"
+              "boolID": "SkinShader",
+              "value": true
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Idle"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Idle"
+              }
             }
           ],
           "modifierMixins": [
             {
               "$type": "ReplaceEventPatternMixin",
-              "newPatterns": [
-                "Monster_Slime_Electric_03_NormalAttack_Electric",
-                "Monster_Slime_Electric_JumpAttack_Electric"
-              ],
               "oldPatterns": [
                 "Monster_Slime_Electric_03_NormalAttack",
                 "Monster_Slime_Electric_JumpAttack"
+              ],
+              "newPatterns": [
+                "Monster_Slime_Electric_03_NormalAttack_Electric",
+                "Monster_Slime_Electric_JumpAttack_Electric"
               ]
             },
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
+              "globalValueKey": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
               "modifierNameSteps": [
                 "Discharge_Timer",
                 "Discharge_Timer_Off"
@@ -771,32 +872,11 @@
                 0.5,
                 1.5
               ],
-              "defaultGlobalValueOnCreate": 0,
-              "globalValueKey": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT"
+              "defaultGlobalValueOnCreate": 0
             },
             {
               "$type": "FieldEntityCountChangeMixin",
-              "campTargetType": "SelfCamp",
               "simpleCountMaxValue": 0,
-              "simpleCountGlobaValueKey": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
-              "CPDDCLPHDAF": true,
-              "targetPredicates": [
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Monster"
-                  ]
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY"
-                },
-                {
-                  "$type": "ByHasElement",
-                  "element": "Electric"
-                }
-              ],
               "onFieldExit": [
                 {
                   "$type": "Predicated",
@@ -822,8 +902,8 @@
                     },
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY"
+                      "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY",
+                      "value": 1
                     },
                     {
                       "$type": "ByHasElement",
@@ -833,33 +913,6 @@
                 },
                 {
                   "$type": "Predicated",
-                  "successActions": [
-                    {
-                      "$type": "SetPoseBool",
-                      "boolID": "IsAttract",
-                      "value": true
-                    },
-                    {
-                      "$type": "SetAnimatorBool",
-                      "value": true,
-                      "boolID": "IsAttract"
-                    },
-                    {
-                      "$type": "EnablePartControl",
-                      "enable": true,
-                      "partRootNames": [
-                        "AntennaControl"
-                      ]
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 0,
-                      "compareType": "MoreThan",
-                      "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT"
-                    }
-                  ],
                   "failActions": [
                     {
                       "$type": "SetPoseBool",
@@ -875,7 +928,53 @@
                         "AntennaControl"
                       ]
                     }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetPoseBool",
+                      "value": true,
+                      "boolID": "IsAttract"
+                    },
+                    {
+                      "$type": "SetAnimatorBool",
+                      "boolID": "IsAttract",
+                      "value": true
+                    },
+                    {
+                      "$type": "EnablePartControl",
+                      "enable": true,
+                      "partRootNames": [
+                        "AntennaControl"
+                      ]
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
+                      "value": 0
+                    }
                   ]
+                }
+              ],
+              "campTargetType": "SelfCamp",
+              "FKKDHCFIOIA": true,
+              "targetPredicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY",
+                  "value": 1
+                },
+                {
+                  "$type": "ByHasElement",
+                  "element": "Electric"
                 }
               ],
               "onFieldEnter": [
@@ -903,8 +1002,8 @@
                     },
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY"
+                      "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY",
+                      "value": 1
                     },
                     {
                       "$type": "ByHasElement",
@@ -914,33 +1013,6 @@
                 },
                 {
                   "$type": "Predicated",
-                  "successActions": [
-                    {
-                      "$type": "SetPoseBool",
-                      "boolID": "IsAttract",
-                      "value": true
-                    },
-                    {
-                      "$type": "SetAnimatorBool",
-                      "value": true,
-                      "boolID": "IsAttract"
-                    },
-                    {
-                      "$type": "EnablePartControl",
-                      "enable": true,
-                      "partRootNames": [
-                        "AntennaControl"
-                      ]
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 0,
-                      "compareType": "MoreThan",
-                      "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT"
-                    }
-                  ],
                   "failActions": [
                     {
                       "$type": "SetPoseBool",
@@ -956,119 +1028,107 @@
                         "AntennaControl"
                       ]
                     }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetPoseBool",
+                      "value": true,
+                      "boolID": "IsAttract"
+                    },
+                    {
+                      "$type": "SetAnimatorBool",
+                      "boolID": "IsAttract",
+                      "value": true
+                    },
+                    {
+                      "$type": "EnablePartControl",
+                      "enable": true,
+                      "partRootNames": [
+                        "AntennaControl"
+                      ]
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
+                      "value": 0
+                    }
                   ]
                 }
               ],
-              "POCKFGCIKOH": 0
+              "simpleCountGlobaValueKey": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
+              "NMHICJLPNMJ": 0
             }
           ],
-          "onBeingHit": [
-            {
-              "$type": "AddElementDurability",
-              "predicates": [
-                {
-                  "$type": "ByHitElement",
-                  "element": "Electric"
-                }
-              ],
-              "value": 25,
-              "maxValue": 200,
-              "minValue": 0,
-              "useLimitRange": true,
-              "modifierName": "UNIQUE_SLime_Electric_ElementState"
-            }
-          ],
+          "GIJKMFOJHFA": 0,
           "elementType": "Electric",
-          "elementDurability": 200,
-          "IAKNCBDLFKJ": 0
+          "isUnique": true
         },
         "RebornTimer": {
           "$type": "ConfigAbilityModifier",
-          "duration": 15,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetPoseBool",
               "boolID": "RebornGCD"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 15,
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "boolID": "RebornGCD",
-              "value": true
+              "value": true,
+              "boolID": "RebornGCD"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Discharge": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.05,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Discharge_Ready"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Discharge_Ready"
+              }
             },
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": 0,
-                  "y": -0.3,
-                  "x": 0
-                },
                 "direction": {
                   "$type": "ConfigDirectionByEntity"
                 },
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "y": -0.3,
+                  "z": 0,
+                  "x": 0
+                },
                 "attachPointName": "ElectrifiedBody"
               },
-              "effectPattern": "Eff_Monster_Slime_Electric_Discharge"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Discharge"
+              }
             },
             {
               "$type": "TriggerAttackTargetMapEvent",
               "attackTargetMapEvent": {
                 "$type": "ConfigAttackTargetMapEvent",
-                "attackInfoMap": {
-                  "2": {
-                    "$type": "ConfigAttackInfo",
-                    "attenuationGroup": "default",
-                    "hitPattern": {
-                      "$type": "ConfigHitPattern",
-                      "hitImpulseType": "LV2",
-                      "onHitEffectName": "default",
-                      "hitHaltTimeScale": 0.009999999776482582
-                    },
-                    "attackProperty": {
-                      "$type": "ConfigAttackProperty",
-                      "damagePercentageRatio": 0,
-                      "strikeType": "Default",
-                      "elementType": "Electric",
-                      "damagePercentage": 0.333,
-                      "enBreak": 80.0,
-                      "arkheGrade": 0,
-                      "elementDurability": 50
-                    }
-                  },
-                  "1": {
-                    "$type": "ConfigAttackInfo",
-                    "attenuationGroup": "default",
-                    "attackProperty": {
-                      "$type": "ConfigAttackProperty",
-                      "damagePercentageRatio": 0,
-                      "elementType": "Electric",
-                      "damagePercentage": 0,
-                      "enBreak": 80.0,
-                      "arkheGrade": 0,
-                      "elementDurability": 50
-                    }
-                  }
-                },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
                   "triggerType": "TriggerNoRepeat",
@@ -1076,29 +1136,68 @@
                     "$type": "ConfigBornBySelf",
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "z": -0.6,
                       "y": 0.75,
+                      "z": -0.6,
                       "x": 0
                     }
                   },
                   "height": 0.75,
                   "radius": 2.9
+                },
+                "attackInfoMap": {
+                  "2": {
+                    "$type": "ConfigAttackInfo",
+                    "attenuationTag": "",
+                    "hitPattern": {
+                      "$type": "ConfigHitPattern",
+                      "hitHaltTimeScale": 0.009999999776482582,
+                      "onHitEffectName": "default",
+                      "hitImpulseType": "LV2"
+                    },
+                    "attackTag": "",
+                    "attenuationGroup": "default",
+                    "attackProperty": {
+                      "$type": "ConfigAttackProperty",
+                      "elementDurability": 50,
+                      "arkheGrade": 0,
+                      "enBreak": 80.0,
+                      "damagePercentage": 0.333,
+                      "elementType": "Electric",
+                      "strikeType": "Default",
+                      "damagePercentageRatio": 0
+                    }
+                  },
+                  "1": {
+                    "$type": "ConfigAttackInfo",
+                    "attenuationTag": "",
+                    "attackTag": "",
+                    "attenuationGroup": "default",
+                    "attackProperty": {
+                      "$type": "ConfigAttackProperty",
+                      "elementDurability": 50,
+                      "arkheGrade": 0,
+                      "enBreak": 80.0,
+                      "damagePercentage": 0,
+                      "elementType": "Electric",
+                      "damagePercentageRatio": 0
+                    }
+                  }
                 }
               }
             },
             {
               "$type": "AddGlobalValue",
-              "randomInRange": true,
-              "value": 0,
-              "useLimitRange": true,
-              "minValue": 5,
               "maxValue": 9,
-              "key": "_ABILITY_SLIME_ELECTRIC_DISCHARGE"
+              "value": 0,
+              "key": "_ABILITY_SLIME_ELECTRIC_DISCHARGE",
+              "useLimitRange": true,
+              "randomInRange": true,
+              "minValue": 5
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "globalValueKey": "_ABILITY_SLIME_ELECTRIC_DISCHARGE",
-              "overrideMapKey": "DischargeTime"
+              "overrideMapKey": "DischargeTime",
+              "globalValueKey": "_ABILITY_SLIME_ELECTRIC_DISCHARGE"
             },
             {
               "$type": "ApplyModifier",
@@ -1106,19 +1205,20 @@
             },
             {
               "$type": "AddElementDurability",
-              "value": -25,
-              "maxValue": 200,
+              "modifierName": "UNIQUE_SLime_Electric_ElementState",
               "minValue": 0,
-              "useLimitRange": true,
-              "modifierName": "UNIQUE_SLime_Electric_ElementState"
+              "maxValue": 200,
+              "value": -25,
+              "useLimitRange": true
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 0.05,
+          "GIJKMFOJHFA": 0
         },
         "Discharge_Timer": {
           "$type": "ConfigAbilityModifier",
-          "duration": "DischargeTime",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
@@ -1129,9 +1229,9 @@
                 },
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "forceByCaster": true,
-                  "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT"
+                  "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
+                  "value": 0
                 }
               ],
               "modifierName": "Discharge_Transition"
@@ -1145,50 +1245,69 @@
                 },
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "forceByCaster": true,
-                  "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT"
+                  "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
+                  "value": 0
                 }
               ],
-              "MPTriggerOnRemote": true,
-              "triggerID": "Discharge"
+              "INJAALDLKBE": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Discharge"
+              },
+              "MPTriggerOnRemote": true
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": "DischargeTime",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "attachPointName": "ElectrifiedBody"
               },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Discharge_Gap"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Discharge_Gap"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Discharge_Timer_Off": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "attachPointName": "ElectrifiedBody"
               },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Discharge_Gap"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Discharge_Gap"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Discharge_Transition": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.5,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
@@ -1201,86 +1320,65 @@
               "modifierName": "Discharge"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 0.5,
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Discharge_BS"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Discharge_BS"
+              }
             },
             {
               "$type": "TriggerFaceAnimation",
               "faceAnimation": "Attack"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_SLime_03_Electric_ElementState_SimpleStick": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "PPKOPMBNPJH": false,
+          "elementDurability": 50,
+          "NELPEKALHIA": "",
+          "stacking": "Unique",
+          "BHCGKKFIPLM": false,
+          "state": "LockHP",
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "boolID": "ElementState",
-              "value": true
+              "value": true,
+              "boolID": "ElementState"
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "SkinShader"
+              "boolID": "SkinShader",
+              "value": true
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Idle"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Idle"
+              }
             }
           ],
+          "GIJKMFOJHFA": 0,
           "elementType": "Electric",
-          "stacking": "Unique",
-          "state": "LockHP",
-          "elementDurability": 50,
-          "IAKNCBDLFKJ": 0
+          "isUnique": true
         }
       },
-      "onAbilityStart": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "UNIQUE_SLime_Electric_ElementState"
-        }
-      ],
       "abilityName": "Slime_Electric_03_ElementState",
-      "abilityMixins": [
-        {
-          "$type": "AttachToElementTypeMixin",
-          "elementTypes": [
-            "Electric"
-          ],
-          "reject": true,
-          "modifierName": "ElectricDetect"
-        },
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "modifierNameSteps": [
-            "UNIQUE_SLime_Electric_ElementState",
-            "UNIQUE_SLime_03_Electric_ElementState_SimpleStick"
-          ],
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "defaultGlobalValueOnCreate": 0,
-          "globalValueKey": "_MONSTER_Slime_SimpleStick"
-        }
-      ]
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
       "onAdded": [
         {
           "$type": "ApplyModifier",
@@ -1289,13 +1387,36 @@
       ],
       "abilitySpecials": {
         "DischargeTime": {
-          "$type": "FDECPOBJIBC",
+          "$type": "BDBLLPLECAG",
           "value": 7.0
         }
-      },
+      }
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "onAbilityStart": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_SLime_Electric_ElementState"
+        }
+      ],
+      "abilityMixins": [
+        {
+          "$type": "AttachToElementTypeMixin",
+          "reject": true,
+          "modifierName": "ElectricDetect",
+          "elementTypes": [
+            "Electric"
+          ]
+        }
+      ],
       "modifiers": {
         "ElectricDetect": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onBeingHit": [
             {
               "$type": "Predicated",
@@ -1323,12 +1444,11 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_SLime_Electric_ElementState": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
+          "elementDurability": 500,
           "onRemoved": [
             {
               "$type": "ClearGlobalValue",
@@ -1363,170 +1483,7 @@
               "modifierName": "RebornTimer"
             }
           ],
-          "onAdded": [
-            {
-              "$type": "AddGlobalValue",
-              "value": 1,
-              "useLimitRange": true,
-              "minValue": 0,
-              "maxValue": 1,
-              "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY"
-            },
-            {
-              "$type": "ApplyModifier",
-              "modifierName": "Discharge_Timer"
-            },
-            {
-              "$type": "SetPoseBool",
-              "boolID": "ElementState",
-              "value": true
-            },
-            {
-              "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "SkinShader"
-            },
-            {
-              "$type": "AttachEffect",
-              "scale": 1,
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Positive_Idle"
-            }
-          ],
-          "modifierMixins": [
-            {
-              "$type": "ReplaceEventPatternMixin",
-              "newPatterns": [
-                "Monster_Slime_Electric_03_NormalAttack_Electric",
-                "Monster_Slime_Electric_JumpAttack_Electric"
-              ],
-              "oldPatterns": [
-                "Monster_Slime_Electric_03_NormalAttack",
-                "Monster_Slime_Electric_JumpAttack"
-              ]
-            },
-            {
-              "$type": "FieldEntityCountChangeMixin",
-              "campTargetType": "SelfCamp",
-              "simpleCountMaxValue": 0,
-              "simpleCountGlobaValueKey": "_ABILITY_SLIME_ELECTRIC_NEGATIVE_COUNT",
-              "CPDDCLPHDAF": true,
-              "targetPredicates": [
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Monster"
-                  ]
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY"
-                },
-                {
-                  "$type": "ByHasElement",
-                  "element": "Electric"
-                }
-              ],
-              "onFieldExit": [
-                {
-                  "$type": "Predicated",
-                  "successActions": [
-                    {
-                      "$type": "SetPoseBool",
-                      "boolID": "IsAttract",
-                      "value": true
-                    },
-                    {
-                      "$type": "SetAnimatorBool",
-                      "value": true,
-                      "boolID": "IsAttract"
-                    },
-                    {
-                      "$type": "EnablePartControl",
-                      "enable": true,
-                      "partRootNames": [
-                        "AntennaControl"
-                      ]
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 0,
-                      "compareType": "MoreThan",
-                      "key": "_ABILITY_SLIME_ELECTRIC_NEGATIVE_COUNT"
-                    }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "SetPoseBool",
-                      "boolID": "IsAttract"
-                    },
-                    {
-                      "$type": "SetAnimatorBool",
-                      "boolID": "IsAttract"
-                    },
-                    {
-                      "$type": "EnablePartControl",
-                      "partRootNames": [
-                        "AntennaControl"
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "onFieldEnter": [
-                {
-                  "$type": "Predicated",
-                  "successActions": [
-                    {
-                      "$type": "SetPoseBool",
-                      "boolID": "IsAttract",
-                      "value": true
-                    },
-                    {
-                      "$type": "SetAnimatorBool",
-                      "value": true,
-                      "boolID": "IsAttract"
-                    },
-                    {
-                      "$type": "EnablePartControl",
-                      "enable": true,
-                      "partRootNames": [
-                        "AntennaControl"
-                      ]
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 0,
-                      "compareType": "MoreThan",
-                      "key": "_ABILITY_SLIME_ELECTRIC_NEGATIVE_COUNT"
-                    }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "SetPoseBool",
-                      "boolID": "IsAttract"
-                    },
-                    {
-                      "$type": "SetAnimatorBool",
-                      "boolID": "IsAttract"
-                    },
-                    {
-                      "$type": "EnablePartControl",
-                      "partRootNames": [
-                        "AntennaControl"
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "POCKFGCIKOH": 0
-            }
-          ],
+          "NELPEKALHIA": "",
           "onBeingHit": [
             {
               "$type": "AddElementDurability",
@@ -1536,104 +1493,250 @@
                   "element": "Electric"
                 }
               ],
-              "value": 25,
-              "maxValue": 500,
+              "modifierName": "UNIQUE_SLime_Electric_ElementState",
               "minValue": 0,
-              "useLimitRange": true,
-              "modifierName": "UNIQUE_SLime_Electric_ElementState"
+              "maxValue": 500,
+              "value": 25,
+              "useLimitRange": true
             }
           ],
+          "onAdded": [
+            {
+              "$type": "AddGlobalValue",
+              "maxValue": 1,
+              "value": 1,
+              "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY",
+              "useLimitRange": true,
+              "minValue": 0
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Discharge_Timer"
+            },
+            {
+              "$type": "SetPoseBool",
+              "value": true,
+              "boolID": "ElementState"
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "SkinShader",
+              "value": true
+            },
+            {
+              "$type": "AttachEffect",
+              "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Positive_Idle"
+              }
+            }
+          ],
+          "modifierMixins": [
+            {
+              "$type": "ReplaceEventPatternMixin",
+              "oldPatterns": [
+                "Monster_Slime_Electric_03_NormalAttack",
+                "Monster_Slime_Electric_JumpAttack"
+              ],
+              "newPatterns": [
+                "Monster_Slime_Electric_03_NormalAttack_Electric",
+                "Monster_Slime_Electric_JumpAttack_Electric"
+              ]
+            },
+            {
+              "$type": "FieldEntityCountChangeMixin",
+              "simpleCountMaxValue": 0,
+              "onFieldExit": [
+                {
+                  "$type": "Predicated",
+                  "failActions": [
+                    {
+                      "$type": "SetPoseBool",
+                      "boolID": "IsAttract"
+                    },
+                    {
+                      "$type": "SetAnimatorBool",
+                      "boolID": "IsAttract"
+                    },
+                    {
+                      "$type": "EnablePartControl",
+                      "partRootNames": [
+                        "AntennaControl"
+                      ]
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetPoseBool",
+                      "value": true,
+                      "boolID": "IsAttract"
+                    },
+                    {
+                      "$type": "SetAnimatorBool",
+                      "boolID": "IsAttract",
+                      "value": true
+                    },
+                    {
+                      "$type": "EnablePartControl",
+                      "enable": true,
+                      "partRootNames": [
+                        "AntennaControl"
+                      ]
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "_ABILITY_SLIME_ELECTRIC_NEGATIVE_COUNT",
+                      "value": 0
+                    }
+                  ]
+                }
+              ],
+              "campTargetType": "SelfCamp",
+              "FKKDHCFIOIA": true,
+              "targetPredicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY",
+                  "value": 0
+                },
+                {
+                  "$type": "ByHasElement",
+                  "element": "Electric"
+                }
+              ],
+              "onFieldEnter": [
+                {
+                  "$type": "Predicated",
+                  "failActions": [
+                    {
+                      "$type": "SetPoseBool",
+                      "boolID": "IsAttract"
+                    },
+                    {
+                      "$type": "SetAnimatorBool",
+                      "boolID": "IsAttract"
+                    },
+                    {
+                      "$type": "EnablePartControl",
+                      "partRootNames": [
+                        "AntennaControl"
+                      ]
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetPoseBool",
+                      "value": true,
+                      "boolID": "IsAttract"
+                    },
+                    {
+                      "$type": "SetAnimatorBool",
+                      "boolID": "IsAttract",
+                      "value": true
+                    },
+                    {
+                      "$type": "EnablePartControl",
+                      "enable": true,
+                      "partRootNames": [
+                        "AntennaControl"
+                      ]
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "_ABILITY_SLIME_ELECTRIC_NEGATIVE_COUNT",
+                      "value": 0
+                    }
+                  ]
+                }
+              ],
+              "simpleCountGlobaValueKey": "_ABILITY_SLIME_ELECTRIC_NEGATIVE_COUNT",
+              "NMHICJLPNMJ": 0
+            }
+          ],
+          "GIJKMFOJHFA": 0,
           "elementType": "Electric",
-          "elementDurability": 500,
-          "IAKNCBDLFKJ": 0
+          "isUnique": true
         },
         "RebornTimer": {
           "$type": "ConfigAbilityModifier",
-          "duration": 15,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetPoseBool",
               "boolID": "RebornGCD"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 15,
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "boolID": "RebornGCD",
-              "value": true
+              "value": true,
+              "boolID": "RebornGCD"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Discharge": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.05,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Positive_Discharge_Ready"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Positive_Discharge_Ready"
+              }
             },
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": 0,
-                  "y": -0.3,
-                  "x": 0
-                },
                 "direction": {
                   "$type": "ConfigDirectionByEntity"
                 },
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "y": -0.3,
+                  "z": 0,
+                  "x": 0
+                },
                 "attachPointName": "ElectrifiedBody"
               },
-              "effectPattern": "Eff_Monster_Slime_Electric_Positive_Discharge"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Positive_Discharge"
+              }
             },
             {
               "$type": "TriggerAttackTargetMapEvent",
               "attackTargetMapEvent": {
                 "$type": "ConfigAttackTargetMapEvent",
-                "attackInfoMap": {
-                  "2": {
-                    "$type": "ConfigAttackInfo",
-                    "attenuationGroup": "default",
-                    "hitPattern": {
-                      "$type": "ConfigHitPattern",
-                      "hitImpulseType": "LV2",
-                      "onHitEffectName": "default",
-                      "hitHaltTimeScale": 0.009999999776482582
-                    },
-                    "attackProperty": {
-                      "$type": "ConfigAttackProperty",
-                      "damagePercentageRatio": 0,
-                      "strikeType": "Default",
-                      "elementType": "Electric",
-                      "damagePercentage": 0.333,
-                      "enBreak": 80.0,
-                      "arkheGrade": 0,
-                      "elementDurability": 50
-                    }
-                  },
-                  "1": {
-                    "$type": "ConfigAttackInfo",
-                    "attenuationGroup": "default",
-                    "attackProperty": {
-                      "$type": "ConfigAttackProperty",
-                      "damagePercentageRatio": 0,
-                      "elementType": "Electric",
-                      "damagePercentage": 0,
-                      "enBreak": 80.0,
-                      "arkheGrade": 0,
-                      "elementDurability": 50
-                    }
-                  }
-                },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
                   "triggerType": "TriggerNoRepeat",
@@ -1641,29 +1744,68 @@
                     "$type": "ConfigBornBySelf",
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "z": -0.6,
                       "y": 0.75,
+                      "z": -0.6,
                       "x": 0
                     }
                   },
                   "height": 0.75,
                   "radius": 2.9
+                },
+                "attackInfoMap": {
+                  "2": {
+                    "$type": "ConfigAttackInfo",
+                    "attenuationTag": "",
+                    "hitPattern": {
+                      "$type": "ConfigHitPattern",
+                      "hitHaltTimeScale": 0.009999999776482582,
+                      "onHitEffectName": "default",
+                      "hitImpulseType": "LV2"
+                    },
+                    "attackTag": "",
+                    "attenuationGroup": "default",
+                    "attackProperty": {
+                      "$type": "ConfigAttackProperty",
+                      "elementDurability": 50,
+                      "arkheGrade": 0,
+                      "enBreak": 80.0,
+                      "damagePercentage": 0.333,
+                      "elementType": "Electric",
+                      "strikeType": "Default",
+                      "damagePercentageRatio": 0
+                    }
+                  },
+                  "1": {
+                    "$type": "ConfigAttackInfo",
+                    "attenuationTag": "",
+                    "attackTag": "",
+                    "attenuationGroup": "default",
+                    "attackProperty": {
+                      "$type": "ConfigAttackProperty",
+                      "elementDurability": 50,
+                      "arkheGrade": 0,
+                      "enBreak": 80.0,
+                      "damagePercentage": 0,
+                      "elementType": "Electric",
+                      "damagePercentageRatio": 0
+                    }
+                  }
                 }
               }
             },
             {
               "$type": "AddGlobalValue",
-              "randomInRange": true,
-              "value": 0,
-              "useLimitRange": true,
-              "minValue": 5,
               "maxValue": 9,
-              "key": "_ABILITY_SLIME_ELECTRIC_DISCHARGE"
+              "value": 0,
+              "key": "_ABILITY_SLIME_ELECTRIC_DISCHARGE",
+              "useLimitRange": true,
+              "randomInRange": true,
+              "minValue": 5
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "globalValueKey": "_ABILITY_SLIME_ELECTRIC_DISCHARGE",
-              "overrideMapKey": "DischargeTime"
+              "overrideMapKey": "DischargeTime",
+              "globalValueKey": "_ABILITY_SLIME_ELECTRIC_DISCHARGE"
             },
             {
               "$type": "ApplyModifier",
@@ -1671,40 +1813,46 @@
             },
             {
               "$type": "AddElementDurability",
-              "value": -25,
-              "maxValue": 500,
+              "modifierName": "UNIQUE_SLime_Electric_ElementState",
               "minValue": 0,
-              "useLimitRange": true,
-              "modifierName": "UNIQUE_SLime_Electric_ElementState"
+              "maxValue": 500,
+              "value": -25,
+              "useLimitRange": true
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 0.05,
+          "GIJKMFOJHFA": 0
         },
         "Discharge_Positive": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.05,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "Predicated",
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR15",
                 "campTargetType": "SelfCamp",
-                "sizeRatio": 1
+                "sizeRatio": 1,
+                "shapeName": "CircleR15"
               },
               "successActions": [
                 {
                   "$type": "FireEffect",
                   "target": "Target",
-                  "effectTempleteID": -1,
                   "scale": 1,
                   "born": {
                     "$type": "ConfigBornByAttachPoint",
-                    "attachPointTargetType": "Caster",
-                    "attachPointName": "ElectrifiedBody"
+                    "attachPointName": "ElectrifiedBody",
+                    "attachPointTargetType": "Caster"
                   },
-                  "effectPattern": "Eff_Monster_Slime_Electric_Positive_Discharge_Current"
+                  "effectTempleteID": -1,
+                  "OOCNOLPOAIC": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Positive_Discharge_Current"
+                  }
                 },
                 {
                   "$type": "TriggerAudio",
@@ -1722,8 +1870,13 @@
                 {
                   "$type": "SetAnimatorTrigger",
                   "target": "Target",
-                  "MPTriggerOnRemote": true,
-                  "triggerID": "Discharge_Current"
+                  "INJAALDLKBE": {
+                    "$type": "LKBLAPNCELL",
+                    "FBGELJKFPEG": "Fixed",
+                    "JHLBNAOFFDD": false,
+                    "OFNFDCLCHGH": "Discharge_Current"
+                  },
+                  "MPTriggerOnRemote": true
                 },
                 {
                   "$type": "ApplyModifier",
@@ -1737,6 +1890,7 @@
                 {
                   "$type": "SetGlobalValueByTargetDistance",
                   "target": "Target",
+                  "EAPILNNNLDG": "",
                   "key": "_ABILITY_SLIME_ELECTRIC_DISCHARGE_CURRENT_DISTANCE"
                 },
                 {
@@ -1744,7 +1898,8 @@
                   "born": {
                     "$type": "ConfigBornByAttachPoint",
                     "direction": {
-                      "$type": "ConfigDirectionByAttackTarget"
+                      "$type": "ConfigDirectionByAttackTarget",
+                      "startPoint": ""
                     },
                     "attachPointName": "RootNode"
                   },
@@ -1760,24 +1915,24 @@
                 },
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY"
+                  "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY",
+                  "value": 0
                 }
               ]
             },
             {
               "$type": "AddGlobalValue",
-              "randomInRange": true,
-              "value": 0,
-              "useLimitRange": true,
-              "minValue": 3,
               "maxValue": 5,
-              "key": "_ABILITY_SLIME_ELECTRIC_DISCHARGE"
+              "value": 0,
+              "key": "_ABILITY_SLIME_ELECTRIC_DISCHARGE",
+              "useLimitRange": true,
+              "randomInRange": true,
+              "minValue": 3
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "globalValueKey": "_ABILITY_SLIME_ELECTRIC_DISCHARGE",
-              "overrideMapKey": "DischargeTime"
+              "overrideMapKey": "DischargeTime",
+              "globalValueKey": "_ABILITY_SLIME_ELECTRIC_DISCHARGE"
             },
             {
               "$type": "ApplyModifier",
@@ -1785,32 +1940,38 @@
             },
             {
               "$type": "AddElementDurability",
-              "value": -25,
-              "maxValue": 500,
+              "modifierName": "UNIQUE_SLime_Electric_ElementState",
               "minValue": 0,
-              "useLimitRange": true,
-              "modifierName": "UNIQUE_SLime_Electric_ElementState"
+              "maxValue": 500,
+              "value": -25,
+              "useLimitRange": true
             },
             {
               "$type": "ResetAIAttackTarget"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 0.05,
+          "GIJKMFOJHFA": 0
         },
         "Discharge_Negative": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.5,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Discharge_Ready"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Discharge_Ready"
+              }
             },
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
@@ -1819,47 +1980,18 @@
                 },
                 "attachPointName": "ElectrifiedBody"
               },
-              "effectPattern": "Eff_Monster_Slime_Electric_Discharge"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Discharge"
+              }
             },
             {
               "$type": "TriggerAttackTargetMapEvent",
               "attackTargetMapEvent": {
                 "$type": "ConfigAttackTargetMapEvent",
-                "attackInfoMap": {
-                  "2": {
-                    "$type": "ConfigAttackInfo",
-                    "attenuationGroup": "default",
-                    "hitPattern": {
-                      "$type": "ConfigHitPattern",
-                      "hitImpulseType": "LV2",
-                      "onHitEffectName": "default",
-                      "hitHaltTimeScale": 0.009999999776482582
-                    },
-                    "attackProperty": {
-                      "$type": "ConfigAttackProperty",
-                      "damagePercentageRatio": 0,
-                      "strikeType": "Default",
-                      "elementType": "Electric",
-                      "damagePercentage": 0.333,
-                      "enBreak": 80.0,
-                      "arkheGrade": 0,
-                      "elementDurability": 50
-                    }
-                  },
-                  "1": {
-                    "$type": "ConfigAttackInfo",
-                    "attenuationGroup": "default",
-                    "attackProperty": {
-                      "$type": "ConfigAttackProperty",
-                      "damagePercentageRatio": 0,
-                      "elementType": "Electric",
-                      "damagePercentage": 0,
-                      "enBreak": 80.0,
-                      "arkheGrade": 0,
-                      "elementDurability": 50
-                    }
-                  }
-                },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
                   "triggerType": "TriggerNoRepeat",
@@ -1867,31 +1999,77 @@
                     "$type": "ConfigBornBySelf",
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "z": -0.6,
                       "y": 0.75,
+                      "z": -0.6,
                       "x": 0
                     }
                   },
                   "height": 0.75,
                   "radius": 2.9
+                },
+                "attackInfoMap": {
+                  "2": {
+                    "$type": "ConfigAttackInfo",
+                    "attenuationTag": "",
+                    "hitPattern": {
+                      "$type": "ConfigHitPattern",
+                      "hitHaltTimeScale": 0.009999999776482582,
+                      "onHitEffectName": "default",
+                      "hitImpulseType": "LV2"
+                    },
+                    "attackTag": "",
+                    "attenuationGroup": "default",
+                    "attackProperty": {
+                      "$type": "ConfigAttackProperty",
+                      "elementDurability": 50,
+                      "arkheGrade": 0,
+                      "enBreak": 80.0,
+                      "damagePercentage": 0.333,
+                      "elementType": "Electric",
+                      "strikeType": "Default",
+                      "damagePercentageRatio": 0
+                    }
+                  },
+                  "1": {
+                    "$type": "ConfigAttackInfo",
+                    "attenuationTag": "",
+                    "attackTag": "",
+                    "attenuationGroup": "default",
+                    "attackProperty": {
+                      "$type": "ConfigAttackProperty",
+                      "elementDurability": 50,
+                      "arkheGrade": 0,
+                      "enBreak": 80.0,
+                      "damagePercentage": 0,
+                      "elementType": "Electric",
+                      "damagePercentageRatio": 0
+                    }
+                  }
                 }
               }
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 0.5,
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Discharge_BS"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Discharge_BS"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Discharge_Timer": {
           "$type": "ConfigAbilityModifier",
-          "duration": "DischargeTime",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
@@ -1911,28 +2089,40 @@
                   "element": "Electric"
                 }
               ],
-              "MPTriggerOnRemote": true,
-              "triggerID": "Discharge"
+              "INJAALDLKBE": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Discharge"
+              },
+              "MPTriggerOnRemote": true
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": "DischargeTime",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "attachPointName": "ElectrifiedBody"
               },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Positive_Discharge_Gap"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Positive_Discharge_Gap"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Discharge_Transition": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.5,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
@@ -1943,10 +2133,10 @@
                 },
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "forceByCaster": true,
                   "compareType": "NoneOrEqual",
-                  "key": "_ABILITY_SLIME_ELECTRIC_NEGATIVE_COUNT"
+                  "forceByCaster": true,
+                  "key": "_ABILITY_SLIME_ELECTRIC_NEGATIVE_COUNT",
+                  "value": 0
                 }
               ],
               "modifierName": "Discharge"
@@ -1960,106 +2150,113 @@
                 },
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
-                  "forceByCaster": true,
                   "compareType": "MoreThan",
-                  "key": "_ABILITY_SLIME_ELECTRIC_NEGATIVE_COUNT"
+                  "forceByCaster": true,
+                  "key": "_ABILITY_SLIME_ELECTRIC_NEGATIVE_COUNT",
+                  "value": 0
                 }
               ],
               "modifierName": "Discharge_Positive"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 0.5,
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Positive_Discharge_BS"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Positive_Discharge_BS"
+              }
             },
             {
               "$type": "TriggerFaceAnimation",
               "faceAnimation": "Attack"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
+      "abilityName": "Slime_Electric_03_Positive_ElementState",
+      "onAdded": [
         {
           "$type": "ApplyModifier",
           "modifierName": "UNIQUE_SLime_Electric_ElementState"
         }
       ],
-      "abilityName": "Slime_Electric_03_Positive_ElementState",
-      "abilityMixins": [
-        {
-          "$type": "AttachToElementTypeMixin",
-          "elementTypes": [
-            "Electric"
-          ],
-          "reject": true,
-          "modifierName": "ElectricDetect"
+      "abilitySpecials": {
+        "DischargeTime": {
+          "$type": "BDBLLPLECAG",
+          "value": 7.0
         }
-      ]
+      }
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
+      "abilityName": "Slime_Electric_Current_Damage",
       "onAdded": [
         {
           "$type": "SetGlobalValueToOverrideMap",
-          "globalValueKey": "_ABILITY_SLIME_ELECTRIC_DISCHARGE_CURRENT_DISTANCE",
           "isFromOwner": true,
-          "overrideMapKey": "DischargeTargetDistance"
+          "overrideMapKey": "DischargeTargetDistance",
+          "globalValueKey": "_ABILITY_SLIME_ELECTRIC_DISCHARGE_CURRENT_DISTANCE"
         },
         {
           "$type": "TriggerAttackEvent",
           "attackEvent": {
             "$type": "ConfigAttackEvent",
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationTag": "",
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitHaltTime": 0.10000000149011612,
+                "hitHaltTimeScale": 0.2199999988079071,
+                "onHitEffectName": "default",
+                "hitImpulseType": "LV2"
+              },
+              "canBeModifiedBy": "OriginOwner",
+              "attackTag": "",
+              "attenuationGroup": "default",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "elementDurability": 50,
+                "arkheGrade": 0,
+                "enBreak": 80.0,
+                "damagePercentage": 0.333,
+                "elementType": "Electric",
+                "strikeType": "Default",
+                "damagePercentageRatio": 0
+              }
+            },
             "attackPattern": {
               "$type": "ConfigAttackBox",
               "triggerType": "TriggerNoRepeat",
               "born": {
                 "$type": "ConfigBornBySelf",
+                "direction": {
+                  "$type": "ConfigDirectionByAttackTarget",
+                  "startPoint": ""
+                },
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": 0,
                   "y": 0.8,
+                  "z": 0,
                   "x": 0
-                },
-                "direction": {
-                  "$type": "ConfigDirectionByAttackTarget"
                 }
               },
               "size": {
                 "$type": "DynamicFloatVector",
-                "z": "DischargeTargetDistance",
                 "y": 1.2,
+                "z": "DischargeTargetDistance",
                 "x": 0.6
-              }
-            },
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "attenuationGroup": "default",
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "hitHaltTime": 0.10000000149011612,
-                "hitImpulseType": "LV2",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.2199999988079071
-              },
-              "canBeModifiedBy": "OriginOwner",
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "damagePercentageRatio": 0,
-                "strikeType": "Default",
-                "elementType": "Electric",
-                "damagePercentage": 0.333,
-                "enBreak": 80.0,
-                "arkheGrade": 0,
-                "elementDurability": 50
               }
             }
           },
@@ -2071,11 +2268,10 @@
       ],
       "abilitySpecials": {
         "DischargeTargetDistance": {
-          "$type": "FDECPOBJIBC",
+          "$type": "BDBLLPLECAG",
           "value": 10.0
         }
-      },
-      "abilityName": "Slime_Electric_Current_Damage"
+      }
     }
   },
   {
@@ -2087,46 +2283,57 @@
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 0,
-              "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY"
+              "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY",
+              "value": 0
             },
             {
               "$type": "ByHasElement",
               "element": "Electric"
             }
           ],
-          "effectTempleteID": -1,
           "scale": 1,
-          "effectPattern": "Eff_Monster_Slime_Electric_JumpPrepared"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_JumpPrepared"
+          }
         },
         {
           "$type": "FireEffect",
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 1,
-              "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY"
+              "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY",
+              "value": 1
             },
             {
               "$type": "ByHasElement",
               "element": "Electric"
             }
           ],
-          "effectTempleteID": -1,
           "scale": 1,
-          "effectPattern": "Eff_Monster_Slime_Electric_Positive_JumpPrepared"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Positive_JumpPrepared"
+          }
         },
         {
           "$type": "ActCameraShake",
           "cameraShake": {
             "$type": "ConfigCameraShake",
-            "shakeRange": 0.05999999865889549,
+            "shakeType": "CustomVector",
+            "CPJLIDMLMCA": "",
             "shakeDir": {
-              "$type": "MFDCPCDMCNP",
+              "$type": "NNDNANICNEA",
               "y": 1.0
             },
-            "shakeType": "CustomVector",
-            "shakeTime": 0.15000000596046448
+            "shakeTime": 0.15000000596046448,
+            "shakeRange": 0.05999999865889549
           }
         }
       ],
@@ -2136,9 +2343,27 @@
   {
     "Default": {
       "$type": "ConfigAbility",
+      "onAbilityStart": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "JumpGround_Alert"
+        }
+      ],
+      "abilityMixins": [
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "normalizeEnd": 0.7400000095367432,
+          "modifierName": "JumpCollider",
+          "stateID": "JumpAttack",
+          "normalizeStart": 0.3449999988079071
+        }
+      ],
       "modifiers": {
         "JumpGround_Alert": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "duration": 1,
           "onAdded": [
             {
@@ -2149,41 +2374,28 @@
                   "element": "Electric"
                 }
               ],
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByRushToPoint"
               },
-              "effectPattern": "Eff_Monster_Slime_Fire_JumpGround_Alert"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Fire_JumpGround_Alert"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "JumpCollider": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "modifierMixins": [
             {
               "$type": "AttachActionToModifierMixin",
-              "onRemoved": [
-                {
-                  "$type": "TriggerSetCastShadow",
-                  "predicates": [
-                    {
-                      "$type": "ByHasElement",
-                      "element": "Electric"
-                    }
-                  ],
-                  "castShadow": true
-                },
-                {
-                  "$type": "EnablePushColliderName",
-                  "pushColliderNames": [
-                    "PushCollider"
-                  ],
-                  "setEnable": true
-                }
-              ],
               "onAdded": [
                 {
                   "$type": "TriggerSetCastShadow",
@@ -2200,96 +2412,81 @@
                     "PushCollider"
                   ]
                 }
+              ],
+              "onRemoved": [
+                {
+                  "$type": "TriggerSetCastShadow",
+                  "predicates": [
+                    {
+                      "$type": "ByHasElement",
+                      "element": "Electric"
+                    }
+                  ],
+                  "castShadow": true
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "setEnable": true,
+                  "pushColliderNames": [
+                    "PushCollider"
+                  ]
+                }
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
-        {
-          "$type": "ApplyModifier",
-          "modifierName": "JumpGround_Alert"
-        }
-      ],
-      "abilityName": "Slime_Electric_JumpGround_Alert",
-      "abilityMixins": [
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "JumpAttack",
-          "modifierName": "JumpCollider",
-          "normalizeStart": 0.3449999988079071,
-          "normalizeEnd": 0.7400000095367432
-        }
-      ]
+      "abilityName": "Slime_Electric_JumpGround_Alert"
     }
   },
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "value": 0,
-              "compareType": "NoneOrEqual",
-              "key": "_ELITEAFFIX_TAG"
-            }
-          ],
-          "modifierName": "UNIQUE_MonsterEliteAffix_DefaultState"
-        }
-      ],
-      "modifiers": {
-        "UNIQUE_MonsterEliteAffix_DefaultState": {
-          "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "onAdded": [
-            {
-              "$type": "UseSkillEliteSet",
-              "skillEliteSetID": 1
-            }
-          ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
-        }
-      },
       "onAbilityStart": [
         {
           "$type": "FireEffect",
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 0,
-              "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY"
+              "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY",
+              "value": 0
             },
             {
               "$type": "ByHasElement",
               "element": "Electric"
             }
           ],
-          "effectTempleteID": -1,
           "scale": 1,
-          "effectPattern": "Eff_Monster_Slime_Electric_JumpGround"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_JumpGround"
+          }
         },
         {
           "$type": "FireEffect",
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "value": 1,
-              "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY"
+              "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY",
+              "value": 1
             },
             {
               "$type": "ByHasElement",
               "element": "Electric"
             }
           ],
-          "effectTempleteID": -1,
           "scale": 1,
-          "effectPattern": "Eff_Monster_Slime_Electric_Positive_JumpGround"
+          "effectTempleteID": -1,
+          "OOCNOLPOAIC": {
+            "$type": "LKBLAPNCELL",
+            "FBGELJKFPEG": "Fixed",
+            "JHLBNAOFFDD": false,
+            "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Positive_JumpGround"
+          }
         },
         {
           "$type": "TriggerAttackEvent",
@@ -2301,6 +2498,41 @@
           ],
           "attackEvent": {
             "$type": "ConfigAttackEvent",
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationTag": "",
+              "cameraShake": {
+                "$type": "ConfigCameraShake",
+                "shakeType": "CustomVector",
+                "CPJLIDMLMCA": "",
+                "shakeDir": {
+                  "$type": "NNDNANICNEA",
+                  "y": -1.0
+                },
+                "shakeTime": 0.15000000596046448,
+                "shakeDistance": 25.0,
+                "shakeRange": 0.11999999731779099
+              },
+              "forceCameraShake": true,
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitHaltTimeScale": 0.009999999776482582,
+                "onHitEffectName": "default",
+                "hitImpulseType": "LV6"
+              },
+              "attackTag": "",
+              "attenuationGroup": "default",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "elementDurability": 50,
+                "arkheGrade": 0,
+                "enBreak": 200.0,
+                "damagePercentage": 1,
+                "elementType": "Electric",
+                "strikeType": "Blunt",
+                "damagePercentageRatio": 0
+              }
+            },
             "attackPattern": {
               "$type": "ConfigAttackCircle",
               "triggerType": "TriggerNoRepeat",
@@ -2308,45 +2540,13 @@
                 "$type": "ConfigBornBySelf",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": 0,
                   "y": 0,
+                  "z": 0,
                   "x": 0
                 }
               },
               "height": 1.5,
               "radius": 2
-            },
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "cameraShake": {
-                "$type": "ConfigCameraShake",
-                "shakeRange": 0.11999999731779099,
-                "shakeDistance": 25.0,
-                "shakeDir": {
-                  "$type": "MFDCPCDMCNP",
-                  "y": -1.0
-                },
-                "shakeType": "CustomVector",
-                "shakeTime": 0.15000000596046448
-              },
-              "attenuationGroup": "default",
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "hitImpulseType": "LV6",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.009999999776482582
-              },
-              "forceCameraShake": true,
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "damagePercentageRatio": 0,
-                "strikeType": "Blunt",
-                "elementType": "Electric",
-                "damagePercentage": 1,
-                "enBreak": 200.0,
-                "arkheGrade": 0,
-                "elementDurability": 50
-              }
             }
           },
           "targetType": "Enemy"
@@ -2366,6 +2566,40 @@
           ],
           "attackEvent": {
             "$type": "ConfigAttackEvent",
+            "attackInfo": {
+              "$type": "ConfigAttackInfo",
+              "attenuationTag": "",
+              "cameraShake": {
+                "$type": "ConfigCameraShake",
+                "shakeType": "CustomVector",
+                "CPJLIDMLMCA": "",
+                "shakeDir": {
+                  "$type": "NNDNANICNEA",
+                  "y": -1.0
+                },
+                "shakeTime": 0.15000000596046448,
+                "shakeDistance": 25.0,
+                "shakeRange": 0.11999999731779099
+              },
+              "forceCameraShake": true,
+              "hitPattern": {
+                "$type": "ConfigHitPattern",
+                "hitHaltTimeScale": 0.009999999776482582,
+                "onHitEffectName": "default",
+                "hitImpulseType": "LV6"
+              },
+              "attackTag": "",
+              "attenuationGroup": "default",
+              "attackProperty": {
+                "$type": "ConfigAttackProperty",
+                "elementDurability": 100,
+                "arkheGrade": 0,
+                "enBreak": 50.0,
+                "damagePercentage": 0.666,
+                "strikeType": "Blunt",
+                "damagePercentageRatio": 0
+              }
+            },
             "attackPattern": {
               "$type": "ConfigAttackCircle",
               "triggerType": "TriggerNoRepeat",
@@ -2373,83 +2607,46 @@
                 "$type": "ConfigBornBySelf",
                 "offset": {
                   "$type": "DynamicFloatVector",
-                  "z": 0,
                   "y": 0,
+                  "z": 0,
                   "x": 0
                 }
               },
               "height": 1.5,
               "radius": 1.25
-            },
-            "attackInfo": {
-              "$type": "ConfigAttackInfo",
-              "cameraShake": {
-                "$type": "ConfigCameraShake",
-                "shakeRange": 0.11999999731779099,
-                "shakeDistance": 25.0,
-                "shakeDir": {
-                  "$type": "MFDCPCDMCNP",
-                  "y": -1.0
-                },
-                "shakeType": "CustomVector",
-                "shakeTime": 0.15000000596046448
-              },
-              "attenuationGroup": "default",
-              "hitPattern": {
-                "$type": "ConfigHitPattern",
-                "hitImpulseType": "LV6",
-                "onHitEffectName": "default",
-                "hitHaltTimeScale": 0.009999999776482582
-              },
-              "forceCameraShake": true,
-              "attackProperty": {
-                "$type": "ConfigAttackProperty",
-                "damagePercentageRatio": 0,
-                "strikeType": "Blunt",
-                "damagePercentage": 0.666,
-                "enBreak": 50.0,
-                "arkheGrade": 0,
-                "elementDurability": 100
-              }
             }
           },
           "targetType": "Enemy"
         }
       ],
-      "abilityName": "Slime_Electric_JumpGround_Attack"
-    }
-  },
-  {
-    "Default": {
-      "$type": "ConfigAbility",
-      "abilityName": "Slime_Electric_AnimationSteer",
-      "abilityMixins": [
-        {
-          "$type": "SteerAttackMixin",
-          "steerStateIDs": [
-            "Turn"
+      "modifiers": {
+        "UNIQUE_MonsterEliteAffix_DefaultState": {
+          "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
+          "onAdded": [
+            {
+              "$type": "UseSkillEliteSet",
+              "skillEliteSetID": 1
+            }
           ],
-          "angularSpeed": 180.0,
-          "endNormalizedTime": 0.5400000214576721,
-          "attackDistance": 12.0
-        },
+          "GIJKMFOJHFA": 0,
+          "isUnique": true
+        }
+      },
+      "abilityName": "Slime_Electric_JumpGround_Attack",
+      "onAdded": [
         {
-          "$type": "SteerAttackMixin",
-          "steerStateIDs": [
-            "JumpAttack"
+          "$type": "ApplyModifier",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
+              "key": "_ELITEAFFIX_TAG",
+              "value": 0
+            }
           ],
-          "angularSpeed": 120.0,
-          "endNormalizedTime": 0.20000000298023224,
-          "attackDistance": 12.0
-        },
-        {
-          "$type": "SteerAttackMixin",
-          "steerStateIDs": [
-            "NormalAttack"
-          ],
-          "angularSpeed": 360.0,
-          "endNormalizedTime": 0.25,
-          "attackDistance": 12.0
+          "modifierName": "UNIQUE_MonsterEliteAffix_DefaultState"
         }
       ]
     }
@@ -2457,21 +2654,68 @@
   {
     "Default": {
       "$type": "ConfigAbility",
-      "onAdded": [
+      "abilityMixins": [
+        {
+          "$type": "SteerAttackMixin",
+          "attackDistance": 12.0,
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "angularSpeed": 180.0,
+          "endNormalizedTime": 0.5400000214576721,
+          "steerStateIDs": [
+            "Turn"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "attackDistance": 12.0,
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "angularSpeed": 120.0,
+          "endNormalizedTime": 0.20000000298023224,
+          "steerStateIDs": [
+            "JumpAttack"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "attackDistance": 12.0,
+          "attackTrigger": "",
+          "LPBKMDAAMFD": "",
+          "angularSpeed": 360.0,
+          "endNormalizedTime": 0.25,
+          "steerStateIDs": [
+            "NormalAttack"
+          ]
+        }
+      ],
+      "abilityName": "Slime_Electric_AnimationSteer"
+    }
+  },
+  {
+    "Default": {
+      "$type": "ConfigAbility",
+      "onAbilityStart": [
         {
           "$type": "ApplyModifier",
           "modifierName": "UNIQUE_SLime_Electric_NoAI_ElementState"
         }
       ],
-      "abilitySpecials": {
-        "DischargeTime": {
-          "$type": "FDECPOBJIBC",
-          "value": 7.0
+      "abilityMixins": [
+        {
+          "$type": "AttachToElementTypeMixin",
+          "reject": true,
+          "modifierName": "ElectricDetect",
+          "elementTypes": [
+            "Electric"
+          ]
         }
-      },
+      ],
       "modifiers": {
         "ElectricDetect": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onBeingHit": [
             {
               "$type": "Predicated",
@@ -2499,13 +2743,11 @@
               ]
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "UNIQUE_SLime_Electric_NoAI_ElementState": {
           "$type": "ConfigAbilityModifier",
-          "isUnique": true,
-          "PPKOPMBNPJH": false,
+          "elementDurability": 200,
           "onRemoved": [
             {
               "$type": "ClearGlobalValue",
@@ -2532,14 +2774,32 @@
               "modifierName": "RebornTimer"
             }
           ],
+          "NELPEKALHIA": "",
+          "onBeingHit": [
+            {
+              "$type": "AddElementDurability",
+              "predicates": [
+                {
+                  "$type": "ByHitElement",
+                  "element": "Electric"
+                }
+              ],
+              "modifierName": "UNIQUE_SLime_Electric_NoAI_ElementState",
+              "minValue": 0,
+              "maxValue": 200,
+              "value": 25,
+              "useLimitRange": true
+            }
+          ],
+          "BHCGKKFIPLM": false,
           "onAdded": [
             {
               "$type": "AddGlobalValue",
-              "value": 0,
-              "useLimitRange": true,
-              "minValue": 0,
               "maxValue": 1,
-              "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY"
+              "value": 0,
+              "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY",
+              "useLimitRange": true,
+              "minValue": 0
             },
             {
               "$type": "ApplyModifier",
@@ -2547,35 +2807,43 @@
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "ElementState",
-              "value": true
+              "value": true,
+              "boolID": "ElementState"
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "SkinShader"
+              "boolID": "SkinShader",
+              "value": true
             },
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Idle"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Idle"
+              }
             }
           ],
           "modifierMixins": [
             {
               "$type": "ReplaceEventPatternMixin",
-              "newPatterns": [
-                "Monster_Slime_Electric_03_NormalAttack_Electric",
-                "Monster_Slime_Electric_JumpAttack_Electric"
-              ],
               "oldPatterns": [
                 "Monster_Slime_Electric_03_NormalAttack",
                 "Monster_Slime_Electric_JumpAttack"
+              ],
+              "newPatterns": [
+                "Monster_Slime_Electric_03_NormalAttack_Electric",
+                "Monster_Slime_Electric_JumpAttack_Electric"
               ]
             },
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
+              "globalValueKey": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
+              "DMMGGANFIBI": true,
               "modifierNameSteps": [
                 "Discharge_Timer",
                 "Discharge_Timer_Off"
@@ -2585,33 +2853,11 @@
                 0.5,
                 1.5
               ],
-              "defaultGlobalValueOnCreate": 0,
-              "EECIIMBIDGB": true,
-              "globalValueKey": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT"
+              "defaultGlobalValueOnCreate": 0
             },
             {
               "$type": "FieldEntityCountChangeMixin",
-              "campTargetType": "SelfCamp",
               "simpleCountMaxValue": 0,
-              "simpleCountGlobaValueKey": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
-              "CPDDCLPHDAF": true,
-              "targetPredicates": [
-                {
-                  "$type": "ByEntityTypes",
-                  "entityTypes": [
-                    "Monster"
-                  ]
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY"
-                },
-                {
-                  "$type": "ByHasElement",
-                  "element": "Electric"
-                }
-              ],
               "onFieldExit": [
                 {
                   "$type": "Predicated",
@@ -2637,8 +2883,8 @@
                     },
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY"
+                      "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY",
+                      "value": 1
                     },
                     {
                       "$type": "ByHasElement",
@@ -2648,33 +2894,6 @@
                 },
                 {
                   "$type": "Predicated",
-                  "successActions": [
-                    {
-                      "$type": "SetPoseBool",
-                      "boolID": "IsAttract",
-                      "value": true
-                    },
-                    {
-                      "$type": "SetAnimatorBool",
-                      "value": true,
-                      "boolID": "IsAttract"
-                    },
-                    {
-                      "$type": "EnablePartControl",
-                      "enable": true,
-                      "partRootNames": [
-                        "AntennaControl"
-                      ]
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 0,
-                      "compareType": "MoreThan",
-                      "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT"
-                    }
-                  ],
                   "failActions": [
                     {
                       "$type": "SetPoseBool",
@@ -2690,7 +2909,53 @@
                         "AntennaControl"
                       ]
                     }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetPoseBool",
+                      "value": true,
+                      "boolID": "IsAttract"
+                    },
+                    {
+                      "$type": "SetAnimatorBool",
+                      "boolID": "IsAttract",
+                      "value": true
+                    },
+                    {
+                      "$type": "EnablePartControl",
+                      "enable": true,
+                      "partRootNames": [
+                        "AntennaControl"
+                      ]
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
+                      "value": 0
+                    }
                   ]
+                }
+              ],
+              "campTargetType": "SelfCamp",
+              "FKKDHCFIOIA": true,
+              "targetPredicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY",
+                  "value": 1
+                },
+                {
+                  "$type": "ByHasElement",
+                  "element": "Electric"
                 }
               ],
               "onFieldEnter": [
@@ -2718,8 +2983,8 @@
                     },
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY"
+                      "key": "_ABILITY_SLIME_ELECTRIC_PROPERITY",
+                      "value": 1
                     },
                     {
                       "$type": "ByHasElement",
@@ -2729,33 +2994,6 @@
                 },
                 {
                   "$type": "Predicated",
-                  "successActions": [
-                    {
-                      "$type": "SetPoseBool",
-                      "boolID": "IsAttract",
-                      "value": true
-                    },
-                    {
-                      "$type": "SetAnimatorBool",
-                      "value": true,
-                      "boolID": "IsAttract"
-                    },
-                    {
-                      "$type": "EnablePartControl",
-                      "enable": true,
-                      "partRootNames": [
-                        "AntennaControl"
-                      ]
-                    }
-                  ],
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "value": 0,
-                      "compareType": "MoreThan",
-                      "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT"
-                    }
-                  ],
                   "failActions": [
                     {
                       "$type": "SetPoseBool",
@@ -2771,151 +3009,178 @@
                         "AntennaControl"
                       ]
                     }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetPoseBool",
+                      "value": true,
+                      "boolID": "IsAttract"
+                    },
+                    {
+                      "$type": "SetAnimatorBool",
+                      "boolID": "IsAttract",
+                      "value": true
+                    },
+                    {
+                      "$type": "EnablePartControl",
+                      "enable": true,
+                      "partRootNames": [
+                        "AntennaControl"
+                      ]
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
+                      "value": 0
+                    }
                   ]
                 }
               ],
-              "POCKFGCIKOH": 0
+              "simpleCountGlobaValueKey": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
+              "NMHICJLPNMJ": 0
             }
           ],
-          "onBeingHit": [
-            {
-              "$type": "AddElementDurability",
-              "predicates": [
-                {
-                  "$type": "ByHitElement",
-                  "element": "Electric"
-                }
-              ],
-              "value": 25,
-              "maxValue": 200,
-              "minValue": 0,
-              "useLimitRange": true,
-              "modifierName": "UNIQUE_SLime_Electric_NoAI_ElementState"
-            }
-          ],
+          "GIJKMFOJHFA": 0,
           "elementType": "Electric",
-          "elementDurability": 200,
-          "IAKNCBDLFKJ": 0
+          "isUnique": true
         },
         "RebornTimer": {
           "$type": "ConfigAbilityModifier",
-          "duration": 15,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "SetPoseBool",
               "boolID": "RebornGCD"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 15,
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "boolID": "RebornGCD",
-              "value": true
+              "value": true,
+              "boolID": "RebornGCD"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Discharge": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.05,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Discharge_Ready"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Discharge_Ready"
+              }
             },
             {
               "$type": "FireEffect",
-              "effectTempleteID": -1,
               "scale": 1,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "offset": {
-                  "$type": "DynamicFloatVector",
-                  "z": 0,
-                  "y": -0.3,
-                  "x": 0
-                },
+                "useRotation": true,
                 "direction": {
                   "$type": "ConfigDirectionByEntity"
                 },
-                "useRotation": true,
+                "offset": {
+                  "$type": "DynamicFloatVector",
+                  "y": -0.3,
+                  "z": 0,
+                  "x": 0
+                },
                 "attachPointName": "ElectrifiedBody"
               },
-              "effectPattern": "Eff_Monster_Slime_Electric_Discharge"
+              "effectTempleteID": -1,
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Discharge"
+              }
             },
             {
               "$type": "TriggerAttackTargetMapEvent",
               "attackTargetMapEvent": {
                 "$type": "ConfigAttackTargetMapEvent",
-                "attackInfoMap": {
-                  "2": {
-                    "$type": "ConfigAttackInfo",
-                    "attenuationGroup": "default",
-                    "hitPattern": {
-                      "$type": "ConfigHitPattern",
-                      "hitImpulseType": "LV2",
-                      "onHitEffectName": "default",
-                      "hitHaltTimeScale": 0.009999999776482582
-                    },
-                    "attackProperty": {
-                      "$type": "ConfigAttackProperty",
-                      "damagePercentageRatio": 0,
-                      "strikeType": "Default",
-                      "elementType": "Electric",
-                      "damagePercentage": 0.333,
-                      "enBreak": 80.0,
-                      "arkheGrade": 0,
-                      "elementDurability": 50
-                    }
-                  },
-                  "1": {
-                    "$type": "ConfigAttackInfo",
-                    "attenuationGroup": "default",
-                    "attackProperty": {
-                      "$type": "ConfigAttackProperty",
-                      "damagePercentageRatio": 0,
-                      "elementType": "Electric",
-                      "damagePercentage": 0,
-                      "enBreak": 80.0,
-                      "arkheGrade": 0,
-                      "elementDurability": 50
-                    }
-                  }
-                },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
                   "triggerType": "TriggerNoRepeat",
                   "born": {
                     "$type": "ConfigBornBySelf",
+                    "useRotation": true,
                     "offset": {
                       "$type": "DynamicFloatVector",
-                      "z": -0.6,
                       "y": 0.75,
+                      "z": -0.6,
                       "x": 0
-                    },
-                    "useRotation": true
+                    }
                   },
                   "height": 0.75,
                   "radius": 2.9
+                },
+                "attackInfoMap": {
+                  "2": {
+                    "$type": "ConfigAttackInfo",
+                    "attenuationTag": "",
+                    "hitPattern": {
+                      "$type": "ConfigHitPattern",
+                      "hitHaltTimeScale": 0.009999999776482582,
+                      "onHitEffectName": "default",
+                      "hitImpulseType": "LV2"
+                    },
+                    "attackTag": "",
+                    "attenuationGroup": "default",
+                    "attackProperty": {
+                      "$type": "ConfigAttackProperty",
+                      "elementDurability": 50,
+                      "arkheGrade": 0,
+                      "enBreak": 80.0,
+                      "damagePercentage": 0.333,
+                      "elementType": "Electric",
+                      "strikeType": "Default",
+                      "damagePercentageRatio": 0
+                    }
+                  },
+                  "1": {
+                    "$type": "ConfigAttackInfo",
+                    "attenuationTag": "",
+                    "attackTag": "",
+                    "attenuationGroup": "default",
+                    "attackProperty": {
+                      "$type": "ConfigAttackProperty",
+                      "elementDurability": 50,
+                      "arkheGrade": 0,
+                      "enBreak": 80.0,
+                      "damagePercentage": 0,
+                      "elementType": "Electric",
+                      "damagePercentageRatio": 0
+                    }
+                  }
                 }
               }
             },
             {
               "$type": "AddGlobalValue",
-              "randomInRange": true,
-              "value": 0,
-              "useLimitRange": true,
-              "minValue": 5,
               "maxValue": 9,
-              "key": "_ABILITY_SLIME_ELECTRIC_DISCHARGE"
+              "value": 0,
+              "key": "_ABILITY_SLIME_ELECTRIC_DISCHARGE",
+              "useLimitRange": true,
+              "randomInRange": true,
+              "minValue": 5
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "globalValueKey": "_ABILITY_SLIME_ELECTRIC_DISCHARGE",
-              "overrideMapKey": "DischargeTime"
+              "overrideMapKey": "DischargeTime",
+              "globalValueKey": "_ABILITY_SLIME_ELECTRIC_DISCHARGE"
             },
             {
               "$type": "ApplyModifier",
@@ -2923,19 +3188,20 @@
             },
             {
               "$type": "AddElementDurability",
-              "value": -25,
-              "maxValue": 200,
+              "modifierName": "UNIQUE_SLime_Electric_NoAI_ElementState",
               "minValue": 0,
-              "useLimitRange": true,
-              "modifierName": "UNIQUE_SLime_Electric_NoAI_ElementState"
+              "maxValue": 200,
+              "value": -25,
+              "useLimitRange": true
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "NELPEKALHIA": "",
+          "duration": 0.05,
+          "GIJKMFOJHFA": 0
         },
         "Discharge_Timer": {
           "$type": "ConfigAbilityModifier",
-          "duration": "DischargeTime",
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
@@ -2946,9 +3212,9 @@
                 },
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "forceByCaster": true,
-                  "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT"
+                  "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
+                  "value": 0
                 }
               ],
               "modifierName": "Discharge_Transition"
@@ -2962,52 +3228,71 @@
                 },
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 0,
                   "forceByCaster": true,
-                  "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT"
+                  "key": "_ABILITY_SLIME_ELECTRIC_POSITIVE_COUNT",
+                  "value": 0
                 }
               ],
-              "MPTriggerOnRemote": true,
-              "triggerID": "Discharge"
+              "INJAALDLKBE": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Discharge"
+              },
+              "MPTriggerOnRemote": true
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": "DischargeTime",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "ElectrifiedBody"
               },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Discharge_Gap"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Discharge_Gap"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Discharge_Timer_Off": {
           "$type": "ConfigAbilityModifier",
+          "elementDurability": 100,
+          "NELPEKALHIA": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
+              "effectTempleteID": -1,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
                 "useRotation": true,
                 "attachPointName": "ElectrifiedBody"
               },
-              "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Discharge_Gap"
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Discharge_Gap"
+              }
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         },
         "Discharge_Transition": {
           "$type": "ConfigAbilityModifier",
-          "duration": 0.5,
+          "elementDurability": 100,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
@@ -3020,39 +3305,42 @@
               "modifierName": "Discharge"
             }
           ],
+          "NELPEKALHIA": "",
+          "duration": 0.5,
           "onAdded": [
             {
               "$type": "AttachEffect",
               "scale": 1,
               "effectTempleteID": -1,
-              "effectPattern": "Eff_Monster_Slime_Electric_Discharge_BS"
+              "OGLGNHNJHHO": "",
+              "OOCNOLPOAIC": {
+                "$type": "LKBLAPNCELL",
+                "FBGELJKFPEG": "Fixed",
+                "JHLBNAOFFDD": false,
+                "OFNFDCLCHGH": "Eff_Monster_Slime_Electric_Discharge_BS"
+              }
             },
             {
               "$type": "TriggerFaceAnimation",
               "faceAnimation": "Attack"
             }
           ],
-          "elementDurability": 100,
-          "IAKNCBDLFKJ": 0
+          "GIJKMFOJHFA": 0
         }
       },
-      "onAbilityStart": [
+      "abilityName": "Slime_Electric_03_NoAI_ElementState",
+      "onAdded": [
         {
           "$type": "ApplyModifier",
           "modifierName": "UNIQUE_SLime_Electric_NoAI_ElementState"
         }
       ],
-      "abilityName": "Slime_Electric_03_NoAI_ElementState",
-      "abilityMixins": [
-        {
-          "$type": "AttachToElementTypeMixin",
-          "elementTypes": [
-            "Electric"
-          ],
-          "reject": true,
-          "modifierName": "ElectricDetect"
+      "abilitySpecials": {
+        "DischargeTime": {
+          "$type": "BDBLLPLECAG",
+          "value": 7.0
         }
-      ]
+      }
     }
   }
 ]

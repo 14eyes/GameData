@@ -16,6 +16,7 @@ return {
         NpcId = "3817",
         Alias = "Npc3817",
         DailyScheduleData = {
+            refreshDailyActionImmediately = true,
             {
                 bornConfigId = 723817000,
                 condition = {sceneId = 0, priority = 0},
