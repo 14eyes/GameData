@@ -3,7 +3,7 @@
 | | Files |
 |-|-|
 | BinOutput | 182,841 (incl. 2,883 in `_meta`, 4 in `_unknown`) |
-| ExcelBinOutput | 2,122 |
+| ExcelBinOutput | 2,125 |
 | Lua | 31,285 |
 
 ## Notes
@@ -47,7 +47,7 @@ The client has no working reader for these files, so their readers were written 
 not the real value).
 
 <details>
-<summary>Table of the 113 Excel readers</summary>
+<summary>Table of the 96 Excel readers</summary>
 
 | Table | Rows | Fields | Notes |
 |-|-:|-|-|
@@ -87,24 +87,9 @@ not the real value).
 | ExploreExcelConfigData | 3 | 2 | |
 | ForgeRandomExcelConfigData | 11 | 5 | |
 | GatherBundleExcelConfigData | 63 | 12 (12 unnamed) | 21 rows newer than the older dump. Element order and keys from the 42 rows in the older dump. |
-| GCGArenaScheduleExcelConfigData | 109 | 4 (1 unnamed) | 3 rows newer than the older dump. |
-| GCGArenaValueExcelConfigData | 1 | 8 (6 unnamed) | |
-| GCGBossLevelExcelConfigData | 39 | 10 | |
-| GCGChallengeExcelConfigData | 29 | 6 | |
-| GCGDeckBackExcelConfigData | 40 | 10 | |
-| GCGElementReactionExcelConfigData | 37 | 4 | |
-| GCGElementReactionShowExcelConfigData | 17 | 2 (2 unnamed) | |
-| GCGGameGroupExcelConfigData | 1 | 2 | |
-| GCGLevelLockExcelConfigData | 4 | 6 | |
 | GCGMatchExcelConfigData | 27 | 2 (2 unnamed) | 8 rows newer than the older dump. |
-| GcgOtherLevelExcelConfigData | 12 | 2 | |
 | GCGQuestLevelExcelConfigData | 6 | 2 | |
-| GCGRuleExcelConfigData | 3 | 19 (15 unnamed) | |
 | GCGSceneDistributionExcelConfigData | 6 | 5 (5 unnamed) | |
-| GCGTalkDetailExcelConfigData | 1,272 | 5 | 8 rows newer than the older dump. |
-| GCGTalkExcelConfigData | 547 | 17 (8 unnamed) | 4 rows newer than the older dump. |
-| GCGTutorialTextExcelConfigData | 181 | 3 | |
-| GcgWorldWorkTimeExcelConfigData | 3 | 3 | |
 | GroupTagExcelConfigData | 4 | 2 | |
 | HomeWorldExtraFurnitureExcelConfigData | 1 | 2 | |
 | HomeWorldLeastShopExcelConfigData | 30 | 3 | |
@@ -153,9 +138,7 @@ not the real value).
 | RefreshIndexExcelConfigData | 167 | 5 (1 raw) | |
 | RefreshPolicyExcelConfigData | 34 | 3 (3 unnamed) | 14 rows newer than the older dump. |
 | ReunionScheduleExcelConfigData | 1 | 6 | |
-| RoomWeatherExcelConfigData | 9 | 4 | |
 | SalvageTypeDataExcelConfigData | 5 | 1 | |
-| ShopmallSubTabExcelConfigData | 8 | 2 | |
 | ShopRotateExcelConfigData | 22 | 4 | |
 | TransPointRewardConfigData | 952 | 5 (5 unnamed) | 341 rows newer than the older dump. |
 | TreasureSeelieExcelConfigData | 1 | 4 (1 unnamed) | |
@@ -191,10 +174,10 @@ Also patched in the client readers:
 
 **3 BinOutput files** have no reader found in the client or hand-written: `Widget/ConfigWidget`, `HomeworldFurnitureLight`, `UGCLevelRecommend`.
 
-**62 excels** ship in game files but have no reader, neither in the client nor hand-written. Other excels missing here are not shipped.
+**59 excels** ship in game files but have no reader, neither in the client nor hand-written. Other excels missing here are not shipped.
 
 <details>
-<summary>List of the 62</summary>
+<summary>List of the 59</summary>
 
 ActivityAdventurerStatueWatcherTypeConfigData
 ActivityBubbleDramaBladeOverallExcelConfigData
@@ -224,7 +207,6 @@ BeyondMPActionCheckExcelConfigData
 BeyondNpcBodyTypeExcelConfigData
 BrickBreakerLimitChallengeExcelConfigData
 BydMaterialChangeExcelConfigData
-DungeonExcelConfigDataSceneIndex
 DungeonRosterConfigData
 EnvAnimalGatherOverloadExcelConfigData
 EnvAnimalWeightExcelConfigData
@@ -241,8 +223,6 @@ MoonFatigueLevelExcelConfigData
 NicoleReputationOverallExcelConfigData
 ProductBydSubscriberDetailConfigData
 ProductPS4PackageDetailConfigData
-ProudSkillExcelConfigDataIndexGroupId
-ProudSkillExcelConfigDataIndexGroupIdAndLevel
 PS5VoiceLanguageExcelConfigData
 PublicHallScheduleExcelConfigData
 QuestChoicesExcelConfigData
