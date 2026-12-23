@@ -2,8 +2,8 @@
 
 | | Files |
 |-|-|
-| BinOutput | 182,841 (incl. 2,883 in `_meta`, 4 in `_unknown`) |
-| ExcelBinOutput | 2,125 |
+| BinOutput | 182,840 (incl. 2,882 in `_meta`, 3 in `_unknown`) |
+| ExcelBinOutput | 2,126 |
 | Lua | 31,285 |
 
 ## Notes
